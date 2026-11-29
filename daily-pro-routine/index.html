@@ -1223,6 +1223,32 @@ body { padding-left: var(--spine); }
 .sp-it svg { width: 22px; height: 22px; }
 .sp-it:hover { color: var(--porcelain); }
 .sp-it[aria-current="page"] { color: var(--porcelain); background: var(--carbon); }
+.sp-badge { position: absolute; top: 4px; left: 42px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px; background: #ff3b30; color: #fff; font-size: 11.5px; font-weight: 700; line-height: 19px; text-align: center; box-shadow: 0 0 0 3px var(--ink, #000); }
+.sp-badge.pop { animation: nwPop .5s cubic-bezier(.2,1.6,.4,1); }
+@keyframes nwPop { from { transform: scale(0); } }
+#sp-open.nw-dot::after { content: ""; position: absolute; top: 2px; right: 2px; width: 10px; height: 10px; border-radius: 50%; background: #ff3b30; box-shadow: 0 0 0 2px #000; }
+#sp-open { position: relative; }
+.nw-feed { display: grid; gap: 22px; max-width: 860px; }
+.nw-post { background: var(--graphite, #111113); box-shadow: inset 0 0 0 1px var(--keyline, #2a2a2d); border-radius: 24px; padding: 22px; display: grid; gap: 16px; }
+.nw-post.unread { box-shadow: inset 0 0 0 1px #5a5a5f; }
+.nw-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--ash, #8e8e93); }
+.nw-tag { font-family: ui-monospace, Consolas, monospace; font-size: 12px; border: 1px solid var(--keyline, #2a2a2d); border-radius: 8px; padding: 2px 8px; }
+.nw-new { font-size: 11px; font-weight: 800; letter-spacing: .1em; color: #fff; background: #ff3b30; border-radius: 6px; padding: 3px 7px; }
+.nw-post h2 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.02em; line-height: 1.12; }
+.nw-post p { margin: 0; color: #c7c7cc; font-size: 16px; line-height: 1.55; max-width: 70ch; }
+.nw-shot { width: 100%; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--keyline, #2a2a2d); border: 1px solid var(--keyline, #2a2a2d); display: block; background: #0b0b0c; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.nw-pts { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.nw-pts li { display: grid; grid-template-columns: 16px 1fr; gap: 10px; color: #c7c7cc; }
+.nw-pts li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--porcelain, #f5f5f7); margin-top: 8px; }
+.nw-empty { color: var(--ash, #8e8e93); }
+.nw-toast { position: fixed; right: max(20px, env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 60; width: min(360px, calc(100vw - 40px)); background: #1c1c1e; border: 1px solid #3a3a3c; border-radius: 20px; padding: 14px; display: grid; grid-template-columns: 84px 1fr auto; gap: 12px; align-items: center; box-shadow: 0 20px 60px rgba(0,0,0,.7); animation: nwIn .45s cubic-bezier(.2,1.2,.4,1); }
+@keyframes nwIn { from { transform: translateY(24px); opacity: 0; } }
+.nw-toast img { width: 84px; height: 56px; object-fit: cover; object-position: top; border-radius: 10px; }
+.nw-toast b { display: block; font-size: 14.5px; }
+.nw-toast span { font-size: 13px; color: #8e8e93; }
+.nw-toast .nw-x { background: none; border: 0; color: #8e8e93; font-size: 22px; line-height: 1; padding: 4px 6px; cursor: pointer; align-self: start; }
+.nw-toast .pill { grid-column: 1 / -1; justify-self: start; }
+@media (prefers-reduced-motion: reduce) { .sp-badge.pop, .nw-toast { animation: none; } }
 .sp-b { position: absolute; top: 6px; right: 14px; min-width: 16px; height: 16px; border-radius: 8px; background: var(--c1); color: #121212; font-size: 10px; font-weight: 700; display: grid; place-items: center; padding: 0 4px; }
 .sp-wk { margin-top: auto; display: grid; gap: 7px; justify-items: center; padding: 14px 0; }
 .sp-wk i { width: 10px; height: 10px; border-radius: 50%; background: #2a2a2e; display: block; }
@@ -1343,6 +1369,7 @@ a.c-card:hover { box-shadow: inset 0 0 0 1px var(--steel); background: #141416; 
   <a class="sp-it" href="#goal" data-sec="train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Train</a>
   <a class="sp-it" href="#stats" data-sec="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9M15 6h5v5"/></svg>Progress</a>
   <a class="sp-it" href="#board" data-sec="community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="16.5" cy="10" r="2.5"/><path d="M3 19c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5M15 15c2 0 4.5 1 5.5 3.5"/></svg>Community</a>
+  <a class="sp-it" href="#news" data-sec="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.2h2.3L17 5.2v13.6l-11.2-5H3.5z"/><path d="M7 14l1.4 5h2.7l-1.2-4.1"/><path d="M19.5 9.8l1.6-.9M19.8 12h1.9M19.5 14.2l1.6.9"/></svg>News<span class="sp-badge" hidden></span></a>
   <a class="sp-it" href="#more" data-sec="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>More</a>
   <div class="sp-wk" id="sp-wk" aria-label="This week"></div>
   <button class="sp-me out" type="button" id="sp-me" aria-haspopup="dialog" aria-controls="drawer">Sign in</button>
@@ -1563,6 +1590,12 @@ a.c-card:hover { box-shadow: inset 0 0 0 1px var(--steel); background: #141416; 
       </section>
     </div>
   </div>
+</main>
+
+<!-- News -->
+<main class="view wrap flowv" data-view="news" id="v-news" hidden>
+  <div class="vhead"><div><h1 class="d-l">News.</h1><p class="lead">What's new in Repline, with screenshots.</p></div></div>
+  <div class="nw-feed" id="news-list" aria-live="polite"></div>
 </main>
 
 <!-- Done -->
@@ -2894,7 +2927,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.28.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.29.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -4921,7 +4954,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       const st = state.data || {};
       // newest wins: settings changed on this device after the last upload are kept and uploaded
       const remoteAt = st.settings ? (+st.settings.savedAt || Date.parse(st.updated_at || "") || 0) : 0;
-      if (st.settings && Object.keys(st.settings).length && remoteAt >= (+settings.savedAt || 0)) { Object.assign(settings, st.settings); store.set(SET, settings); setSound(settings.sound); }
+      if (st.settings && Object.keys(st.settings).length && remoteAt >= (+settings.savedAt || 0)) { Object.assign(settings, st.settings); store.set(SET, settings); setSound(settings.sound); try { newsBadge(); newsToast(); } catch (e) {} }
       else if (+settings.savedAt) cloudPending = true;
       const lf = store.get(FOCUS, null);
       if (st.focus && st.focus.text && (!lf || (st.focus.day || "") >= (lf.day || ""))) store.set(FOCUS, st.focus);
@@ -5670,8 +5703,73 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     community: [["board", "Leaderboard"], ["friends", "Friends"]],
     more: [["more", "Overview"], ["mind", "Mind & Body"], ["cue", "In-game Tools"], ["plans", "Plans"], ["partners", "Partners"]]
   };
-  const SEC_OF = { home: "home", goal: "train", length: "train", plan: "train", training: "train", done: "train", builder: "train", ai: "train", studio: "train", stats: "progress", aim: "progress", badges: "progress", board: "community", friends: "community", more: "more", mind: "more", cue: "more", plans: "more", partners: "more" };
-  const SEC_TITLE = { home: "Today", train: "Train", progress: "Progress", community: "Community", more: "More" };
+  const SEC_OF = { home: "home", goal: "train", length: "train", plan: "train", training: "train", done: "train", builder: "train", ai: "train", studio: "train", stats: "progress", aim: "progress", badges: "progress", board: "community", friends: "community", more: "more", mind: "more", cue: "more", plans: "more", partners: "more", news: "news" };
+  const SEC_TITLE = { home: "Today", train: "Train", progress: "Progress", community: "Community", news: "News", more: "More" };
+  /* News tab (1.29.0): one post per release with a screenshot (table news_posts, 027_news.sql).
+     settings.newsSeen = highest post id the player has seen (synced), settings.newsToast = last post shown as the small card. */
+  const NEWS = "rl.news";
+  let newsPosts = store.get(NEWS, []);
+  const newsUnread = () => newsPosts.filter((p) => p.id > (+settings.newsSeen || 0));
+  function newsBadge() {
+    const n = newsUnread().length;
+    document.querySelectorAll(".sp-badge").forEach((b) => {
+      const was = !b.hidden; b.hidden = !n; b.textContent = n > 9 ? "9+" : String(n);
+      if (n && !was) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
+      const it = b.closest(".sp-it"); if (it) it.setAttribute("aria-label", n ? `News, ${n} new` : "News");
+    });
+    const o = $("sp-open"); if (o) o.classList.toggle("nw-dot", !!n);
+  }
+  let newsAt = 0;
+  async function loadNews() {
+    newsAt = Date.now();
+    if (sb) {
+      try {
+        const { data, error } = await sb.from("news_posts").select("id,version,posted_on,title,body,points,image,cta_label,cta_href").order("id", { ascending: false }).limit(20);
+        if (!error && Array.isArray(data)) { newsPosts = data; store.set(NEWS, data); }
+      } catch (e) {}
+    }
+    newsBadge();
+    if (view === "news") buildNews(); else newsToast();
+  }
+  const newsDate = (d) => { const t = new Date(d + "T12:00:00"); return isNaN(t) ? "" : t.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); };
+  const newsHref = (h) => (/^#[a-z0-9=._-]*$/.test(h || "") ? h : "");
+  const newsImg = (u) => (/^https:\/\/repline\.pages\.dev\/news\/[a-z0-9-]+\.(webp|jpg|png)$/.test(u || "") ? u : "");
+  function buildNews() {
+    const el = $("news-list"); if (!el) return;
+    const seen = +settings.newsSeen || 0;
+    el.innerHTML = newsPosts.length ? newsPosts.map((p) => {
+      const img = newsImg(p.image), href = newsHref(p.cta_href);
+      return `<article class="nw-post${p.id > seen ? " unread" : ""}">
+        <div class="nw-meta">${p.id > seen ? '<span class="nw-new">NEW</span>' : ""}<span class="nw-tag">${esc(p.version)}</span><span>${esc(newsDate(p.posted_on))}</span></div>
+        <h2>${esc(p.title)}</h2><p>${esc(p.body)}</p>
+        ${img ? `<img class="nw-shot" src="${esc(img)}" alt="Screenshot: ${esc(p.title)}" loading="lazy">` : ""}
+        ${Array.isArray(p.points) && p.points.length ? `<ul class="nw-pts">${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+        ${href && p.cta_label ? `<a class="pill big out" href="${esc(href)}">${esc(p.cta_label)} →</a>` : ""}
+      </article>`;
+    }).join("") : '<p class="nw-empty">No news yet. Updates show up here with a screenshot.</p>';
+    const top = newsPosts.length ? newsPosts[0].id : 0;
+    if (top > seen) { settings.newsSeen = top; settings.newsToast = Math.max(+settings.newsToast || 0, top); saveSettings(); }
+    newsBadge(); newsToast();
+  }
+  function newsToast() {
+    const old = document.querySelector(".nw-toast");
+    const p = newsUnread()[0];
+    const fresh = p && Date.now() - new Date(p.posted_on + "T12:00:00").getTime() < 14 * 864e5;
+    const show = p && fresh && view === "home" && signedIn() && !(S.active && S.b > 0) && p.id > (+settings.newsToast || 0);
+    if (!show) { if (old) old.remove(); return; }
+    if (old && old.dataset.id === String(p.id)) return;
+    if (old) old.remove();
+    const img = newsImg(p.image);
+    const t = document.createElement("div");
+    t.className = "nw-toast"; t.dataset.id = String(p.id); t.setAttribute("role", "status");
+    t.innerHTML = `${img ? `<img src="${esc(img)}" alt="">` : "<span></span>"}<div><b>New: ${esc(p.title)}</b><span>${esc(p.version)} · ${esc(newsDate(p.posted_on))}</span></div><button class="nw-x" type="button" aria-label="Close">×</button><a class="pill sm" href="#news">See what's new</a>`;
+    const done = () => { settings.newsToast = p.id; saveSettings(); t.remove(); };
+    t.querySelector(".nw-x").addEventListener("click", done);
+    t.querySelector("a").addEventListener("click", done);
+    document.body.appendChild(t);
+  }
+  setTimeout(loadNews, 1500);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - newsAt > 30 * 60 * 1000) loadNews(); });
   let spineView = "home";
   function spineSync(id) {
     if (id) spineView = id;
@@ -6199,7 +6297,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   }, { passive: true });
 
   /* ---------- Routing ---------- */
-  const ORDER = ["", "goal", "length", "plan", "training", "done", "ai", "plans", "partners", "builder", "board", "stats", "aim", "friends", "studio", "mind", "cue", "more"];
+  const ORDER = ["", "goal", "length", "plan", "training", "done", "ai", "plans", "partners", "builder", "board", "stats", "aim", "friends", "studio", "mind", "cue", "more", "news"];
   let view = null;
   document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => go(b.dataset.go)));
   document.querySelectorAll("[data-scroll]").forEach((a) => a.addEventListener("click", (e) => {
@@ -6246,6 +6344,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (window.ReplineCue && id === "cue") ReplineCue.open();
     if (id === "friends") buildFriends();
     if (id === "studio") buildStudio();
+    if (id === "news") buildNews();
+    newsToast();
     if (importCode) setTimeout(() => openImport(importCode), 300);
     if (id === "length") buildLen();
     if (id === "plan") buildPlan();
