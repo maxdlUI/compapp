@@ -134,6 +134,13 @@ open(os.path.join(APP, "sw.js"), "w", encoding="utf-8").write(sw)
 # Netlify / static host niceties
 open(os.path.join(APP, "_headers"), "w").write("/sw.js\n  Cache-Control: no-cache\n/manifest.webmanifest\n  Content-Type: application/manifest+json\n")
 
+# News tab screenshots (news_posts.image points to https://repline.pages.dev/news/...). Website only; the Windows app loads them from the site.
+NEWSDIR = os.path.join(ROOT, "news")
+if os.path.isdir(os.path.join(APP, "news")):
+    shutil.rmtree(os.path.join(APP, "news"))
+if os.path.isdir(NEWSDIR):
+    shutil.copytree(NEWSDIR, os.path.join(APP, "news"))
+
 # Owner's private TV dashboard (/tv, data needs the key in the link). Website only.
 TV = os.path.join(ROOT, "tv")
 if os.path.isdir(os.path.join(APP, "tv")):
