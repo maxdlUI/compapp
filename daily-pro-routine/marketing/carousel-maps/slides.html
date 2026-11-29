@@ -1,0 +1,240 @@
+<!-- Carousel "5 maps. 5 rules." (TikTok photo post, 9 slides 1080x1920). Assets in a/: map thumbnails from ../../img, focus-tunnel-ingame.webp, gameplay frames g1 1.0/16.0 s, g3 10.0 s. Render: node shot.js <dir with slides.html + a/ + out/> -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+@font-face { font-family: "IX"; src: url(../video-kit/assets/inter900.woff2) format("woff2"); font-weight: 100 900; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #333; font-family: "IX", Arial, sans-serif; }
+.s { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: #000; color: #fff; margin-bottom: 40px; }
+.s.w { background: #fff; color: #0a0a0a; }
+.pad { position: absolute; inset: 0; padding: 150px 80px 140px; display: flex; flex-direction: column; }
+h1, h2 { font-weight: 900; letter-spacing: -0.045em; line-height: .98; }
+h1 { font-size: 150px; }
+h2 { font-size: 112px; }
+.inv { display: inline-block; background: #fff; color: #0a0a0a; padding: 0 22px; margin: 6px 0; }
+.w .inv { background: #0a0a0a; color: #fff; }
+.eye { font-size: 30px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: #8e8e93; }
+.foot { position: absolute; left: 80px; right: 80px; bottom: 70px; display: flex; justify-content: space-between; align-items: center; font-size: 30px; font-weight: 800; color: #8e8e93; }
+.logo { display: flex; align-items: center; gap: 14px; color: inherit; letter-spacing: .14em; }
+.logo i { width: 34px; height: 34px; border-radius: 50%; border: 5px solid currentColor; border-right-color: transparent; transform: rotate(-30deg); }
+.s:not(.w) .logo { color: #fff; }
+.w .logo { color: #0a0a0a; }
+/* cover */
+.mosaic { position: absolute; left: -60px; right: -60px; top: 760px; height: 900px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; transform: rotate(-6deg); }
+.mosaic div { border-radius: 26px; background-size: cover; background-position: center; box-shadow: 0 20px 50px rgba(0,0,0,.6); border: 4px solid #fff; }
+.mosaic .n { display: grid; place-items: center; background: #fff; color: #000; font-size: 150px; font-weight: 900; letter-spacing: -.05em; border: 0; }
+.save { position: absolute; left: 80px; bottom: 150px; background: #fff; color: #000; font-size: 52px; font-weight: 900; padding: 22px 40px; border-radius: 999px; box-shadow: 0 16px 40px rgba(0,0,0,.6); letter-spacing: -0.02em; }
+.cover-fade { position: absolute; inset: 0; background: linear-gradient(180deg, #000 0%, #000 38%, rgba(0,0,0,0) 55%, rgba(0,0,0,0) 80%, rgba(0,0,0,.85) 100%); }
+/* settings slide */
+.panel { margin-top: 90px; background: #111113; color: #f5f5f7; border-radius: 40px; padding: 60px 52px; display: flex; flex-direction: column; gap: 52px; box-shadow: 0 30px 70px rgba(0,0,0,.25); }
+.panel .row { display: flex; flex-direction: column; gap: 14px; }
+.panel .k { font-size: 34px; font-weight: 700; color: #8e8e93; letter-spacing: .02em; }
+.panel .v { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; font-size: 54px; font-weight: 800; letter-spacing: -0.02em; }
+.panel .old { color: #636366; text-decoration: line-through; text-decoration-thickness: 5px; }
+.panel .arrow { font-size: 46px; color: #8e8e93; }
+.panel .new { background: #f5f5f7; color: #000; padding: 6px 20px; border-radius: 14px; }
+.panel hr { border: 0; height: 2px; background: #2a2a2d; }
+.why { margin-top: 70px; font-size: 48px; font-weight: 700; line-height: 1.28; letter-spacing: -0.015em; color: #3a3a3c; }
+.why b { color: #0a0a0a; font-weight: 900; }
+/* map slides */
+.hero { position: absolute; left: 60px; right: 60px; top: 170px; aspect-ratio: 16/9; background-size: cover; background-position: center; border-radius: 34px; border: 4px solid #fff; box-shadow: 0 30px 60px rgba(255,255,255,.08); }
+
+.cnt { position: absolute; top: 80px; left: 80px; z-index: 2; background: #fff; color: #000; font-size: 40px; font-weight: 900; padding: 10px 24px; border-radius: 999px; letter-spacing: -0.01em; }
+.mapbody { position: absolute; left: 80px; right: 80px; top: 780px; z-index: 2; display: flex; flex-direction: column; gap: 34px; }
+.mapbody h2 { font-size: 96px; }
+.by { font-size: 34px; font-weight: 700; color: #8e8e93; margin-top: -14px; }
+.code { display: flex; align-items: center; justify-content: space-between; background: #fff; color: #000; border-radius: 30px; padding: 26px 34px; }
+.code small { display: block; font-size: 26px; font-weight: 800; letter-spacing: .18em; color: #6b6b70; }
+.code b { display: block; font-size: 74px; font-weight: 900; letter-spacing: .02em; font-variant-numeric: tabular-nums; line-height: 1.05; }
+.code span { font-size: 30px; font-weight: 900; background: #000; color: #fff; padding: 12px 22px; border-radius: 999px; }
+.how { display: flex; flex-direction: column; gap: 20px; }
+.how div { display: grid; grid-template-columns: 64px 1fr; gap: 22px; align-items: start; font-size: 42px; font-weight: 700; line-height: 1.22; letter-spacing: -0.015em; }
+.how div em { font-style: normal; width: 64px; height: 64px; border-radius: 50%; border: 4px solid #fff; display: grid; place-items: center; font-size: 32px; font-weight: 900; margin-top: -4px; }
+.warn { border: 3px solid #3a3a3c; border-radius: 28px; padding: 26px 30px; font-size: 38px; font-weight: 700; line-height: 1.25; color: #c7c7cc; }
+.warn b { color: #fff; font-weight: 900; letter-spacing: .08em; font-size: 28px; display: block; margin-bottom: 6px; }
+/* tunnel slide */
+.tun { position: absolute; left: 0; right: 0; top: 520px; height: 800px; background-size: 180% auto; background-position: 50% 45%; }
+.tun::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 0 #000; background: linear-gradient(180deg, #000 0%, rgba(0,0,0,0) 14%, rgba(0,0,0,0) 86%, #000 100%); }
+.tagline { position: absolute; z-index: 3; font-size: 32px; font-weight: 900; background: #fff; color: #000; padding: 10px 20px; border-radius: 14px; }
+.tunbody { position: absolute; left: 80px; right: 80px; top: 1360px; display: flex; flex-direction: column; gap: 26px; }
+.tunbody p { font-size: 44px; font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; color: #c7c7cc; }
+.tunbody p b { color: #fff; font-weight: 900; }
+.chip { align-self: flex-start; font-size: 30px; font-weight: 800; border: 3px solid #fff; border-radius: 999px; padding: 10px 22px; letter-spacing: .04em; }
+/* cta */
+.route { margin-top: 80px; display: flex; flex-direction: column; gap: 22px; }
+.route div { display: grid; grid-template-columns: 70px 1fr auto; gap: 24px; align-items: center; background: #0a0a0a; color: #fff; border-radius: 30px; padding: 34px 34px; }
+.route em { font-style: normal; width: 70px; height: 70px; border-radius: 50%; background: #fff; color: #000; display: grid; place-items: center; font-size: 36px; font-weight: 900; }
+.route b { font-size: 52px; font-weight: 800; letter-spacing: -0.02em; }
+.route i { font-style: normal; font-size: 40px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.url { margin-top: 80px; font-size: 62px; font-weight: 900; letter-spacing: -0.03em; }
+.q { margin-top: 36px; font-size: 52px; font-weight: 800; color: #6b6b70; }
+</style></head>
+<body>
+
+<!-- 1 COVER -->
+<section class="s" id="s1">
+  <div class="mosaic">
+    <div style="background-image:url(a/map-v5.webp)"></div>
+    <div class="n">5</div>
+    <div style="background-image:url(a/map-turtle.webp)"></div>
+    <div style="background-image:url(a/map-buildfights.webp)"></div>
+    <div style="background-image:url(a/map-realistics.webp)"></div>
+    <div style="background-image:url(a/map-clutch.webp)"></div>
+    <div style="background-image:url(a/g1_16.0.jpg)"></div>
+    <div style="background-image:url(a/focus-tunnel-ingame.webp)"></div>
+    <div style="background-image:url(a/g3.jpg)"></div>
+  </div>
+  <div class="cover-fade"></div>
+  <div class="pad">
+    <span class="eye">Fortnite training · 2026</span>
+    <h1 style="margin-top:30px">5 maps.<br><span class="inv">5 rules.</span></h1>
+    <p style="margin-top:34px;font-size:50px;font-weight:700;line-height:1.2;color:#c7c7cc;letter-spacing:-0.02em">Most players use the right maps <b style="color:#fff">the wrong way.</b></p>
+  </div>
+  <div class="save">Save this ↓</div>
+  <div class="foot"><span class="logo"><i></i>REPLINE</span><span>1 / 9</span></div>
+</section>
+
+<!-- 2 SETTINGS -->
+<section class="s w" id="s2">
+  <div class="pad">
+    <span class="eye">Before you load in</span>
+    <h2 style="margin-top:26px">Train with <span class="inv">real delay.</span></h2>
+    <div class="panel">
+      <div class="row"><span class="k">Matchmaking region</span>
+        <div class="v"><span class="old">Closest subregion</span><span class="arrow">→</span><span class="new">a farther EU subregion</span></div></div>
+      <hr>
+      <div class="row"><span class="k">Ping in Creative</span>
+        <div class="v"><span class="old">almost zero</span><span class="arrow">→</span><span class="new">higher, like a real game</span></div></div>
+      <hr>
+      <div class="row"><span class="k">Frame rate limit</span>
+        <div class="v"><span class="old">uncapped</span><span class="arrow">→</span><span class="new">a bit lower</span></div></div>
+    </div>
+    <p class="why">On zero ping every edit feels perfect. Then the delay in ranked ruins it. <b>Train with the delay you play with.</b></p>
+  </div>
+  <div class="foot"><span class="logo"><i></i>REPLINE</span><span>2 / 9</span></div>
+</section>
+
+<!-- 3 V5 -->
+<section class="s" id="s3">
+  <div class="hero" style="background-image:url(a/map-v5.webp)"></div>
+  <span class="cnt">Map 1 / 5</span>
+  <div class="mapbody">
+    <h2>Mechanics V5</h2>
+    <span class="by">by Raider464 · edits, freebuild, aim</span>
+    <div class="code"><div><small>MAP CODE</small><b>2424-4344-7824</b></div><span>COPY</span></div>
+    <div class="how">
+      <div><em>1</em><span>Speed <b>90 %</b>: every edit exact, zero misedits.</span></div>
+      <div><em>2</em><span>Then <b>110–120 %</b>: 90s, ramp rushes, retakes.</span></div>
+      <div><em>3</em><span>Edit wall: <b>clean first</b>, then fast.</span></div>
+    </div>
+    <div class="warn"><b>WATCH OUT</b>Fast and sloppy trains the sloppy version. Speed comes after clean.</div>
+  </div>
+  <div class="foot"><span class="logo"><i></i>REPLINE</span><span>3 / 9</span></div>
+</section>
+
+<!-- 4 BUILD FIGHTS -->
+<section class="s" id="s4">
+  <div class="hero" style="background-image:url(a/g1_1.0.jpg)"></div>
+  <span class="cnt">Map 2 / 5</span>
+  <div class="mapbody">
+    <h2>1v1 Build Fights</h2>
+    <span class="by">by Rezon · with a friend or matchmaking</span>
+    <div class="code"><div><small>MAP CODE</small><b>1832-0431-4852</b></div><span>COPY</span></div>
+    <div class="how">
+      <div><em>1</em><span>Use <b>only what you trained</b> today.</span></div>
+      <div><em>2</em><span>One mechanic per fight, even if it costs the fight.</span></div>
+      <div><em>3</em><span>After a loss: <b>what killed you?</b> Crosshair, movement or mats.</span></div>
+    </div>
+    <div class="warn"><b>WATCH OUT</b>50 fights on autopilot = your old habits, 50 times.</div>
+  </div>
+  <div class="foot"><span class="logo"><i></i>REPLINE</span><span>4 / 9</span></div>
+</section>
+
+<!-- 5 TURTLE -->
+<section class="s" id="s5">
+  <div class="hero" style="background-image:url(a/map-turtle.webp)"></div>
+  <span class="cnt">Map 3 / 5</span>
+  <div class="mapbody">
+    <h2>Turtle Fights</h2>
+    <span class="by">by martoz · box fights, free for all</span>
+    <div class="code"><div><small>MAP CODE</small><b>1513-6690-9481</b></div><span>COPY</span></div>
+    <div class="how">
+      <div><em>1</em><span><b>Walls first</b>, then the cone.</span></div>
+      <div><em>2</em><span>Win the box, don't chase out of it.</span></div>
+      <div><em>3</em><span><b>Reset</b> after every fight.</span></div>
+    </div>
+    <div class="warn"><b>WATCH OUT</b>Panic edits lose boxes. Calm piece control wins them.</div>
+  </div>
+  <div class="foot"><span class="logo"><i></i>REPLINE</span><span>5 / 9</span></div>
+</section>
+
+<!-- 6 REALISTICS -->
+<section class="s" id="s6">
+  <div class="hero" style="background-image:url(a/map-realistics.webp)"></div>
+  <span class="cnt">Map 4 / 5</span>
+  <div class="mapbody">
+    <h2>Pro Realistics</h2>
+    <span class="by">by chap · real terrain and loot</span>
+    <div class="code"><div><small>MAP CODE</small><b>9520-0654-8075</b></div><span>COPY</span></div>
+    <div class="how">
+      <div><em>1</em><span><b>High ground first</b>, then pressure.</span></div>
+      <div><em>2</em><span>Play it like ranked: shield, mats, then fight.</span></div>
+      <div><em>3</em><span>Crosshair at <b>head height</b> on every angle.</span></div>
+    </div>
+    <div class="warn"><b>WATCH OUT</b>Use the farther subregion here too. Zero ping realistics lie.</div>
+  </div>
+  <div class="foot"><span class="logo"><i></i>REPLINE</span><span>6 / 9</span></div>
+</section>
+
+<!-- 7 CLUTCH -->
+<section class="s" id="s7">
+  <div class="hero" style="background-image:url(a/map-clutch.webp)"></div>
+  <span class="cnt">Map 5 / 5</span>
+  <div class="mapbody">
+    <h2>Clutch Realistics</h2>
+    <span class="by">outnumbered on purpose · 2v3 and worse</span>
+    <div class="code"><div><small>MAP CODE</small><b>6791-7475-7946</b></div><span>COPY</span></div>
+    <div class="how">
+      <div><em>1</em><span><b>One fight at a time.</b> Never two at once.</span></div>
+      <div><em>2</em><span>Take one, reset, then the next.</span></div>
+      <div><em>3</em><span>Height and a wall between you and the rest.</span></div>
+    </div>
+    <div class="warn"><b>WATCH OUT</b>Losing here is normal. You train the decision, not the win.</div>
+  </div>
+  <div class="foot"><span class="logo"><i></i>REPLINE</span><span>7 / 9</span></div>
+</section>
+
+<!-- 8 TUNNEL -->
+<section class="s" id="s8">
+  <div class="pad">
+    <span class="eye">Crosshair always too low?</span>
+    <h2 style="margin-top:26px">Let your eyes<br><span class="inv">see less.</span></h2>
+  </div>
+  <div class="tun" style="background-image:url(a/focus-tunnel-ingame.webp)"></div>
+  <span class="tagline" style="left:660px;top:800px">eyes stay here</span>
+  <div class="tunbody">
+    <span class="chip">FOCUS TUNNEL · REPLINE WINDOWS APP</span>
+    <p>Darkens the edges of your screen. <b>Your eyes stay on the crosshair</b>, so placement becomes a habit.</p>
+    <p>Turn it on in <b>Realistics</b> and <b>aim maps</b>. Add Focus Cue: it says <b>“Head”</b> mid fight.</p>
+  </div>
+  <div class="foot"><span class="logo"><i></i>REPLINE</span><span>8 / 9</span></div>
+</section>
+
+<!-- 9 CTA -->
+<section class="s w" id="s9">
+  <div class="pad">
+    <span class="eye">The right order</span>
+    <h2 style="margin-top:26px">All 5, with <span class="inv">timers.</span></h2>
+    <div class="route">
+      <div><em>1</em><b>Mechanics V5</b><i>15 min</i></div>
+      <div><em>2</em><b>1v1 Build Fights</b><i>15 min</i></div>
+      <div><em>3</em><b>Turtle Fights</b><i>20 min</i></div>
+      <div><em>4</em><b>Pro Realistics</b><i>20 min</i></div>
+      <div><em>5</em><b>Clutch Realistics</b><i>15 min</i></div>
+    </div>
+    <p class="url">Free on repline.pages.dev</p>
+    <p class="q">Which map do you play most? 👇</p>
+  </div>
+  <div class="foot"><span class="logo"><i></i>REPLINE</span><span>9 / 9</span></div>
+</section>
+</body></html>
