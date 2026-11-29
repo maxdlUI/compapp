@@ -1,0 +1,29 @@
+<!-- Banner text layouts A/B/C over repline-banner-3d.png (copy it as base.png next to this file). Owner picked C (29 Nov 2026). -->
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;500;700;800&family=Inter+Tight:wght@300;600;800;900&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111}
+.b{width:3168px;height:1344px;position:relative;overflow:hidden;background:#000 url(base.png) 0 0/3168px 1344px no-repeat;margin-bottom:30px}
+.mask{position:absolute;top:0;bottom:0;left:1440px;right:0;background:linear-gradient(90deg,rgba(0,0,0,0) 0,rgba(0,0,0,.85) 110px,#000 150px,#000 100%)}
+.glow{position:absolute;left:1700px;top:180px;width:1500px;height:1000px;background:radial-gradient(closest-side,rgba(255,255,255,.07),rgba(255,255,255,0));}
+.txt{position:absolute;left:1820px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;color:#f5f5f7}
+/* A: bold tight, Apple-like */
+.A .eye{font:500 44px "Geist",sans-serif;letter-spacing:.32em;color:#8e8e93;margin-bottom:34px}
+.A h1{font:800 300px/0.86 "Inter Tight",sans-serif;letter-spacing:-0.055em;background:linear-gradient(180deg,#fff 0%,#d9d9de 55%,#8e8e93 100%);-webkit-background-clip:text;color:transparent}
+.A p{font:300 74px "Geist",sans-serif;color:#a1a1a6;margin-top:46px;letter-spacing:-0.01em}
+.A p b{color:#fff;font-weight:500}
+/* B: wide spaced, like the app intro */
+.B h1{font:200 172px/1 "Geist",sans-serif;letter-spacing:.34em;color:#fff;margin-right:-.34em}
+.B .line{height:3px;width:100%;background:linear-gradient(90deg,#fff,rgba(255,255,255,0));margin:56px 0 44px}
+.B p{font:500 56px "Geist",sans-serif;letter-spacing:.34em;color:#8e8e93;text-transform:uppercase}
+/* C: lowercase bold + glass pill */
+.C h1{font:800 330px/0.9 "Geist",sans-serif;letter-spacing:-0.06em;color:#fff}
+.C h1 i{font-style:normal;color:#6e6e73}
+.C .pill{margin-top:56px;align-self:flex-start;font:500 60px "Geist",sans-serif;color:#fff;padding:26px 52px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04));box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),inset 0 2px 0 rgba(255,255,255,.4),0 20px 60px rgba(0,0,0,.6)}
+.tag{position:absolute;left:40px;top:30px;font:700 60px "Geist";color:#fff;background:#000;padding:6px 22px;border-radius:12px;border:3px solid #fff}
+</style></head><body>
+<div class="b A" id="A"><div class="mask"></div><div class="glow"></div><div class="txt"><span class="eye">FORTNITE TRAINING</span><h1>Repline</h1><p>Train like <b>a pro.</b></p></div></div>
+<div class="b B" id="B"><div class="mask"></div><div class="glow"></div><div class="txt"><h1>REPLINE</h1><div class="line"></div><p>Train like a pro</p></div></div>
+<div class="b C" id="C"><div class="mask"></div><div class="glow"></div><div class="txt"><h1>repline<i>.</i></h1><span class="pill">Train like a pro →</span></div></div>
+</body></html>
