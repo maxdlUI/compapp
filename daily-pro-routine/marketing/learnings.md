@@ -2,6 +2,13 @@
 
 Running log for the daily TikTok task. Read it before each new video, add what you learn after each analysis. Newest on top.
 
+## 30 Nov 2026
+
+- Profile numbers (owner's screenshot, 29 Nov): app-demo posts were the weakest ("Play like the pros" 243, "Focus Cue" 279 views after ~1 day). The best are still full-screen gameplay tips with one clear task (Coach 1.6K, Edits Part 1 1.2K, Edits Part 2 873, "Stop freebuilding" ~800).
+- Lesson: product demos read as ads and get swiped. Keep gameplay full screen the whole time, Repline only as a small element (timer chip) and in the caption / pinned comment.
+- Algorithm (consistent across sources, all unofficial): completion and rewatches first, then shares (DMs) and saves, comments next, likes last. So: short (≤14 s), hook fully visible in frame 1, no outro, loop ending, a reason to comment.
+- New video "Rate these edits 1–10" (Edits Part 3, `gen_rate.py`, 13.7 s): rating hook asks for a comment, 1–10 scale, "Under 8? Do this every day", 3 timed drills (Quick Start), "Comment your number", cuts back into the gameplay. Series tag "EDITS · PART 3" ties it to the two best posts.
+
 ## 27 Nov 2026
 
 - "The right order" (40 s, calm voice) got only ~250 views. Owner: far too long, voice too calm. New rule: **max 20 s**, energetic voice.
@@ -21,6 +28,7 @@ Running log for the daily TikTok task. Read it before each new video, add what y
 
 | Date | Video | Length | Views | Likes | Saves | Notes |
 |---|---|---|---|---|---|---|
+| 30 Nov | Rate these edits 1–10 (Edits Part 3) | 13.7 s | – | – | – | g3 28.6/30.9/9.0, g2 35.3, g1 0.6/30.0 |
 | 28 Nov | Focus Cue (fight makes you forget, Repline calls it out; cursor + camera, real in-game cue clip; `gen_cue.py`) | 17 s | – | – | – | g1 14.0 / 0.2 / 26.0 (3x replay) / 27.6 / 28.65 half speed |
 | 28 Nov | Play like the pros (app demo: Windows cursor, camera follows it; `gen_cursor.py`) | 17 s | – | – | – | hook over g3 9.0 / g1 24.0, then only app footage. Owner liked this style a lot: reuse cursor + camera app demos |
 | 27 Nov | Stop freebuilding for hours | 15.6 s | ~800 | 50 | 25 | 0 comments: add a question or a reason to comment next time. g2 33.6, g3 9.0 + 21.5, g1 24/0.4/37.3/32.5 |
