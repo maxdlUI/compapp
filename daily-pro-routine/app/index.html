@@ -521,7 +521,7 @@ html.anim .ki-demo .blk { animation: type 3.6s var(--ease) infinite; }
 html.anim .ki-demo .blk:nth-child(3) { animation-delay: .25s; } html.anim .ki-demo .blk:nth-child(4) { animation-delay: .5s; }
 @keyframes type { 0%, 12% { opacity: 0; transform: translateY(10px); } 30%, 80% { opacity: .6; transform: none; } 100% { opacity: 0; } }
 
-@media (prefers-reduced-motion: reduce) { .dial .seg-a, .dial .fil, .goal, .len { transition: none; } }
+@media (prefers-reduced-motion: reduce) { :root:not(.anim) .dial .seg-a, :root:not(.anim) .dial .fil, :root:not(.anim) .goal, :root:not(.anim) .len { transition: none; } }
 
 /* Polish */
 .how div, .len, .blk, .card, .group, .progress { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); }
@@ -530,7 +530,7 @@ html.anim .ki-demo .blk:nth-child(3) { animation-delay: .25s; } html.anim .ki-de
 .goal:hover .arr { background: rgba(255, 255, 255, .22); transform: translateX(2px); }
 .sw-pulse { animation: swPulse 1.6s ease-in-out infinite; }
 @keyframes swPulse { 50% { opacity: .55; } }
-@media (prefers-reduced-motion: reduce) { .sw-pulse { animation: none; } }
+@media (prefers-reduced-motion: reduce) { :root:not(.anim) .sw-pulse { animation: none; } }
 .dial .tick { stroke: rgba(245, 245, 247, .16); stroke-width: .6; }
 .dial .tick.major { stroke: rgba(245, 245, 247, .38); stroke-width: .9; }
 .sbar { display: flex; height: 6px; border-radius: 99px; overflow: hidden; gap: 2px; margin-bottom: 14px; }
@@ -1140,7 +1140,7 @@ textarea.st-in { resize: vertical; min-height: 64px; }
 #v-cue .fc-days i.ok { background: var(--green); }
 #v-cue .fc-how ol { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: #c7c7cc; font-size: 15px; }
 #v-cue .fc-how ol b { color: var(--porcelain); }
-@media (prefers-reduced-motion: reduce) { #v-cue .fc-flash.on i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { :root:not(.anim) #v-cue .fc-flash.on i { animation: none; } }
 /* ---------- Hand & arm warm-up (in #v-mind) ---------- */
 #v-mind .wu { background: var(--carbon); border-radius: 28px; padding: clamp(18px, 3vw, 28px); display: grid; gap: 16px; margin-bottom: 28px; }
 #v-mind .wu-head { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; align-items: flex-end; }
@@ -1190,7 +1190,7 @@ a { text-decoration-color: rgba(245,245,247,.35); }
 .dstep.now .dacts .go, #plan-start, #co-build, #co-start, #wu-go { color: #fff; font-weight: 600; background: linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,255,255,.10)); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.45), inset 0 1px 0 rgba(255,255,255,.8), inset 0 -10px 20px -10px rgba(255,255,255,.25), 0 10px 24px -10px rgba(0,0,0,.8); transition: background .2s, transform .12s; }
 .dstep.now .dacts .go:hover, #plan-start:hover, #co-build:hover, #co-start:hover, #wu-go:hover { color: #fff; background: linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,.16)); }
 .dstep.now .dacts .go:active, #plan-start:active, #co-build:active, #co-start:active, #wu-go:active { transform: scale(.97); }
-@media (prefers-reduced-motion: reduce) { .dstep.now .dbox::after { animation: none; display: none; } }
+@media (prefers-reduced-motion: reduce) { :root:not(.anim) .dstep.now .dbox::after { animation: none; display: none; } }
 
 /* Competitive Play / Free Play choice (plan page) and the tag on the training screen */
 .pmodes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
@@ -1210,7 +1210,7 @@ a { text-decoration-color: rgba(245,245,247,.35); }
 .pm li { display: flex; gap: 8px; } .pm li i { font-style: normal; width: 14px; flex: none; color: var(--ash); }
 .pmode-tag { font: 600 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; color: #000; background: #f5f5f7; }
 .pmode-tag.free { color: #d1d1d6; background: none; box-shadow: inset 0 0 0 1px var(--steel); }
-@media (prefers-reduced-motion: reduce) { .pm[aria-checked="true"]::after { animation: none; display: none; } }
+@media (prefers-reduced-motion: reduce) { :root:not(.anim) .pm[aria-checked="true"]::after { animation: none; display: none; } }
 </style>
 
 </head>
@@ -1282,7 +1282,7 @@ body { padding-left: var(--spine); }
 .nw-toast span { font-size: 13px; color: #8e8e93; }
 .nw-toast .nw-x { background: none; border: 0; color: #8e8e93; font-size: 22px; line-height: 1; padding: 4px 6px; cursor: pointer; align-self: start; }
 .nw-toast .pill { grid-column: 1 / -1; justify-self: start; }
-@media (prefers-reduced-motion: reduce) { .sp-badge.pop, .nw-toast { animation: none; } }
+@media (prefers-reduced-motion: reduce) { :root:not(.anim) .sp-badge.pop, :root:not(.anim) .nw-toast { animation: none; } }
 .sp-b { position: absolute; top: 6px; right: 14px; min-width: 16px; height: 16px; border-radius: 8px; background: var(--c1); color: #121212; font-size: 10px; font-weight: 700; display: grid; place-items: center; padding: 0 4px; }
 .sp-wk { margin-top: auto; display: grid; gap: 7px; justify-items: center; padding: 14px 0; }
 .sp-wk i { width: 10px; height: 10px; border-radius: 50%; background: #2a2a2e; display: block; }
@@ -1395,7 +1395,7 @@ a.c-card:hover { box-shadow: inset 0 0 0 1px var(--steel); background: #141416; 
 .vh-how b { font-size: 17px; }
 .vh-how p { margin: 0; color: var(--ash); font-size: 15px; }
 @media (max-width: 900px) { .vhero { grid-template-columns: minmax(0, 1fr); } .vh-how { grid-template-columns: minmax(0, 1fr); } }
-@media (prefers-reduced-motion: reduce) { .spine, .sp-prog { transition: none; } }
+@media (prefers-reduced-motion: reduce) { :root:not(.anim) .spine, :root:not(.anim) .sp-prog { transition: none; } }
 </style>
 <nav class="spine" id="spine" aria-label="Main">
   <a class="sp-lg" href="#" aria-label="Today, your day so far"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="none" stroke="#2a2a2e" stroke-width="4"/><circle class="sp-prog" cx="24" cy="24" r="19" fill="none" stroke="var(--c1)" stroke-width="4" stroke-linecap="round" transform="rotate(-90 24 24)" stroke-dasharray="0 120"/></svg><span class="sp-n">0/3</span></a>
@@ -2961,7 +2961,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.30.1", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.30.2", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -6489,14 +6489,15 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
 .rft .go:hover { background: linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,.16)); }
 .rft .x { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,.1); color: #f5f5f7; font-size: 18px; cursor: pointer; z-index: 2; }
 .rft .go:focus-visible, .rft .x:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .rfx *, .rft, .rft * { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; } }
+@media (prefers-reduced-motion: reduce) { :root:not(.anim) .rfx *, :root:not(.anim) .rft, :root:not(.anim) .rft * { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; } }
 </style>
 <script>
 /* Start intro + Esports teaser. Intro: window.ReplineFX.intro(info, done). Teaser: shows on every app open or reload, closes with a click. */
 window.ReplineFX = (function () {
   const GREYS = ["#f5f5f7", "#d1d1d6", "#aeaeb2", "#8e8e93", "#636366"];
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // The player's own Animations switch (rl.motion, JSON "on"/"off") wins over the system setting (Windows often has "reduce motion" on).
+  const reduce = () => { try { const m = JSON.parse(localStorage.getItem("rl.motion")); if (m === "on") return false; if (m === "off") return true; } catch (e) {} return matchMedia("(prefers-reduced-motion: reduce)").matches; };
   function ringSVG() {
     const R = 80, C = 2 * Math.PI * R, GAP = 6, SEG = C / 5 - GAP;
     return `<svg class="rf-ring" viewBox="0 0 200 200" aria-hidden="true">${GREYS.map((c, i) => `<circle class="seg" cx="100" cy="100" r="${R}" stroke="${c}" style="--len:${SEG}" transform="rotate(${-90 + i * 72 + (GAP / C) * 180} 100 100)"/>`).join("")}</svg>`;
