@@ -9,8 +9,7 @@
 - Man kann **zurückschreiben und Fragen zur Routine stellen** (z. B. „warum Turtle Fights?“, „was mache ich ohne KovaaK's?“). Antworten kommen über die Gemini-KI (Funktion `ai`, kostenlos), mit der Routine und Replines Fakten als Wissen; Limit pro Spieler und Tag, damit das Gratis-Kontingent reicht.
 - Die Tipps kommen aus dem Wissen des Owners in `COACH.md` (Abschnitt „Tips the coach writes“), z. B.:
   - nur in Creative gut, ingame schlecht → Freebuild und 1v1 mit 60 FPS und schlechterer Subregion (ca. 30 Ping), damit es realistischer ist;
-  - schlechtes Crosshair Placement → viel Radar-Map spielen, dazu Edit Wall und Turtle Fights.
-- **Noch offen:** Map-Code der Radar-Map vom Owner.
+  - schlechtes Crosshair Placement → viel Radar-Map spielen (= Mechanics-V5-Map, dieselbe wie bei V5 Aim und Edit Wall), dazu Edit Wall und Turtle Fights.
 
 ## Custom Sound (kostenpflichtig)
 

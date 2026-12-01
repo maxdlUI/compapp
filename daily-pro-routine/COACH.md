@@ -48,7 +48,7 @@ The Repline Bot writes these after every Personal Plan, matched to what the play
 | The player says | What the bot tells them to look out for |
 |---|---|
 | Good in creative, bad in real games ("ingame") | Make creative realistic: freebuild and 1v1s with FPS capped at 60 and a worse subregion (about 30 ping or more), so fights feel like real matches. |
-| Bad crosshair placement | Play the Radar map a lot (map code still needed from the owner), plus Edit wall and Turtle Fights, all with the focus on where the crosshair sits before the edit or the shot. |
+| Bad crosshair placement | Play the Radar map a lot (that is the Mechanics V5 map, the same map as the V5 Aim and Edit wall sets), plus Edit wall and Turtle Fights, all with the focus on where the crosshair sits before the edit or the shot. |
 
 ## Special days
 
