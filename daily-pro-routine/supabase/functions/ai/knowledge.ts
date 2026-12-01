@@ -3,7 +3,7 @@
 export const KNOWLEDGE = `
 # Repline (repline.pages.dev), daily Fortnite training
 Repline is daily Fortnite training like pros do it: pick a routine, train set by set with timers, map codes and KovaaK's playlists.
-Website: https://repline.pages.dev (works on PC, Mac, phone, next to a console). Windows app (Windows 10/11): https://repline.pages.dev/download/windows, free, updates itself, has the in-game overlay. No Mac app.
+Website: https://repline.pages.dev (works on PC, Mac, phone, next to a console). Windows app (Windows 10/11): https://repline.pages.dev/download/windows, free, updates itself, has the in-game overlay. No Mac app. The in-game overlay only works when Fortnite runs on the same Windows PC; console players (PS5, Xbox, Switch) use the website on a phone, tablet or second screen next to the console.
 Sign in with Discord (free). Repline is an independent service, not affiliated with Epic Games. Repline never touches Fortnite (no memory, no game files, no network); it cannot get you banned.
 
 ## Routines
