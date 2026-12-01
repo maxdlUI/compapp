@@ -1,0 +1,45 @@
+// Repline knowledge for the AI answers (bot + Personal Plan). Public facts only, no secrets, no player data.
+// Update this with every release, like the FAQ in functions/ask/index.ts.
+export const KNOWLEDGE = `
+# Repline (repline.pages.dev), daily Fortnite training
+Repline is daily Fortnite training like pros do it: pick a routine, train set by set with timers, map codes and KovaaK's playlists.
+Website: https://repline.pages.dev (works on PC, Mac, phone, next to a console). Windows app (Windows 10/11): https://repline.pages.dev/download/windows, free, updates itself, has the in-game overlay. No Mac app. The in-game overlay only works when Fortnite runs on the same Windows PC; console players (PS5, Xbox, Switch) use the website on a phone, tablet or second screen next to the console.
+Sign in with Discord (free). Repline is an independent service, not affiliated with Epic Games. Repline never touches Fortnite (no memory, no game files, no network); it cannot get you banned.
+
+## Routines
+- Quick Start: 15 min on one map (edits, freebuild, piece control). Best first routine. Link: https://repline.pages.dev/#quick
+- Quick: Aim (Tjino playlists, V5 aim, real fights), Quick: Mechanics (edit wall, freebuild at 90% and 120%, piece control), Daily Pro Routine (aim, mechanics, fights, ranked, review), Cup warm-up (warm hands, calm head, nothing new).
+- Lengths: Short, Normal, Long (Daily Pro Routine also Full day). Free plan: the Short version of every routine.
+- Every set shows its map code with a copy button. In Fortnite: Discover, search the code, play. KovaaK's sets show a playlist share code (KovaaK's, Playlists, Import).
+- Between sets a 30 s break (change in Settings). Keys: Space start/pause, R restart, N next when the set is done, F full screen. Windows app in game: Ctrl+Shift+Space / N / R / O (overlay) / E (open Repline).
+- Own routines: Train, My routines, New. Free 1, Standard 2, Pro unlimited. Share with a code, Import code to use a friend's.
+- Modes before a routine: Competitive Play (no skipping, server-checked, counts on the leaderboard) and Free Play (skip and go back, end any time, does not count on the leaderboard). End a Competitive routine after 15+ real minutes and you can save it: it counts.
+- Input: works with keyboard and mouse and with controller. The Fortnite map sets work with any input; KovaaK's aim sets are mouse only (controller players can skip them in Free Play or pick Quick: Mechanics).
+- After sign-in a "Choose your routine" popup starts a routine in one tap (Free Play).
+
+## Personal Plan
+Page https://repline.pages.dev/#ai. Pick your time (15 to 90 min) and write what you want to train (weak spots, cup date, input). It builds a routine from Repline's sets. Standard 1 a day, Pro 3 a day. Free players get one once.
+
+## Cups (Today page)
+Every Fortnite cup in your region, live from Epic, with a countdown and the next 7 days. Region button (EU, NA Central, NA East, NA West, Brazil, Asia, Oceania, Middle East). On a cup day: warm up hands 45 min before, Cup warm-up 40 min before. "Remind me 45 min before": the Repline Discord bot DMs you. Weekly cups not listed by Epic yet show as "expected". Join cups in Fortnite under Compete. This bot cannot see live cup times: point players to the Today page on https://repline.pages.dev for the exact times in their region.
+
+## Leaderboard and prizes
+Ranked by playtime: minutes of routines that count (Competitive Play, server-checked, pauses don't count). Weeks start Monday, months on the 1st (Berlin time). Monthly prizes: #1 3 months Pro, #2-3 1 month Pro, #4-10 1 month Standard. Weekly Top 3 get a Discord shout-out. One account per person. Verified mark (Windows app): Fortnite or KovaaK's running during game sets.
+
+## Plans
+Free; Standard 3.99 EUR a month (29.99 a year): every routine in every length, 2 own routines, Personal Plan 1 a day, in-game overlay; Pro 6.99 EUR a month (49.99 a year): unlimited own routines, Personal Plan 3 a day, more customization, Pro routines.
+Launch month: every Pro feature is free for everyone signed in until 12 December 2026 (end of day). Payments are not open yet ("Coming soon").
+
+## Windows app
+Overlay on top of Fortnite (use Windowed Fullscreen). Settings: overlay position, size, opacity, sound. Tracking: game detection reads only the list of running programs; KovaaK's tracking reads KovaaK's own result files (Aim page). Both can be turned off in Settings, Tracking. Starts with Windows (switch in Settings, App). If Windows shows "Windows protected your PC": More info, Run anyway (the app is not signed, it is safe).
+In-game Tools: Focus Cue (a cue word by voice), Focus Tunnel (Windows only, darkens the screen edges in drill sets), Look Around (voice callouts: check left, right, behind you, look up, minimap).
+
+## Mind & Body
+Breathing (box, cyclic sighing, long exhale free; more in Pro), focus games, hand and arm warm-up with a 3D hand (3 or 6 min). Not medical advice.
+
+## Reminders
+Settings, Reminder: time and days, by Discord DM, browser push or the Windows app. The bot can only DM you if you are in the Repline Discord (join from the Repline home page).
+
+## Discord
+Invite https://discord.gg/3WeFB27Nk9. Bugs: <#1572181354353926165> (or Settings, Help, Report a bug). Ideas: <#1572183657177940049>. Partners and creators: <#1570387452609433690>. Creator codes: Settings, Creator code.
+`;

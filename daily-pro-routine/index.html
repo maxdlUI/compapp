@@ -684,7 +684,8 @@ html.anim .pro-row { animation: proShine 5s linear infinite; }
 .co-go { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
 .co-got { display: flex; flex-wrap: wrap; gap: 6px; }
 .co-got span { font-size: 13px; padding: 5px 11px; border-radius: 99px; background: var(--steel); }
-.co-got .bad { background: rgba(255,179,64,.16); color: #ffb340; }
+.co-got .bad { background: #f5f5f7; color: #000; }
+.co-got .ai { font: 600 10px var(--mono); letter-spacing: .08em; background: #d1d1d6; color: #000; padding: 6px 9px; }
 .co-got .no { background: rgba(255,105,97,.14); color: #ff8f88; text-decoration: line-through; }
 .co-got .ok { background: rgba(94,211,154,.14); color: var(--pos); }
 .co-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
@@ -3025,7 +3026,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.31.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.32.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -4156,8 +4157,20 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     const NICE = { aim: "aim", tracking: "tracking", flicks: "flicks", edits: "edits", building: "building", speed: "build speed", piece: "piece control", boxfights: "box fights", buildfights: "build fights", fights: "fights", endgame: "endgames", clutch: "clutch fights", realistics: "realistics", ranked: "ranked", scrims: "scrims", review: "replay review", nerves: "nerves under pressure" };
     const r5 = (m) => Math.max(5, Math.round(m / 5) * 5);
     let FEED = null; // answers after the last routine: { level: "easy"|"ok"|"hard", died: focus }
-    function build(text, prof) {
+    // What the AI read from the text (edge function `ai`, 1 Dec 2026). It only fills gaps: words the regex
+    // already understood win, and the sets still come from Repline's own catalog below.
+    const AI_FOCUS = { edits: "edits", building: "building", piece_control: "piece", aim: "aim", fights: "fights", box_fights: "boxfights", endgame: "endgame", ranked: "ranked", calm: "nerves", game_sense: "review" };
+    function mergeHint(u, h) {
+      if (!h) return;
+      (h.focus || []).forEach((f) => { const k = AI_FOCUS[f]; if (k && !u.exclude[k]) u.focus[k] = Math.max(u.focus[k] || 0, 1); if (f === "warm_up") u.warm = true; });
+      if (u.min == null && h.minutes) u.min = h.minutes;
+      if (!u.cup && h.cup_days != null) { u.cupDays = h.cup_days; u.cup = h.cup_days === 0 ? "today" : h.cup_days === 1 ? "tomorrow" : "later"; }
+      if (h.input === "controller") u.exclude.kovaaks = 1;
+      u.ai = true;
+    }
+    function build(text, prof, hint) {
       const u = understand(text, prof);
+      mergeHint(u, hint);
       if (FEED && FEED.died && !u.focus[FEED.died]) { u.focus[FEED.died] = 1; u.fromLast = FEED.died; }
       if (FEED && FEED.level) u.feel = FEED.level;
       let min = u.min || prof.time;
@@ -4361,11 +4374,23 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     });
     const nw = $("co-new"); if (nw) nw.addEventListener("click", () => { const m = $("co-msg"); if (m) { m.focus(); m.select(); } });
   }
+  // The AI reads the free text (Google Gemini free tier via edge function `ai`). 6 s at most, otherwise the old reading.
+  async function coachAI(text) {
+    if (!(sb && cloudUser && SB_URL) || text.trim().length < 4) return null;
+    try {
+      const { data } = await sb.auth.getSession(); const tok = data && data.session && data.session.access_token; if (!tok) return null;
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 6000);
+      const r = await fetch(SB_URL + "/functions/v1/ai", { method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json", apikey: SB_KEY, Authorization: "Bearer " + tok }, body: JSON.stringify({ mode: "plan", text: text.slice(0, 600) }) });
+      clearTimeout(tm);
+      if (!r.ok) return null;
+      const j = await r.json(); return j && Array.isArray(j.focus) ? j : null;
+    } catch (e) { return null; }
+  }
   async function coachRun() {
     if (coachBusy) return;
     const text = ($("co-msg").value || "").trim(); coachText = text;
     const u0 = COACH.understand(text, coachProf());
-    if (!coachMin && (!text || (u0.min == null && !Object.keys(u0.focus).length && !u0.cup))) { toast("Pick your time or write what you want to train"); $("co-msg").focus(); return; }
+    if (!coachMin && (!text || (u0.min == null && !Object.keys(u0.focus).length && !u0.cup && text.length < 12))) { toast("Pick your time or write what you want to train"); $("co-msg").focus(); return; }
     if (S.active && S.goal === "coach" && S.b > 0) { toast("Finish or end your current Personal Plan first"); return; }
     coachBusy = true; $("co-build").disabled = true;
     try {
@@ -4376,7 +4401,10 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       if (!store.get(COACH_FIRST, null)) store.set(COACH_FIRST, today());
       const feed = store.get(COACH_FEED, null); COACH.setFeed(feed && feed.day !== today() ? feed : (feed && feed.day === today() ? feed : null));
       const prof = Object.assign(coachProf(), { time: coachMin || 30, weeks: coachWeeks(), streak: String(streak()), cap: firstTimer() ? 20 : 0 });
-      const r = COACH.build(text, prof), u = r.u, N = COACH.NICE, got = [[fmtMin(r.min) + (u.capped ? " (first routine)" : u.min || coachMin ? "" : " (default)")]];
+      const hint = text ? await coachAI(text) : null;
+      const r = COACH.build(text, prof, hint), u = r.u, N = COACH.NICE, got = [[fmtMin(r.min) + (u.capped ? " (first routine)" : u.min || coachMin ? "" : " (default)")]];
+      if (u.ai) got.unshift(["AI", "ai"]);
+      if (hint && hint.input === "controller") got.push(["controller · no KovaaK's"]);
       if (u.capped) r.note = `Your first routine is ${r.min} min on purpose: finish it first. From tomorrow you get the full ${fmtMin(u.capped)}.` + (r.note ? " " + r.note : "");
       const specific = ["piece", "boxfights", "buildfights", "endgame", "clutch", "realistics"].some((f) => u.focus[f]);
       Object.entries(u.focus).filter(([f]) => !(f === "fights" && specific) && f !== u.fromLast).forEach(([f, w]) => got.push([(w === 2 ? "weak: " : "") + (N[f] || f), w === 2 ? "bad" : ""]));
