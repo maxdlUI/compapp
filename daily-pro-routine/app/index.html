@@ -1482,6 +1482,108 @@ a.c-card:hover { box-shadow: inset 0 0 0 1px var(--steel); background: #141416; 
 .vh-how p { margin: 0; color: var(--ash); font-size: 15px; }
 @media (max-width: 900px) { .vhero { grid-template-columns: minmax(0, 1fr); } .vh-how { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { :root:not(.anim) .spine, :root:not(.anim) .sp-prog { transition: none; } }
+/* Repline Bot (1.33.0) */
+.bot { display: grid; gap: 12px; padding: 16px; border-radius: 20px; background: #0b0b0c; box-shadow: inset 0 0 0 1px #2c2c2e; min-width: 0; }
+.bot-h { display: flex; gap: 12px; align-items: center; } .bot-h b { display: block; font-size: 16px; } .bot-h > div { display: grid; }
+.bot-ic { width: 40px; height: 40px; border-radius: 14px; display: grid; place-items: center; flex: none; background: linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,.05)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), inset 0 1px 0 rgba(255,255,255,.5); }
+.bot-ic svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.bot-log { display: grid; gap: 8px; max-height: 420px; overflow-y: auto; overscroll-behavior: contain; }
+.bm { max-width: 92%; padding: 10px 13px; border-radius: 16px; font-size: 14.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.bm p { margin: 0; } .bm p + p { margin-top: 6px; }
+.bm.bt { justify-self: start; background: #1c1c1e; color: #e5e5ea; border-bottom-left-radius: 6px; }
+.bm.me { justify-self: end; background: var(--porcelain); color: #000; border-bottom-right-radius: 6px; }
+.bm.typing { display: flex; gap: 5px; padding: 14px; } .bm.typing i { width: 7px; height: 7px; border-radius: 50%; background: #8e8e93; animation: botDot 1.2s infinite ease-in-out; } .bm.typing i:nth-child(2) { animation-delay: .15s; } .bm.typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes botDot { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.bot-in { display: flex; gap: 8px; } .bot-in .pill { flex: none; }
+#done-bot { margin-top: 14px; }
+/* Profile panel (1.33.0) */
+.dr-back { font: inherit; font-size: 14px; color: var(--ash); background: none; border: 0; padding: 4px 0; cursor: pointer; }
+.dr-back:hover { color: var(--porcelain); }
+.pcard { position: relative; overflow: hidden; border-radius: 24px; padding: 18px; display: grid; gap: 14px; background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.03)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), inset 0 1px 0 rgba(255,255,255,.35), 0 24px 50px -24px #000; }
+.pcard::after { content: ""; position: absolute; top: -50%; bottom: -50%; left: -40%; width: 35%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.1), transparent); transform: rotate(12deg); animation: glassSweep 7s ease-in-out infinite; pointer-events: none; }
+.pc-who { display: flex; gap: 12px; align-items: center; min-width: 0; } .pc-who > div { min-width: 0; display: grid; justify-items: start; }
+.pc-av { width: 56px; height: 56px; border-radius: 50%; flex: none; object-fit: cover; background: #3a3a3c; display: grid; place-items: center; font-weight: 700; font-size: 22px; }
+.pc-who b { font-size: 20px; letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.pc-plan { display: inline-block; font: 600 11px var(--mono); letter-spacing: .06em; padding: 3px 9px; border-radius: 999px; background: var(--porcelain); color: #000; margin-top: 4px; }
+.pc-team { font-size: 13px; color: #c7c7cc; margin-top: 4px; text-decoration: none; position: relative; z-index: 1; } .pc-team:hover { text-decoration: underline; }
+.pc-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pc-nums div { border-radius: 14px; padding: 10px; background: rgba(0,0,0,.35); min-width: 0; }
+.pc-nums b { display: block; font: 600 18px var(--mono); letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pc-nums span { font-size: 11.5px; color: #c7c7cc; }
+.pc-share { position: relative; z-index: 1; justify-self: start; border: 0; font: inherit; font-weight: 600; font-size: 14px; color: #fff; padding: 9px 16px; border-radius: 999px; cursor: pointer; background: linear-gradient(180deg, rgba(255,255,255,.3), rgba(255,255,255,.1)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.45), inset 0 1px 0 rgba(255,255,255,.8); }
+.pc-areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pc-a { border: 0; font: inherit; color: var(--porcelain); text-align: left; cursor: pointer; border-radius: 18px; padding: 14px; background: #161618; box-shadow: inset 0 0 0 1px var(--keyline); display: grid; gap: 8px; align-content: start; min-width: 0; transition: box-shadow .2s, transform .12s; }
+.pc-a:hover { box-shadow: inset 0 0 0 1px #48484a; } .pc-a:active { transform: scale(.98); }
+.pc-a.wide { grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+.pc-a svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pc-a b { display: block; font-size: 15px; } .pc-a small { font-size: 12.5px; color: var(--ash); } .pc-a i { font-style: normal; color: var(--ash); }
+.pc-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12px; color: #6e6e73; padding: 0 4px; }
+.pc-foot button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; } .pc-foot button:hover { color: var(--porcelain); }
+@media (prefers-reduced-motion: reduce) { :root:not(.anim) .pcard::after { animation: none; } }
+/* Teams (1.33.0) */
+.tm-pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.tm-pick button, .tm-chips button { font: inherit; font-size: 14px; color: #e5e5ea; background: none; border: 0; box-shadow: inset 0 0 0 1px #3a3a3c; padding: 8px 14px; border-radius: 999px; cursor: pointer; min-height: 36px; }
+.tm-pick button[aria-pressed="true"], .tm-chips button[aria-pressed="true"] { background: var(--porcelain); color: #000; box-shadow: none; font-weight: 600; }
+.tm-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.tm-start { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .tm-start { grid-template-columns: minmax(0, 1fr); } }
+.tm-big { border-radius: 24px; padding: 22px; background: var(--graphite); box-shadow: inset 0 0 0 1px var(--keyline); display: grid; gap: 10px; align-content: start; }
+.tm-big > b { font-size: 24px; letter-spacing: -.02em; } .tm-big > p { margin: 0; color: var(--ash); }
+.tm-lbl { font-size: 12px; color: var(--ash); }
+.tm-in { font: inherit; font-size: 15px; color: var(--porcelain); background: #000; border: 0; box-shadow: inset 0 0 0 1px #333336; border-radius: 12px; padding: 11px 12px; width: 100%; min-width: 0; }
+.tm-in:focus { outline: none; box-shadow: inset 0 0 0 1.5px #a1a1a6; }
+select.tm-in { appearance: auto; }
+.tm-code { font: 600 22px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.tm-glass { justify-self: start; border: 0; font: inherit; font-weight: 600; color: #fff; cursor: pointer; padding: 11px 18px; border-radius: 999px; min-height: 44px; background: linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,255,255,.10)); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.45), inset 0 1px 0 rgba(255,255,255,.8), 0 10px 24px -10px rgba(0,0,0,.8); transition: background .2s, transform .12s; }
+.tm-glass:hover { background: linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,.16)); } .tm-glass:active { transform: scale(.97); }
+.tm-head h2 { margin: 0 0 6px; font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -.02em; }
+.tm-head p { margin: 0 0 20px; display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; color: var(--ash); font-size: 14px; }
+.tm-tag { display: inline-block; font: 600 11px var(--mono); letter-spacing: .06em; padding: 3px 9px; border-radius: 999px; background: var(--porcelain); color: #000; }
+.tm-tag.gh { background: none; color: #d1d1d6; box-shadow: inset 0 0 0 1px #3a3a3c; }
+.tm-codeb { font: inherit; font-size: 13px; color: var(--ash); background: none; border: 0; cursor: pointer; padding: 4px 0; } .tm-codeb b { font-family: var(--mono); color: var(--porcelain); letter-spacing: .06em; }
+.tm-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 900px) { .tm-grid { grid-template-columns: minmax(0, 1fr); } }
+.tm-col { display: grid; gap: 18px; min-width: 0; }
+.tm-box { border-radius: 22px; padding: 18px; background: var(--graphite); box-shadow: inset 0 0 0 1px var(--keyline); display: grid; gap: 12px; min-width: 0; }
+.tm-box h3 { margin: 0; font-size: 18px; letter-spacing: -.01em; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.tm-box h3 small { font-size: 13px; color: var(--ash); font-weight: 400; }
+.tm-mut { color: var(--ash); font-size: 14px; margin: 0; }
+.tm-pl { display: grid; grid-template-columns: 40px minmax(0, 1.2fr) repeat(3, minmax(0, .8fr)) minmax(0, 1fr); gap: 10px; align-items: center; padding: 10px; border-radius: 14px; background: #161618; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%; }
+.tm-pl.head { background: none; cursor: default; font-size: 11.5px; color: var(--ash); padding: 0 10px; }
+.tm-pl .av, .tm-mem .av { width: 40px; height: 40px; font-size: 15px; }
+.tm-pl b { font-size: 15px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tm-pl small { font-size: 12px; color: var(--ash); }
+.tm-pl .v { font: 600 14px var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tm-pl .v.ok { color: var(--green); } .tm-pl .v.bad { color: #ff453a; }
+.tm-pl.on { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5); }
+@media (max-width: 640px) { .tm-pl { grid-template-columns: 40px minmax(0, 1fr) auto; } .tm-pl .hide { display: none; } .tm-pl.head { display: none; } }
+.tm-detail { display: grid; gap: 10px; padding: 14px; border-radius: 16px; background: #0b0b0c; box-shadow: inset 0 0 0 1px #2c2c2e; min-width: 0; }
+.tm-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 640px) { .tm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tm-stats div { padding: 10px; border-radius: 12px; background: #161618; min-width: 0; } .tm-stats b { display: block; font: 600 17px var(--mono); } .tm-stats span { font-size: 11.5px; color: var(--ash); }
+.tm-bars { display: flex; gap: 10px; align-items: flex-end; height: 46px; }
+.tm-bars span { display: grid; justify-items: center; gap: 4px; font-size: 11px; color: var(--ash); } .tm-bars i { width: 14px; background: #3a3a3c; border-radius: 4px; } .tm-bars i.on { background: var(--porcelain); }
+.tm-note { padding: 10px 12px; border-radius: 12px; background: #161618; font-size: 14px; color: #d1d1d6; overflow-wrap: anywhere; } .tm-note small { display: block; color: var(--ash); font-size: 11.5px; margin-top: 2px; }
+.tm-addn { display: flex; gap: 8px; } .tm-addn .pill { flex: none; }
+.tm-task { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; padding: 12px; border-radius: 14px; background: #161618; align-items: center; }
+.tm-task b { font-size: 15px; } .tm-task small { font-size: 12.5px; color: var(--ash); } .tm-task .pill, .tm-task .lnk { justify-self: end; }
+.tm-dots { display: flex; gap: 5px; align-items: center; justify-self: end; }
+.tm-dots i { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #48484a; display: grid; place-items: center; font-size: 11px; font-style: normal; }
+.tm-dots i.ok { background: var(--green); box-shadow: none; color: #000; }
+.tm-focus { position: relative; overflow: hidden; border-radius: 20px; padding: 16px; display: grid; gap: 4px; justify-items: start; background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.03)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), inset 0 1px 0 rgba(255,255,255,.35); }
+.tm-focus b { font-size: 22px; letter-spacing: -.02em; margin-top: 6px; } .tm-focus p { margin: 0; color: #c7c7cc; font-size: 14px; } .tm-focus .pill { margin-top: 8px; }
+.tm-cup { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: center; }
+.tm-cup i, .tm-cupc i { width: 56px; height: 56px; border-radius: 14px; background: linear-gradient(135deg, #3a3a3c, #1c1c1e) center / cover; }
+.tm-cup b { display: block; } .tm-cup small { color: var(--ash); font-size: 13px; }
+.tm-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.tm-rev { display: grid; gap: 6px; }
+.tm-rev > div { display: grid; grid-template-columns: minmax(0, 90px) 50px minmax(0, 1fr); gap: 8px; font-size: 13.5px; padding: 8px 10px; border-radius: 12px; background: #161618; overflow-wrap: anywhere; }
+.tm-rev .p { font: 600 13.5px var(--mono); }
+.tm-mem { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; } .tm-mem b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tm-mem small { color: var(--ash); font-size: 13px; }
+.tm-cuplist { display: grid; gap: 8px; max-height: 52vh; overflow: auto; }
+.tm-cupc { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: center; text-align: left; font: inherit; color: inherit; background: var(--graphite); border: 0; box-shadow: inset 0 0 0 1px var(--keyline); border-radius: 16px; padding: 8px; cursor: pointer; }
+.tm-cupc:hover { box-shadow: inset 0 0 0 1px #48484a; } .tm-cupc b { display: block; } .tm-cupc small { color: var(--ash); font-size: 13px; }
+.sheet .tm-chips, .sheet .tm-in { margin: 4px 0; }
+.tm-box .lnk, .tm-detail .lnk, .tm-note .lnk { border: 0; background: none; color: var(--ash); font: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 0; }
+.tm-detail p { font-size: 14px; color: #d1d1d6; }
 </style>
 <nav class="spine" id="spine" aria-label="Main">
   <a class="sp-lg" href="#" aria-label="Today, your day so far"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="none" stroke="#2a2a2e" stroke-width="4"/><circle class="sp-prog" cx="24" cy="24" r="19" fill="none" stroke="var(--c1)" stroke-width="4" stroke-linecap="round" transform="rotate(-90 24 24)" stroke-dasharray="0 120"/></svg><span class="sp-n">0/3</span></a>
@@ -1993,6 +2095,11 @@ a.c-card:hover { box-shadow: inset 0 0 0 1px var(--steel); background: #141416; 
   <div id="friends-body"></div>
 </main>
 
+
+<main class="view wrap flowv" data-view="teams" id="v-teams" hidden>
+  <div class="vhead"><div><h1 class="d-l">Teams.</h1><p class="lead">Your duo or trio, with a coach who sees everything.</p></div></div>
+  <div id="teams-body"></div>
+</main>
 
 <main class="view wrap flowv" data-view="aim" id="v-aim" hidden>
   <button class="back" type="button" data-go="">Home</button>
@@ -3060,7 +3167,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.32.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.33.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -4200,7 +4307,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       if (u.min == null && h.minutes) u.min = h.minutes;
       if (!u.cup && h.cup_days != null) { u.cupDays = h.cup_days; u.cup = h.cup_days === 0 ? "today" : h.cup_days === 1 ? "tomorrow" : "later"; }
       if (h.input === "controller") u.exclude.kovaaks = 1;
-      u.ai = true;
+      if (h.ai !== false) u.ai = true;
     }
     function build(text, prof, hint) {
       const u = understand(text, prof);
@@ -4362,7 +4469,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       <div class="sbar" aria-hidden="true">${c.sets.map((x) => SETS[x.k] ? `<i style="flex:${x.min};background:${tcol(SETS[x.k])}"></i>` : "").join("")}</div>
       ${c.note ? `<p class="small" style="margin:0;color:var(--c1)">${esc(c.note)}</p>` : ""}
       <ol class="co-sets">${c.sets.filter((x) => SETS[x.k]).map((x, i) => `<li>${SETS[x.k].img ? `<img src="${esc(thumbOf(SETS[x.k].img))}" alt="" loading="lazy" decoding="async">` : `<span class="co-ph" style="background:${tcol(SETS[x.k])}"></span>`}<span style="min-width:0"><b>${i + 1} · ${esc(x.label || SETS[x.k].name)}</b><span class="small">${esc(x.why || "")}</span></span><span class="co-m">${x.min} min</span></li>`).join("")}</ol>
-      <div class="hero-cta" style="margin:0"><button class="pill big" type="button" id="co-start">Start this routine</button><button class="pill big out" type="button" id="co-new">Write a new one</button></div>`;
+      <div class="hero-cta" style="margin:0"><button class="pill big" type="button" id="co-start">Start this routine</button><button class="pill big out" type="button" id="co-new">Write a new one</button></div>${botHTML()}`;
   }
   async function buildCoach() {
     const body = $("coach-body");
@@ -4407,6 +4514,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       save(); go("plan");
     });
     const nw = $("co-new"); if (nw) nw.addEventListener("click", () => { const m = $("co-msg"); if (m) { m.focus(); m.select(); } });
+    bindBot();
   }
   // The AI reads the free text (Google Gemini free tier via edge function `ai`). 6 s at most, otherwise the old reading.
   async function coachAI(text) {
@@ -4419,6 +4527,97 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       if (!r.ok) return null;
       const j = await r.json(); return j && Array.isArray(j.focus) ? j : null;
     } catch (e) { return null; }
+  }
+
+  /* ---------- Repline Bot in the Personal Plan (1.33.0) ----------
+     After a plan is built the bot writes what to look out for in each set; after a coach routine it gives tips for real
+     matches. The player can reply and ask. AI: edge function `ai` {mode: "chat"} (Gemini free tier, 40 AI calls a player a day,
+     shared with the plan reading). Offline or over the limit: short tips from the owner's rules (COACH.md). Chat: localStorage rl.coachChat. */
+  const BOT_KEY = "rl.coachChat";
+  let botBusy = false;
+  const BOT_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 15.5h5"/></svg>';
+  const botState = () => { const c = store.get(BOT_KEY, null), p = store.get(COACH_KEY, null); return c && p && c.day === p.day && c.title === p.title ? c : null; };
+  const botRoutine = (c) => ({ title: c.title, text: c.text || "", sets: c.sets.filter((x) => SETS[x.k]).map((x) => ({ name: x.label || SETS[x.k].name, min: x.min })) });
+  function botLocal(kind, c, fb) {
+    const t = (c.text || "").toLowerCase(), names = c.sets.map((x) => SETS[x.k] ? (x.label || SETS[x.k].name) : "").filter(Boolean), has = (re) => names.find((n) => re.test(n));
+    const out = [];
+    if (/ingame|in game|real game|creative|kreativ/.test(t)) out.push("• Make creative realistic: cap your FPS at 60 and pick a worse subregion (about 30 ping), so fights feel like real matches.");
+    if (/crosshair|fadenkreuz|placement/.test(t)) out.push("• Crosshair placement: play the Radar map (Mechanics V5) a lot, plus Edit wall and Turtle Fights. Watch where your crosshair sits before every edit and shot.");
+    if (kind === "after") {
+      if (fb && fb.died) out.push(`• Today in your matches: when it's ${COACH.NICE[fb.died] || fb.died}, slow down for one second and take the safe option first.`);
+      out.push("• Play your first two real games with the same focus as your routine, nothing new.");
+      out.push(fb && fb.level === "hard" ? "• Next time: the same time with calmer drills, so you finish strong." : fb && fb.level === "easy" ? "• Next time: harder versions of the same sets, not more time." : "• Next time: tell the Personal Plan what killed you most.");
+      return out.slice(0, 4).join("\n");
+    }
+    const f90 = has(/90/); if (f90) out.push(`• ${f90}: slow and perfect. Only clean edits and crosshair placement, never rush it.`);
+    const fast = has(/fast|120|130/i); if (fast) out.push(`• ${fast}: pure speed, small mistakes are fine.`);
+    const tf = has(/turtle|box|build fight/i); if (tf) out.push(`• ${tf}: play every fight like a cup fight and reset when you lose height.`);
+    if (out.length < 2) out.push("• Keep one focus for the whole routine and say it to yourself before each set.");
+    return out.slice(0, 4).join("\n");
+  }
+  async function botAsk(kind, extra) {
+    const c = store.get(COACH_KEY, null); if (!c) return null;
+    const st = botState() || { msgs: [] };
+    if (sb && cloudUser && SB_URL) {
+      try {
+        const { data } = await sb.auth.getSession(); const tok = data && data.session && data.session.access_token;
+        if (tok) {
+          const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 15000);
+          const body = { mode: "chat", kind, routine: botRoutine(c), history: st.msgs.slice(-8).map((m) => ({ r: m.r, t: m.t })), text: (extra && extra.text) || "", feedback: (extra && extra.feedback) || null };
+          const r = await fetch(SB_URL + "/functions/v1/ai", { method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json", apikey: SB_KEY, Authorization: "Bearer " + tok }, body: JSON.stringify(body) });
+          clearTimeout(tm);
+          if (r.status === 429) return kind === "ask" ? "That's all the questions for today. Ask me again tomorrow." : botLocal(kind, c, extra && extra.feedback);
+          if (r.ok) { const j = await r.json(); if (j && j.answer) return String(j.answer); }
+        }
+      } catch (e) { /* offline: local tips below */ }
+    }
+    return kind === "ask" ? (sb && cloudUser ? "I can't reach the coach right now. Try again in a minute." : "Sign in to chat with the Repline Bot.") : botLocal(kind, c, extra && extra.feedback);
+  }
+  function botAdd(r, t) {
+    const c = store.get(COACH_KEY, null); if (!c || !t) return;
+    const st = botState() || { day: c.day, title: c.title, msgs: [] };
+    st.msgs.push({ r, t: String(t).slice(0, 1200) }); st.msgs = st.msgs.slice(-30); store.set(BOT_KEY, st); renderBot();
+  }
+  const botText = (t) => String(t).split(/\n+/).filter((x) => x.trim()).map((x) => `<p>${esc(x.trim())}</p>`).join("");
+  function botHTML() {
+    const st = botState(), msgs = st ? st.msgs : [];
+    return `<section class="bot" id="co-bot" aria-label="Repline Bot"><div class="bot-h"><span class="bot-ic">${BOT_IC}</span><div><b>Repline Bot</b><span class="tiny">Tips for this routine. Ask me anything about it.</span></div></div>
+      <div class="bot-log" id="bot-log" aria-live="polite">${msgs.map((m) => `<div class="bm ${m.r === "me" ? "me" : "bt"}">${botText(m.t)}</div>`).join("")}${botBusy ? '<div class="bm bt typing" aria-label="Repline Bot is writing"><i></i><i></i><i></i></div>' : ""}${!msgs.length && !botBusy ? '<p class="tiny" style="margin:0">Your tips show up here.</p>' : ""}</div>
+      <form class="bot-in" id="bot-form" autocomplete="off"><input class="tm-in" id="bot-q" maxlength="400" placeholder="Ask about your routine…" aria-label="Message to the Repline Bot"><button class="pill sm" type="submit" ${botBusy ? "disabled" : ""}>Send</button></form></section>`;
+  }
+  function renderBot() {
+    const el = $("co-bot"); if (!el) return;
+    const q = $("bot-q"), keep = q ? q.value : "", foc = document.activeElement === q;
+    el.outerHTML = botHTML(); bindBot();
+    const q2 = $("bot-q"); if (q2) { q2.value = keep; if (foc) q2.focus(); }
+    const lg = $("bot-log"); if (lg) lg.scrollTop = lg.scrollHeight;
+  }
+  function bindBot() {
+    const f = $("bot-form"); if (!f) return;
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault(); if (botBusy) return;
+      const q = $("bot-q"), t = q.value.trim(); if (t.length < 2) { q.focus(); return; }
+      q.value = ""; botAdd("me", t); botBusy = true; renderBot();
+      const a = await botAsk("ask", { text: t }); botBusy = false; botAdd("bot", a); renderBot();
+    });
+    const lg = $("bot-log"); if (lg) lg.scrollTop = lg.scrollHeight;
+  }
+  async function botTips() {
+    store.del(BOT_KEY); botBusy = true; renderBot();
+    const a = await botAsk("tips"); botBusy = false; botAdd("bot", a); renderBot();
+  }
+  // done page of a coach routine: tips for real matches, also saved in the chat
+  let botAfterT = 0;
+  function botAfter(fb, now) {
+    clearTimeout(botAfterT);
+    const run = async () => {
+      const el = $("done-bot"); if (!el || el.dataset.done) return;
+      el.dataset.done = "1";
+      el.innerHTML = `<div class="bot"><div class="bot-h"><span class="bot-ic">${BOT_IC}</span><div><b>Repline Bot</b><span class="tiny">Tips for your matches today</span></div></div><div class="bot-log"><div class="bm bt typing"><i></i><i></i><i></i></div></div></div>`;
+      const a = await botAsk("after", { feedback: fb }); botAdd("bot", a);
+      if ($("done-bot")) $("done-bot").innerHTML = `<div class="bot"><div class="bot-h"><span class="bot-ic">${BOT_IC}</span><div><b>Repline Bot</b><span class="tiny">Tips for your matches today</span></div></div><div class="bot-log"><div class="bm bt">${botText(a || "")}</div></div><a class="pill sm out" href="#ai" style="justify-self:start">Reply in Personal Plan</a></div>`;
+    };
+    if (now) run(); else botAfterT = setTimeout(run, 9000);
   }
   async function coachRun() {
     if (coachBusy) return;
@@ -4435,9 +4634,14 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       if (!store.get(COACH_FIRST, null)) store.set(COACH_FIRST, today());
       const feed = store.get(COACH_FEED, null); COACH.setFeed(feed && feed.day !== today() ? feed : (feed && feed.day === today() ? feed : null));
       const prof = Object.assign(coachProf(), { time: coachMin || 30, weeks: coachWeeks(), streak: String(streak()), cap: firstTimer() ? 20 : 0 });
-      const hint = text ? await coachAI(text) : null;
+      let hint = text ? await coachAI(text) : null;
+      // a coach's focus of the week (Teams) goes into every Personal Plan of the team's players
+      await Promise.race([loadMyTeams(), new Promise((ok) => setTimeout(ok, 2000))]);
+      const tf = teamFocus();
+      if (tf) { hint = Object.assign({ ai: !!hint }, hint || {}); hint.focus = [tf.focus].concat((hint.focus || []).filter((f) => f !== tf.focus)).slice(0, 4); }
       const r = COACH.build(text, prof, hint), u = r.u, N = COACH.NICE, got = [[fmtMin(r.min) + (u.capped ? " (first routine)" : u.min || coachMin ? "" : " (default)")]];
       if (u.ai) got.unshift(["AI", "ai"]);
+      if (tf) got.push(["team focus: " + tFocusName(tf.focus).toLowerCase(), "ok"]);
       if (hint && hint.input === "controller") got.push(["controller · no KovaaK's"]);
       if (u.capped) r.note = `Your first routine is ${r.min} min on purpose: finish it first. From tomorrow you get the full ${fmtMin(u.capped)}.` + (r.note ? " " + r.note : "");
       const specific = ["piece", "boxfights", "buildfights", "endgame", "clutch", "realistics"].some((f) => u.focus[f]);
@@ -4447,8 +4651,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       if (u.feel) got.push(["last time: too " + u.feel]);
       if (u.cup) got.push([u.cup === "later" ? `cup in ${u.cupDays} days` : "cup " + u.cup, "ok"]); if (u.tired) got.push(["tired"]);
       const c = { day: today(), title: r.title, note: r.note, got, text, sets: r.sets.map((x) => ({ k: x.k, min: x.min, label: x.label || null, why: x.why || "" })) };
-      store.set(COACH_KEY, c); store.del(COACH_FEED); COACH.setFeed(null);
-      $("co-out").innerHTML = coachResultHTML(c); bindCoachOut();
+      store.set(COACH_KEY, c); store.del(COACH_FEED); COACH.setFeed(null); store.del(BOT_KEY);
+      $("co-out").innerHTML = coachResultHTML(c); bindCoachOut(); botTips();
       $("co-left").textContent = coachLeftTxt(coachLeft, coachLimit());
       if (innerWidth < 900) $("co-out").scrollIntoView({ behavior: anim() ? "smooth" : "auto", block: "start" });
     } finally { coachBusy = false; const b = $("co-build"); if (b) b.disabled = false; }
@@ -4461,11 +4665,13 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     el.innerHTML = `<div class="vcheck co-fb"><b>Two quick questions for your Personal Plan</b>
       <div class="row"><span class="small">How was it?</span><div class="seg co-seg" data-fb="level"><button type="button" data-v="easy">Too easy</button><button type="button" data-v="ok">Just right</button><button type="button" data-v="hard">Too hard</button></div></div>
       <div class="row"><span class="small">What killed you most today?</span><div class="seg co-seg" data-fb="died"><button type="button" data-v="aim">Aim</button><button type="button" data-v="edits">Edits</button><button type="button" data-v="piece">Piece control</button><button type="button" data-v="boxfights">Box fights</button><button type="button" data-v="endgame">Endgame</button><button type="button" data-v="none">Nothing</button></div></div>
-      <span class="tiny" id="co-fb-ok">Your next Personal Plan uses this.</span></div>`;
+      <span class="tiny" id="co-fb-ok">Your next Personal Plan uses this.</span></div><div id="done-bot"></div>`;
+    botAfter(null);
     el.querySelectorAll("[data-fb]").forEach((g) => g.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
       fb[g.dataset.fb] = b.dataset.v; g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       store.set(COACH_FEED, { day: today(), level: fb.level === "ok" ? "" : fb.level, died: fb.died === "none" ? "" : fb.died });
       $("co-fb-ok").textContent = "Saved. Your next Personal Plan uses this.";
+      if (fb.level && fb.died) botAfter({ level: fb.level, died: fb.died === "none" ? "" : fb.died }, true);
     })));
   }
 
@@ -4688,7 +4894,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   let autoSt = null; // Start with Windows (Windows app 1.30.0+)
   if (DESK && DESK.autostart) DESK.autostart.get().then((v) => { autoSt = v; }).catch(() => {});
   function sw(id, label, on) { return `<div class="row"><label for="${id}">${label}</label><span class="switch"><input type="checkbox" id="${id}" ${on ? "checked" : ""}><i></i></span></div>`; }
-  let drawerTab = "account", csInfo = false, confirmReset = null;
+  let drawerTab = "home", csInfo = false, confirmReset = null;
   const hasCustom = () => !!(account && account.real && (planId() === "pro" || (account.items || []).indexOf("custom_sound") >= 0));
   /* ---------- Creator codes ---------- */
   let ccEdit = false;
@@ -4732,15 +4938,37 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     on("cc-use", use);
     const inp = $("cc-in"); if (inp) inp.addEventListener("keydown", (e) => { if (e.key === "Enter") use(); });
   }
+  const DR_AREAS = [["account", "Account", "Plan, sign out", '<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'],
+    ["training", "Training", "Reminders, breaks, cup region", '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'],
+    ["look", "Overlay & sound", DESK ? "In-game overlay, alerts, motion" : "Motion, Windows app", '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M14 8h4v3h-4zM8 21h8"/>'],
+    ["social", "Friends & codes", "Invite link, creator code, teams", '<circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5M15 15c2 0 5 1 6 4"/>'],
+    ["help", "Help", "Report a bug, suggest a feature, FAQ, app version", '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"/>']];
+  function profileHomeHTML() {
+    const rank = store.get("rl.rank", null); let tm = null; try { tm = (myTeams || [])[0]; } catch (e) { /* teams not loaded yet */ }
+    const pl = planName() + (launchActive() && !devMode() ? " · free until 12 Dec" : "");
+    const av = account.avatar ? `<img class="pc-av" src="${esc(account.avatar)}" alt="">` : `<span class="pc-av">${esc((account.name || "?").slice(0, 1).toUpperCase())}</span>`;
+    return `<section class="pcard"><div class="pc-who">${av}<div><b>${esc(account.name || "Player")}${account.real ? (account.isDev ? '<span class="badge">Dev</span>' : "") : '<span class="badge">Demo</span>'}</b><span class="pc-plan">${esc(pl.toUpperCase())}</span>${tm ? `<a class="pc-team" href="#teams">${esc(tm.name)} · ${tm.size === 2 ? "Duo" : "Trio"}</a>` : '<a class="pc-team" href="#teams">No team yet · create or join</a>'}</div></div>
+      <div class="pc-nums"><div><b>${fmtPlay(weekMin())}</b><span>played this week</span></div><div><b>${rank && rank.rank ? "#" + rank.rank : "–"}</b><span>weekly board</span></div><div><b>${store.get(DONE, 0)}</b><span>routines done</span></div></div>
+      <button class="pc-share" type="button" id="pc-share">Share my card</button></section>
+      <div class="pc-areas">${DR_AREAS.map(([k, n, sub, ic], i) => `<button type="button" class="pc-a${i === DR_AREAS.length - 1 ? " wide" : ""}" data-tab="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><span><b>${esc(n)}</b><small>${esc(sub)}</small></span>${i === DR_AREAS.length - 1 ? '<i aria-hidden="true">›</i>' : ""}</button>`).join("")}</div>
+      <div class="pc-foot"><span>Repline ${esc(SITE.download.version || "")}</span><span><button type="button" data-tab="account">Sign out · Delete account</button></span></div>`;
+  }
   function renderDrawer() {
     const A = SITE.affiliate, body = $("dr-body");
-    const TABS = [["account", "Account"], ["settings", "Settings"], ["appearance", "Appearance"]];
+    // Profile panel (1.33.0, owner's draft https://claude.ai/artifact/K6FCmKn7Fd5ecRiqW7aEdG): player card + five areas, each its own page
+    drawerTab = { settings: "training", appearance: "look" }[drawerTab] || drawerTab;
     if (!account) drawerTab = "account";
-    $("dr-tabs").hidden = !account;
-    $("dr-tabs").innerHTML = `<div class="seg" role="tablist" aria-label="Sections">${TABS.map(([id, nm]) => `<button type="button" role="tab" data-tab="${id}" aria-selected="${drawerTab === id}" aria-pressed="${drawerTab === id}">${nm}</button>`).join("")}</div>`;
-    $("dr-title").textContent = TABS.find((t) => t[0] === drawerTab)[1];
+    else if (!DR_AREAS.some((a) => a[0] === drawerTab)) drawerTab = "home";
+    $("dr-tabs").hidden = !account || drawerTab === "home";
+    $("dr-tabs").innerHTML = account && drawerTab !== "home" ? '<button class="dr-back" type="button" data-tab="home">‹ Profile</button>' : "";
+    $("dr-title").textContent = !account ? "Account" : drawerTab === "home" ? "Profile" : DR_AREAS.find((a) => a[0] === drawerTab)[1];
     let h = "";
-    if (drawerTab === "account") {
+    if (drawerTab === "home") h += profileHomeHTML();
+    else if (drawerTab === "social") {
+      h += `<section class="dr-sec"><div class="group"><button class="row go" type="button" data-nav="friends">Friends &amp; invites</button><button class="row go" type="button" data-nav="teams">Teams</button><button class="row go" type="button" data-nav="board">Leaderboards</button></div></section>`;
+      h += myCodeHTML();
+      h += `<section class="dr-sec"><h3>Creator code</h3><div class="group">${creatorRowHTML()}</div><p class="dr-foot">Support a creator: ${crRate()} % of your subscription goes to them, at no extra cost to you. Change or remove it anytime, also with an active plan.</p></section>`;
+    } else if (drawerTab === "account") {
     if (!account) {
       h += `<section class="dr-sec"><p class="d-m" style="font-size:28px">Sign in to Repline.</p><p class="small">Look around freely. To train, sign in with Discord. It's free.</p>
         <ul class="unlock-list"><li>Start every routine</li><li>Build your own routine</li><li>Sound, animations and set alerts</li><li>Your progress on every device</li>${DESK ? "<li>In-game overlay settings</li>" : ""}<li>Your referral link</li></ul>
@@ -4749,10 +4977,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     } else {
       h += `<section class="dr-sec"><div class="profile">${account.avatar ? `<img class="avatar" src="${esc(account.avatar)}" alt="">` : `<div class="avatar" aria-hidden="true">${esc((account.name || "?").slice(0, 1).toUpperCase())}</div>`}<div><b>${esc(account.name || "Player")}${account.real ? (account.isDev ? '<span class="badge">Dev</span>' : "") : '<span class="badge">Demo</span>'}</b><span class="small">Signed in with Discord${account.real ? " · synced" : ""}</span></div></div></section>`;
       if (account.isDev) h += devHTML();
-      h += `<section class="dr-sec"><h3>Progress</h3><div class="group"><div class="stats"><div><span class="tiny">This week</span><b>${fmtPlay(weekMin())}</b></div><div><span class="tiny">Routines done</span><b>${store.get(DONE, 0)}</b></div></div></div></section>`;
-      h += `<section class="dr-sec"><div class="group">${account.isDev ? '<button class="row go" type="button" data-nav="studio">Routine Studio <span class="tiny" style="color:var(--c1)">Dev</span></button>' : ""}<button class="row go" type="button" data-nav="stats">Your stats</button><button class="row go" type="button" data-nav="aim">Aim progress</button><button class="row go" type="button" data-nav="friends">Friends &amp; invites</button><button class="row go" type="button" data-nav="board">Leaderboards</button></div></section>`;
-      h += `<section class="dr-sec"><h3>Subscription</h3><div class="group"><div class="row"><span>Plan</span><span class="val">${planName()}${devMode() ? " · all unlocked (dev)" : viewAs() ? " · view as (dev)" : launchActive() ? " · free in launch month" : account.bonusPlan && account.bonusUntil && new Date(account.bonusUntil) > new Date() ? ` · ${planWord(account.bonusPlan)} until ${new Date(account.bonusUntil).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}` : ""}</span></div><button class="row go" type="button" id="to-plans">See plans</button><div class="row"><span>Manage subscription</span><span class="soon">Coming Soon</span></div>${creatorRowHTML()}</div><p class="dr-foot">Support a creator: ${crRate()} % of your subscription goes to them, at no extra cost to you. Change or remove it anytime, also with an active plan.</p></section>`;
-      h += myCodeHTML();
+      h += `<section class="dr-sec"><div class="group">${account.isDev ? '<button class="row go" type="button" data-nav="studio">Routine Studio <span class="tiny" style="color:var(--c1)">Dev</span></button>' : ""}<button class="row go" type="button" data-nav="stats">Your stats</button><button class="row go" type="button" data-nav="aim">Aim progress</button></div></section>`;
+      h += `<section class="dr-sec"><h3>Subscription</h3><div class="group"><div class="row"><span>Plan</span><span class="val">${planName()}${devMode() ? " · all unlocked (dev)" : viewAs() ? " · view as (dev)" : launchActive() ? " · free in launch month" : account.bonusPlan && account.bonusUntil && new Date(account.bonusUntil) > new Date() ? ` · ${planWord(account.bonusPlan)} until ${new Date(account.bonusUntil).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}` : ""}</span></div><button class="row go" type="button" id="to-plans">See plans</button><div class="row"><span>Manage subscription</span><span class="soon">Coming Soon</span></div></div><p class="dr-foot">Creator code and your invite link are under Friends &amp; codes.</p></section>`;
     }
     if (account) {
       h += `<section class="dr-sec"><div class="group">
@@ -4761,7 +4987,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
           ${confirmDelete ? `<div class="confirm"><span class="small">This deletes your account, your referral link and all progress on this device.</span><div><button class="pill sm out" type="button" id="del-no">Cancel</button><button class="pill sm red" type="button" id="del-yes">Delete account</button></div></div>` : ""}
         </div></section>`;
     }
-    } else if (drawerTab === "settings") {
+    } else if (drawerTab === "training") {
       h += `<section class="dr-sec"><h3>Training</h3><div class="group">
         ${sw("set-sound", "Sound at the end of a set", settings.sound)}
         ${sw("set-awake", "Keep screen on while training", settings.awake)}
@@ -4775,21 +5001,23 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
         <button class="row go" type="button" id="reset-streak" aria-expanded="${confirmReset === "streak"}">Reset training history</button>
         ${confirmReset === "streak" ? `<div class="confirm inline"><span class="small">This deletes all your training days${account && account.real ? " on every device" : ""}. This can't be undone.</span><div><button class="pill sm out" type="button" id="rs-no">Cancel</button><button class="pill sm red" type="button" id="rs-streak-yes">Reset history</button></div></div>` : ""}
       </div></section>`;
+      if (DESK && DESK.game) h += `<section class="dr-sec"><h3>Tracking</h3><div class="group">${sw("trk-game", "Game detection", settings.gameDetect !== false)}${sw("trk-kv", "KovaaK's tracking", kvOn())}
+          ${kvOn() && DESK.kovaaks ? `<div class="row"><span>KovaaK's folder<br><span class="tiny" style="word-break:break-all">${aimInfo.folder ? esc(aimInfo.folder) : aimInfo.found === false ? "Not found yet" : "Found automatically"}</span></span><button class="pill sm out" type="button" id="trk-pick">Choose</button></div>` : ""}
+          ${!kvOn() && sb && cloudUser ? `<div class="row"><span>Saved KovaaK's results</span><button class="pill sm out" type="button" id="trk-del">Delete</button></div>` : ""}
+        </div><p class="dr-foot">Game detection only looks at the list of running programs, like Task Manager. It never touches Fortnite's memory, files or network, so there's no ban risk. With it on, routines with the game running are Verified. KovaaK's tracking only reads the result files KovaaK's saves in its stats folder and adds them to your account.</p></section>`;
+      h += `<section class="dr-sec"><h3>Cup region</h3><div class="group"><div class="row"><span>Cups and times for<br><span class="tiny">${esc((REGIONS.find((r) => r[0] === cupRegion()) || ["", ""])[1])}</span></span><button class="pill sm out" type="button" id="dr-region">Change</button></div></div></section>`;
+    } else if (drawerTab === "help") {
+      h += `<section class="dr-sec"><h3>Feedback</h3><div class="group">
+          <div class="row"><span>Found a bug?<br><span class="tiny">Your version and device are added for you.</span></span><button class="pill sm" type="button" id="bug-open">Report a bug</button></div>
+          <div class="row"><span>Got an idea?<br><span class="tiny">Tell us what Repline should do next.</span></span><button class="pill sm" type="button" id="idea-open">Suggest a feature</button></div>
+          <div class="row"><span>Your reports and ideas</span><button class="pill sm out" type="button" id="bug-mine">Show</button></div>
+        </div><p class="dr-foot">You can also use #report-a-bug and #suggest-a-feature in our Discord. We DM you when your bug is fixed or your idea goes live.</p></section>`;
       h += `<section class="dr-sec"><h3>Help</h3><div class="group">
         <button class="row go" type="button" id="to-faq">FAQ</button>
         <div class="row"><span>Discord</span><span class="val">${SITE.discordUrl ? `<a href="${esc(SITE.discordUrl)}" target="_blank" rel="noopener">Join</a>` : "soon"}</span></div>
         ${SITE.contactEmail ? `<div class="row"><span>Contact</span><span class="val">${esc(SITE.contactEmail)}</span></div>` : ""}
         ${linkRow("Terms of service", SITE.termsUrl)}${linkRow("Privacy policy", SITE.privacyUrl)}${linkRow("Imprint", SITE.imprintUrl)}
       </div></section>`;
-      if (DESK && DESK.game) h += `<section class="dr-sec"><h3>Tracking</h3><div class="group">${sw("trk-game", "Game detection", settings.gameDetect !== false)}${sw("trk-kv", "KovaaK's tracking", kvOn())}
-          ${kvOn() && DESK.kovaaks ? `<div class="row"><span>KovaaK's folder<br><span class="tiny" style="word-break:break-all">${aimInfo.folder ? esc(aimInfo.folder) : aimInfo.found === false ? "Not found yet" : "Found automatically"}</span></span><button class="pill sm out" type="button" id="trk-pick">Choose</button></div>` : ""}
-          ${!kvOn() && sb && cloudUser ? `<div class="row"><span>Saved KovaaK's results</span><button class="pill sm out" type="button" id="trk-del">Delete</button></div>` : ""}
-        </div><p class="dr-foot">Game detection only looks at the list of running programs, like Task Manager. It never touches Fortnite's memory, files or network, so there's no ban risk. With it on, routines with the game running are Verified. KovaaK's tracking only reads the result files KovaaK's saves in its stats folder and adds them to your account.</p></section>`;
-      h += `<section class="dr-sec"><h3>Help</h3><div class="group">
-          <div class="row"><span>Found a bug?<br><span class="tiny">Your version and device are added for you.</span></span><button class="pill sm" type="button" id="bug-open">Report a bug</button></div>
-          <div class="row"><span>Got an idea?<br><span class="tiny">Tell us what Repline should do next.</span></span><button class="pill sm" type="button" id="idea-open">Suggest a feature</button></div>
-          <div class="row"><span>Your reports and ideas</span><button class="pill sm out" type="button" id="bug-mine">Show</button></div>
-        </div><p class="dr-foot">You can also use #report-a-bug and #suggest-a-feature in our Discord. We DM you when your bug is fixed or your idea goes live.</p></section>`;
       if (DESK && DESK.updates) {
         const u = upd || {}, st = u.state || "idle";
         const txt = { checking: "Checking for updates…", downloading: `Downloading ${esc(u.version || "")} · ${u.progress || 0} %`, ready: `Version ${esc(u.version || "")} is ready`, latest: "Up to date", error: "Couldn't check. Try again later." }[st] || (u.enabled === false ? "Updates work in the installed app" : "Automatic");
@@ -4799,7 +5027,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
           <div class="row"><span>Updates<br><span class="tiny">${txt}</span></span>${st === "ready" ? '<button class="pill sm" type="button" id="upd-now">Restart</button>' : `<button class="pill sm out" type="button" id="upd-check" ${st === "checking" || st === "downloading" || u.enabled === false ? "disabled" : ""}>Check now</button>`}</div>
         </div><p class="dr-foot">Repline updates itself. New versions download in the background and install when you restart the app.${autoSt && autoSt.available ? " With “Start with Windows” on, Repline waits in the taskbar after you turn on your PC." : ""}</p></section>`;
       }
-    } else {
+    } else if (drawerTab === "look") {
       h += `<section class="dr-sec"><h3>Motion</h3><div class="group">${sw("set-motion", "Animations", anim())}${sw("set-intro", "Start intro before a routine", settings.intro !== false)}${sw("set-teaser", "“Something big is coming” card", teaserOn())}</div></section>`;
       if (DESK) h += `<section class="dr-sec"><h3>Discord</h3><div class="group">${sw("rpc-on", "Show my training on Discord", settings.rpc !== false)}${sw("rpc-name", "Show the routine name", settings.rpcName !== false)}</div><p class="dr-foot">While a routine runs, friends see “Playing Repline” with your set and time left on your Discord profile. Needs the Discord app open on this PC.</p></section>`;
       if (DESK) {
@@ -4892,6 +5120,9 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     on("dc-in", "click", startSignIn);
     document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => { drawerTab = b.dataset.tab; csInfo = false; confirmReset = null; renderDrawer(); $("dr-body").scrollTop = 0; }));
     on("set-sound", "change", (e) => { setSound(e.target.checked); });
+    on("pc-share", "click", () => { closeDrawer(); openShareWeek(); });
+    on("dr-region", "click", () => { closeDrawer(); openRegion(); });
+    document.querySelectorAll(".pc-team").forEach((a) => a.addEventListener("click", () => closeDrawer()));
     bindRem(); bindDev(); bindCreator();
     document.querySelectorAll("[data-nav]").forEach((b) => b.addEventListener("click", () => { closeDrawer(); go(b.dataset.nav); }));
     on("wk-goal", "change", (e) => { settings.weekGoal = +e.target.value; saveSettings(); if (view === "home") buildHomeMe(); });
@@ -5017,6 +5248,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   function closeDrawer() {
     if (!drawerOpen) return;
     setTimeout(updateResume, 0);
+    drawerTab = "home";
     if (ovMoving && window.replineDesktop) { ovMoving = false; window.replineDesktop.overlay.move(false).then(() => window.replineDesktop.overlay.get()).then((n) => { ov = n; toast("Position saved"); }); }
     drawerOpen = false;
     const d = $("drawer"), s = $("scrim");
@@ -5391,7 +5623,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   }
   if (DESK && DESK.updates) {
     DESK.updates.get().then((u) => { upd = u; renderUpdBar(); renderUpdGate(); }).catch(() => {});
-    DESK.updates.onState((u) => { upd = u; renderUpdBar(); renderUpdGate(); if (drawerOpen && drawerTab === "settings") renderDrawer(); });
+    DESK.updates.onState((u) => { upd = u; renderUpdBar(); renderUpdGate(); if (drawerOpen && drawerTab === "help") renderDrawer(); });
   }
 
   /* ---------- 1.6 · time tracking, streak freezes, badges ---------- */
@@ -5925,10 +6157,10 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   const SECTIONS = {
     train: [["goal", "Routines"], ["ai", "Personal Plan"]],
     progress: [["stats", "Stats"], ["aim", "Aim"]],
-    community: [["board", "Leaderboard"], ["friends", "Friends"]],
+    community: [["board", "Leaderboard"], ["teams", "Teams"], ["friends", "Friends"]],
     more: [["more", "Overview"], ["mind", "Mind & Body"], ["cue", "In-game Tools"], ["plans", "Plans"], ["partners", "Partners"]]
   };
-  const SEC_OF = { home: "home", goal: "train", length: "train", plan: "train", training: "train", done: "train", builder: "train", ai: "train", studio: "train", stats: "progress", aim: "progress", badges: "progress", board: "community", friends: "community", more: "more", mind: "more", cue: "more", plans: "more", partners: "more", news: "news" };
+  const SEC_OF = { home: "home", goal: "train", length: "train", plan: "train", training: "train", done: "train", builder: "train", ai: "train", studio: "train", stats: "progress", aim: "progress", badges: "progress", board: "community", friends: "community", teams: "community", more: "more", mind: "more", cue: "more", plans: "more", partners: "more", news: "news" };
   const SEC_TITLE = { home: "Today", train: "Train", progress: "Progress", community: "Community", news: "News", more: "More" };
   /* News tab (1.29.0): one post per release with a screenshot (table news_posts, 027_news.sql).
      settings.newsSeen = highest post id the player has seen (synced), settings.newsToast = last post shown as the small card. */
@@ -6193,6 +6425,241 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   }
   setInterval(cupTick, 1000);
 
+  /* ---------- Teams (Windows 1.33.0, 033_teams.sql, owner's draft https://claude.ai/artifact/4b3Ghy25GGXHVjjjaWTkC6) ----------
+     Duo or Trio with up to 2 coaches, free, anyone can coach. Coaches see every player's stats, assign routines (players see
+     them on Today), write private notes, set a focus of the week (goes into the player's Personal Plan) and a team cup
+     (everyone gets the 45-min reminder). Players send a short review after the cup. Everything goes through the team_* RPCs. */
+  const TEAMS_KEY = "rl.teams", TEAM_SEL = "rl.team";
+  const T_FOCUS = [["edits", "Edits"], ["building", "Building"], ["piece_control", "Piece control"], ["aim", "Aim"], ["fights", "Fights"], ["box_fights", "Box fights"], ["endgame", "Endgame"], ["game_sense", "Game sense"], ["ranked", "Ranked"], ["calm", "Calm under pressure"]];
+  const T_TAGS = ["Third party", "Endgame", "Mats", "Rotation", "Box fight", "Nerves"];
+  const tFocusName = (f) => (T_FOCUS.find((x) => x[0] === f) || [f, f])[1];
+  const tRole = (r) => r === "both" ? "Coach and player" : r === "coach" ? "Coach" : "Player";
+  const isCoachRole = (r) => r === "coach" || r === "both";
+  const isPlayerRole = (r) => r === "player" || r === "both";
+  let myTeams = store.get(TEAMS_KEY, []), teamsAt = 0, teamCur = null;
+  const DEMO_TEAM = () => {
+    const wk = weekStart(new Date()), d = (i) => today(dShift(wk, i)), due = today(dShift(new Date(), 3));
+    const mem = (id, name, role, min, rt, days, last, stats, notes) => ({ id, name, role, me: id === "me", week_min: min, week_routines: rt, days: days.map(d), last_day: last, stats, notes });
+    return { id: "demo", name: "Team Nova", size: 3, code: "NOVA-7K2Q", role: "coach", focus: "endgame", focus_note: "Moving zones, keep height.",
+      cup: null,
+      members: [mem("me", account.name || "you", "coach", 0, 0, [], null, null, []),
+        mem("p1", "frostiq", "player", 252, 6, [0, 1, 3, 4, 5], today(), { month_min: 336, all_routines: 14, plans_week: 3, aim_week: 22, acc_now: 71.4, acc_before: 66.0, top_routines: [{ goal: "better", n: 5 }, { goal: "aim", n: 3 }] }, [{ id: 1, body: "Loses height in endgame, too greedy on retakes.", at: new Date(Date.now() - 3 * 864e5).toISOString(), by: account.name || "you" }]),
+        mem("p2", "kaze", "player", 65, 2, [1, 4], today(dShift(new Date(), -1)), { month_min: 65, all_routines: 2, plans_week: 1, aim_week: 4, acc_now: 63.0, acc_before: 62.1, top_routines: [{ goal: "mechanics", n: 2 }] }, []),
+        mem("p3", "lumi", "player", 0, 0, [], today(dShift(new Date(), -4)), { month_min: 0, all_routines: 3, plans_week: 0, aim_week: 0, acc_now: null, acc_before: null, top_routines: [] }, [])],
+      tasks: [{ id: 1, goal: "better", len: "short", title: "Daily Pro Routine · Short", times: 3, due, done: { p1: 3, p2: 1, p3: 0 } }, { id: 2, goal: "aim", len: "normal", title: "Quick: Aim · Normal", times: 2, due, done: { p1: 1, p2: 0, p3: 0 } }],
+      reviews: [] };
+  };
+  async function loadMyTeams(force) {
+    if (!(sb && cloudUser)) return myTeams;
+    if (!force && Date.now() - teamsAt < 120000) return myTeams;
+    teamsAt = Date.now();
+    try { const { data, error } = await sb.rpc("my_teams"); if (!error && Array.isArray(data)) { const ch = JSON.stringify(data) !== JSON.stringify(myTeams); myTeams = data; store.set(TEAMS_KEY, data); if (ch && view === "home" && signedIn()) buildHomeMe(); } } catch (e) {}
+    return myTeams;
+  }
+  // the focus a coach set for this week (used by the Personal Plan)
+  const teamFocus = () => { const t = (myTeams || []).find((x) => x.focus && isPlayerRole(x.role)); return t ? { focus: t.focus, team: t.name } : null; };
+  // open tasks from coaches (for Today)
+  const teamTasks = () => { const out = []; (myTeams || []).forEach((t) => { if (!isPlayerRole(t.role)) return; (t.tasks || []).forEach((k) => { if ((k.done || 0) < k.times && goal(k.goal) && length(k.goal, k.len)) out.push(Object.assign({ team: t.name }, k)); }); }); return out; };
+  function startTask(k) {
+    if (S.active && S.b > 0) { go("training"); return; }
+    S.goal = k.goal; S.len = k.len; resetRun(); save();
+    if (settings.playMode === "free") { settings.playMode = "comp"; saveSettings(); toast("Competitive Play: only counted routines tick off your coach's task"); }
+    go("plan");
+  }
+  const dueTxt = (d) => { const t = new Date(d + "T12:00:00"); const n = Math.round((t - new Date(today() + "T12:00:00")) / 864e5); return n <= 0 ? "today" : n === 1 ? "tomorrow" : "until " + t.toLocaleDateString("en-GB", { weekday: "long" }); };
+  const agoTxt = (d) => { if (!d) return "never"; const n = Math.round((new Date(today() + "T12:00:00") - new Date(d + "T12:00:00")) / 864e5); return n <= 0 ? "today" : n === 1 ? "yesterday" : n + " days ago"; };
+  const tErr = (e) => ({ sign_in: "Sign in first", bad_name: "Name: 2 to 32 characters", too_many: "That's the limit", too_soon: "Try again tomorrow", not_found: "No team with that code", full: "That team is full for this role", not_coach: "Only coaches can do that", bad_date: "Pick a date in the next 60 days", not_listed: "This cup starts too soon or isn't listed", not_member: "You're not in this team" })[e] || "Couldn't save. Please try again.";
+  async function tRpc(fn, args) {
+    if (!(sb && cloudUser)) { toast("Demo: sign in to use Teams"); return null; }
+    try { const { data, error } = await sb.rpc(fn, args); if (error) { toast(tErr("")); return null; } if (data && data.error) { toast(tErr(data.error)); return null; } return data || {}; } catch (e) { toast(tErr("")); return null; }
+  }
+  async function buildTeams(sel) {
+    const body = $("teams-body"); if (!body) return;
+    if (!signedIn()) { body.innerHTML = lockHTML("Sign in to create or join a team", "teams"); bindLock(body); return; }
+    const demo = !(sb && cloudUser);
+    if (!myTeams.length && !demo) body.innerHTML = '<p class="small">Loading…</p>';
+    if (!demo) await loadMyTeams(true);
+    if (view !== "teams") return;
+    const list2 = demo ? [{ id: "demo", name: "Team Nova", role: "coach" }] : myTeams;
+    if (!list2.length || sel === "new") { teamStart(body, list2.length > 0); return; }
+    let id = sel || store.get(TEAM_SEL, ""); if (!list2.some((t) => t.id === id)) id = list2[0].id;
+    store.set(TEAM_SEL, id);
+    let t = null;
+    if (demo) t = DEMO_TEAM();
+    else { try { const { data } = await sb.rpc("team_view", { p_team: id }); t = data && !data.error ? data : null; } catch (e) {} }
+    if (view !== "teams") return;
+    if (!t) { body.innerHTML = '<p class="small">Couldn\'t load your team. Check your connection and try again.</p>'; return; }
+    teamCur = t;
+    const pick = `<div class="tm-pick">${list2.map((x) => `<button type="button" data-tsel="${esc(x.id)}" aria-pressed="${x.id === id}">${esc(x.name)}</button>`).join("")}<button type="button" data-tsel="new">+ Create or join</button></div>`;
+    body.innerHTML = pick + (isCoachRole(t.role) ? teamCoachHTML(t) : teamPlayerHTML(t));
+    bindTeam(body, t);
+  }
+  function teamStart(body, has) {
+    const st = { size: 3, role: "coach", jrole: "player" };
+    body.innerHTML = `${has ? '<div class="tm-pick"><button type="button" data-tsel="">‹ My teams</button></div>' : ""}
+      <p class="lead" style="margin:0 0 18px">Create a team for your duo or trio, or join one with a code from your coach or mates. Free.</p>
+      <div class="tm-start">
+        <div class="tm-big"><b>Create a team</b><p>Name, size and your role. You get an invite code.</p>
+          <label class="tm-lbl" for="tm-name">Team name</label><input class="tm-in" id="tm-name" maxlength="32" placeholder="Team Nova" autocomplete="off">
+          <span class="tm-lbl">Size</span><div class="tm-chips" data-st="size"><button type="button" data-v="2">Duo</button><button type="button" data-v="3" aria-pressed="true">Trio</button></div>
+          <span class="tm-lbl">Your role</span><div class="tm-chips" data-st="role"><button type="button" data-v="coach" aria-pressed="true">Coach</button><button type="button" data-v="player">Player</button><button type="button" data-v="both">Coach and player</button></div>
+          <button class="tm-glass" type="button" id="tm-create">Create team</button></div>
+        <div class="tm-big"><b>Join a team</b><p>Paste the invite code, then pick your role.</p>
+          <label class="tm-lbl" for="tm-code">Invite code</label><input class="tm-in tm-code" id="tm-code" maxlength="9" placeholder="NOVA-7K2Q" autocomplete="off" spellcheck="false">
+          <span class="tm-lbl">Your role</span><div class="tm-chips" data-st="jrole"><button type="button" data-v="player" aria-pressed="true">Player</button><button type="button" data-v="coach">Coach</button><button type="button" data-v="both">Coach and player</button></div>
+          <p class="tm-lbl" style="margin:0">A team has 2 or 3 players and up to 2 coaches. Joining shares your training stats with the team's coaches.</p>
+          <button class="pill out" type="button" id="tm-join" style="justify-self:start">Join team</button></div>
+      </div>`;
+    body.querySelectorAll("[data-st]").forEach((g) => g.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { st[g.dataset.st] = g.dataset.st === "size" ? +b.dataset.v : b.dataset.v; g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); })));
+    body.querySelectorAll("[data-tsel]").forEach((b) => b.addEventListener("click", () => buildTeams(b.dataset.tsel || undefined)));
+    const code = $("tm-code"); code.addEventListener("input", () => { let v = code.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8); if (v.length > 4) v = v.slice(0, 4) + "-" + v.slice(4); code.value = v; });
+    $("tm-create").addEventListener("click", async () => {
+      const name = $("tm-name").value.trim(); if (name.length < 2) { toast("Give your team a name"); $("tm-name").focus(); return; }
+      const r = await tRpc("team_create", { p_name: name, p_size: st.size, p_role: st.role }); if (!r) return;
+      store.set(TEAM_SEL, r.id); teamsAt = 0; toast("Team created. Share the code " + r.code); buildTeams(r.id);
+    });
+    $("tm-join").addEventListener("click", async () => {
+      const c = code.value.trim(); if (!/^[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(c)) { toast("The code looks like NOVA-7K2Q"); code.focus(); return; }
+      const r = await tRpc("team_join", { p_code: c, p_role: st.jrole }); if (!r) return;
+      store.set(TEAM_SEL, r.id); teamsAt = 0; toast(r.already ? "You're already in this team" : "You joined the team"); buildTeams(r.id);
+    });
+  }
+  const tHead = (t) => {
+    const coaches = t.members.filter((m) => isCoachRole(m.role)), players = t.members.filter((m) => isPlayerRole(m.role));
+    return `<div class="tm-head"><h2>${esc(t.name)}</h2><p><span class="tm-tag">${t.size === 2 ? "DUO" : "TRIO"}</span> <span class="tm-tag gh">You: ${esc(tRole(t.role))}</span>
+      <span>${players.length}/${t.size} players · ${coaches.length ? "Coach: " + coaches.map((c) => esc(c.name)).join(", ") : "no coach yet"}</span>
+      <button class="tm-codeb" type="button" data-tcopy title="Copy invite code">Invite code <b>${esc(t.code)}</b></button></p></div>`;
+  };
+  const tFocusBox = (t, coach) => `<div class="tm-focus"><span class="tm-tag">Focus of the week</span>${t.focus ? `<b>${esc(tFocusName(t.focus))}</b>${t.focus_note ? `<p>${esc(t.focus_note)}</p>` : ""}<p class="tm-mut">Added to every Personal Plan in the team.</p>` : `<b>No focus yet</b><p class="tm-mut">${coach ? "Pick one: it goes into every player's Personal Plan." : "Your coach can set one."}</p>`}${coach ? `<button class="pill sm out" type="button" data-tfocus>${t.focus ? "Change focus" : "Set a focus"}</button>` : ""}</div>`;
+  function tCupBox(t, coach) {
+    const c = t.cup, s = c ? Date.parse(c.starts_at) : 0, e = c ? Date.parse(c.ends_at) : 0;
+    const when = c ? `${esc(cupDay(s))} · ${hm(new Date(s))}–${hm(new Date(e))} · ${esc(c.region)}` : "";
+    return `<div class="tm-box"><h3>Team cup <small>${c ? (coach ? "you picked it" : "picked by your coach") : ""}</small></h3>${c ? `<div class="tm-cup"><i${c.image ? ` style="background-image:url('${esc(c.image)}')"` : ""}></i><div><b>${esc(c.name)}</b><small>${when}${e < Date.now() ? " · over" : ""}</small></div></div><p class="tm-mut">Everyone with Discord gets the reminder 45 min before.</p>` : `<p class="tm-mut">${coach ? "Pick the cup you play together. Everyone gets the reminder 45 min before." : "No team cup yet."}</p>`}
+      <div class="tm-acts">${coach ? `<button class="pill sm out" type="button" data-tcup>${c ? "Pick another cup" : "Pick a cup"}</button>` : ""}${c && s > Date.now() ? `<button class="pill sm out" type="button" data-tcupwarm>Cup warm-up</button>` : ""}</div></div>`;
+  }
+  function tReviews(t) {
+    if (!t.cup) return "";
+    const rv = t.reviews.filter((r) => r.cup_window === t.cup.window_id), players = t.members.filter((m) => isPlayerRole(m.role));
+    return `<div class="tm-box"><h3>After the cup <small>${esc(t.cup.name)}</small></h3><div class="tm-rev">${players.map((m) => { const r = rv.find((x) => x.user === m.id); return `<div><b>${esc(m.name)}</b><span class="p">${r && r.place ? "#" + r.place : "–"}</span><span>${r ? esc([(r.tags || []).join(", "), r.note || ""].filter(Boolean).join(" · ") || "sent") : '<span class="tm-mut">not sent yet</span>'}</span></div>`; }).join("")}</div></div>`;
+  }
+  function tReviewForm(t) {
+    if (!t.cup || Date.parse(t.cup.starts_at) > Date.now() || !isPlayerRole(t.role)) return "";
+    const mine = t.reviews.find((r) => r.cup_window === t.cup.window_id && t.members.some((m) => m.me && m.id === r.user));
+    return `<div class="tm-box" id="tm-revf"><h3>After the cup <small>tell your coach in 10 seconds</small></h3>
+      <label class="tm-lbl" for="tm-place">Your placement</label><input class="tm-in" id="tm-place" inputmode="numeric" maxlength="4" placeholder="38" value="${mine && mine.place ? mine.place : ""}" style="max-width:120px">
+      <span class="tm-lbl">What went wrong?</span><div class="tm-chips" id="tm-tags">${T_TAGS.map((x) => `<button type="button" data-v="${esc(x)}" aria-pressed="${!!(mine && (mine.tags || []).indexOf(x) >= 0)}">${esc(x)}</button>`).join("")}</div>
+      <input class="tm-in" id="tm-rnote" maxlength="200" placeholder="One line for your coach (optional)" value="${mine && mine.note ? esc(mine.note) : ""}">
+      <button class="tm-glass" type="button" id="tm-rsend">${mine ? "Update" : "Send to coach"}</button></div>`;
+  }
+  const tDots = (k, t) => t.members.filter((m) => isPlayerRole(m.role)).map((m) => { const n = (k.done || {})[m.id] || 0; return `<i class="${n >= k.times ? "ok" : ""}" title="${esc(m.name)}: ${n}/${k.times}">${esc((m.name || "?").slice(0, 1).toUpperCase())}</i>`; }).join("");
+  function teamCoachHTML(t) {
+    const players = t.members.filter((m) => isPlayerRole(m.role));
+    const selId = teamCur && teamCur._sel && players.some((m) => m.id === teamCur._sel) ? teamCur._sel : (players[0] || {}).id;
+    t._sel = selId;
+    const tasksDone = (m) => t.tasks.filter((k) => ((k.done || {})[m.id] || 0) >= k.times).length;
+    const aimTr = (s) => s && s.acc_now != null && s.acc_before != null ? (s.acc_now - s.acc_before >= 0 ? "+" : "") + (s.acc_now - s.acc_before).toFixed(1) + " %" : s && s.acc_now != null ? s.acc_now + " %" : "–";
+    const old = (m) => !m.last_day || (new Date(today() + "T12:00:00") - new Date(m.last_day + "T12:00:00")) / 864e5 >= 3;
+    const p = players.find((m) => m.id === selId);
+    const wk = weekStart(new Date()), bars = p ? [0, 1, 2, 3, 4, 5, 6].map((i) => { const on = (p.days || []).indexOf(today(dShift(wk, i))) >= 0; return `<span><i class="${on ? "on" : ""}" style="height:${on ? 26 : 6}px"></i>${"MTWTFSS"[i]}</span>`; }).join("") : "";
+    const s = p && p.stats || {};
+    return `${tHead(t)}<div class="tm-grid"><div class="tm-col">
+      <div class="tm-box"><h3>Players this week <small>tap a player for everything</small></h3>
+        ${players.length ? `<div class="tm-pl head"><span></span><span>Player</span><span class="hide">Played</span><span class="hide">Routines</span><span class="hide">Aim</span><span>Last trained</span></div>
+        ${players.map((m) => `<button type="button" class="tm-pl${m.id === selId ? " on" : ""}" data-tp="${esc(m.id)}">${avHTML(m.name, m.avatar)}<span><b>${esc(m.name)}</b><small>${t.tasks.length ? `${tasksDone(m)}/${t.tasks.length} tasks done` : esc(tRole(m.role))}</small></span><span class="v hide">${fmtPlay(m.week_min)}</span><span class="v hide">${m.week_routines}</span><span class="v hide">${aimTr(m.stats)}</span><span class="v ${old(m) ? "bad" : "ok"}">${agoTxt(m.last_day)}</span></button>`).join("")}` : '<p class="tm-mut">No players yet. Send them the invite code.</p>'}
+        ${p ? `<div class="tm-detail"><b>${esc(p.name)} · everything</b>
+          <div class="tm-stats"><div><b>${fmtPlay(p.week_min)}</b><span>played this week</span></div><div><b>${p.week_routines}</b><span>routines this week</span></div><div><b>${fmtPlay(s.month_min || 0)}</b><span>played this month</span></div><div><b>${s.all_routines || 0}</b><span>routines all time</span></div>
+            <div><b>${aimTr(s)}</b><span>KovaaK's accuracy, last 7 days vs before</span></div><div><b>${s.aim_week || 0}</b><span>KovaaK's runs, 7 days</span></div><div><b>${s.plans_week || 0}</b><span>Personal Plans this week</span></div><div><b>${esc(agoTxt(p.last_day))}</b><span>last counted routine</span></div></div>
+          <span class="tm-lbl">Trained this week</span><div class="tm-bars">${bars}</div>
+          ${(s.top_routines || []).length ? `<span class="tm-lbl">Most played, 4 weeks</span><p style="margin:0">${s.top_routines.map((x) => `${esc((goal(x.goal) || { name: x.goal }).name)} ×${x.n}`).join(" · ")}</p>` : ""}
+          <span class="tm-lbl">Your notes (only coaches see them)</span>${(p.notes || []).map((n) => `<div class="tm-note">${esc(n.body)}<small>${esc(n.by || "Coach")} · ${esc(new Date(n.at).toLocaleDateString("en-GB", { day: "numeric", month: "short" }))} <button class="lnk" type="button" data-tndel="${n.id}">Delete</button></small></div>`).join("")}
+          <div class="tm-addn"><input class="tm-in" id="tm-note" maxlength="400" placeholder="Add a note…"><button class="pill sm" type="button" id="tm-nadd">Add</button></div>
+          ${p.me ? "" : `<button class="lnk" type="button" data-tkick="${esc(p.id)}" style="justify-self:start">Remove ${esc(p.name)} from the team</button>`}</div>` : ""}
+      </div>
+      <div class="tm-box"><h3>Assigned routines <small>players see them on Today</small></h3>
+        ${t.tasks.length ? t.tasks.map((k) => `<div class="tm-task"><b>${esc(k.title)}</b><span class="tm-dots">${tDots(k, t)}</span><small>${k.times}× ${esc(dueTxt(k.due))}${goal(k.goal) ? "" : " · routine not found"}</small><button class="lnk" type="button" data-tkdel="${k.id}">Remove</button></div>`).join("") : '<p class="tm-mut">Nothing assigned yet.</p>'}
+        <button class="tm-glass" type="button" data-tassign>Assign a routine</button></div>
+    </div><div class="tm-col">${tFocusBox(t, true)}${tCupBox(t, true)}${tReviewForm(t)}${tReviews(t)}
+      <div class="tm-box"><h3>Team</h3>${t.members.map((m) => `<div class="tm-mem">${avHTML(m.name, m.avatar)}<b>${esc(m.name)}${m.me ? " (you)" : ""}</b><small>${esc(tRole(m.role))}</small></div>`).join("")}<button class="lnk" type="button" data-tleave style="justify-self:start">Leave team</button></div>
+    </div></div>`;
+  }
+  function teamPlayerHTML(t) {
+    const me = t.members.find((m) => m.me) || {};
+    const tasks = t.tasks.filter((k) => k.due >= today());
+    return `${tHead(t)}<div class="tm-grid"><div class="tm-col">
+      <div class="tm-box"><h3>From your coach <small>also on your Today page</small></h3>
+        ${tasks.length ? tasks.map((k) => { const n = (k.done || {})[me.id] || 0; let d = ""; for (let i = 0; i < k.times; i++) d += `<i class="${i < n ? "ok" : ""}">${i + 1}</i>`; return `<div class="tm-task"><b>${esc(k.title)}</b><span class="tm-dots">${d}</span><small>${k.times}× ${esc(dueTxt(k.due))} · ${Math.min(n, k.times)} done${n >= k.times ? " ✓" : ""}</small>${n < k.times && goal(k.goal) ? `<button class="pill sm" type="button" data-tstart="${k.id}">Start</button>` : ""}</div>`; }).join("") : '<p class="tm-mut">No tasks right now. Your coach can assign routines here.</p>'}
+        <p class="tm-mut" style="margin:0">Only Competitive Play routines count for tasks.</p></div>
+      <div class="tm-box"><h3>Your team this week</h3>${t.members.filter((m) => isPlayerRole(m.role)).map((m) => `<div class="tm-mem">${avHTML(m.name, m.avatar)}<b>${esc(m.name)}${m.me ? " (you)" : ""}</b><small>${m.week_routines} routines · ${fmtPlay(m.week_min)}</small></div>`).join("")}</div>
+      ${tReviewForm(t)}
+    </div><div class="tm-col">${tFocusBox(t, false)}${tCupBox(t, false)}
+      <div class="tm-box"><h3>Team</h3>${t.members.map((m) => `<div class="tm-mem">${avHTML(m.name, m.avatar)}<b>${esc(m.name)}${m.me ? " (you)" : ""}</b><small>${esc(tRole(m.role))}</small></div>`).join("")}
+        <p class="tm-mut" style="margin:0">Your coaches see your training stats while you're in this team.</p><button class="lnk" type="button" data-tleave style="justify-self:start">Leave team</button></div>
+    </div></div>`;
+  }
+  function bindTeam(body, t) {
+    const q = (s) => body.querySelectorAll(s), re = () => { teamsAt = 0; buildTeams(t.id); };
+    q("[data-tsel]").forEach((b) => b.addEventListener("click", () => buildTeams(b.dataset.tsel)));
+    q("[data-tcopy]").forEach((b) => b.addEventListener("click", () => { try { navigator.clipboard.writeText(t.code).then(() => toast("Invite code copied: " + t.code), () => toast(t.code)); } catch (e) { toast(t.code); } }));
+    q("[data-tp]").forEach((b) => b.addEventListener("click", () => { t._sel = b.dataset.tp; teamCur = t; body.innerHTML = body.querySelector(".tm-pick").outerHTML + teamCoachHTML(t); bindTeam(body, t); }));
+    q("[data-tstart]").forEach((b) => b.addEventListener("click", () => { const k = t.tasks.find((x) => String(x.id) === b.dataset.tstart); if (k) startTask(k); }));
+    q("[data-tcupwarm]").forEach((b) => b.addEventListener("click", cupWarm));
+    q("[data-tleave]").forEach((b) => b.addEventListener("click", () => openModal(`<h2 id="sheet-t">Leave ${esc(t.name)}?</h2><p class="small">You can join again with the invite code if there's room.${t.members.length === 1 ? " You're the last member, so the team is deleted." : ""}</p><div class="acts"><button class="pill out" type="button" data-close>Stay</button><button class="pill" type="button" id="tl-yes">Leave team</button></div>`,
+      (sh, close) => sh.querySelector("#tl-yes").addEventListener("click", async () => { close(); const r = await tRpc("team_leave", { p_team: t.id }); if (r) { store.del(TEAM_SEL); teamsAt = 0; toast("You left the team"); buildTeams(); } }))));
+    q("[data-tkick]").forEach((b) => b.addEventListener("click", async () => { const r = await tRpc("team_kick", { p_team: t.id, p_user: b.dataset.tkick }); if (r) { toast("Removed"); re(); } }));
+    q("[data-tkdel]").forEach((b) => b.addEventListener("click", async () => { const r = await tRpc("team_task_del", { p_task: +b.dataset.tkdel }); if (r) re(); }));
+    q("[data-tndel]").forEach((b) => b.addEventListener("click", async () => { const r = await tRpc("team_note_del", { p_note: +b.dataset.tndel }); if (r) re(); }));
+    const na = body.querySelector("#tm-nadd"); if (na) na.addEventListener("click", async () => { const v = $("tm-note").value.trim(); if (!v) { $("tm-note").focus(); return; } const r = await tRpc("team_note_add", { p_team: t.id, p_player: t._sel, p_body: v }); if (r) { toast("Note saved"); teamCur = t; re(); } });
+    q("[data-tfocus]").forEach((b) => b.addEventListener("click", () => {
+      let f = t.focus || "";
+      openModal(`<h2 id="sheet-t">Focus of the week</h2><p class="small">It goes into every player's Personal Plan this week.</p><div class="tm-chips" id="tf-c">${T_FOCUS.map(([k, n]) => `<button type="button" data-v="${k}" aria-pressed="${k === f}">${esc(n)}</button>`).join("")}</div><input class="tm-in" id="tf-n" maxlength="120" placeholder="One line for the team (optional)" value="${esc(t.focus_note || "")}"><div class="acts">${t.focus ? '<button class="pill out" type="button" id="tf-off">No focus</button>' : ""}<button class="pill out" type="button" data-close>Cancel</button><button class="pill" type="button" id="tf-ok">Save</button></div>`,
+        (sh, close) => {
+          sh.querySelectorAll("#tf-c button").forEach((x) => x.addEventListener("click", () => { f = x.dataset.v; sh.querySelectorAll("#tf-c button").forEach((y) => y.setAttribute("aria-pressed", String(y === x))); }));
+          const save2 = async (val) => { const r = await tRpc("team_focus_set", { p_team: t.id, p_focus: val, p_note: sh.querySelector("#tf-n").value }); if (r) { close(); toast(val ? "Focus saved" : "Focus removed"); re(); } };
+          sh.querySelector("#tf-ok").addEventListener("click", () => { if (!f) { toast("Pick a focus"); return; } save2(f); });
+          const off = sh.querySelector("#tf-off"); if (off) off.addEventListener("click", () => save2(""));
+        });
+    }));
+    q("[data-tcup]").forEach((b) => b.addEventListener("click", () => {
+      const now = Date.now(), cs = cupList().filter((c) => !c.x && c.s > now + 5 * 60000).slice(0, 24);
+      openModal(`<h2 id="sheet-t">Team cup</h2><p class="small">Cups in ${esc(cupRegion())} Epic has listed. Everyone in the team gets the Discord reminder 45 min before.</p>
+        ${cs.length ? `<div class="tm-cuplist">${cs.map((c) => `<button type="button" class="tm-cupc" data-cw="${esc(c.window_id)}"><i${c.image ? ` style="background-image:url('${esc(c.image)}')"` : ""}></i><span><b>${esc(c.name)}</b><small>${esc(cupDay(c.s))} · ${hm(new Date(c.s))}–${hm(new Date(c.e))}</small></span></button>`).join("")}</div>` : '<p class="small">No upcoming cups listed right now. Epic adds them a few days before.</p>'}
+        <div class="acts">${t.cup ? '<button class="pill out" type="button" id="tc-off">No team cup</button>' : ""}<button class="pill out" type="button" data-close>Close</button></div>`,
+        (sh, close) => {
+          sh.querySelectorAll("[data-cw]").forEach((x) => x.addEventListener("click", async () => { const r = await tRpc("team_cup_set", { p_team: t.id, p_window: x.dataset.cw }); if (r) { close(); cupRemAt = 0; toast("Team cup set. Everyone gets the reminder."); re(); } }));
+          const off = sh.querySelector("#tc-off"); if (off) off.addEventListener("click", async () => { const r = await tRpc("team_cup_set", { p_team: t.id, p_window: "" }); if (r) { close(); re(); } });
+        });
+    }));
+    q("[data-tassign]").forEach((b) => b.addEventListener("click", () => {
+      const gs = GOALS.filter((g) => !g.custom && g.lengths && g.lengths.length);
+      let gi = gs[0].id, li = gs[0].lengths[0].id, times = 3, days = 7;
+      const lens = () => (gs.find((g) => g.id === gi) || gs[0]).lengths;
+      openModal(`<h2 id="sheet-t">Assign a routine</h2><p class="small">Your players see it on Today and start it in one tap. Counted Competitive Play routines tick it off.</p>
+        <label class="tm-lbl" for="ta-g">Routine</label><select class="tm-in" id="ta-g">${gs.map((g) => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</select>
+        <label class="tm-lbl" for="ta-l">Length</label><select class="tm-in" id="ta-l"></select>
+        <span class="tm-lbl">How often</span><div class="tm-chips" id="ta-t">${[1, 2, 3, 5, 7].map((n) => `<button type="button" data-v="${n}" aria-pressed="${n === times}">${n}×</button>`).join("")}</div>
+        <span class="tm-lbl">Until</span><div class="tm-chips" id="ta-d">${[[2, "2 days"], [4, "4 days"], [7, "1 week"], [14, "2 weeks"]].map(([n, l]) => `<button type="button" data-v="${n}" aria-pressed="${n === days}">${l}</button>`).join("")}</div>
+        <div class="acts"><button class="pill out" type="button" data-close>Cancel</button><button class="pill" type="button" id="ta-ok">Assign</button></div>`,
+        (sh, close) => {
+          const fillL = () => { const ls = lens(); li = ls[0].id; sh.querySelector("#ta-l").innerHTML = ls.map((l) => `<option value="${esc(l.id)}">${esc(l.name)}${totalMin(l.sets) != null ? " · " + esc(fmtMin(totalMin(l.sets))) : ""}</option>`).join(""); };
+          fillL();
+          sh.querySelector("#ta-g").addEventListener("change", (e) => { gi = e.target.value; fillL(); });
+          sh.querySelector("#ta-l").addEventListener("change", (e) => { li = e.target.value; });
+          [["#ta-t", (v) => { times = v; }], ["#ta-d", (v) => { days = v; }]].forEach(([id, fn]) => sh.querySelectorAll(id + " button").forEach((x) => x.addEventListener("click", () => { fn(+x.dataset.v); sh.querySelectorAll(id + " button").forEach((y) => y.setAttribute("aria-pressed", String(y === x))); })));
+          sh.querySelector("#ta-ok").addEventListener("click", async () => {
+            const g = goal(gi), l = length(gi, li); if (!g || !l) return;
+            const r = await tRpc("team_task_add", { p_team: t.id, p_goal: gi, p_len: li, p_title: `${g.name} · ${l.name}`.slice(0, 60), p_times: times, p_due: today(dShift(new Date(), days)) });
+            if (r) { close(); toast("Assigned. Your players see it on Today."); re(); }
+          });
+        });
+    }));
+    const tags = new Set(); q("#tm-tags button").forEach((b) => { if (b.getAttribute("aria-pressed") === "true") tags.add(b.dataset.v); b.addEventListener("click", () => { if (tags.has(b.dataset.v)) tags.delete(b.dataset.v); else tags.add(b.dataset.v); b.setAttribute("aria-pressed", String(tags.has(b.dataset.v))); }); });
+    const rs = body.querySelector("#tm-rsend"); if (rs) rs.addEventListener("click", async () => {
+      const pl = parseInt($("tm-place").value, 10);
+      const r = await tRpc("team_review_send", { p_team: t.id, p_window: t.cup.window_id, p_place: isFinite(pl) ? pl : null, p_tags: [...tags], p_note: $("tm-rnote").value });
+      if (r) { toast("Sent to your coach"); re(); }
+    });
+  }
+
   function buildHomeMe() {
     const me = $("home-me"), on = signedIn();
     me.hidden = !on; $("hero").hidden = on;
@@ -6267,8 +6734,10 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       <a class="c-card" href="#board" id="me-rank"><span class="tiny">Weekly leaderboard</span><span class="big-n">${rank && rank.rank ? "#" + rank.rank + `<small> of ${rank.total}</small>` : "–"}</span><span class="tiny">${rank && rank.note ? esc(rank.note) : "Train to climb"}</span></a>
       <div class="c-card"><span class="tiny">Reminder</span>${rm ? `<b style="font-size:19px">${esc(rm.time)} · ${esc(rm.days)}</b><span class="tiny">${esc(rm.via || "Turn on a way to get it")}</span>` : `<b style="font-size:19px">No reminder yet</b><span class="tiny">Get a nudge on Windows or Discord.</span>`}<button class="pill sm out" type="button" id="me-rem" style="justify-self:start">${rm ? "Change" : "Set a reminder"}</button></div>`;
     { const jc = joinCard(); if (jc) { $("me-cards").insertAdjacentHTML("afterbegin", jc); const jb = $("me-cards").querySelector("[data-join]"); if (jb) jb.addEventListener("click", () => { signingIn = false; startSignIn(); }); } }
-    $("me-rem").addEventListener("click", () => { drawerTab = "settings"; openDrawer(); setTimeout(() => { const r = $("rem-sec"); if (r) r.scrollIntoView({ block: "start" }); }, 60); });
+    $("me-rem").addEventListener("click", () => { drawerTab = "training"; openDrawer(); setTimeout(() => { const r = $("rem-sec"); if (r) r.scrollIntoView({ block: "start" }); }, 60); });
     if (cup) $("me-cards").insertAdjacentHTML("afterbegin", `<button class="c-card" type="button" data-cupcard style="text-align:left;border:0;font:inherit;color:inherit;cursor:pointer"><span class="tiny">Next cup${cup.x ? " · expected" : ""}</span><span class="big-n">${cupDay(cup.s) === "Today" ? hm(new Date(cup.s)) : esc(new Date(cup.s).toLocaleDateString("en-GB", { weekday: "short" })) + " " + hm(new Date(cup.s))}</span><span class="tiny">${esc(cup.name)}</span></button>`);
+    { const tk = teamTasks(); if (tk.length) { const k = tk[0]; $("me-cards").insertAdjacentHTML("afterbegin", `<div class="c-card tm-today"><span class="tiny">From your coach · ${esc(k.team)}</span><b style="font-size:19px">${esc(k.title)}</b><span class="tiny">${Math.min(k.done || 0, k.times)}/${k.times} done · ${esc(dueTxt(k.due))}${tk.length > 1 ? ` · +${tk.length - 1} more` : ""}</span><div style="display:flex;gap:12px;align-items:center"><button class="pill sm" type="button" data-ttoday>Start</button><a class="tiny" href="#teams">Team ›</a></div></div>`); $("me-cards").querySelector("[data-ttoday]").addEventListener("click", () => startTask(k)); } }
+    loadMyTeams();
     const mm = $("home-me");
     mm.querySelectorAll("[data-cupgo]").forEach((b) => b.addEventListener("click", cupWarm));
     mm.querySelectorAll("[data-cupreg]").forEach((b) => b.addEventListener("click", openRegion));
@@ -6691,7 +7160,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   }, { passive: true });
 
   /* ---------- Routing ---------- */
-  const ORDER = ["", "goal", "length", "plan", "training", "done", "ai", "plans", "partners", "builder", "board", "stats", "aim", "friends", "studio", "mind", "cue", "more", "news"];
+  const ORDER = ["", "goal", "length", "plan", "training", "done", "ai", "plans", "partners", "builder", "board", "stats", "aim", "friends", "studio", "mind", "cue", "more", "news", "teams"];
   let view = null;
   document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => go(b.dataset.go)));
   document.querySelectorAll("[data-scroll]").forEach((a) => a.addEventListener("click", (e) => {
@@ -6737,6 +7206,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (window.ReplineWarm) { if (id === "mind") ReplineWarm.open(); else ReplineWarm.close(); }
     if (window.ReplineCue && id === "cue") ReplineCue.open();
     if (id === "friends") buildFriends();
+    if (id === "teams") buildTeams();
     if (id === "studio") buildStudio();
     if (id === "news") buildNews();
     newsToast();
