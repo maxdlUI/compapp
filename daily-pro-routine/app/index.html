@@ -33,6 +33,7 @@ img { max-width: 100%; }
 </style>
 <title>Repline · Fortnite Practice Routines, Map Codes and In-Game Overlay</title>
 <meta name="description" content="Free Fortnite practice routines set by set: timers, training map codes, KovaaK's playlists, a playtime leaderboard and an in-game overlay for Windows.">
+<meta name="google-site-verification" content="7mVo_gKC8LazPNKQIws5H411NuXmAYM7s0j5V1eNXQE">
 <style>
 /* Layout: black Apple product page (iPhone 18 Pro, Refero). A home screen, then a guided flow
    goal → length → plan → training → done. Blue only for primary actions; set-type colours are the "device finish". */
@@ -1192,6 +1193,86 @@ a { text-decoration-color: rgba(245,245,247,.35); }
 .dstep.now .dacts .go:active, #plan-start:active, #co-build:active, #co-start:active, #wu-go:active { transform: scale(.97); }
 @media (prefers-reduced-motion: reduce) { :root:not(.anim) .dstep.now .dbox::after { animation: none; display: none; } }
 
+.sheet.rp { width: min(640px, 100%); gap: 16px; }
+.rp-big { font-size: clamp(28px, 4vw, 36px); line-height: 1.08; letter-spacing: -.02em; font-weight: 700; }
+.rp-sub { font-size: 14px; color: #a1a1a6; margin-top: -8px; }
+.rp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 520px) { .rp-grid { grid-template-columns: minmax(0, 1fr); } }
+.rp-c { position: relative; overflow: hidden; text-align: left; font: inherit; color: var(--porcelain); cursor: pointer; border: 0; border-radius: 18px; padding: 14px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; background: var(--graphite); box-shadow: inset 0 0 0 1px var(--keyline); transition: transform .12s, background .2s, box-shadow .2s; }
+html.anim .rp-c { animation: rpDeal .5s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d); }
+@keyframes rpDeal { from { opacity: 0; transform: translateY(18px) rotate(-1.5deg) scale(.96); } }
+.rp-c:hover { background: #151517; box-shadow: inset 0 0 0 1px #3a3a3c; }
+.rp-c:active { transform: scale(.98); }
+.rp-c svg { grid-row: span 2; width: 32px; height: 32px; color: var(--porcelain); }
+.rp-c b { font-size: 16px; letter-spacing: -.01em; }
+.rp-c span { font-size: 13px; color: var(--ash); grid-column: 2; }
+.rp-c em { grid-row: 1 / 3; grid-column: 3; font-style: normal; font-size: 13px; color: #d1d1d6; white-space: nowrap; }
+.rp-c.rp-top { grid-column: 1 / -1; padding: 18px; background: linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,.04)); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5), inset 0 1px 0 rgba(255,255,255,.5), 0 18px 40px -18px rgba(0,0,0,.9); }
+.rp-c.rp-top b { font-size: 20px; }
+.rp-c.rp-top::after { content: ""; position: absolute; top: -50%; bottom: -50%; left: -40%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.14), transparent); transform: rotate(12deg); animation: glassSweep 6s ease-in-out infinite; pointer-events: none; }
+.rp-mode { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; color: #c7c7cc; padding: 10px 12px; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--keyline); }
+@media (prefers-reduced-motion: reduce) { :root:not(.anim) .rp-c.rp-top::after { animation: none; display: none; } }
+/* Cup calendar on Today (1 Dec 2026): Epic's cup art in black and white, so it sits in the Repline look */
+.cuph { position: relative; overflow: hidden; border-radius: 26px; margin-bottom: 18px; min-height: 230px; display: grid; background: #0b0b0c; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), 0 30px 60px -30px #000; }
+/* Option A "Ambient glow" (owner's pick, 1 Dec 2026): the Epic art sharp and in colour as a poster, a blurred copy as soft light behind the card */
+.cuph { isolation: isolate; }
+.cuph-glow { position: absolute; inset: -30%; background-size: cover; background-position: center; filter: blur(60px) saturate(1.3); opacity: .4; z-index: 0; pointer-events: none; }
+.cuph::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, rgba(11,11,12,.9), rgba(11,11,12,.35) 75%); }
+.cuph-poster { position: absolute; right: 18px; top: 18px; bottom: 18px; aspect-ratio: 1; max-width: 42%; border-radius: 18px; background-size: cover; background-position: center; z-index: 1; box-shadow: 0 20px 50px -10px rgba(0,0,0,.8), inset 0 0 0 1px rgba(255,255,255,.25); }
+.cuph-in { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr); max-width: 60%; gap: 16px 24px; align-items: end; padding: clamp(18px, 3vw, 28px); }
+.cuph-in::after { content: ""; position: absolute; top: -50%; bottom: -50%; left: -40%; width: 30%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.08), transparent); transform: rotate(12deg); animation: glassSweep 8s ease-in-out infinite; pointer-events: none; }
+.cuph-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.cuph-tag { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: #f5f5f7; color: #000; }
+.cuph-tag.out { background: rgba(0,0,0,.35); color: #e5e5ea; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.cuph-tag.out button { all: unset; cursor: pointer; }
+.cuph h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.08; letter-spacing: -.02em; margin: 12px 0 4px; }
+.cuph-when { margin: 0; color: #d1d1d6; font-size: 15px; } .cuph-when b { color: #fff; }
+.cuph-note { margin: 6px 0 0; color: var(--ash); font-size: 13px; }
+.cuph-cd { justify-self: start; text-align: left; padding: 12px 16px; border-radius: 18px; background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.04)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22), inset 0 1px 0 rgba(255,255,255,.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.cuph-cd b { display: block; font: 600 clamp(26px, 3.6vw, 40px)/1 var(--mono); letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; color: #fff; }
+.cuph-cd span { font-size: 12px; color: #c7c7cc; }
+.cuph-acts { grid-column: 1 / -1; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.cuph-acts .go { color: #fff; font-weight: 600; border: 0; cursor: pointer; font: inherit; font-weight: 600; padding: 12px 20px; border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,255,255,.10)); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.45), inset 0 1px 0 rgba(255,255,255,.8), 0 10px 24px -10px rgba(0,0,0,.8); }
+.cuph-acts .go:active { transform: scale(.97); }
+.cuph-acts .lnk { background: none; border: 0; padding: 6px 0; font: inherit; font-size: 14px; color: #d1d1d6; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cuph.none { min-height: 0; } .cuph.none .cuph-in { max-width: none; }
+@media (max-width: 600px) { .cuph-in { max-width: none; } .cuph-poster { opacity: .35; right: -40px; max-width: none; } .cuph::after { background: linear-gradient(90deg, rgba(11,11,12,.85), rgba(11,11,12,.45)); } }
+.dtime { font: 600 13px var(--mono); color: var(--ash); margin-right: 2px; }
+.dstep.now .dtime { color: #fff; }
+.dstep.cupstep .ddot { background: #f5f5f7; border-color: #f5f5f7; color: #000; }
+.dstep.cupstep .dbox { background: #f5f5f7; color: #000; box-shadow: none; }
+.dstep.cupstep .dsub, .dstep.cupstep .dlen, .dstep.cupstep .dtag, .dstep.cupstep .dtime { color: #3a3a3c; }
+.cupw { margin-top: 26px; }
+.cupw-h { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--ash); margin-bottom: 10px; }
+.cupw-row { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+.cupw-day { flex: 0 0 164px; scroll-snap-align: start; border-radius: 18px; padding: 12px; background: var(--graphite); box-shadow: inset 0 0 0 1px var(--keyline); display: grid; gap: 8px; align-content: start; min-height: 150px; }
+@media (max-width: 600px) { .cupw-day { flex-basis: 46%; } }
+.cupw-day.today { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.55); }
+.cupw-dh { display: flex; justify-content: space-between; font-size: 12px; color: var(--ash); } .cupw-dh b { font-size: 15px; color: var(--porcelain); }
+.cupw-ev { all: unset; cursor: pointer; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 2px 8px; align-items: center; padding: 7px; border-radius: 12px; background: #161618; font-size: 12px; color: #c7c7cc; }
+.cupw-ev:hover { background: #1f1f22; } .cupw-ev:focus-visible { outline: 2px solid #fff; }
+.cupw-ev i { grid-row: span 2; width: 34px; height: 34px; border-radius: 9px; background: #2c2c2e center / cover; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+.cupw-ev time { font: 600 11px var(--mono); color: var(--ash); }
+.cupw-ev b { font-size: 12.5px; color: var(--porcelain); line-height: 1.25; }
+.cupw-ev.x { background: none; border: 1px dashed #48484a; padding: 6px; }
+.cupw-ev.x b { color: #c7c7cc; }
+.cupw-ev.past { opacity: .45; }
+.cupw-none { font-size: 12px; color: #5a5a5e; }
+.cupd-art { height: 200px; border-radius: 18px; background: #1d1d1f center / cover; box-shadow: 0 20px 50px -20px rgba(0,0,0,.9); }
+@media (prefers-reduced-motion: reduce) { :root:not(.anim) .cuph-in::after { animation: none; display: none; } }
+/* Phone visitors (1 Dec 2026) */
+.phs { padding-top: 22px; padding-bottom: 8px; display: grid; gap: 12px; }
+.phs-t { font-family: var(--display); font-weight: 700; font-size: 30px; line-height: 1.06; letter-spacing: -.02em; margin: 0; }
+.phs-p { margin: 0; font-size: 15px; color: #a1a1a6; }
+.phs-go { position: relative; overflow: hidden; text-align: left; border: 0; font: inherit; color: #fff; cursor: pointer; border-radius: 18px; padding: 16px; display: grid; gap: 2px; background: linear-gradient(180deg, rgba(255,255,255,.3), rgba(255,255,255,.1)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.45), inset 0 1px 0 rgba(255,255,255,.8), 0 10px 24px -10px rgba(0,0,0,.8); }
+.phs-go b { font-size: 18px; } .phs-go span { font-size: 13px; color: #d1d1d6; }
+.phs-go::after { content: ""; position: absolute; top: -50%; bottom: -50%; left: -40%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.14), transparent); transform: rotate(12deg); animation: glassSweep 6s ease-in-out infinite; pointer-events: none; }
+.phs-list { display: grid; gap: 8px; }
+.phs-list button { display: flex; gap: 12px; align-items: center; text-align: left; border: 0; font: inherit; color: var(--porcelain); cursor: pointer; padding: 13px 14px; border-radius: 16px; background: var(--graphite); box-shadow: inset 0 0 0 1px var(--keyline); }
+.phs-list svg { width: 24px; height: 24px; flex: none; fill: none; stroke: var(--porcelain); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.phs-list b { display: block; font-size: 15px; } .phs-list small { color: var(--ash); font-size: 12.5px; }
+.phs-copy { background: none; border: 0; font: inherit; font-size: 13px; color: var(--ash); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; justify-self: center; padding: 6px; }
+@media (prefers-reduced-motion: reduce) { :root:not(.anim) .phs-go::after { animation: none; display: none; } }
 /* Competitive Play / Free Play choice (plan page) and the tag on the training screen */
 .pmodes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
 @media (max-width: 460px) { .pmodes { grid-template-columns: 1fr; } }
@@ -1358,13 +1439,17 @@ body.signed #v-home > section:not(#home-me) { display: none; }
 }
 /* ---------- 2.0 look for every page ---------- */
 .launch-wrap { padding: 16px var(--gut-r) 0 var(--gut-l); }
-.launch { max-width: 1060px; background: none !important; box-shadow: none !important; padding: 0 !important; border-radius: 0; gap: 10px; font-size: 13px; color: var(--ash); }
-.launch-tag { background: none; color: var(--c1); padding: 0; font-size: 11px; letter-spacing: .1em; }
-.launch-txt { flex: 0 1 auto; color: var(--ash); }
+/* Launch banner (1 Dec 2026): a glass strip with a big countdown, so the last days are hard to miss */
+.launch { position: relative; overflow: hidden; max-width: 1060px; display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; padding: 12px 12px 12px 18px !important; border-radius: 18px; font-size: 14px; color: #c7c7cc; background: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.03)) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), inset 0 1px 0 rgba(255,255,255,.3) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.launch::after { content: ""; position: absolute; top: -50%; bottom: -50%; left: -40%; width: 30%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.10), transparent); transform: rotate(12deg); animation: glassSweep 7s ease-in-out infinite; pointer-events: none; }
+.launch-tag { background: none; color: #000; background: #f5f5f7; padding: 4px 10px; border-radius: 999px; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.launch-txt { flex: 1 1 260px; color: #c7c7cc; }
 .launch-txt b { color: var(--porcelain); }
-.launch-cd { font-size: 12px; color: var(--c1); font-weight: 500; }
-.launch-act .pill { padding: 5px 12px; font-size: 12px; }
-.launch-x { width: 24px; height: 24px; font-size: 15px; background: none; }
+.launch-cd { font: 600 15px var(--mono); color: var(--porcelain); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.launch-act .pill { padding: 7px 14px; font-size: 13px; }
+.launch-x { width: 28px; height: 28px; font-size: 16px; background: none; color: var(--ash); }
+@media (max-width: 600px) { .launch { padding: 12px 44px 12px 14px !important; } .launch-txt { flex-basis: 100%; order: 3; font-size: 13px; } .launch-act { order: 4; } .launch-x { position: absolute; top: 8px; right: 8px; } }
+@media (prefers-reduced-motion: reduce) { :root:not(.anim) .launch::after { animation: none; display: none; } }
 .flowv { padding-top: 28px; }
 .flowv .d-l, .vhead .d-l { font-size: clamp(30px, 4.4vw, 44px); letter-spacing: -.02em; }
 .me-hi.d-xl { font-size: clamp(32px, 5vw, 48px); letter-spacing: -.02em; }
@@ -1432,7 +1517,20 @@ a.c-card:hover { box-shadow: inset 0 0 0 1px var(--steel); background: #141416; 
     <p class="tiny me-date" id="me-date"></p>
     <h1 class="d-xl me-hi" id="me-hi"></h1>
     <p class="lead me-sub" id="me-sub"></p>
-    <div class="me-tgrid"><div class="me-today dpath" id="me-today"></div><aside class="me-grid" id="me-cards" aria-label="Your week"></aside></div>
+    <div class="me-tgrid"><div class="me-main"><div id="me-cup"></div><div class="me-today dpath" id="me-today"></div><div id="me-week"></div></div><aside class="me-grid" id="me-cards" aria-label="Your week"></aside></div>
+  </section>
+  <!-- Phone visitors (1 Dec 2026): Repline is trained on PC, so phones get a start that works there -->
+  <section class="phs wrap" id="phone-start" hidden aria-labelledby="phs-t">
+    <h1 class="phs-t" id="phs-t">You train on PC. Start right here.</h1>
+    <p class="phs-p">Repline runs your daily Fortnite routine on your PC. Get it ready now, train tonight.</p>
+    <button class="phs-go" type="button" id="phs-in"><b>Sign in with Discord</b><span>We DM you the link for your PC, plus a reminder tonight</span></button>
+    <p class="phs-p" style="margin-top:6px">Try it now on your phone:</p>
+    <div class="phs-list">
+      <button type="button" data-phs="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><span><b>Box breathing</b><small>2 min · calm before a game</small></span></button>
+      <button type="button" data-phs="warm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-12 0v-2a1.5 1.5 0 0 1 3 0"/></svg><span><b>Hand warm-up</b><small>3 min · follow the 3D hand</small></span></button>
+      <button type="button" data-phs="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span><b>Build your Personal Plan</b><small>Ready on your PC tonight</small></span></button>
+    </div>
+    <button class="phs-copy" type="button" id="phs-copy">Or copy the link: repline.pages.dev</button>
   </section>
   <section class="hero vhero" id="hero" aria-label="Repline">
     <div class="dial" id="hero-dial" aria-hidden="true" hidden><svg viewBox="0 0 200 200"></svg><span id="hero-sub" hidden>Set by set</span></div>
@@ -2961,7 +3059,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.30.2", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.31.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -4509,8 +4607,11 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   function askSignIn(to) { store.set("rl.after", { to: to || "", at: Date.now() }); toast("Sign in with Discord to start"); startSignIn(); }
   function afterSignIn() {
     const a = store.get("rl.after", null); store.del("rl.after");
-    if (a && Date.now() - a.at < 900000) { if (("#" + a.to) === location.hash || (!a.to && !location.hash)) route(); else go(a.to); }
+    const fresh = a && Date.now() - a.at < 900000;
+    if (fresh) { if (("#" + a.to) === location.hash || (!a.to && !location.hash)) route(); else go(a.to); }
     else refreshView();
+    // a page the player asked for (e.g. a routine) wins; otherwise show "Choose your routine"
+    if (!(fresh && a.to) && (view === "home" || !location.hash)) setTimeout(() => openWelcome(), 1200);
     if (!sb) { applyFreezes(); checkBadges(true); refreshView(); }
     const pi = store.get("rl.pimp", null); if (pi) { store.del("rl.pimp"); setTimeout(() => openImport(pi), 700); }
   }
@@ -4727,7 +4828,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     const tok = session && session.provider_token;
     if (!tok || joinTried === tok || !SB_URL) return;
     joinTried = tok;
-    fetch(SB_URL + "/functions/v1/join", { method: "POST", headers: { "Content-Type": "application/json", apikey: SB_KEY, Authorization: "Bearer " + session.access_token }, body: JSON.stringify({ token: tok }) })
+    fetch(SB_URL + "/functions/v1/join", { method: "POST", headers: { "Content-Type": "application/json", apikey: SB_KEY, Authorization: "Bearer " + session.access_token }, body: JSON.stringify(isPhoneUA() && !DESK ? { token: tok, phone: true, at: pcRemindAt() } : { token: tok }) })
       .then((r) => r.ok ? r.json() : null)
       .then((j) => {
         if (!j || !j.ok) return;
@@ -5004,6 +5105,9 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       const ref = store.get("rl.ref", null);
       if (ref && ref !== account.ref) { await sb.rpc("claim_referral", { ref_code: ref }); }
       store.del("rl.ref");
+      // where this player first came from (TikTok ad, Discord, Google ...), saved once right after sign-up
+      const src = store.get("rl.src", null);
+      if (src && src.s && !src.sent) { sb.rpc("set_signup_source", { p_src: src.s, p_device: src.d }).then(() => {}); src.sent = 1; store.set("rl.src", src); }
     } catch (e) {
       toast("Couldn't load your account. Your progress is still saved on this device.");
     }
@@ -5023,6 +5127,32 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     const code = m[1].toLowerCase();
     if (!(account && account.ref === code)) { store.set("rl.ref", code); if (sb) sb.rpc("track_ref_click", { ref_code: code }).then(() => {}); }
     try { history.replaceState(null, "", "/" + location.hash); } catch (e) {}
+  })();
+  // Where visitors come from: one anonymous count per browser and day (source + phone/pc), no ids.
+  // The first source is kept in rl.src and saved on the profile after sign-up.
+  (function () {
+    if (DESK) return;
+    try {
+      const q = new URLSearchParams(location.search), ua = navigator.userAgent || "";
+      let s = (q.get("src") || q.get("utm_source") || "").toLowerCase().replace(/[^a-z0-9.-]/g, "").slice(0, 40);
+      if (!s && q.get("ttclid")) s = "tiktok-ad";
+      if (!s && /musical_ly|bytedancewebview|tiktok/i.test(ua)) s = "tiktok";
+      if (!s && (/^\/r\//.test(location.pathname) || q.get("ref") || (store.get("rl.ref", null) && !store.get("rl.src", null)))) s = "invite";
+      if (!s && document.referrer) {
+        let h = ""; try { h = new URL(document.referrer).hostname.replace(/^www\./, ""); } catch (e) {}
+        if (h && h !== location.hostname) {
+          const map = [[/tiktok/, "tiktok"], [/discord/, "discord"], [/google\./, "google"], [/bing\./, "bing"], [/youtube|youtu\.be/, "youtube"], [/instagram/, "instagram"], [/(^|\.)(x|twitter)\.com$|^t\.co$/, "x"], [/reddit/, "reddit"]];
+          const m = map.find((p) => p[0].test(h)); s = m ? m[1] : h.replace(/[^a-z0-9.-]/g, "").slice(0, 40);
+        }
+      }
+      s = s || "direct";
+      const d = /Mobi|Android|iPhone|iPad/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua)) ? "phone" : "pc";
+      const first = store.get("rl.src", null);
+      if (!first || (first.s === "direct" && s !== "direct" && !first.sent)) store.set("rl.src", { s, d, at: today() });
+      const v = store.get("rl.visit", null);
+      if (v !== today() && sb) { store.set("rl.visit", today()); sb.rpc("track_visit", { p_src: s, p_device: d }).then(() => {}); }
+      if (q.has("src") || q.has("utm_source") || q.has("ttclid")) history.replaceState(null, "", location.pathname + location.hash);
+    } catch (e) {}
   })();
   // Sessions are kept in this browser until you sign out. If the network is down when the page opens,
   // the saved account stays and the session is refreshed once you're back online.
@@ -5374,32 +5504,48 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       if (data.show && !store.get("rl.welcomed", false) && !(S.active && S.b > 0)) setTimeout(openWelcome, 900);
     } catch (e) {}
   }
-  function openWelcome() {
+  // "Choose your routine" (owner's pick, 1 Dec 2026): shows once after each sign-in on this device, and for players who
+  // never trained. One tap sets Free Play (skip and go back), opens the plan and starts it with the start intro.
+  let pickerOpen = false, pickerShown = false;
+  const PICKS = [
+    { g: "quick", l: "15", n: "Quick Start", d: "One map · edits, freebuild, piece control", i: "i-mech", top: true },
+    { g: "aim", l: "short", n: "Quick: Aim", d: "Tracking and flicks", i: "i-aim" },
+    { g: "mechanics", l: "short", n: "Quick: Mechanics", d: "Edits and builds at speed", i: "i-mech" },
+    { g: "better", l: "short", n: "Daily Pro Routine", d: "The pro day, set by set", i: "i-up" },
+    { g: "cup", l: "short", n: "Cup warm-up", d: "Ready before a cup", i: "i-cup" }
+  ];
+  function openWelcome(force) {
+    if (pickerOpen || (pickerShown && !force)) return;
+    if (isPhoneUA() && !DESK && !force) { pickerShown = true; toast("Repline runs on your PC: open repline.pages.dev there"); return; }
+    if (document.querySelector(".rft") || (!$("modal").hidden)) { let n = 0; const t = setInterval(() => { if (++n > 120) return clearInterval(t); if (!document.querySelector(".rft") && $("modal").hidden) { clearInterval(t); openWelcome(force); } }, 500); return; }
+    if (S.active && S.b > 0) return;
+    pickerOpen = true; pickerShown = true;
     const name = account && account.name ? account.name : "";
     let started = false;
-    // One clear first step (owner's pick, 28 Nov 2026): Quick Start in Competitive Play, so the first routine counts.
-    openModal(`<h2 id="sheet-t" class="sr-only">Welcome to Repline</h2>
-      <span class="wl-hi">Welcome to Repline${name ? ", " + esc(name) : ""}</span>
-      <b style="font-size:28px;line-height:1.12;letter-spacing:-.5px">Your first routine. 15 minutes.</b>
-      <span class="small" style="color:#c7c7cc">One map, three sets: edits, freebuild, piece control. It counts on this week's leaderboard.</span>
-      <button class="wl-start" type="button" id="wl-quick"><b>Start now →</b><span>Quick Start · Competitive Play · no setup</span></button>
-      <div class="wl-links"><button type="button" id="wl-pick">Pick another routine</button><button type="button" id="wl-pp">Build my Personal Plan</button><button type="button" data-close>Later</button></div>`,
+    const cards = PICKS.map((p, k) => { const l = length(p.g, p.l), m = l ? totalMin(l.sets) : null; if (!l) return ""; return `<button class="rp-c${p.top ? " rp-top" : ""}" type="button" data-k="${k}" style="--d:${k * 60}ms"><svg aria-hidden="true"><use href="#${p.i}"/></svg><b>${esc(p.n)}</b><span>${esc(p.d)}</span>${m ? `<em>${m} min</em>` : ""}</button>`; }).join("");
+    openModal(`<h2 id="sheet-t" class="sr-only">Choose your routine</h2>
+      <span class="wl-hi">${account && account.trained ? "Welcome back" : "Welcome to Repline"}${name ? ", " + esc(name) : ""}</span>
+      <b class="rp-big">Choose your routine.</b>
+      <span class="rp-sub">Tap one and it starts right away. No setup.</span>
+      <div class="rp-grid">${cards}</div>
+      <div class="rp-mode"><span class="pmode-tag free">Free Play</span>Skip and go back any time. Doesn't count on the leaderboard.</div>
+      <div class="wl-links"><button type="button" id="wl-pp">Build my Personal Plan</button><button type="button" data-close>Later</button></div>`,
       (sh, close) => {
-        sh.classList.add("wl");
-        sh.querySelector("#wl-quick").addEventListener("click", () => {
-          started = true; close();
-          settings.playMode = "comp"; saveSettings();
-          S.goal = "quick"; S.len = "15"; resetRun(); save(); go("plan");
-          setTimeout(() => { const b = $("plan-start"); if (b && view === "plan") b.click(); }, 250);
-        });
-        sh.querySelector("#wl-pick").addEventListener("click", () => { started = true; close(); go("goal"); });
+        sh.classList.add("wl", "rp");
+        sh.querySelectorAll(".rp-c").forEach((b) => b.addEventListener("click", () => {
+          const p = PICKS[+b.dataset.k]; started = true; close();
+          settings.playMode = "free"; saveSettings();
+          S.goal = p.g; S.len = p.l; resetRun(); save(); go("plan");
+          setTimeout(() => { const x = $("plan-start"); if (x && view === "plan") x.click(); }, 250);
+        }));
         sh.querySelector("#wl-pp").addEventListener("click", () => { started = true; close(); go("ai"); });
       },
       () => {
-        sh0().classList.remove("wl");
+        pickerOpen = false;
+        sh0().classList.remove("wl", "rp");
         store.set("rl.welcomed", true);
         if (sb && cloudUser) sb.rpc("welcome_seen").then(() => {}, () => {});
-        if (!started) toast("You can start any routine from Home");
+        if (!started) toast("You can start any routine from Today");
       });
   }
   const sh0 = () => $("sheet");
@@ -5877,9 +6023,152 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     const fq = $("faq"); if (fq) $("v-more").appendChild(fq);
   })();
 
+  const isPhoneUA = () => /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || "") || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent || ""));
+  // tonight 19:00 on this device (or tomorrow 19:00 if that is less than an hour away): when the bot reminds a phone sign-up
+  const pcRemindAt = () => { const d = new Date(); d.setHours(19, 0, 0, 0); if (d.getTime() < Date.now() + 3600000) d.setDate(d.getDate() + 1); return d.toISOString(); };
+  { const pi = $("phs-in"); if (pi) pi.addEventListener("click", () => { signingIn = false; startSignIn(); }); }
+  document.querySelectorAll("[data-phs]").forEach((b) => b.addEventListener("click", () => {
+    const k = b.dataset.phs;
+    if (k === "box") { try { sessionStorage.setItem("rl.mindPick", "box"); } catch (e) {} go("mind"); }
+    else if (k === "warm") { go("mind"); setTimeout(() => { if (window.ReplineWarm) ReplineWarm.open({ start: true }); }, 150); }
+    else go("ai");
+  }));
+  { const pc = $("phs-copy"); if (pc) pc.addEventListener("click", () => { try { navigator.clipboard.writeText("https://repline.pages.dev").then(() => toast("Link copied. Open it on your PC."), () => toast("repline.pages.dev")); } catch (e) { toast("repline.pages.dev"); } }); }
+
+  /* ---------- Cup calendar on Today (1 Dec 2026, 029_cups.sql) ----------
+     The table `cups` is filled from Cito (Epic's own cup data) every 2 hours. Epic lists cups only a few days ahead,
+     so a cup that ran at the same weekday and time in each of the last two weeks shows as "expected" until it is listed.
+     Region: settings.region, else a guess from the time zone. Cup art: option A "Ambient glow" (sharp colour poster + blurred glow), owner's pick 1 Dec 2026. */
+  const CUPS_KEY = "rl.cups";
+  const REGIONS = [["EU", "Europe"], ["NAC", "NA Central"], ["NAE", "NA East"], ["NAW", "NA West"], ["BR", "Brazil"], ["ASIA", "Asia"], ["OCE", "Oceania"], ["ME", "Middle East"]];
+  function guessRegion() {
+    let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    if (/^(Europe|Africa)\//.test(tz)) return "EU";
+    if (/^America\/(Sao_Paulo|Argentina|Buenos_Aires|Santiago|Montevideo|Bogota|Lima|Caracas|Fortaleza|Recife|Bahia|Manaus|Belem)/.test(tz)) return "BR";
+    if (/^America\/(Los_Angeles|Vancouver|Tijuana|Phoenix|Anchorage|Boise|Denver|Edmonton)|^Pacific\/Honolulu/.test(tz)) return "NAW";
+    if (/^America\/(New_York|Toronto|Detroit|Montreal|Halifax|Indiana|Kentucky|Havana|Nassau|Puerto_Rico)/.test(tz)) return "NAE";
+    if (/^America\//.test(tz)) return "NAC";
+    if (/^Asia\/(Dubai|Riyadh|Qatar|Bahrain|Kuwait|Muscat|Baghdad|Tehran|Amman|Beirut|Jerusalem|Damascus)/.test(tz)) return "ME";
+    if (/^(Australia|Pacific)\//.test(tz)) return "OCE";
+    if (/^Asia\//.test(tz)) return "ASIA";
+    return "EU";
+  }
+  const cupRegion = () => (REGIONS.some((r) => r[0] === settings.region) ? settings.region : guessRegion());
+  const dkey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const hm = (d) => `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  let cupRows = (() => { const c = store.get(CUPS_KEY, null); return c && c.reg === cupRegion() && Array.isArray(c.rows) ? c.rows : []; })(), cupAt = 0, cupReg = "";
+  async function loadCups(force) {
+    const reg = cupRegion();
+    if (!sb || (!force && reg === cupReg && Date.now() - cupAt < 600000)) return;
+    cupAt = Date.now(); cupReg = reg;
+    try {
+      const { data, error } = await sb.from("cups").select("window_id,name,round_name,region,starts_at,ends_at,image").eq("region", reg).gte("ends_at", new Date(Date.now() - 36 * 864e5).toISOString()).order("starts_at").limit(500);
+      if (error || !Array.isArray(data)) return;
+      cupRows = data; store.set(CUPS_KEY, { reg, rows: data });
+      if (view === "home" && signedIn()) buildHomeMe();
+    } catch (e) {}
+  }
+  function cupList() {
+    const now = Date.now(), end = now + 7 * 864e5, H3 = 3 * 3600e3;
+    const rows = cupRows.map((r) => Object.assign({}, r, { s: Date.parse(r.starts_at), e: Date.parse(r.ends_at) })).filter((r) => isFinite(r.s) && isFinite(r.e));
+    const real = rows.filter((r) => r.e > now - H3 && r.s < end);
+    const past = rows.filter((r) => r.e < now);
+    const ranAt = (name, t) => past.some((r) => r.name === name && Math.abs(r.s - t) < H3);
+    const seen = {}, exp = [];
+    past.forEach((r) => {
+      const d0 = new Date(r.s), key = r.name + "|" + d0.getDay() + "|" + hm(d0);
+      if (seen[key]) return; seen[key] = 1;
+      for (let i = 0; i < 8; i++) {
+        const d = new Date(); d.setDate(d.getDate() + i); d.setHours(d0.getHours(), d0.getMinutes(), 0, 0);
+        const t = d.getTime();
+        if (d.getDay() !== d0.getDay() || t < now || t > end) continue;
+        if (!ranAt(r.name, t - 7 * 864e5) || !ranAt(r.name, t - 14 * 864e5)) continue; // weekly, not every other week
+        if (real.some((x) => x.name === r.name && Math.abs(x.s - t) < H3)) continue;
+        exp.push(Object.assign({}, r, { window_id: "x-" + r.window_id + "-" + i, s: t, e: t + (r.e - r.s), x: true }));
+      }
+    });
+    return real.concat(exp).sort((a, b) => a.s - b.s || (a.x ? 1 : 0) - (b.x ? 1 : 0));
+  }
+  // the cup to show on top: the next one, and on that day a main cup before mobile and test cups
+  const nextCup = (list) => {
+    const now = Date.now(), c = list.find((x) => x.e > now); if (!c) return null;
+    const k = dkey(new Date(c.s)), same = list.filter((x) => x.e > now && dkey(new Date(x.s)) === k);
+    return same.find((x) => !/mobile|test/i.test(x.name) && !x.x) || same.find((x) => !/mobile|test/i.test(x.name)) || c;
+  };
+  function cupDay(t) {
+    const k = dkey(new Date(t)), tm = new Date(); tm.setDate(tm.getDate() + 1);
+    return k === dkey(new Date()) ? "Today" : k === dkey(tm) ? "Tomorrow" : new Date(t).toLocaleDateString("en-GB", { weekday: "long" });
+  }
+  function cupHero(list) {
+    const now = Date.now(), c = nextCup(list), reg = cupRegion();
+    const regBtn = `<span class="cuph-tag out"><button type="button" data-cupreg aria-label="Change cup region">${esc(reg)} ▾</button></span>`;
+    if (!c) return `<section class="cuph none" aria-label="Cups"><div class="cuph-in"><div><div class="cuph-tags">${regBtn}</div><h2>No cups listed right now</h2><p class="cuph-when">Epic adds cups a few days before they start. They show up here on their own.</p></div></div></section>`;
+    const d = new Date(c.s), live = c.s <= now, isToday = dkey(d) === dkey(new Date());
+    const more = list.filter((x) => x !== c && x.e > now && dkey(new Date(x.s)) === dkey(d)).length;
+    const note = c.x ? "Usually at this time. Epic lists it a few days before." : more ? `+${more} more cup${more > 1 ? "s" : ""} that day` : "Official Epic cup";
+    return `<section class="cuph" aria-label="Next cup">${c.image ? `<div class="cuph-glow" style="background-image:url('${esc(c.image)}')" aria-hidden="true"></div><div class="cuph-poster" style="background-image:url('${esc(c.image)}')" aria-hidden="true"></div>` : ""}<div class="cuph-in"><div>
+      <div class="cuph-tags"><span class="cuph-tag">${live ? "Live now" : isToday ? "Cup today" : "Next cup"}</span>${regBtn}${c.x ? '<span class="cuph-tag out">Expected</span>' : ""}</div>
+      <h2>${esc(c.name)}</h2><p class="cuph-when">${esc(cupDay(c.s))} · <b>${hm(d)}–${hm(new Date(c.e))}</b> · your time${c.round_name ? " · " + esc(c.round_name) : ""}</p><p class="cuph-note">${esc(note)}</p></div>
+      <div class="cuph-cd"><b data-cupcd="${live ? c.e : c.s}">–</b><span>${live ? "until it ends" : "until it starts"}</span></div>
+      <div class="cuph-acts"><button class="go" type="button" data-cupgo>${isToday && !live ? "Start cup warm-up" : "Cup warm-up"}</button>${remBtn(c)}<button class="lnk" type="button" data-cupall>All cups</button></div></div></section>`;
+  }
+  function cupWeek(list) {
+    const now = Date.now(); let h = "";
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(); d.setDate(d.getDate() + i); const k = dkey(d);
+      const ev = list.filter((x) => dkey(new Date(x.s)) === k);
+      h += `<div class="cupw-day${i === 0 ? " today" : ""}"><div class="cupw-dh"><span>${i === 0 ? "Today" : d.toLocaleDateString("en-GB", { weekday: "short" })}</span><b>${d.getDate()}</b></div>${ev.map((x) => `<button type="button" class="cupw-ev${x.x ? " x" : ""}${x.e < now ? " past" : ""}" data-cup="${esc(x.window_id)}"><i${x.image ? ` style="background-image:url('${esc(x.image)}')"` : ""}></i><time>${hm(new Date(x.s))}${x.x ? " · expected" : ""}</time><b>${esc(x.name)}</b></button>`).join("") || '<span class="cupw-none">No cups</span>'}</div>`;
+    }
+    return `<section class="cupw" id="cupw" aria-label="Cups in the next 7 days"><div class="cupw-h"><span>Coming up · next 7 days · ${esc(cupRegion())}</span><span>From Epic, updates on its own</span></div><div class="cupw-row">${h}</div></section>`;
+  }
+  // "Remind me 45 min before" (030_cup_reminders.sql): a Discord DM from the Repline bot, only for cups Epic has listed
+  let cupRem = new Set(store.get("rl.cupRem", [])), cupRemAt = 0;
+  async function loadCupRem() {
+    if (!(sb && cloudUser) || Date.now() - cupRemAt < 300000) return;
+    cupRemAt = Date.now();
+    try { const { data } = await sb.from("cup_reminders").select("window_id").is("sent_at", null); if (Array.isArray(data)) { cupRem = new Set(data.map((r) => r.window_id)); store.set("rl.cupRem", [...cupRem]); document.querySelectorAll("[data-cuprem]").forEach((b) => { const on = cupRem.has(b.dataset.cuprem); b.setAttribute("aria-pressed", on); b.textContent = on ? "Reminder on ✓" : "Remind me 45 min before"; }); } } catch (e) {}
+  }
+  const remBtn = (x, cls) => x.x ? "" : `<button class="${cls || "lnk"}" type="button" data-cuprem="${esc(x.window_id)}" aria-pressed="${cupRem.has(x.window_id)}">${cupRem.has(x.window_id) ? "Reminder on ✓" : "Remind me 45 min before"}</button>`;
+  async function toggleCupRem(id) {
+    if (!(sb && cloudUser)) { toast("Sign in with Discord to get cup reminders"); return; }
+    const on = !cupRem.has(id);
+    const { data, error } = await sb.rpc("cup_remind", { p_window: id, p_on: on });
+    const e = error ? "fail" : data && data.error;
+    if (e) { toast(e === "not_listed" ? "This cup starts too soon or isn't listed any more" : e === "too_many" ? "You have 20 cup reminders already" : e === "no_discord" ? "Your account has no Discord link" : "Couldn't save the reminder"); return; }
+    if (on) cupRem.add(id); else cupRem.delete(id);
+    store.set("rl.cupRem", [...cupRem]);
+    toast(on ? (data && data.joined === false ? "Reminder on. Join the Repline Discord so the bot can DM you." : "Reminder on. The Repline bot DMs you 45 min before.") : "Reminder off");
+    document.querySelectorAll(`[data-cuprem="${CSS.escape(id)}"]`).forEach((b) => { b.setAttribute("aria-pressed", on); b.textContent = on ? "Reminder on ✓" : "Remind me 45 min before"; });
+  }
+  function cupWarm() {
+    if (S.active && S.b > 0) { go("training"); return; }
+    S.goal = "cup"; S.len = "short"; resetRun(); save(); go("plan");
+  }
+  function openCup(x) {
+    openModal(`<h2 id="sheet-t">${esc(x.name)}</h2>${x.image ? `<div class="cupd-art" style="background-image:url('${esc(x.image)}')" aria-hidden="true"></div>` : ""}
+      <p class="small">${esc(cupDay(x.s))} · <b>${hm(new Date(x.s))}–${hm(new Date(x.e))}</b> · your time · ${esc(x.region)}${x.round_name ? " · " + esc(x.round_name) : ""}</p>
+      <p class="small" style="color:var(--ash)">${x.x ? "Expected: it ran at this time in the last weeks. Epic lists it a few days before." : "Official Epic cup. Join it in Fortnite under Compete."}</p>
+      ${x.x || x.e < Date.now() ? "" : `<p>${remBtn(x, "pill out")}</p>`}<div class="acts"><button class="pill out" type="button" data-close>Close</button><button class="pill" type="button" id="cupd-go">Cup warm-up</button></div>`,
+      (sh, close) => { sh.querySelector("#cupd-go").addEventListener("click", () => { close(); cupWarm(); }); sh.querySelectorAll("[data-cuprem]").forEach((b) => b.addEventListener("click", () => toggleCupRem(b.dataset.cuprem))); });
+  }
+  function openRegion() {
+    const cur = cupRegion();
+    openModal(`<h2 id="sheet-t">Your cup region</h2><p class="small">Cups and times for the server you play on.</p><div class="rp-grid">${REGIONS.map(([k, n]) => `<button class="rp-c${k === cur ? " rp-top" : ""}" type="button" data-reg="${k}" style="grid-column:auto;padding:14px"><b>${esc(n)}</b><span>${esc(k)}</span></button>`).join("")}</div><div class="acts"><button class="pill out" type="button" data-close>Close</button></div>`,
+      (sh, close) => { sh.querySelectorAll("[data-reg]").forEach((b) => b.addEventListener("click", () => { settings.region = b.dataset.reg; saveSettings(); cupRows = []; close(); loadCups(true); buildHomeMe(); })); });
+  }
+  function cupTick() {
+    document.querySelectorAll("[data-cupcd]").forEach((el) => {
+      const ms = Math.max(0, +el.dataset.cupcd - Date.now()), t = Math.floor(ms / 1000), d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), sx = t % 60, p2 = (n) => String(n).padStart(2, "0");
+      el.textContent = d ? `${d}d ${p2(h)}h ${p2(m)}m` : `${h}h ${p2(m)}m ${p2(sx)}s`;
+      if (!ms && view === "home") setTimeout(buildHomeMe, 1500);
+    });
+  }
+  setInterval(cupTick, 1000);
+
   function buildHomeMe() {
     const me = $("home-me"), on = signedIn();
     me.hidden = !on; $("hero").hidden = on;
+    { const ps = $("phone-start"); if (ps) ps.hidden = on || !!DESK || !isPhoneUA(); }
     document.body.classList.toggle("signed", on);
     if (!on) return;
     const now = new Date(), h = now.getHours();
@@ -5888,6 +6177,13 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     $("me-hi").textContent = `${part}, ${account.name || "player"}.`;
     const s = streak(), t = trainedToday();
     $("me-sub").textContent = t ? "Done for today. See you tomorrow." : "One routine today. Every minute counts on the leaderboard.";
+    // cup calendar: the next cup on top, and on a cup day the steps get times built back from the cup
+    const cups = cupList(), cup = nextCup(cups), nowMs = Date.now();
+    const cupToday = !!(cup && dkey(new Date(cup.s)) === dkey(now) && cup.s > nowMs);
+    if (cupToday && !t) { $("me-hi").textContent = `Cup day, ${account.name || "player"}.`; $("me-sub").textContent = `Your day is built around the ${hm(new Date(cup.s))} cup. Warm up 45 minutes before.`; }
+    $("me-cup").innerHTML = cupHero(cups);
+    $("me-week").innerHTML = cupWeek(cups);
+    loadCups();
     // today: warm up -> routine -> cool down
     document.body.classList.add("signed");
     const l = S.goal && length(S.goal, S.len), last = store.get("rl.last", null);
@@ -5903,19 +6199,29 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       { k: "routine", c: "var(--c1)", name: rName, len: rSets.length && totalMin(rSets) != null ? fmtMin(totalMin(rSets)) : "", sub: rSub, fin: t, btn: rBtn, act: rAct, sets: rSets, alt: '<button class="lnk" type="button" data-day="pick">' + (rAct === "pick" ? "Quick Start · 15 min" : "Change routine") + "</button>" },
       { k: "cool", c: "var(--calmc)", name: "Cool down", len: "1–2 min", sub: "Cyclic sighing after you play. Brings your heart rate down.", fin: ds.cool, btn: "Start breathing" }
     ];
-    const nowI = steps.findIndex((x) => !x.fin);
+    if (cupToday) {
+      const at = (min) => hm(new Date(cup.s - min * 60000)), cl = length("cup", "short");
+      steps[0].time = at(45);
+      if (!S.active && !t) Object.assign(steps[1], { name: "Cup warm-up", len: cl && totalMin(cl.sets) != null ? fmtMin(totalMin(cl.sets)) : "", sub: "Warm hands, calm head. Nothing new.", btn: "Start cup warm-up", act: "cupwarm", sets: cl ? cl.sets : [], alt: '<button class="lnk" type="button" data-day="pick">Other routine</button>' });
+      steps[1].time = at(40);
+      steps.splice(2, 0, { k: "cup", cls: "cupstep", name: cup.name, len: `${hm(new Date(cup.s))}–${hm(new Date(cup.e))}`, sub: "Good luck. Join it in Fortnite under Compete.", fin: false, time: hm(new Date(cup.s)) });
+      steps[3].time = "after";
+    }
+    const nowI = steps.findIndex((x) => !x.fin && x.k !== "cup");
     $("me-today").innerHTML = steps.map((x, i) => {
       const st = x.fin ? (x.skip ? "skip" : "done") : i === nowI ? "now" : "";
       const tag = x.fin ? (x.skip ? "Skipped" : "Done") : i === nowI ? "Now" : "Later";
       const mini = x.sets && x.sets.length ? `<div class="dmini">${x.sets.slice(0, 8).map((b) => `<div><b>${esc(b.name || "")}</b><span>${b.min ? b.min + " min" : "kills"}</span></div>`).join("")}</div>` : "";
       const again = x.k === "routine" && x.fin ? ' <button class="lnk" type="button" data-day="pick">Train again</button>' : "";
-      return `<div class="dstep ${st}" style="--sc:${x.c}"><div class="ddot">${x.fin ? (x.skip ? "–" : "✓") : i + 1}</div><div class="dbox"><div class="dbh"><h3>${esc(x.name)}</h3>${x.len ? `<span class="dlen">${esc(x.len)}</span>` : ""}<span class="dtag">${tag}</span></div><p class="dsub">${esc(x.sub)}${again}</p>${mini}<div class="dacts"><button class="go" type="button" data-day="${x.act || x.k}">${esc(x.btn)}</button>${x.alt || ""}</div></div></div>`;
+      const tg = x.k === "cup" ? "Cup" : tag;
+      return `<div class="dstep ${st}${x.cls ? " " + x.cls : ""}" style="--sc:${x.c || "#f5f5f7"}"><div class="ddot">${x.fin ? (x.skip ? "–" : "✓") : x.k === "cup" ? "★" : i + 1}</div><div class="dbox"><div class="dbh">${x.time ? `<span class="dtime">${esc(x.time)}</span>` : ""}<h3>${esc(x.name)}</h3>${x.len ? `<span class="dlen">${esc(x.len)}</span>` : ""}<span class="dtag">${tg}</span></div><p class="dsub">${esc(x.sub)}${again}</p>${mini}${x.btn ? `<div class="dacts"><button class="go" type="button" data-day="${x.act || x.k}">${esc(x.btn)}</button>${x.alt || ""}</div>` : ""}</div></div>`;
     }).join("");
     $("me-today").querySelectorAll("[data-day]").forEach((b) => b.addEventListener("click", () => {
       const a = b.dataset.day;
       if (a === "warm") { go("mind"); setTimeout(() => { if (window.ReplineWarm) ReplineWarm.open({ start: true }); }, 150); }
       else if (a === "warmskip") { if (window.ReplineWarm) ReplineWarm.skipToday(); buildHomeMe(); spineSync(); }
       else if (a === "continue") go("training");
+      else if (a === "cupwarm") cupWarm();
       else if (a === "again") { if (S.goal !== last.goal || S.len !== last.len) { S.goal = last.goal; S.len = last.len; resetRun(); } save(); go("plan"); }
       else if (a === "pick") go(rAct === "pick" && b.classList.contains("lnk") ? "quick" : "goal");
       else if (a === "cool") { store.set("rl.cool", today()); try { sessionStorage.setItem("rl.mindPick", "sigh"); } catch (e) {} go("mind"); }
@@ -5934,6 +6240,15 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       <div class="c-card"><span class="tiny">Reminder</span>${rm ? `<b style="font-size:19px">${esc(rm.time)} · ${esc(rm.days)}</b><span class="tiny">${esc(rm.via || "Turn on a way to get it")}</span>` : `<b style="font-size:19px">No reminder yet</b><span class="tiny">Get a nudge on Windows or Discord.</span>`}<button class="pill sm out" type="button" id="me-rem" style="justify-self:start">${rm ? "Change" : "Set a reminder"}</button></div>`;
     { const jc = joinCard(); if (jc) { $("me-cards").insertAdjacentHTML("afterbegin", jc); const jb = $("me-cards").querySelector("[data-join]"); if (jb) jb.addEventListener("click", () => { signingIn = false; startSignIn(); }); } }
     $("me-rem").addEventListener("click", () => { drawerTab = "settings"; openDrawer(); setTimeout(() => { const r = $("rem-sec"); if (r) r.scrollIntoView({ block: "start" }); }, 60); });
+    if (cup) $("me-cards").insertAdjacentHTML("afterbegin", `<button class="c-card" type="button" data-cupcard style="text-align:left;border:0;font:inherit;color:inherit;cursor:pointer"><span class="tiny">Next cup${cup.x ? " · expected" : ""}</span><span class="big-n">${cupDay(cup.s) === "Today" ? hm(new Date(cup.s)) : esc(new Date(cup.s).toLocaleDateString("en-GB", { weekday: "short" })) + " " + hm(new Date(cup.s))}</span><span class="tiny">${esc(cup.name)}</span></button>`);
+    const mm = $("home-me");
+    mm.querySelectorAll("[data-cupgo]").forEach((b) => b.addEventListener("click", cupWarm));
+    mm.querySelectorAll("[data-cupreg]").forEach((b) => b.addEventListener("click", openRegion));
+    mm.querySelectorAll("#me-cup [data-cuprem]").forEach((b) => b.addEventListener("click", () => toggleCupRem(b.dataset.cuprem)));
+    loadCupRem();
+    mm.querySelectorAll("[data-cupall], [data-cupcard]").forEach((b) => b.addEventListener("click", () => { const w = $("cupw"); if (w) w.scrollIntoView({ behavior: "smooth", block: "start" }); }));
+    mm.querySelectorAll("[data-cup]").forEach((b) => b.addEventListener("click", () => { const x = cups.find((c) => c.window_id === b.dataset.cup); if (x) openCup(x); }));
+    cupTick();
     loadMyRank();
   }
   let rankT = 0;
