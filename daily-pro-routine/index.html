@@ -4970,6 +4970,9 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       const ref = store.get("rl.ref", null);
       if (ref && ref !== account.ref) { await sb.rpc("claim_referral", { ref_code: ref }); }
       store.del("rl.ref");
+      // where this player first came from (TikTok ad, Discord, Google ...), saved once right after sign-up
+      const src = store.get("rl.src", null);
+      if (src && src.s && !src.sent) { sb.rpc("set_signup_source", { p_src: src.s, p_device: src.d }).then(() => {}); src.sent = 1; store.set("rl.src", src); }
     } catch (e) {
       toast("Couldn't load your account. Your progress is still saved on this device.");
     }
@@ -4989,6 +4992,32 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     const code = m[1].toLowerCase();
     if (!(account && account.ref === code)) { store.set("rl.ref", code); if (sb) sb.rpc("track_ref_click", { ref_code: code }).then(() => {}); }
     try { history.replaceState(null, "", "/" + location.hash); } catch (e) {}
+  })();
+  // Where visitors come from: one anonymous count per browser and day (source + phone/pc), no ids.
+  // The first source is kept in rl.src and saved on the profile after sign-up.
+  (function () {
+    if (DESK) return;
+    try {
+      const q = new URLSearchParams(location.search), ua = navigator.userAgent || "";
+      let s = (q.get("src") || q.get("utm_source") || "").toLowerCase().replace(/[^a-z0-9.-]/g, "").slice(0, 40);
+      if (!s && q.get("ttclid")) s = "tiktok-ad";
+      if (!s && /musical_ly|bytedancewebview|tiktok/i.test(ua)) s = "tiktok";
+      if (!s && (/^\/r\//.test(location.pathname) || q.get("ref") || (store.get("rl.ref", null) && !store.get("rl.src", null)))) s = "invite";
+      if (!s && document.referrer) {
+        let h = ""; try { h = new URL(document.referrer).hostname.replace(/^www\./, ""); } catch (e) {}
+        if (h && h !== location.hostname) {
+          const map = [[/tiktok/, "tiktok"], [/discord/, "discord"], [/google\./, "google"], [/bing\./, "bing"], [/youtube|youtu\.be/, "youtube"], [/instagram/, "instagram"], [/(^|\.)(x|twitter)\.com$|^t\.co$/, "x"], [/reddit/, "reddit"]];
+          const m = map.find((p) => p[0].test(h)); s = m ? m[1] : h.replace(/[^a-z0-9.-]/g, "").slice(0, 40);
+        }
+      }
+      s = s || "direct";
+      const d = /Mobi|Android|iPhone|iPad/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua)) ? "phone" : "pc";
+      const first = store.get("rl.src", null);
+      if (!first || (first.s === "direct" && s !== "direct" && !first.sent)) store.set("rl.src", { s, d, at: today() });
+      const v = store.get("rl.visit", null);
+      if (v !== today() && sb) { store.set("rl.visit", today()); sb.rpc("track_visit", { p_src: s, p_device: d }).then(() => {}); }
+      if (q.has("src") || q.has("utm_source") || q.has("ttclid")) history.replaceState(null, "", location.pathname + location.hash);
+    } catch (e) {}
   })();
   // Sessions are kept in this browser until you sign out. If the network is down when the page opens,
   // the saved account stays and the session is refreshed once you're back online.

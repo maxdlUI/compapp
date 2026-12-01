@@ -1,4 +1,4 @@
-# TikTok learnings (@repline66)
+# TikTok learnings (@replinegg, formerly @repline66)
 
 Running log for the daily TikTok task. Read it before each new video, add what you learn after each analysis. Newest on top.
 
