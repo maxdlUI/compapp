@@ -2,6 +2,16 @@
 
 **Stand 11.11.2026:** Alle Punkte unten sind umgesetzt (Custom Sound gesperrt bis zum Kauf, Devs können ihn testen). Offen bleibt nur der Preis für den Custom Sound und ein Download-Link für die Windows-App.
 
+## Repline Bot im Personal Plan (nächstes Update, Wunsch vom Owner 1.12.2026)
+
+- **Erst mit dem nächsten Update einbauen**, vorher eine Vorschau (Artifact) zeigen.
+- Nach jeder erstellten Routine schreibt der **„Repline Bot“** von selbst eine Chat-Nachricht unter die Routine: **worauf der Spieler achten soll**, passend zu dem, was er geschrieben hat. Optik: Chat-Blase mit Bot-Icon (schwarz-weiß).
+- Man kann **zurückschreiben und Fragen zur Routine stellen** (z. B. „warum Turtle Fights?“, „was mache ich ohne KovaaK's?“). Antworten kommen über die Gemini-KI (Funktion `ai`, kostenlos), mit der Routine und Replines Fakten als Wissen; Limit pro Spieler und Tag, damit das Gratis-Kontingent reicht.
+- Die Tipps kommen aus dem Wissen des Owners in `COACH.md` (Abschnitt „Tips the coach writes“), z. B.:
+  - nur in Creative gut, ingame schlecht → Freebuild und 1v1 mit 60 FPS und schlechterer Subregion (ca. 30 Ping), damit es realistischer ist;
+  - schlechtes Crosshair Placement → viel Radar-Map spielen, dazu Edit Wall und Turtle Fights.
+- **Noch offen:** Map-Code der Radar-Map vom Owner.
+
 ## Custom Sound (kostenpflichtig)
 
 - Unter Konto → Set alerts eine zusätzliche Ton-Option **„Custom sound“**: eigenen Ton hochladen, der am Ende eines Sets bzw. Szenarios abgespielt wird.
