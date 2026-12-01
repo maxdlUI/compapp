@@ -2927,7 +2927,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.29.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.30.1", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -4521,6 +4521,9 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     try { spineSync(); } catch (e) { /* not ready yet */ }
   }
   function linkRow(label, url) { return url ? `<a class="row" href="${esc(url)}" target="_blank" rel="noopener"><span>${label}</span></a>` : ""; }
+  const teaserOn = () => { try { return localStorage.getItem("rl.teaser") !== "off"; } catch (e) { return true; } };
+  let autoSt = null; // Start with Windows (Windows app 1.30.0+)
+  if (DESK && DESK.autostart) DESK.autostart.get().then((v) => { autoSt = v; }).catch(() => {});
   function sw(id, label, on) { return `<div class="row"><label for="${id}">${label}</label><span class="switch"><input type="checkbox" id="${id}" ${on ? "checked" : ""}><i></i></span></div>`; }
   let drawerTab = "account", csInfo = false, confirmReset = null;
   const hasCustom = () => !!(account && account.real && (planId() === "pro" || (account.items || []).indexOf("custom_sound") >= 0));
@@ -4629,11 +4632,12 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
         const txt = { checking: "Checking for updates…", downloading: `Downloading ${esc(u.version || "")} · ${u.progress || 0} %`, ready: `Version ${esc(u.version || "")} is ready`, latest: "Up to date", error: "Couldn't check. Try again later." }[st] || (u.enabled === false ? "Updates work in the installed app" : "Automatic");
         h += `<section class="dr-sec"><h3>App</h3><div class="group">
           <div class="row"><span>Version</span><span class="val">${esc(u.current || "")}</span></div>
+          ${autoSt && autoSt.available ? sw("app-auto", "Start with Windows", autoSt.on) : ""}
           <div class="row"><span>Updates<br><span class="tiny">${txt}</span></span>${st === "ready" ? '<button class="pill sm" type="button" id="upd-now">Restart</button>' : `<button class="pill sm out" type="button" id="upd-check" ${st === "checking" || st === "downloading" || u.enabled === false ? "disabled" : ""}>Check now</button>`}</div>
-        </div><p class="dr-foot">Repline updates itself. New versions download in the background and install when you restart the app.</p></section>`;
+        </div><p class="dr-foot">Repline updates itself. New versions download in the background and install when you restart the app.${autoSt && autoSt.available ? " With “Start with Windows” on, Repline waits in the taskbar after you turn on your PC." : ""}</p></section>`;
       }
     } else {
-      h += `<section class="dr-sec"><h3>Motion</h3><div class="group">${sw("set-motion", "Animations", anim())}${sw("set-intro", "Start intro before a routine", settings.intro !== false)}</div></section>`;
+      h += `<section class="dr-sec"><h3>Motion</h3><div class="group">${sw("set-motion", "Animations", anim())}${sw("set-intro", "Start intro before a routine", settings.intro !== false)}${sw("set-teaser", "“Something big is coming” card", teaserOn())}</div></section>`;
       if (DESK) h += `<section class="dr-sec"><h3>Discord</h3><div class="group">${sw("rpc-on", "Show my training on Discord", settings.rpc !== false)}${sw("rpc-name", "Show the routine name", settings.rpcName !== false)}</div><p class="dr-foot">While a routine runs, friends see “Playing Repline” with your set and time left on your Discord profile. Needs the Discord app open on this PC.</p></section>`;
       if (DESK) {
         const cs = store.get(CUSTOM, null), unlocked = hasCustom();
@@ -4733,6 +4737,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     on("bug-open", "click", () => { closeDrawer(); setTimeout(openBugReport, 120); });
     on("idea-open", "click", () => { closeDrawer(); setTimeout(openIdea, 120); });
     on("bug-mine", "click", () => { closeDrawer(); setTimeout(showMyBugs, 120); });
+    on("app-auto", "change", async (e) => { const want = e.target.checked; try { const now = await DESK.autostart.set(want); autoSt = { available: true, on: !!now }; toast(now ? "Repline starts with Windows" : "Repline won't start with Windows"); } catch (x) { e.target.checked = !want; } });
     on("upd-check", "click", () => { DESK.updates.check(); upd = { ...(upd || {}), state: "checking" }; renderDrawer(); });
     on("upd-now", "click", installUpdate);
     document.querySelectorAll("[data-sw]").forEach((b) => b.addEventListener("click", () => {
@@ -4787,6 +4792,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     on("trk-del", "click", async () => { if (!(sb && cloudUser)) return; const { error } = await sb.from("aim_scores").delete().eq("user_id", cloudUser.id); if (error) { toast("Couldn't delete. Please try again."); return; } settings.aimSynced = ""; saveSettings(); aimRows = null; aimLoading = null; DESK.kovaaks.forget(); renderDrawer(); toast("Your KovaaK's results were deleted"); });
     on("set-awake", "change", (e) => { settings.awake = e.target.checked; saveSettings(); if (!settings.awake) keepAwake(false); });
     on("set-intro", "change", (e) => { settings.intro = e.target.checked; saveSettings(); });
+    on("set-teaser", "change", (e) => { try { localStorage.setItem("rl.teaser", e.target.checked ? "on" : "off"); } catch (x) {} });
     on("set-motion", "change", (e) => { root.classList.toggle("anim", e.target.checked); store.set("rl.motion", e.target.checked ? "on" : "off"); });
     on("reset-today", "click", () => { confirmReset = confirmReset === "today" ? null : "today"; renderDrawer(); });
     on("rs-no", "click", () => { confirmReset = null; renderDrawer(); });
@@ -5477,6 +5483,16 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   }
   const planWord = (p) => (p === "pro" ? "Pro" : "Standard");
   const monthsWord = (n) => `${n} month${n === 1 ? "" : "s"}`;
+  // Icons for the notice sheet (they lived in the old badge code; restored 1.30.1 after the badges were removed).
+  const NOTICE_ICONS = {
+    check: '<path d="M5 12l4 4 10-10"/>',
+    crown: '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
+    star: '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',
+    share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
+    medal: '<circle cx="12" cy="15" r="5"/><path d="M8.5 3h7l-2 7.5h-3z"/>',
+    gift: '<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-3-5-1s5 1 5 1zM12 7c2-4 6-3 5-1s-5 1-5 1z"/>'
+  };
+  const svgI = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${NOTICE_ICONS[k] || NOTICE_ICONS.star}</svg>`;
   function showNotices(list) {
     if (!list.length) return;
     const x = list[0], rest = list.slice(1);
@@ -5487,6 +5503,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     else if (x.kind === "invite") { t = "Invite reward"; b = "3 friends trained with Repline. <b>1 month Standard</b> is yours. Thanks for spreading the word."; ic = "share"; }
     else if (x.kind === "monthly") { ic = x.rank === 1 ? "star" : x.rank <= 10 ? "crown" : "medal"; t = `#${x.rank} last month`; b = x.rank === 1 ? "You won the month. <b>3 months Pro</b> are yours." : x.rank <= 3 ? "You made the podium. <b>1 month Pro</b> is yours." : "Top 10. <b>1 month Standard</b> is yours."; }
     else if (x.kind === "weekly_top3") { ic = "medal"; t = `#${x.rank} last week`; b = "You finished in the Top 3. Look out for your shout-out on our Discord."; }
+    else if (x.kind === "message") { ic = "star"; t = x.title || "A message from Repline"; b = (Array.isArray(x.lines) ? x.lines : [x.text || ""]).map((l) => esc(l)).join("<br><br>") + (x.sign ? `<br><br><b>${esc(x.sign)}</b>` : ""); }
     else { t = "News"; b = esc(x.text || ""); }
     openModal(`<div class="gift-ico">${svgI(ic)}</div><h2 id="sheet-t" style="text-align:center">${esc(t)}</h2><p class="small" style="text-align:center;margin:0">${b}</p><div class="acts" style="justify-content:center"><button class="pill" type="button" data-close>Nice</button></div>`, null, () => {
       if (x.notice && sb && cloudUser) sb.from("notices").update({ seen_at: new Date().toISOString() }).eq("id", x.notice).then(() => {});
@@ -6433,6 +6450,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
 .rft p { margin: 0; color: #d1d1d6; max-width: 40ch; font-size: clamp(15px, 1.9vw, 17px); }
 .rft .acts { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; justify-content: center; position: relative; z-index: 1; }
 .rft .go { font: 600 16px var(--text); border: 0; cursor: pointer; padding: 13px 26px; border-radius: 999px; color: #fff; background: linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,255,255,.10)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.45), inset 0 1px 0 rgba(255,255,255,.8), 0 10px 24px -10px rgba(0,0,0,.8); }
+.rft .never { font: 500 14px var(--text); border: 0; background: none; color: rgba(255,255,255,.6); text-decoration: underline; cursor: pointer; padding: 8px 4px; }
+.rft .never:hover { color: #fff; }
 .rft .go:hover { background: linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,.16)); }
 .rft .x { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,.1); color: #f5f5f7; font-size: 18px; cursor: pointer; z-index: 2; }
 .rft .go:focus-visible, .rft .x:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
@@ -6494,6 +6513,7 @@ window.ReplineFX = (function () {
 
   function teaser() {
     if (document.querySelector(".rft")) return;
+    try { if (localStorage.getItem("rl.teaser") === "off") return; } catch (e) {} // "Don't show again" (Settings → Motion turns it back on)
     const host = document.createElement("div");
     host.className = "rft"; host.setAttribute("role", "dialog"); host.setAttribute("aria-modal", "true"); host.setAttribute("aria-labelledby", "rft-t");
     host.innerHTML = `<div class="bl"></div><div class="br"></div>
@@ -6502,7 +6522,7 @@ window.ReplineFX = (function () {
         <p class="big" id="rft-t">Something big<br>is coming.</p>
         <span class="one" aria-hidden="true">#1</span>
         <p>The top of the leaderboard is about to mean a lot more. Every minute you train from today counts.</p>
-        <div class="acts"><button class="go" type="button">Keep training</button></div>
+        <div class="acts"><button class="go" type="button">Keep training</button><button class="never" type="button">Don't show again</button></div>
       </div>`;
     document.body.appendChild(host);
     const card = host.querySelector(".card");
@@ -6510,6 +6530,7 @@ window.ReplineFX = (function () {
     const onKey = (e) => { if (e.key === "Escape") close(); };
     host.querySelector(".x").addEventListener("click", close);
     host.querySelector(".go").addEventListener("click", close);
+    host.querySelector(".never").addEventListener("click", () => { try { localStorage.setItem("rl.teaser", "off"); } catch (e) {} close(); });
     host.addEventListener("click", (e) => { if (e.target === host) close(); });
     addEventListener("keydown", onKey);
     setTimeout(() => { host.classList.add("live"); try { host.querySelector(".go").focus({ preventScroll: true }); } catch (e) {} }, 1700);
@@ -6520,7 +6541,7 @@ window.ReplineFX = (function () {
       card.style.setProperty("--mx", ((x + .5) * 100).toFixed(1) + "%"); card.style.setProperty("--my", ((y + .5) * 100).toFixed(1) + "%");
     });
   }
-  // every time Repline is opened or reloaded
+  // every time Repline is opened or reloaded, unless the player chose "Don't show again"
   setTimeout(teaser, 900);
   return { intro, teaser };
 })();

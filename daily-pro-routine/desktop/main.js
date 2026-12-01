@@ -86,7 +86,11 @@ function createMain() {
       autoplayPolicy: "no-user-gesture-required"
     }
   });
-  win.once("ready-to-show", () => win.show());
+  win.once("ready-to-show", () => {
+    if (!startedByWindows) { win.show(); return; }
+    win.minimize(); // started by Windows: wait in the taskbar
+    if (!win.isVisible()) { win.showInactive(); win.minimize(); }
+  });
   win.loadFile(path.join(__dirname, "app", "index.html"));
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/.test(url)) shell.openExternal(url); return { action: "deny" }; });
   win.webContents.on("will-navigate", (e, url) => { if (/^https?:/.test(url)) { e.preventDefault(); shell.openExternal(url); } else if (!/^file:/.test(url)) e.preventDefault(); }); // never javascript:, data: or other schemes
@@ -551,6 +555,26 @@ ipcMain.handle("kovaaks:pick", async () => {
 ipcMain.handle("kovaaks:forget", () => { kv = { folder: "", files: {} }; try { fs.unlinkSync(kvFile); } catch (e) {} return true; });
 
 /* ---------- App ---------- */
+/* ---------- Start with Windows (1.30.0) ----------
+   On by default for every installed app, once; the player can turn it off in Settings → App and that choice stays.
+   Started by Windows the app opens minimized in the taskbar, so it never jumps in front of anything. */
+const startedByWindows = process.argv.includes("--autostart");
+const autoFile = () => path.join(app.getPath("userData"), "autostart.json");
+function autoGet() { try { return !!app.getLoginItemSettings({ args: ["--autostart"] }).openAtLogin; } catch (e) { return false; } }
+function autoSet(on) {
+  if (!app.isPackaged) return false;
+  try { app.setLoginItemSettings({ openAtLogin: !!on, args: ["--autostart"] }); } catch (e) { ulog("autostart failed", e); }
+  try { fs.writeFileSync(autoFile(), JSON.stringify({ chosen: true, on: !!on })); } catch (e) {}
+  return autoGet();
+}
+function autoInit() {
+  if (!app.isPackaged) return;
+  let st = null; try { st = JSON.parse(fs.readFileSync(autoFile(), "utf8")); } catch (e) {}
+  if (!st) autoSet(true);
+}
+ipcMain.handle("autostart:get", () => ({ on: autoGet(), available: app.isPackaged }));
+ipcMain.handle("autostart:set", (_e, on) => autoSet(!!on));
+
 app.on("second-instance", () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
 app.whenReady().then(() => {
   Menu.setApplicationMenu(null);
@@ -559,6 +583,7 @@ app.whenReady().then(() => {
   remLoad(); setInterval(remTick, 30000);
   kvLoad();
   try { setupUpdates(); } catch (e) { ulog("update setup failed", e); }
+  try { autoInit(); } catch (e) { ulog("autostart init failed", e); }
   createMain();
   try { if (overlaySettings.enabled) createOverlay(); } catch (e) { ulog("overlay failed", e); }
   try { registerHotkeys(); } catch (e) {}
