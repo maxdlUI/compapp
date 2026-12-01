@@ -33,6 +33,10 @@ contextBridge.exposeInMainWorld("replineDesktop", {
     pick: () => ipcRenderer.invoke("kovaaks:pick"),
     forget: () => ipcRenderer.invoke("kovaaks:forget")
   },
+  autostart: {
+    get: () => ipcRenderer.invoke("autostart:get"),
+    set: (on) => ipcRenderer.invoke("autostart:set", !!on)
+  },
   updates: {
     get: () => ipcRenderer.invoke("update:get"),
     check: () => ipcRenderer.invoke("update:check"),
