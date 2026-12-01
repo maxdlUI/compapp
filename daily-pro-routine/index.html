@@ -1161,6 +1161,25 @@ a { text-decoration-color: rgba(245,245,247,.35); }
 .dstep.now .dacts .go:active, #plan-start:active, #co-build:active, #co-start:active, #wu-go:active { transform: scale(.97); }
 @media (prefers-reduced-motion: reduce) { :root:not(.anim) .dstep.now .dbox::after { animation: none; display: none; } }
 
+.sheet.rp { width: min(640px, 100%); gap: 16px; }
+.rp-big { font-size: clamp(28px, 4vw, 36px); line-height: 1.08; letter-spacing: -.02em; font-weight: 700; }
+.rp-sub { font-size: 14px; color: #a1a1a6; margin-top: -8px; }
+.rp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 520px) { .rp-grid { grid-template-columns: minmax(0, 1fr); } }
+.rp-c { position: relative; overflow: hidden; text-align: left; font: inherit; color: var(--porcelain); cursor: pointer; border: 0; border-radius: 18px; padding: 14px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; background: var(--graphite); box-shadow: inset 0 0 0 1px var(--keyline); transition: transform .12s, background .2s, box-shadow .2s; }
+html.anim .rp-c { animation: rpDeal .5s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d); }
+@keyframes rpDeal { from { opacity: 0; transform: translateY(18px) rotate(-1.5deg) scale(.96); } }
+.rp-c:hover { background: #151517; box-shadow: inset 0 0 0 1px #3a3a3c; }
+.rp-c:active { transform: scale(.98); }
+.rp-c svg { grid-row: span 2; width: 32px; height: 32px; color: var(--porcelain); }
+.rp-c b { font-size: 16px; letter-spacing: -.01em; }
+.rp-c span { font-size: 13px; color: var(--ash); grid-column: 2; }
+.rp-c em { grid-row: 1 / 3; grid-column: 3; font-style: normal; font-size: 13px; color: #d1d1d6; white-space: nowrap; }
+.rp-c.rp-top { grid-column: 1 / -1; padding: 18px; background: linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,.04)); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5), inset 0 1px 0 rgba(255,255,255,.5), 0 18px 40px -18px rgba(0,0,0,.9); }
+.rp-c.rp-top b { font-size: 20px; }
+.rp-c.rp-top::after { content: ""; position: absolute; top: -50%; bottom: -50%; left: -40%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.14), transparent); transform: rotate(12deg); animation: glassSweep 6s ease-in-out infinite; pointer-events: none; }
+.rp-mode { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; color: #c7c7cc; padding: 10px 12px; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--keyline); }
+@media (prefers-reduced-motion: reduce) { :root:not(.anim) .rp-c.rp-top::after { animation: none; display: none; } }
 /* Competitive Play / Free Play choice (plan page) and the tag on the training screen */
 .pmodes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
 @media (max-width: 460px) { .pmodes { grid-template-columns: 1fr; } }
@@ -1325,13 +1344,17 @@ body.signed #v-home > section:not(#home-me) { display: none; }
 }
 /* ---------- 2.0 look for every page ---------- */
 .launch-wrap { padding: 16px var(--gut-r) 0 var(--gut-l); }
-.launch { max-width: 1060px; background: none !important; box-shadow: none !important; padding: 0 !important; border-radius: 0; gap: 10px; font-size: 13px; color: var(--ash); }
-.launch-tag { background: none; color: var(--c1); padding: 0; font-size: 11px; letter-spacing: .1em; }
-.launch-txt { flex: 0 1 auto; color: var(--ash); }
+/* Launch banner (1 Dec 2026): a glass strip with a big countdown, so the last days are hard to miss */
+.launch { position: relative; overflow: hidden; max-width: 1060px; display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; padding: 12px 12px 12px 18px !important; border-radius: 18px; font-size: 14px; color: #c7c7cc; background: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.03)) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), inset 0 1px 0 rgba(255,255,255,.3) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.launch::after { content: ""; position: absolute; top: -50%; bottom: -50%; left: -40%; width: 30%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.10), transparent); transform: rotate(12deg); animation: glassSweep 7s ease-in-out infinite; pointer-events: none; }
+.launch-tag { background: none; color: #000; background: #f5f5f7; padding: 4px 10px; border-radius: 999px; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.launch-txt { flex: 1 1 260px; color: #c7c7cc; }
 .launch-txt b { color: var(--porcelain); }
-.launch-cd { font-size: 12px; color: var(--c1); font-weight: 500; }
-.launch-act .pill { padding: 5px 12px; font-size: 12px; }
-.launch-x { width: 24px; height: 24px; font-size: 15px; background: none; }
+.launch-cd { font: 600 15px var(--mono); color: var(--porcelain); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.launch-act .pill { padding: 7px 14px; font-size: 13px; }
+.launch-x { width: 28px; height: 28px; font-size: 16px; background: none; color: var(--ash); }
+@media (max-width: 600px) { .launch { padding: 12px 44px 12px 14px !important; } .launch-txt { flex-basis: 100%; order: 3; font-size: 13px; } .launch-act { order: 4; } .launch-x { position: absolute; top: 8px; right: 8px; } }
+@media (prefers-reduced-motion: reduce) { :root:not(.anim) .launch::after { animation: none; display: none; } }
 .flowv { padding-top: 28px; }
 .flowv .d-l, .vhead .d-l { font-size: clamp(30px, 4.4vw, 44px); letter-spacing: -.02em; }
 .me-hi.d-xl { font-size: clamp(32px, 5vw, 48px); letter-spacing: -.02em; }
@@ -4476,8 +4499,11 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   function askSignIn(to) { store.set("rl.after", { to: to || "", at: Date.now() }); toast("Sign in with Discord to start"); startSignIn(); }
   function afterSignIn() {
     const a = store.get("rl.after", null); store.del("rl.after");
-    if (a && Date.now() - a.at < 900000) { if (("#" + a.to) === location.hash || (!a.to && !location.hash)) route(); else go(a.to); }
+    const fresh = a && Date.now() - a.at < 900000;
+    if (fresh) { if (("#" + a.to) === location.hash || (!a.to && !location.hash)) route(); else go(a.to); }
     else refreshView();
+    // a page the player asked for (e.g. a routine) wins; otherwise show "Choose your routine"
+    if (!(fresh && a.to) && (view === "home" || !location.hash)) setTimeout(() => openWelcome(), 1200);
     if (!sb) { applyFreezes(); checkBadges(true); refreshView(); }
     const pi = store.get("rl.pimp", null); if (pi) { store.del("rl.pimp"); setTimeout(() => openImport(pi), 700); }
   }
@@ -5370,32 +5396,47 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       if (data.show && !store.get("rl.welcomed", false) && !(S.active && S.b > 0)) setTimeout(openWelcome, 900);
     } catch (e) {}
   }
-  function openWelcome() {
+  // "Choose your routine" (owner's pick, 1 Dec 2026): shows once after each sign-in on this device, and for players who
+  // never trained. One tap sets Free Play (skip and go back), opens the plan and starts it with the start intro.
+  let pickerOpen = false, pickerShown = false;
+  const PICKS = [
+    { g: "quick", l: "15", n: "Quick Start", d: "One map · edits, freebuild, piece control", i: "i-mech", top: true },
+    { g: "aim", l: "short", n: "Quick: Aim", d: "Tracking and flicks", i: "i-aim" },
+    { g: "mechanics", l: "short", n: "Quick: Mechanics", d: "Edits and builds at speed", i: "i-mech" },
+    { g: "better", l: "short", n: "Daily Pro Routine", d: "The pro day, set by set", i: "i-up" },
+    { g: "cup", l: "short", n: "Cup warm-up", d: "Ready before a cup", i: "i-cup" }
+  ];
+  function openWelcome(force) {
+    if (pickerOpen || (pickerShown && !force)) return;
+    if (document.querySelector(".rft") || (!$("modal").hidden)) { let n = 0; const t = setInterval(() => { if (++n > 120) return clearInterval(t); if (!document.querySelector(".rft") && $("modal").hidden) { clearInterval(t); openWelcome(force); } }, 500); return; }
+    if (S.active && S.b > 0) return;
+    pickerOpen = true; pickerShown = true;
     const name = account && account.name ? account.name : "";
     let started = false;
-    // One clear first step (owner's pick, 28 Nov 2026): Quick Start in Competitive Play, so the first routine counts.
-    openModal(`<h2 id="sheet-t" class="sr-only">Welcome to Repline</h2>
-      <span class="wl-hi">Welcome to Repline${name ? ", " + esc(name) : ""}</span>
-      <b style="font-size:28px;line-height:1.12;letter-spacing:-.5px">Your first routine. 15 minutes.</b>
-      <span class="small" style="color:#c7c7cc">One map, three sets: edits, freebuild, piece control. It counts on this week's leaderboard.</span>
-      <button class="wl-start" type="button" id="wl-quick"><b>Start now →</b><span>Quick Start · Competitive Play · no setup</span></button>
-      <div class="wl-links"><button type="button" id="wl-pick">Pick another routine</button><button type="button" id="wl-pp">Build my Personal Plan</button><button type="button" data-close>Later</button></div>`,
+    const cards = PICKS.map((p, k) => { const l = length(p.g, p.l), m = l ? totalMin(l.sets) : null; if (!l) return ""; return `<button class="rp-c${p.top ? " rp-top" : ""}" type="button" data-k="${k}" style="--d:${k * 60}ms"><svg aria-hidden="true"><use href="#${p.i}"/></svg><b>${esc(p.n)}</b><span>${esc(p.d)}</span>${m ? `<em>${m} min</em>` : ""}</button>`; }).join("");
+    openModal(`<h2 id="sheet-t" class="sr-only">Choose your routine</h2>
+      <span class="wl-hi">${account && account.trained ? "Welcome back" : "Welcome to Repline"}${name ? ", " + esc(name) : ""}</span>
+      <b class="rp-big">Choose your routine.</b>
+      <span class="rp-sub">Tap one and it starts right away. No setup.</span>
+      <div class="rp-grid">${cards}</div>
+      <div class="rp-mode"><span class="pmode-tag free">Free Play</span>Skip and go back any time. Doesn't count on the leaderboard.</div>
+      <div class="wl-links"><button type="button" id="wl-pp">Build my Personal Plan</button><button type="button" data-close>Later</button></div>`,
       (sh, close) => {
-        sh.classList.add("wl");
-        sh.querySelector("#wl-quick").addEventListener("click", () => {
-          started = true; close();
-          settings.playMode = "comp"; saveSettings();
-          S.goal = "quick"; S.len = "15"; resetRun(); save(); go("plan");
-          setTimeout(() => { const b = $("plan-start"); if (b && view === "plan") b.click(); }, 250);
-        });
-        sh.querySelector("#wl-pick").addEventListener("click", () => { started = true; close(); go("goal"); });
+        sh.classList.add("wl", "rp");
+        sh.querySelectorAll(".rp-c").forEach((b) => b.addEventListener("click", () => {
+          const p = PICKS[+b.dataset.k]; started = true; close();
+          settings.playMode = "free"; saveSettings();
+          S.goal = p.g; S.len = p.l; resetRun(); save(); go("plan");
+          setTimeout(() => { const x = $("plan-start"); if (x && view === "plan") x.click(); }, 250);
+        }));
         sh.querySelector("#wl-pp").addEventListener("click", () => { started = true; close(); go("ai"); });
       },
       () => {
-        sh0().classList.remove("wl");
+        pickerOpen = false;
+        sh0().classList.remove("wl", "rp");
         store.set("rl.welcomed", true);
         if (sb && cloudUser) sb.rpc("welcome_seen").then(() => {}, () => {});
-        if (!started) toast("You can start any routine from Home");
+        if (!started) toast("You can start any routine from Today");
       });
   }
   const sh0 = () => $("sheet");
