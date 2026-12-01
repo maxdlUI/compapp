@@ -9,6 +9,7 @@ Sign in with Discord (free). Repline is an independent service, not affiliated w
 ## Routines
 - Quick Start: 15 min on one map (edits, freebuild, piece control). Best first routine. Link: https://repline.pages.dev/#quick
 - Quick: Aim (Tjino playlists, V5 aim, real fights), Quick: Mechanics (edit wall, freebuild at 90% and 120%, piece control), Daily Pro Routine (aim, mechanics, fights, ranked, review), Cup warm-up (warm hands, calm head, nothing new).
+- Sets inside the routines: KovaaK's Tjino Tracking and Tjino Updated (mouse aim), V5 Aim (reaction flicks, bounce tracking), Edit wall, Freebuild 90% and fast, Piece control, 1v1 Build Fights, Turtle Fights (box fights), Pro Realistics, Clutch Realistics (1v2, 1v3), Ranked with one focus, Scrims, VOD review, Fix drill.
 - Lengths: Short, Normal, Long (Daily Pro Routine also Full day). Free plan: the Short version of every routine.
 - Every set shows its map code with a copy button. In Fortnite: Discover, search the code, play. KovaaK's sets show a playlist share code (KovaaK's, Playlists, Import).
 - Between sets a 30 s break (change in Settings). Keys: Space start/pause, R restart, N next when the set is done, F full screen. Windows app in game: Ctrl+Shift+Space / N / R / O (overlay) / E (open Repline).

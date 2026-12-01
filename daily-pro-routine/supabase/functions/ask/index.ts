@@ -2,8 +2,8 @@
 // The database calls this every minute ({"poll": true}, 015/016_questions_bot.sql). It reads new messages in the channel,
 // replies to each question with the player mentioned, and DMs the devs when it has no sure answer.
 // It stays out when a dev helps someone or a player replies to a dev, and never repeats a topic to the same player within an hour.
-// The answers come from the FAQ below. When no FAQ fits, it asks the `ai` function (Google Gemini free tier, answers only from
-// Repline's facts, 1 Dec 2026); when the AI isn't sure either, it asks the devs as before. Nothing costs money.
+// It asks the `ai` function first (Google Gemini free tier, Repline's facts + Fortnite training tips, 1 Dec 2026); when the AI
+// isn't sure or is down, the FAQ below answers; when neither fits, it asks the devs. Nothing costs money.
 //
 // Secrets: DISCORD_BOT_TOKEN. Deploy with verify_jwt = false (the call carries nothing to trust; it only reads Discord).
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
@@ -168,25 +168,23 @@ async function poll() {
       if (given.length) await api(`/channels/${CHANNEL}/messages/${m.id}/reactions/${encodeURIComponent("✅")}/@me`, "PUT");
       continue;
     }
-    const faqs = match(text, given);
-    if (faqs.length) {
+    // 1) the AI first: it understands the whole question (max 5 AI answers per player an hour); 2) the FAQ when the AI
+    // can't answer or is down; 3) the devs. (Before 1 Dec the FAQ came first and matched single words like "ingame".)
+    const looksAsk = text.trim().length >= 12 || (QUESTION.test(text) && text.trim().length >= 8);
+    const aiA = looksAsk && given.filter((g) => g === "ai").length < 5 ? await aiAnswer(text) : "";
+    const faqs = aiA ? [] : match(text, given);
+    if (aiA) {
+      const first = !given.length;
+      await reply(m, `${first ? "Hey " : ""}<@${uid}>${first ? "! 👋" : ""} ` + aiA + "\n-# AI answer · if something's wrong, the team will correct it");
+      await db.from("ask_answers").insert({ user_id: uid, faq: "ai" });
+      for (const d of devs) await dm(d, { content: `🤖 **AI answered in #ask-a-question** (please check)\n> ${clip(text, 400).replace(/\n/g, "\n> ")}\n${clip(aiA, 900)}\n${jump(m.id)}`, allowed_mentions: { parse: [] } });
+      answered++;
+    } else if (faqs.length) {
       const first = !given.length;
       await reply(m, `${first ? "Hey " : ""}<@${uid}>${first ? "! 👋" : ""} ` + faqs.map((f) => f.a).join("\n\n") +
         (first ? "\n-# I'm the Repline bot. Not what you meant? Ask again in other words, or the team will help." : ""));
       await db.from("ask_answers").insert(faqs.map((f) => ({ user_id: uid, faq: f.id })));
       answered++;
-    } else if (QUESTION.test(text) && text.trim().length >= 8 && given.filter((g) => g === "ai").length < 5 && (await (async () => {
-      // second step: the AI, only from Repline's facts; max 5 AI answers per player an hour
-      const a = await aiAnswer(text);
-      if (!a) return false;
-      const first = !given.length;
-      await reply(m, `${first ? "Hey " : ""}<@${uid}>${first ? "! 👋" : ""} ` + a + "\n-# AI answer · if something's wrong, the team will correct it");
-      await db.from("ask_answers").insert({ user_id: uid, faq: "ai" });
-      for (const d of devs) await dm(d, { content: `🤖 **AI answered in #ask-a-question** (please check)\n> ${clip(text, 400).replace(/\n/g, "\n> ")}\n${clip(a, 900)}\n${jump(m.id)}`, allowed_mentions: { parse: [] } });
-      answered++;
-      return true;
-    })())) {
-      // answered by the AI
     } else if (QUESTION.test(text) && text.trim().length >= 8 && !given.includes("devs")) {
       await reply(m, `<@${uid}> Good question! I don't have a sure answer, so I've asked the team. Someone will reply here soon. ⏳`);
       for (const d of devs) {
