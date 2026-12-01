@@ -1214,9 +1214,12 @@ html.anim .rp-c { animation: rpDeal .5s cubic-bezier(.2,.8,.2,1) both; animation
 @media (prefers-reduced-motion: reduce) { :root:not(.anim) .rp-c.rp-top::after { animation: none; display: none; } }
 /* Cup calendar on Today (1 Dec 2026): Epic's cup art in black and white, so it sits in the Repline look */
 .cuph { position: relative; overflow: hidden; border-radius: 26px; margin-bottom: 18px; min-height: 230px; display: grid; background: #0b0b0c; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), 0 30px 60px -30px #000; }
-.cuph-art { position: absolute; inset: 0 0 0 30%; background-size: cover; background-position: center 30%; filter: grayscale(1) contrast(1.15) brightness(.8); -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.55) 30%, #000 70%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.55) 30%, #000 70%); }
-.cuph::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(11,11,12,.75), transparent 50%); }
-.cuph-in { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 24px; align-items: end; padding: clamp(18px, 3vw, 28px); }
+/* Option A "Ambient glow" (owner's pick, 1 Dec 2026): the Epic art sharp and in colour as a poster, a blurred copy as soft light behind the card */
+.cuph { isolation: isolate; }
+.cuph-glow { position: absolute; inset: -30%; background-size: cover; background-position: center; filter: blur(60px) saturate(1.3); opacity: .4; z-index: 0; pointer-events: none; }
+.cuph::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, rgba(11,11,12,.9), rgba(11,11,12,.35) 75%); }
+.cuph-poster { position: absolute; right: 18px; top: 18px; bottom: 18px; aspect-ratio: 1; max-width: 42%; border-radius: 18px; background-size: cover; background-position: center; z-index: 1; box-shadow: 0 20px 50px -10px rgba(0,0,0,.8), inset 0 0 0 1px rgba(255,255,255,.25); }
+.cuph-in { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr); max-width: 60%; gap: 16px 24px; align-items: end; padding: clamp(18px, 3vw, 28px); }
 .cuph-in::after { content: ""; position: absolute; top: -50%; bottom: -50%; left: -40%; width: 30%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.08), transparent); transform: rotate(12deg); animation: glassSweep 8s ease-in-out infinite; pointer-events: none; }
 .cuph-tags { display: flex; gap: 6px; flex-wrap: wrap; }
 .cuph-tag { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: #f5f5f7; color: #000; }
@@ -1225,15 +1228,15 @@ html.anim .rp-c { animation: rpDeal .5s cubic-bezier(.2,.8,.2,1) both; animation
 .cuph h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.08; letter-spacing: -.02em; margin: 12px 0 4px; }
 .cuph-when { margin: 0; color: #d1d1d6; font-size: 15px; } .cuph-when b { color: #fff; }
 .cuph-note { margin: 6px 0 0; color: var(--ash); font-size: 13px; }
-.cuph-cd { text-align: right; padding: 12px 16px; border-radius: 18px; background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.04)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22), inset 0 1px 0 rgba(255,255,255,.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.cuph-cd { justify-self: start; text-align: left; padding: 12px 16px; border-radius: 18px; background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.04)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22), inset 0 1px 0 rgba(255,255,255,.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
 .cuph-cd b { display: block; font: 600 clamp(26px, 3.6vw, 40px)/1 var(--mono); letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; color: #fff; }
 .cuph-cd span { font-size: 12px; color: #c7c7cc; }
 .cuph-acts { grid-column: 1 / -1; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
 .cuph-acts .go { color: #fff; font-weight: 600; border: 0; cursor: pointer; font: inherit; font-weight: 600; padding: 12px 20px; border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,255,255,.10)); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.45), inset 0 1px 0 rgba(255,255,255,.8), 0 10px 24px -10px rgba(0,0,0,.8); }
 .cuph-acts .go:active { transform: scale(.97); }
 .cuph-acts .lnk { background: none; border: 0; padding: 6px 0; font: inherit; font-size: 14px; color: #d1d1d6; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.cuph.none { min-height: 0; }
-@media (max-width: 600px) { .cuph-art { inset: 0; opacity: .4; -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.35), #000 80%); mask-image: linear-gradient(90deg, rgba(0,0,0,.35), #000 80%); } .cuph::after { background: linear-gradient(90deg, rgba(11,11,12,.7), rgba(11,11,12,.2)); } .cuph-in { grid-template-columns: minmax(0, 1fr); } .cuph-cd { text-align: left; justify-self: start; } }
+.cuph.none { min-height: 0; } .cuph.none .cuph-in { max-width: none; }
+@media (max-width: 600px) { .cuph-in { max-width: none; } .cuph-poster { opacity: .35; right: -40px; max-width: none; } .cuph::after { background: linear-gradient(90deg, rgba(11,11,12,.85), rgba(11,11,12,.45)); } }
 .dtime { font: 600 13px var(--mono); color: var(--ash); margin-right: 2px; }
 .dstep.now .dtime { color: #fff; }
 .dstep.cupstep .ddot { background: #f5f5f7; border-color: #f5f5f7; color: #000; }
@@ -1248,16 +1251,28 @@ html.anim .rp-c { animation: rpDeal .5s cubic-bezier(.2,.8,.2,1) both; animation
 .cupw-dh { display: flex; justify-content: space-between; font-size: 12px; color: var(--ash); } .cupw-dh b { font-size: 15px; color: var(--porcelain); }
 .cupw-ev { all: unset; cursor: pointer; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 2px 8px; align-items: center; padding: 7px; border-radius: 12px; background: #161618; font-size: 12px; color: #c7c7cc; }
 .cupw-ev:hover { background: #1f1f22; } .cupw-ev:focus-visible { outline: 2px solid #fff; }
-.cupw-ev i { grid-row: span 2; width: 34px; height: 34px; border-radius: 9px; background: #2c2c2e center / cover; filter: grayscale(1) contrast(1.1) brightness(.8); transition: filter .2s; }
-.cupw-ev:hover i { filter: grayscale(1) contrast(1.1) brightness(1.05); }
+.cupw-ev i { grid-row: span 2; width: 34px; height: 34px; border-radius: 9px; background: #2c2c2e center / cover; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
 .cupw-ev time { font: 600 11px var(--mono); color: var(--ash); }
 .cupw-ev b { font-size: 12.5px; color: var(--porcelain); line-height: 1.25; }
 .cupw-ev.x { background: none; border: 1px dashed #48484a; padding: 6px; }
 .cupw-ev.x b { color: #c7c7cc; }
 .cupw-ev.past { opacity: .45; }
 .cupw-none { font-size: 12px; color: #5a5a5e; }
-.cupd-art { height: 160px; border-radius: 18px; background: #1d1d1f center / cover; filter: grayscale(1) contrast(1.1); }
+.cupd-art { height: 200px; border-radius: 18px; background: #1d1d1f center / cover; box-shadow: 0 20px 50px -20px rgba(0,0,0,.9); }
 @media (prefers-reduced-motion: reduce) { :root:not(.anim) .cuph-in::after { animation: none; display: none; } }
+/* Phone visitors (1 Dec 2026) */
+.phs { padding-top: 22px; padding-bottom: 8px; display: grid; gap: 12px; }
+.phs-t { font-family: var(--display); font-weight: 700; font-size: 30px; line-height: 1.06; letter-spacing: -.02em; margin: 0; }
+.phs-p { margin: 0; font-size: 15px; color: #a1a1a6; }
+.phs-go { position: relative; overflow: hidden; text-align: left; border: 0; font: inherit; color: #fff; cursor: pointer; border-radius: 18px; padding: 16px; display: grid; gap: 2px; background: linear-gradient(180deg, rgba(255,255,255,.3), rgba(255,255,255,.1)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.45), inset 0 1px 0 rgba(255,255,255,.8), 0 10px 24px -10px rgba(0,0,0,.8); }
+.phs-go b { font-size: 18px; } .phs-go span { font-size: 13px; color: #d1d1d6; }
+.phs-go::after { content: ""; position: absolute; top: -50%; bottom: -50%; left: -40%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.14), transparent); transform: rotate(12deg); animation: glassSweep 6s ease-in-out infinite; pointer-events: none; }
+.phs-list { display: grid; gap: 8px; }
+.phs-list button { display: flex; gap: 12px; align-items: center; text-align: left; border: 0; font: inherit; color: var(--porcelain); cursor: pointer; padding: 13px 14px; border-radius: 16px; background: var(--graphite); box-shadow: inset 0 0 0 1px var(--keyline); }
+.phs-list svg { width: 24px; height: 24px; flex: none; fill: none; stroke: var(--porcelain); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.phs-list b { display: block; font-size: 15px; } .phs-list small { color: var(--ash); font-size: 12.5px; }
+.phs-copy { background: none; border: 0; font: inherit; font-size: 13px; color: var(--ash); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; justify-self: center; padding: 6px; }
+@media (prefers-reduced-motion: reduce) { :root:not(.anim) .phs-go::after { animation: none; display: none; } }
 /* Competitive Play / Free Play choice (plan page) and the tag on the training screen */
 .pmodes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
 @media (max-width: 460px) { .pmodes { grid-template-columns: 1fr; } }
@@ -1503,6 +1518,19 @@ a.c-card:hover { box-shadow: inset 0 0 0 1px var(--steel); background: #141416; 
     <h1 class="d-xl me-hi" id="me-hi"></h1>
     <p class="lead me-sub" id="me-sub"></p>
     <div class="me-tgrid"><div class="me-main"><div id="me-cup"></div><div class="me-today dpath" id="me-today"></div><div id="me-week"></div></div><aside class="me-grid" id="me-cards" aria-label="Your week"></aside></div>
+  </section>
+  <!-- Phone visitors (1 Dec 2026): Repline is trained on PC, so phones get a start that works there -->
+  <section class="phs wrap" id="phone-start" hidden aria-labelledby="phs-t">
+    <h1 class="phs-t" id="phs-t">You train on PC. Start right here.</h1>
+    <p class="phs-p">Repline runs your daily Fortnite routine on your PC. Get it ready now, train tonight.</p>
+    <button class="phs-go" type="button" id="phs-in"><b>Sign in with Discord</b><span>We DM you the link for your PC, plus a reminder tonight</span></button>
+    <p class="phs-p" style="margin-top:6px">Try it now on your phone:</p>
+    <div class="phs-list">
+      <button type="button" data-phs="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><span><b>Box breathing</b><small>2 min · calm before a game</small></span></button>
+      <button type="button" data-phs="warm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-12 0v-2a1.5 1.5 0 0 1 3 0"/></svg><span><b>Hand warm-up</b><small>3 min · follow the 3D hand</small></span></button>
+      <button type="button" data-phs="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span><b>Build your Personal Plan</b><small>Ready on your PC tonight</small></span></button>
+    </div>
+    <button class="phs-copy" type="button" id="phs-copy">Or copy the link: repline.pages.dev</button>
   </section>
   <section class="hero vhero" id="hero" aria-label="Repline">
     <div class="dial" id="hero-dial" aria-hidden="true" hidden><svg viewBox="0 0 200 200"></svg><span id="hero-sub" hidden>Set by set</span></div>
@@ -4800,7 +4828,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     const tok = session && session.provider_token;
     if (!tok || joinTried === tok || !SB_URL) return;
     joinTried = tok;
-    fetch(SB_URL + "/functions/v1/join", { method: "POST", headers: { "Content-Type": "application/json", apikey: SB_KEY, Authorization: "Bearer " + session.access_token }, body: JSON.stringify({ token: tok }) })
+    fetch(SB_URL + "/functions/v1/join", { method: "POST", headers: { "Content-Type": "application/json", apikey: SB_KEY, Authorization: "Bearer " + session.access_token }, body: JSON.stringify(isPhoneUA() && !DESK ? { token: tok, phone: true, at: pcRemindAt() } : { token: tok }) })
       .then((r) => r.ok ? r.json() : null)
       .then((j) => {
         if (!j || !j.ok) return;
@@ -5488,6 +5516,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   ];
   function openWelcome(force) {
     if (pickerOpen || (pickerShown && !force)) return;
+    if (isPhoneUA() && !DESK && !force) { pickerShown = true; toast("Repline runs on your PC: open repline.pages.dev there"); return; }
     if (document.querySelector(".rft") || (!$("modal").hidden)) { let n = 0; const t = setInterval(() => { if (++n > 120) return clearInterval(t); if (!document.querySelector(".rft") && $("modal").hidden) { clearInterval(t); openWelcome(force); } }, 500); return; }
     if (S.active && S.b > 0) return;
     pickerOpen = true; pickerShown = true;
@@ -5994,10 +6023,22 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     const fq = $("faq"); if (fq) $("v-more").appendChild(fq);
   })();
 
+  const isPhoneUA = () => /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || "") || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent || ""));
+  // tonight 19:00 on this device (or tomorrow 19:00 if that is less than an hour away): when the bot reminds a phone sign-up
+  const pcRemindAt = () => { const d = new Date(); d.setHours(19, 0, 0, 0); if (d.getTime() < Date.now() + 3600000) d.setDate(d.getDate() + 1); return d.toISOString(); };
+  { const pi = $("phs-in"); if (pi) pi.addEventListener("click", () => { signingIn = false; startSignIn(); }); }
+  document.querySelectorAll("[data-phs]").forEach((b) => b.addEventListener("click", () => {
+    const k = b.dataset.phs;
+    if (k === "box") { try { sessionStorage.setItem("rl.mindPick", "box"); } catch (e) {} go("mind"); }
+    else if (k === "warm") { go("mind"); setTimeout(() => { if (window.ReplineWarm) ReplineWarm.open({ start: true }); }, 150); }
+    else go("ai");
+  }));
+  { const pc = $("phs-copy"); if (pc) pc.addEventListener("click", () => { try { navigator.clipboard.writeText("https://repline.pages.dev").then(() => toast("Link copied. Open it on your PC."), () => toast("repline.pages.dev")); } catch (e) { toast("repline.pages.dev"); } }); }
+
   /* ---------- Cup calendar on Today (1 Dec 2026, 029_cups.sql) ----------
      The table `cups` is filled from Cito (Epic's own cup data) every 2 hours. Epic lists cups only a few days ahead,
      so a cup that ran at the same weekday and time in each of the last two weeks shows as "expected" until it is listed.
-     Region: settings.region, else a guess from the time zone. Cup art is shown in black and white (owner's colour rule). */
+     Region: settings.region, else a guess from the time zone. Cup art: option A "Ambient glow" (sharp colour poster + blurred glow), owner's pick 1 Dec 2026. */
   const CUPS_KEY = "rl.cups";
   const REGIONS = [["EU", "Europe"], ["NAC", "NA Central"], ["NAE", "NA East"], ["NAW", "NA West"], ["BR", "Brazil"], ["ASIA", "Asia"], ["OCE", "Oceania"], ["ME", "Middle East"]];
   function guessRegion() {
@@ -6065,11 +6106,11 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     const d = new Date(c.s), live = c.s <= now, isToday = dkey(d) === dkey(new Date());
     const more = list.filter((x) => x !== c && x.e > now && dkey(new Date(x.s)) === dkey(d)).length;
     const note = c.x ? "Usually at this time. Epic lists it a few days before." : more ? `+${more} more cup${more > 1 ? "s" : ""} that day` : "Official Epic cup";
-    return `<section class="cuph" aria-label="Next cup">${c.image ? `<div class="cuph-art" style="background-image:url('${esc(c.image)}')" aria-hidden="true"></div>` : ""}<div class="cuph-in"><div>
+    return `<section class="cuph" aria-label="Next cup">${c.image ? `<div class="cuph-glow" style="background-image:url('${esc(c.image)}')" aria-hidden="true"></div><div class="cuph-poster" style="background-image:url('${esc(c.image)}')" aria-hidden="true"></div>` : ""}<div class="cuph-in"><div>
       <div class="cuph-tags"><span class="cuph-tag">${live ? "Live now" : isToday ? "Cup today" : "Next cup"}</span>${regBtn}${c.x ? '<span class="cuph-tag out">Expected</span>' : ""}</div>
       <h2>${esc(c.name)}</h2><p class="cuph-when">${esc(cupDay(c.s))} · <b>${hm(d)}–${hm(new Date(c.e))}</b> · your time${c.round_name ? " · " + esc(c.round_name) : ""}</p><p class="cuph-note">${esc(note)}</p></div>
       <div class="cuph-cd"><b data-cupcd="${live ? c.e : c.s}">–</b><span>${live ? "until it ends" : "until it starts"}</span></div>
-      <div class="cuph-acts"><button class="go" type="button" data-cupgo>${isToday && !live ? "Start cup warm-up" : "Cup warm-up"}</button><button class="lnk" type="button" data-cupall>All cups</button></div></div></section>`;
+      <div class="cuph-acts"><button class="go" type="button" data-cupgo>${isToday && !live ? "Start cup warm-up" : "Cup warm-up"}</button>${remBtn(c)}<button class="lnk" type="button" data-cupall>All cups</button></div></div></section>`;
   }
   function cupWeek(list) {
     const now = Date.now(); let h = "";
@@ -6080,6 +6121,25 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     }
     return `<section class="cupw" id="cupw" aria-label="Cups in the next 7 days"><div class="cupw-h"><span>Coming up · next 7 days · ${esc(cupRegion())}</span><span>From Epic, updates on its own</span></div><div class="cupw-row">${h}</div></section>`;
   }
+  // "Remind me 45 min before" (030_cup_reminders.sql): a Discord DM from the Repline bot, only for cups Epic has listed
+  let cupRem = new Set(store.get("rl.cupRem", [])), cupRemAt = 0;
+  async function loadCupRem() {
+    if (!(sb && cloudUser) || Date.now() - cupRemAt < 300000) return;
+    cupRemAt = Date.now();
+    try { const { data } = await sb.from("cup_reminders").select("window_id").is("sent_at", null); if (Array.isArray(data)) { cupRem = new Set(data.map((r) => r.window_id)); store.set("rl.cupRem", [...cupRem]); document.querySelectorAll("[data-cuprem]").forEach((b) => { const on = cupRem.has(b.dataset.cuprem); b.setAttribute("aria-pressed", on); b.textContent = on ? "Reminder on ✓" : "Remind me 45 min before"; }); } } catch (e) {}
+  }
+  const remBtn = (x, cls) => x.x ? "" : `<button class="${cls || "lnk"}" type="button" data-cuprem="${esc(x.window_id)}" aria-pressed="${cupRem.has(x.window_id)}">${cupRem.has(x.window_id) ? "Reminder on ✓" : "Remind me 45 min before"}</button>`;
+  async function toggleCupRem(id) {
+    if (!(sb && cloudUser)) { toast("Sign in with Discord to get cup reminders"); return; }
+    const on = !cupRem.has(id);
+    const { data, error } = await sb.rpc("cup_remind", { p_window: id, p_on: on });
+    const e = error ? "fail" : data && data.error;
+    if (e) { toast(e === "not_listed" ? "This cup starts too soon or isn't listed any more" : e === "too_many" ? "You have 20 cup reminders already" : e === "no_discord" ? "Your account has no Discord link" : "Couldn't save the reminder"); return; }
+    if (on) cupRem.add(id); else cupRem.delete(id);
+    store.set("rl.cupRem", [...cupRem]);
+    toast(on ? (data && data.joined === false ? "Reminder on. Join the Repline Discord so the bot can DM you." : "Reminder on. The Repline bot DMs you 45 min before.") : "Reminder off");
+    document.querySelectorAll(`[data-cuprem="${CSS.escape(id)}"]`).forEach((b) => { b.setAttribute("aria-pressed", on); b.textContent = on ? "Reminder on ✓" : "Remind me 45 min before"; });
+  }
   function cupWarm() {
     if (S.active && S.b > 0) { go("training"); return; }
     S.goal = "cup"; S.len = "short"; resetRun(); save(); go("plan");
@@ -6088,8 +6148,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     openModal(`<h2 id="sheet-t">${esc(x.name)}</h2>${x.image ? `<div class="cupd-art" style="background-image:url('${esc(x.image)}')" aria-hidden="true"></div>` : ""}
       <p class="small">${esc(cupDay(x.s))} · <b>${hm(new Date(x.s))}–${hm(new Date(x.e))}</b> · your time · ${esc(x.region)}${x.round_name ? " · " + esc(x.round_name) : ""}</p>
       <p class="small" style="color:var(--ash)">${x.x ? "Expected: it ran at this time in the last weeks. Epic lists it a few days before." : "Official Epic cup. Join it in Fortnite under Compete."}</p>
-      <div class="acts"><button class="pill out" type="button" data-close>Close</button><button class="pill" type="button" id="cupd-go">Cup warm-up</button></div>`,
-      (sh, close) => { sh.querySelector("#cupd-go").addEventListener("click", () => { close(); cupWarm(); }); });
+      ${x.x || x.e < Date.now() ? "" : `<p>${remBtn(x, "pill out")}</p>`}<div class="acts"><button class="pill out" type="button" data-close>Close</button><button class="pill" type="button" id="cupd-go">Cup warm-up</button></div>`,
+      (sh, close) => { sh.querySelector("#cupd-go").addEventListener("click", () => { close(); cupWarm(); }); sh.querySelectorAll("[data-cuprem]").forEach((b) => b.addEventListener("click", () => toggleCupRem(b.dataset.cuprem))); });
   }
   function openRegion() {
     const cur = cupRegion();
@@ -6108,6 +6168,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   function buildHomeMe() {
     const me = $("home-me"), on = signedIn();
     me.hidden = !on; $("hero").hidden = on;
+    { const ps = $("phone-start"); if (ps) ps.hidden = on || !!DESK || !isPhoneUA(); }
     document.body.classList.toggle("signed", on);
     if (!on) return;
     const now = new Date(), h = now.getHours();
@@ -6183,6 +6244,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     const mm = $("home-me");
     mm.querySelectorAll("[data-cupgo]").forEach((b) => b.addEventListener("click", cupWarm));
     mm.querySelectorAll("[data-cupreg]").forEach((b) => b.addEventListener("click", openRegion));
+    mm.querySelectorAll("#me-cup [data-cuprem]").forEach((b) => b.addEventListener("click", () => toggleCupRem(b.dataset.cuprem)));
+    loadCupRem();
     mm.querySelectorAll("[data-cupall], [data-cupcard]").forEach((b) => b.addEventListener("click", () => { const w = $("cupw"); if (w) w.scrollIntoView({ behavior: "smooth", block: "start" }); }));
     mm.querySelectorAll("[data-cup]").forEach((b) => b.addEventListener("click", () => { const x = cups.find((c) => c.window_id === b.dataset.cup); if (x) openCup(x); }));
     cupTick();

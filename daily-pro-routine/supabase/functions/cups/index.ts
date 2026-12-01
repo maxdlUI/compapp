@@ -2,7 +2,8 @@
 // Reads upcoming Fortnite cups from Cito API (free plan: 500 calls a month, so never call it more often),
 // writes every time window of the last 35 and next 21 days into public.cups (the past ones let the app show weekly
 // cups as "expected" before Epic lists them, Epic only lists a few days ahead) and removes older windows.
-// Secrets: CITO_API_KEY. Deploy with verify_jwt = false (the cron key is checked here).
+// {"remind": true} (030_cup_reminders.sql, every 5 minutes when one is due): sends the "45 min before" Discord DMs.
+// Secrets: CITO_API_KEY, DISCORD_BOT_TOKEN. Deploy with verify_jwt = false (the cron key is checked here).
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
@@ -17,8 +18,42 @@ async function cronOk(req: Request) {
   return data === true;
 }
 
+const BOT = Deno.env.get("DISCORD_BOT_TOKEN") || "";
+async function dc(path: string, body: unknown) {
+  const r = await fetch("https://discord.com/api/v10" + path, { method: "POST", headers: { Authorization: `Bot ${BOT}`, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  return r.ok ? await r.json().catch(() => ({})) : null;
+}
+async function remind() {
+  const now = Date.now();
+  const { data } = await db.from("cup_reminders").select("user_id, window_id, name, starts_at").is("sent_at", null)
+    .lte("starts_at", new Date(now + 46 * 60000).toISOString()).limit(200);
+  let sent = 0;
+  for (const r of data || []) {
+    const t = Date.parse(r.starts_at);
+    await db.from("cup_reminders").update({ sent_at: new Date().toISOString() }).eq("user_id", r.user_id).eq("window_id", r.window_id);
+    if (t < now) continue; // too late, never send an old reminder
+    const { data: p } = await db.from("profiles").select("discord_id").eq("id", r.user_id).maybeSingle();
+    if (!p?.discord_id || !BOT) continue;
+    const ch = await dc("/users/@me/channels", { recipient_id: p.discord_id });
+    if (!ch?.id) continue;
+    const u = Math.floor(t / 1000);
+    let content = `⏰ **${clip(r.name, 100)}** starts <t:${u}:t> (<t:${u}:R>).\nWarm up now: 3 min hands, then the Cup warm-up.\n<https://repline.pages.dev/>`;
+    if (String(r.window_id).startsWith("pc:")) {
+      // the evening reminder after a phone sign-in (join function): skip it when the player already trained
+      const { count } = await db.from("routine_runs").select("id", { count: "exact", head: true }).eq("user_id", r.user_id);
+      if (count) continue;
+      content = `🎮 Time for your first Repline routine. Open this on your **PC**: Quick Start takes 15 minutes, one map, no setup.\n<https://repline.pages.dev/#quick>`;
+    }
+    const m = await dc(`/channels/${ch.id}/messages`, { content });
+    if (m?.id) sent++;
+  }
+  return sent;
+}
+
 Deno.serve(async (req) => {
   if (!(await cronOk(req))) return new Response("forbidden", { status: 403 });
+  const body: any = await req.json().catch(() => ({}));
+  if (body && body.remind) return new Response(JSON.stringify({ ok: true, sent: await remind() }), { headers: { "content-type": "application/json" } });
   if (!KEY) return new Response("no key", { status: 500 });
   const r = await fetch("https://api.citoapi.com/api/v1/fortnite/matches/upcoming", { headers: { authorization: "Bearer " + KEY } });
   if (!r.ok) return new Response(JSON.stringify({ ok: false, status: r.status }), { status: 502 });
