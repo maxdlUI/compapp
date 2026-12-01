@@ -11,6 +11,25 @@
   - nur in Creative gut, ingame schlecht → Freebuild und 1v1 mit 60 FPS und schlechterer Subregion (ca. 30 Ping), damit es realistischer ist;
   - schlechtes Crosshair Placement → viel Radar-Map spielen (= Mechanics-V5-Map, dieselbe wie bei V5 Aim und Edit Wall), dazu Edit Wall und Turtle Fights.
 
+## Teams und Coaches (nächstes Update, Owner 1.12.2026, wird noch ausgearbeitet)
+
+- Neuer Tab **„Teams“** mit **Create team** und **Join team** (Einladungscode oder Link).
+- Beim Erstellen oder Beitreten wählt man die Rolle: **Coach**, **Spieler** oder **Coach und Spieler**.
+- **Jeder darf Coach sein**, erstmal **kostenlos**.
+- **Live-Malen auf dem Bildschirm vorerst nicht** (später vielleicht, nur für Training/Scrims, nie in offiziellen Cups).
+- Gewünscht: Der Coach kann den Spielern **Text oder Aufgaben live ins Overlay schicken** (z. B. „nächstes Game: nur Zone-Rotation“).
+- Funktionsliste wird mit dem Owner ausgearbeitet (Brainstorm 1.12.2026 im Chat).
+
+## 1v1-Suche mit Elo (Owner 1.12.2026)
+
+- **Match-Funktion** in Repline: einen 1v1-Gegner suchen, wenn ein Set 1v1 braucht oder einfach so.
+- Mit **Elo-Wertung**, damit man ähnlich starke Gegner findet. Details (Region, Modus, wie das Ergebnis eingetragen wird) noch offen.
+
+## Profil-Fenster im neuen Design (offen seit 2.0, 25.11.2026)
+
+- Das Fenster, das sich über das Profilbild unten links öffnet, hat noch das alte Design: Konto, Plan, Einladungen, Creator Code, Einstellungen, Set alerts, Overlay, Daten und Hilfe stehen alle untereinander.
+- Ziel: im 2.0-Look und aufgeteilt (siehe „Konto-Panel aufteilen“ unten).
+
 ## Custom Sound (kostenpflichtig)
 
 - Unter Konto → Set alerts eine zusätzliche Ton-Option **„Custom sound“**: eigenen Ton hochladen, der am Ende eines Sets bzw. Szenarios abgespielt wird.
