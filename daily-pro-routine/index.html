@@ -1448,6 +1448,29 @@ a.c-card:hover { box-shadow: inset 0 0 0 1px var(--steel); background: #141416; 
 .vh-how p { margin: 0; color: var(--ash); font-size: 15px; }
 @media (max-width: 900px) { .vhero { grid-template-columns: minmax(0, 1fr); } .vh-how { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { :root:not(.anim) .spine, :root:not(.anim) .sp-prog { transition: none; } }
+/* Profile panel (1.33.0) */
+.dr-back { font: inherit; font-size: 14px; color: var(--ash); background: none; border: 0; padding: 4px 0; cursor: pointer; }
+.dr-back:hover { color: var(--porcelain); }
+.pcard { position: relative; overflow: hidden; border-radius: 24px; padding: 18px; display: grid; gap: 14px; background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.03)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), inset 0 1px 0 rgba(255,255,255,.35), 0 24px 50px -24px #000; }
+.pcard::after { content: ""; position: absolute; top: -50%; bottom: -50%; left: -40%; width: 35%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.1), transparent); transform: rotate(12deg); animation: glassSweep 7s ease-in-out infinite; pointer-events: none; }
+.pc-who { display: flex; gap: 12px; align-items: center; min-width: 0; } .pc-who > div { min-width: 0; display: grid; justify-items: start; }
+.pc-av { width: 56px; height: 56px; border-radius: 50%; flex: none; object-fit: cover; background: #3a3a3c; display: grid; place-items: center; font-weight: 700; font-size: 22px; }
+.pc-who b { font-size: 20px; letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.pc-plan { display: inline-block; font: 600 11px var(--mono); letter-spacing: .06em; padding: 3px 9px; border-radius: 999px; background: var(--porcelain); color: #000; margin-top: 4px; }
+.pc-team { font-size: 13px; color: #c7c7cc; margin-top: 4px; text-decoration: none; position: relative; z-index: 1; } .pc-team:hover { text-decoration: underline; }
+.pc-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pc-nums div { border-radius: 14px; padding: 10px; background: rgba(0,0,0,.35); min-width: 0; }
+.pc-nums b { display: block; font: 600 18px var(--mono); letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pc-nums span { font-size: 11.5px; color: #c7c7cc; }
+.pc-share { position: relative; z-index: 1; justify-self: start; border: 0; font: inherit; font-weight: 600; font-size: 14px; color: #fff; padding: 9px 16px; border-radius: 999px; cursor: pointer; background: linear-gradient(180deg, rgba(255,255,255,.3), rgba(255,255,255,.1)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.45), inset 0 1px 0 rgba(255,255,255,.8); }
+.pc-areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pc-a { border: 0; font: inherit; color: var(--porcelain); text-align: left; cursor: pointer; border-radius: 18px; padding: 14px; background: #161618; box-shadow: inset 0 0 0 1px var(--keyline); display: grid; gap: 8px; align-content: start; min-width: 0; transition: box-shadow .2s, transform .12s; }
+.pc-a:hover { box-shadow: inset 0 0 0 1px #48484a; } .pc-a:active { transform: scale(.98); }
+.pc-a.wide { grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+.pc-a svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pc-a b { display: block; font-size: 15px; } .pc-a small { font-size: 12.5px; color: var(--ash); } .pc-a i { font-style: normal; color: var(--ash); }
+.pc-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12px; color: #6e6e73; padding: 0 4px; }
+.pc-foot button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; } .pc-foot button:hover { color: var(--porcelain); }
+@media (prefers-reduced-motion: reduce) { :root:not(.anim) .pcard::after { animation: none; } }
 /* Teams (1.33.0) */
 .tm-pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
 .tm-pick button, .tm-chips button { font: inherit; font-size: 14px; color: #e5e5ea; background: none; border: 0; box-shadow: inset 0 0 0 1px #3a3a3c; padding: 8px 14px; border-radius: 999px; cursor: pointer; min-height: 36px; }
@@ -4729,7 +4752,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   let autoSt = null; // Start with Windows (Windows app 1.30.0+)
   if (DESK && DESK.autostart) DESK.autostart.get().then((v) => { autoSt = v; }).catch(() => {});
   function sw(id, label, on) { return `<div class="row"><label for="${id}">${label}</label><span class="switch"><input type="checkbox" id="${id}" ${on ? "checked" : ""}><i></i></span></div>`; }
-  let drawerTab = "account", csInfo = false, confirmReset = null;
+  let drawerTab = "home", csInfo = false, confirmReset = null;
   const hasCustom = () => !!(account && account.real && (planId() === "pro" || (account.items || []).indexOf("custom_sound") >= 0));
   /* ---------- Creator codes ---------- */
   let ccEdit = false;
@@ -4773,15 +4796,37 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     on("cc-use", use);
     const inp = $("cc-in"); if (inp) inp.addEventListener("keydown", (e) => { if (e.key === "Enter") use(); });
   }
+  const DR_AREAS = [["account", "Account", "Plan, sign out", '<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'],
+    ["training", "Training", "Reminders, breaks, cup region", '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'],
+    ["look", "Overlay & sound", DESK ? "In-game overlay, alerts, motion" : "Motion, Windows app", '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M14 8h4v3h-4zM8 21h8"/>'],
+    ["social", "Friends & codes", "Invite link, creator code, teams", '<circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5M15 15c2 0 5 1 6 4"/>'],
+    ["help", "Help", "Report a bug, suggest a feature, FAQ, app version", '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"/>']];
+  function profileHomeHTML() {
+    const rank = store.get("rl.rank", null); let tm = null; try { tm = (myTeams || [])[0]; } catch (e) { /* teams not loaded yet */ }
+    const pl = planName() + (launchActive() && !devMode() ? " · free until 12 Dec" : "");
+    const av = account.avatar ? `<img class="pc-av" src="${esc(account.avatar)}" alt="">` : `<span class="pc-av">${esc((account.name || "?").slice(0, 1).toUpperCase())}</span>`;
+    return `<section class="pcard"><div class="pc-who">${av}<div><b>${esc(account.name || "Player")}${account.real ? (account.isDev ? '<span class="badge">Dev</span>' : "") : '<span class="badge">Demo</span>'}</b><span class="pc-plan">${esc(pl.toUpperCase())}</span>${tm ? `<a class="pc-team" href="#teams">${esc(tm.name)} · ${tm.size === 2 ? "Duo" : "Trio"}</a>` : '<a class="pc-team" href="#teams">No team yet · create or join</a>'}</div></div>
+      <div class="pc-nums"><div><b>${fmtPlay(weekMin())}</b><span>played this week</span></div><div><b>${rank && rank.rank ? "#" + rank.rank : "–"}</b><span>weekly board</span></div><div><b>${store.get(DONE, 0)}</b><span>routines done</span></div></div>
+      <button class="pc-share" type="button" id="pc-share">Share my card</button></section>
+      <div class="pc-areas">${DR_AREAS.map(([k, n, sub, ic], i) => `<button type="button" class="pc-a${i === DR_AREAS.length - 1 ? " wide" : ""}" data-tab="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><span><b>${esc(n)}</b><small>${esc(sub)}</small></span>${i === DR_AREAS.length - 1 ? '<i aria-hidden="true">›</i>' : ""}</button>`).join("")}</div>
+      <div class="pc-foot"><span>Repline ${esc(SITE.download.version || "")}</span><span><button type="button" data-tab="account">Sign out · Delete account</button></span></div>`;
+  }
   function renderDrawer() {
     const A = SITE.affiliate, body = $("dr-body");
-    const TABS = [["account", "Account"], ["settings", "Settings"], ["appearance", "Appearance"]];
+    // Profile panel (1.33.0, owner's draft https://claude.ai/artifact/K6FCmKn7Fd5ecRiqW7aEdG): player card + five areas, each its own page
+    drawerTab = { settings: "training", appearance: "look" }[drawerTab] || drawerTab;
     if (!account) drawerTab = "account";
-    $("dr-tabs").hidden = !account;
-    $("dr-tabs").innerHTML = `<div class="seg" role="tablist" aria-label="Sections">${TABS.map(([id, nm]) => `<button type="button" role="tab" data-tab="${id}" aria-selected="${drawerTab === id}" aria-pressed="${drawerTab === id}">${nm}</button>`).join("")}</div>`;
-    $("dr-title").textContent = TABS.find((t) => t[0] === drawerTab)[1];
+    else if (!DR_AREAS.some((a) => a[0] === drawerTab)) drawerTab = "home";
+    $("dr-tabs").hidden = !account || drawerTab === "home";
+    $("dr-tabs").innerHTML = account && drawerTab !== "home" ? '<button class="dr-back" type="button" data-tab="home">‹ Profile</button>' : "";
+    $("dr-title").textContent = !account ? "Account" : drawerTab === "home" ? "Profile" : DR_AREAS.find((a) => a[0] === drawerTab)[1];
     let h = "";
-    if (drawerTab === "account") {
+    if (drawerTab === "home") h += profileHomeHTML();
+    else if (drawerTab === "social") {
+      h += `<section class="dr-sec"><div class="group"><button class="row go" type="button" data-nav="friends">Friends &amp; invites</button><button class="row go" type="button" data-nav="teams">Teams</button><button class="row go" type="button" data-nav="board">Leaderboards</button></div></section>`;
+      h += myCodeHTML();
+      h += `<section class="dr-sec"><h3>Creator code</h3><div class="group">${creatorRowHTML()}</div><p class="dr-foot">Support a creator: ${crRate()} % of your subscription goes to them, at no extra cost to you. Change or remove it anytime, also with an active plan.</p></section>`;
+    } else if (drawerTab === "account") {
     if (!account) {
       h += `<section class="dr-sec"><p class="d-m" style="font-size:28px">Sign in to Repline.</p><p class="small">Look around freely. To train, sign in with Discord. It's free.</p>
         <ul class="unlock-list"><li>Start every routine</li><li>Build your own routine</li><li>Sound, animations and set alerts</li><li>Your progress on every device</li>${DESK ? "<li>In-game overlay settings</li>" : ""}<li>Your referral link</li></ul>
@@ -4790,10 +4835,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     } else {
       h += `<section class="dr-sec"><div class="profile">${account.avatar ? `<img class="avatar" src="${esc(account.avatar)}" alt="">` : `<div class="avatar" aria-hidden="true">${esc((account.name || "?").slice(0, 1).toUpperCase())}</div>`}<div><b>${esc(account.name || "Player")}${account.real ? (account.isDev ? '<span class="badge">Dev</span>' : "") : '<span class="badge">Demo</span>'}</b><span class="small">Signed in with Discord${account.real ? " · synced" : ""}</span></div></div></section>`;
       if (account.isDev) h += devHTML();
-      h += `<section class="dr-sec"><h3>Progress</h3><div class="group"><div class="stats"><div><span class="tiny">This week</span><b>${fmtPlay(weekMin())}</b></div><div><span class="tiny">Routines done</span><b>${store.get(DONE, 0)}</b></div></div></div></section>`;
-      h += `<section class="dr-sec"><div class="group">${account.isDev ? '<button class="row go" type="button" data-nav="studio">Routine Studio <span class="tiny" style="color:var(--c1)">Dev</span></button>' : ""}<button class="row go" type="button" data-nav="stats">Your stats</button><button class="row go" type="button" data-nav="aim">Aim progress</button><button class="row go" type="button" data-nav="friends">Friends &amp; invites</button><button class="row go" type="button" data-nav="board">Leaderboards</button></div></section>`;
-      h += `<section class="dr-sec"><h3>Subscription</h3><div class="group"><div class="row"><span>Plan</span><span class="val">${planName()}${devMode() ? " · all unlocked (dev)" : viewAs() ? " · view as (dev)" : launchActive() ? " · free in launch month" : account.bonusPlan && account.bonusUntil && new Date(account.bonusUntil) > new Date() ? ` · ${planWord(account.bonusPlan)} until ${new Date(account.bonusUntil).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}` : ""}</span></div><button class="row go" type="button" id="to-plans">See plans</button><div class="row"><span>Manage subscription</span><span class="soon">Coming Soon</span></div>${creatorRowHTML()}</div><p class="dr-foot">Support a creator: ${crRate()} % of your subscription goes to them, at no extra cost to you. Change or remove it anytime, also with an active plan.</p></section>`;
-      h += myCodeHTML();
+      h += `<section class="dr-sec"><div class="group">${account.isDev ? '<button class="row go" type="button" data-nav="studio">Routine Studio <span class="tiny" style="color:var(--c1)">Dev</span></button>' : ""}<button class="row go" type="button" data-nav="stats">Your stats</button><button class="row go" type="button" data-nav="aim">Aim progress</button></div></section>`;
+      h += `<section class="dr-sec"><h3>Subscription</h3><div class="group"><div class="row"><span>Plan</span><span class="val">${planName()}${devMode() ? " · all unlocked (dev)" : viewAs() ? " · view as (dev)" : launchActive() ? " · free in launch month" : account.bonusPlan && account.bonusUntil && new Date(account.bonusUntil) > new Date() ? ` · ${planWord(account.bonusPlan)} until ${new Date(account.bonusUntil).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}` : ""}</span></div><button class="row go" type="button" id="to-plans">See plans</button><div class="row"><span>Manage subscription</span><span class="soon">Coming Soon</span></div></div><p class="dr-foot">Creator code and your invite link are under Friends &amp; codes.</p></section>`;
     }
     if (account) {
       h += `<section class="dr-sec"><div class="group">
@@ -4802,7 +4845,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
           ${confirmDelete ? `<div class="confirm"><span class="small">This deletes your account, your referral link and all progress on this device.</span><div><button class="pill sm out" type="button" id="del-no">Cancel</button><button class="pill sm red" type="button" id="del-yes">Delete account</button></div></div>` : ""}
         </div></section>`;
     }
-    } else if (drawerTab === "settings") {
+    } else if (drawerTab === "training") {
       h += `<section class="dr-sec"><h3>Training</h3><div class="group">
         ${sw("set-sound", "Sound at the end of a set", settings.sound)}
         ${sw("set-awake", "Keep screen on while training", settings.awake)}
@@ -4816,21 +4859,23 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
         <button class="row go" type="button" id="reset-streak" aria-expanded="${confirmReset === "streak"}">Reset training history</button>
         ${confirmReset === "streak" ? `<div class="confirm inline"><span class="small">This deletes all your training days${account && account.real ? " on every device" : ""}. This can't be undone.</span><div><button class="pill sm out" type="button" id="rs-no">Cancel</button><button class="pill sm red" type="button" id="rs-streak-yes">Reset history</button></div></div>` : ""}
       </div></section>`;
+      if (DESK && DESK.game) h += `<section class="dr-sec"><h3>Tracking</h3><div class="group">${sw("trk-game", "Game detection", settings.gameDetect !== false)}${sw("trk-kv", "KovaaK's tracking", kvOn())}
+          ${kvOn() && DESK.kovaaks ? `<div class="row"><span>KovaaK's folder<br><span class="tiny" style="word-break:break-all">${aimInfo.folder ? esc(aimInfo.folder) : aimInfo.found === false ? "Not found yet" : "Found automatically"}</span></span><button class="pill sm out" type="button" id="trk-pick">Choose</button></div>` : ""}
+          ${!kvOn() && sb && cloudUser ? `<div class="row"><span>Saved KovaaK's results</span><button class="pill sm out" type="button" id="trk-del">Delete</button></div>` : ""}
+        </div><p class="dr-foot">Game detection only looks at the list of running programs, like Task Manager. It never touches Fortnite's memory, files or network, so there's no ban risk. With it on, routines with the game running are Verified. KovaaK's tracking only reads the result files KovaaK's saves in its stats folder and adds them to your account.</p></section>`;
+      h += `<section class="dr-sec"><h3>Cup region</h3><div class="group"><div class="row"><span>Cups and times for<br><span class="tiny">${esc((REGIONS.find((r) => r[0] === cupRegion()) || ["", ""])[1])}</span></span><button class="pill sm out" type="button" id="dr-region">Change</button></div></div></section>`;
+    } else if (drawerTab === "help") {
+      h += `<section class="dr-sec"><h3>Feedback</h3><div class="group">
+          <div class="row"><span>Found a bug?<br><span class="tiny">Your version and device are added for you.</span></span><button class="pill sm" type="button" id="bug-open">Report a bug</button></div>
+          <div class="row"><span>Got an idea?<br><span class="tiny">Tell us what Repline should do next.</span></span><button class="pill sm" type="button" id="idea-open">Suggest a feature</button></div>
+          <div class="row"><span>Your reports and ideas</span><button class="pill sm out" type="button" id="bug-mine">Show</button></div>
+        </div><p class="dr-foot">You can also use #report-a-bug and #suggest-a-feature in our Discord. We DM you when your bug is fixed or your idea goes live.</p></section>`;
       h += `<section class="dr-sec"><h3>Help</h3><div class="group">
         <button class="row go" type="button" id="to-faq">FAQ</button>
         <div class="row"><span>Discord</span><span class="val">${SITE.discordUrl ? `<a href="${esc(SITE.discordUrl)}" target="_blank" rel="noopener">Join</a>` : "soon"}</span></div>
         ${SITE.contactEmail ? `<div class="row"><span>Contact</span><span class="val">${esc(SITE.contactEmail)}</span></div>` : ""}
         ${linkRow("Terms of service", SITE.termsUrl)}${linkRow("Privacy policy", SITE.privacyUrl)}${linkRow("Imprint", SITE.imprintUrl)}
       </div></section>`;
-      if (DESK && DESK.game) h += `<section class="dr-sec"><h3>Tracking</h3><div class="group">${sw("trk-game", "Game detection", settings.gameDetect !== false)}${sw("trk-kv", "KovaaK's tracking", kvOn())}
-          ${kvOn() && DESK.kovaaks ? `<div class="row"><span>KovaaK's folder<br><span class="tiny" style="word-break:break-all">${aimInfo.folder ? esc(aimInfo.folder) : aimInfo.found === false ? "Not found yet" : "Found automatically"}</span></span><button class="pill sm out" type="button" id="trk-pick">Choose</button></div>` : ""}
-          ${!kvOn() && sb && cloudUser ? `<div class="row"><span>Saved KovaaK's results</span><button class="pill sm out" type="button" id="trk-del">Delete</button></div>` : ""}
-        </div><p class="dr-foot">Game detection only looks at the list of running programs, like Task Manager. It never touches Fortnite's memory, files or network, so there's no ban risk. With it on, routines with the game running are Verified. KovaaK's tracking only reads the result files KovaaK's saves in its stats folder and adds them to your account.</p></section>`;
-      h += `<section class="dr-sec"><h3>Help</h3><div class="group">
-          <div class="row"><span>Found a bug?<br><span class="tiny">Your version and device are added for you.</span></span><button class="pill sm" type="button" id="bug-open">Report a bug</button></div>
-          <div class="row"><span>Got an idea?<br><span class="tiny">Tell us what Repline should do next.</span></span><button class="pill sm" type="button" id="idea-open">Suggest a feature</button></div>
-          <div class="row"><span>Your reports and ideas</span><button class="pill sm out" type="button" id="bug-mine">Show</button></div>
-        </div><p class="dr-foot">You can also use #report-a-bug and #suggest-a-feature in our Discord. We DM you when your bug is fixed or your idea goes live.</p></section>`;
       if (DESK && DESK.updates) {
         const u = upd || {}, st = u.state || "idle";
         const txt = { checking: "Checking for updates…", downloading: `Downloading ${esc(u.version || "")} · ${u.progress || 0} %`, ready: `Version ${esc(u.version || "")} is ready`, latest: "Up to date", error: "Couldn't check. Try again later." }[st] || (u.enabled === false ? "Updates work in the installed app" : "Automatic");
@@ -4840,7 +4885,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
           <div class="row"><span>Updates<br><span class="tiny">${txt}</span></span>${st === "ready" ? '<button class="pill sm" type="button" id="upd-now">Restart</button>' : `<button class="pill sm out" type="button" id="upd-check" ${st === "checking" || st === "downloading" || u.enabled === false ? "disabled" : ""}>Check now</button>`}</div>
         </div><p class="dr-foot">Repline updates itself. New versions download in the background and install when you restart the app.${autoSt && autoSt.available ? " With “Start with Windows” on, Repline waits in the taskbar after you turn on your PC." : ""}</p></section>`;
       }
-    } else {
+    } else if (drawerTab === "look") {
       h += `<section class="dr-sec"><h3>Motion</h3><div class="group">${sw("set-motion", "Animations", anim())}${sw("set-intro", "Start intro before a routine", settings.intro !== false)}${sw("set-teaser", "“Something big is coming” card", teaserOn())}</div></section>`;
       if (DESK) h += `<section class="dr-sec"><h3>Discord</h3><div class="group">${sw("rpc-on", "Show my training on Discord", settings.rpc !== false)}${sw("rpc-name", "Show the routine name", settings.rpcName !== false)}</div><p class="dr-foot">While a routine runs, friends see “Playing Repline” with your set and time left on your Discord profile. Needs the Discord app open on this PC.</p></section>`;
       if (DESK) {
@@ -4933,6 +4978,9 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     on("dc-in", "click", startSignIn);
     document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => { drawerTab = b.dataset.tab; csInfo = false; confirmReset = null; renderDrawer(); $("dr-body").scrollTop = 0; }));
     on("set-sound", "change", (e) => { setSound(e.target.checked); });
+    on("pc-share", "click", () => { closeDrawer(); openShareWeek(); });
+    on("dr-region", "click", () => { closeDrawer(); openRegion(); });
+    document.querySelectorAll(".pc-team").forEach((a) => a.addEventListener("click", () => closeDrawer()));
     bindRem(); bindDev(); bindCreator();
     document.querySelectorAll("[data-nav]").forEach((b) => b.addEventListener("click", () => { closeDrawer(); go(b.dataset.nav); }));
     on("wk-goal", "change", (e) => { settings.weekGoal = +e.target.value; saveSettings(); if (view === "home") buildHomeMe(); });
@@ -5058,6 +5106,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   function closeDrawer() {
     if (!drawerOpen) return;
     setTimeout(updateResume, 0);
+    drawerTab = "home";
     if (ovMoving && window.replineDesktop) { ovMoving = false; window.replineDesktop.overlay.move(false).then(() => window.replineDesktop.overlay.get()).then((n) => { ov = n; toast("Position saved"); }); }
     drawerOpen = false;
     const d = $("drawer"), s = $("scrim");
@@ -5432,7 +5481,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   }
   if (DESK && DESK.updates) {
     DESK.updates.get().then((u) => { upd = u; renderUpdBar(); renderUpdGate(); }).catch(() => {});
-    DESK.updates.onState((u) => { upd = u; renderUpdBar(); renderUpdGate(); if (drawerOpen && drawerTab === "settings") renderDrawer(); });
+    DESK.updates.onState((u) => { upd = u; renderUpdBar(); renderUpdGate(); if (drawerOpen && drawerTab === "help") renderDrawer(); });
   }
 
   /* ---------- 1.6 · time tracking, streak freezes, badges ---------- */
@@ -6543,7 +6592,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       <a class="c-card" href="#board" id="me-rank"><span class="tiny">Weekly leaderboard</span><span class="big-n">${rank && rank.rank ? "#" + rank.rank + `<small> of ${rank.total}</small>` : "–"}</span><span class="tiny">${rank && rank.note ? esc(rank.note) : "Train to climb"}</span></a>
       <div class="c-card"><span class="tiny">Reminder</span>${rm ? `<b style="font-size:19px">${esc(rm.time)} · ${esc(rm.days)}</b><span class="tiny">${esc(rm.via || "Turn on a way to get it")}</span>` : `<b style="font-size:19px">No reminder yet</b><span class="tiny">Get a nudge on Windows or Discord.</span>`}<button class="pill sm out" type="button" id="me-rem" style="justify-self:start">${rm ? "Change" : "Set a reminder"}</button></div>`;
     { const jc = joinCard(); if (jc) { $("me-cards").insertAdjacentHTML("afterbegin", jc); const jb = $("me-cards").querySelector("[data-join]"); if (jb) jb.addEventListener("click", () => { signingIn = false; startSignIn(); }); } }
-    $("me-rem").addEventListener("click", () => { drawerTab = "settings"; openDrawer(); setTimeout(() => { const r = $("rem-sec"); if (r) r.scrollIntoView({ block: "start" }); }, 60); });
+    $("me-rem").addEventListener("click", () => { drawerTab = "training"; openDrawer(); setTimeout(() => { const r = $("rem-sec"); if (r) r.scrollIntoView({ block: "start" }); }, 60); });
     if (cup) $("me-cards").insertAdjacentHTML("afterbegin", `<button class="c-card" type="button" data-cupcard style="text-align:left;border:0;font:inherit;color:inherit;cursor:pointer"><span class="tiny">Next cup${cup.x ? " · expected" : ""}</span><span class="big-n">${cupDay(cup.s) === "Today" ? hm(new Date(cup.s)) : esc(new Date(cup.s).toLocaleDateString("en-GB", { weekday: "short" })) + " " + hm(new Date(cup.s))}</span><span class="tiny">${esc(cup.name)}</span></button>`);
     { const tk = teamTasks(); if (tk.length) { const k = tk[0]; $("me-cards").insertAdjacentHTML("afterbegin", `<div class="c-card tm-today"><span class="tiny">From your coach · ${esc(k.team)}</span><b style="font-size:19px">${esc(k.title)}</b><span class="tiny">${Math.min(k.done || 0, k.times)}/${k.times} done · ${esc(dueTxt(k.due))}${tk.length > 1 ? ` · +${tk.length - 1} more` : ""}</span><div style="display:flex;gap:12px;align-items:center"><button class="pill sm" type="button" data-ttoday>Start</button><a class="tiny" href="#teams">Team ›</a></div></div>`); $("me-cards").querySelector("[data-ttoday]").addEventListener("click", () => startTask(k)); } }
     loadMyTeams();
