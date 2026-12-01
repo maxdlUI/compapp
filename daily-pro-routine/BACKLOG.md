@@ -2,6 +2,42 @@
 
 **Stand 11.11.2026:** Alle Punkte unten sind umgesetzt (Custom Sound gesperrt bis zum Kauf, Devs können ihn testen). Offen bleibt nur der Preis für den Custom Sound und ein Download-Link für die Windows-App.
 
+## Repline Bot im Personal Plan (nächstes Update, Wunsch vom Owner 1.12.2026)
+
+- **Erst mit dem nächsten Update einbauen**, vorher eine Vorschau (Artifact) zeigen.
+- Nach jeder erstellten Routine schreibt der **„Repline Bot“** von selbst eine Chat-Nachricht unter die Routine: **worauf der Spieler achten soll**, passend zu dem, was er geschrieben hat. Optik: Chat-Blase mit Bot-Icon (schwarz-weiß).
+- Man kann **zurückschreiben und Fragen zur Routine stellen** (z. B. „warum Turtle Fights?“, „was mache ich ohne KovaaK's?“). Antworten kommen über die Gemini-KI (Funktion `ai`, kostenlos), mit der Routine und Replines Fakten als Wissen; Limit pro Spieler und Tag, damit das Gratis-Kontingent reicht.
+- Die Tipps kommen aus dem Wissen des Owners in `COACH.md` (Abschnitt „Tips the coach writes“), z. B.:
+  - nur in Creative gut, ingame schlecht → Freebuild und 1v1 mit 60 FPS und schlechterer Subregion (ca. 30 Ping), damit es realistischer ist;
+  - schlechtes Crosshair Placement → viel Radar-Map spielen (= Mechanics-V5-Map, dieselbe wie bei V5 Aim und Edit Wall), dazu Edit Wall und Turtle Fights.
+
+## Teams und Coaches (nächstes Update, Owner 1.12.2026)
+
+- **Vorher überall eine Vorschau** (Artifact), erst nach OK bauen.
+- Neuer Tab **„Teams“** mit **Create team** und **Join team** (Einladungscode oder Link).
+- Beim Erstellen: **Duo oder Trio** wählen. Beim Erstellen oder Beitreten die Rolle wählen: **Coach**, **Spieler** oder **Coach und Spieler**.
+- **Jeder darf Coach sein**, erstmal **kostenlos**.
+- **Im ersten Update:**
+  1. **Routinen zuweisen** (z. B. „bis Freitag 3× diese Routine“), Spieler sehen sie auf Today, der Coach sieht, wer sie gemacht hat.
+  2. **Team-Übersicht:** Der Coach sieht **alle Statistiken** seiner Spieler (Spielzeit, Routinen, Aim-Werte, alles), so übersichtlich wie möglich.
+  3. **Notizen pro Spieler.**
+  4. **Fokus der Woche** fürs Team, der Personal Plan jedes Spielers baut ihn ein.
+  5. **Cup-Plan fürs Team:** Coach wählt einen Cup, alle bekommen Erinnerung und Cup-Warm-up zur selben Zeit.
+  6. **Review nach dem Cup:** Spieler tragen Platzierung und „was lief schief“ ein, der Coach sieht alles.
+- **Nicht gewollt:** Live-Nachrichten ins Overlay (Coach und Team sind sowieso im Call). Live-Malen vorerst nicht.
+- **Höchstens 2 Coaches pro Team** (Owner 1.12.2026).
+
+## 1v1-Suche mit Elo (Owner 1.12.2026)
+
+- **Später, nur vormerken (Owner 1.12.2026).** **Match-Funktion** in Repline: einen 1v1-Gegner suchen, wenn ein Set 1v1 braucht oder einfach so.
+- Mit **Elo-Wertung**, damit man ähnlich starke Gegner findet. Details (Region, Modus, wie das Ergebnis eingetragen wird) noch offen.
+
+## Profil-Fenster im neuen Design (offen seit 2.0, 25.11.2026)
+
+- Das Fenster, das sich über das Profilbild unten links öffnet, hat noch das alte Design: Konto, Plan, Einladungen, Creator Code, Einstellungen, Set alerts, Overlay, Daten und Hilfe stehen alle untereinander.
+- Ziel: im 2.0-Look und aufgeteilt (siehe „Konto-Panel aufteilen“ unten).
+- **Entwurf vom Owner abgenommen (1.12.2026):** Spielerkarte oben (Bild, Name, Plan, Team, Spielzeit Woche, Wochen-Platz, gezählte Routinen, „Share my card“), darunter 5 Kacheln Account / Training / Overlay & sound / Friends & codes / Help, unten Version und Daten. Bauen, sobald der Owner „mach das Update“ sagt. Entwurf: https://claude.ai/artifact/K6FCmKn7Fd5ecRiqW7aEdG
+
 ## Custom Sound (kostenpflichtig)
 
 - Unter Konto → Set alerts eine zusätzliche Ton-Option **„Custom sound“**: eigenen Ton hochladen, der am Ende eines Sets bzw. Szenarios abgespielt wird.
@@ -215,3 +251,8 @@ Ersetzt Punkt 1 oben („Inhalte live laden“). Jede neue Version aktualisiert 
 - Die App prüft beim Start (nach 1,5 s) und alle 30 Minuten. Gibt es eine neuere Version, deckt ein Update-Bildschirm die App ab: erst Download mit Fortschritt, dann „Update now“; bei Fehler „Try again“ oder „Download from the website“.
 - Hotkeys sind während der Sperre aus. Ohne Internet (keine Version bekannt) bleibt die App nutzbar.
 - Wichtig: 1.6.4 und älter haben die Sperre noch nicht. Sie aktualisieren sich aber selbst auf 1.6.5 (Installer-Versionen ab 1.5). Die alte Zip-Version 1.4 kann man nicht zwingen.
+
+
+## Erledigt 2 Dez 2026 (Windows 1.33.0)
+- Teams (eigener Tab), Profil-Fenster neu, Repline Bot im Personal Plan. Details in CLAUDE.md.
+- Offen bleibt: 1v1-Suche mit Elo (später).

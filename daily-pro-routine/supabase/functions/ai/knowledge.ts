@@ -12,7 +12,7 @@ Sign in with Discord (free). Repline is an independent service, not affiliated w
 - Sets inside the routines: KovaaK's Tjino Tracking and Tjino Updated (mouse aim), V5 Aim (reaction flicks, bounce tracking), Edit wall, Freebuild 90% and fast, Piece control, 1v1 Build Fights, Turtle Fights (box fights), Pro Realistics, Clutch Realistics (1v2, 1v3), Ranked with one focus, Scrims, VOD review, Fix drill.
 - Lengths: Short, Normal, Long (Daily Pro Routine also Full day). Free plan: the Short version of every routine.
 - Every set shows its map code with a copy button. In Fortnite: Discover, search the code, play. KovaaK's sets show a playlist share code (KovaaK's, Playlists, Import).
-- Between sets a 30 s break (change in Settings). Keys: Space start/pause, R restart, N next when the set is done, F full screen. Windows app in game: Ctrl+Shift+Space / N / R / O (overlay) / E (open Repline).
+- Between sets a 30 s break (change in Profile, Training). Keys: Space start/pause, R restart, N next when the set is done, F full screen. Windows app in game: Ctrl+Shift+Space / N / R / O (overlay) / E (open Repline).
 - Own routines: Train, My routines, New. Free 1, Standard 2, Pro unlimited. Share with a code, Import code to use a friend's.
 - Modes before a routine: Competitive Play (no skipping, server-checked, counts on the leaderboard) and Free Play (skip and go back, end any time, does not count on the leaderboard). End a Competitive routine after 15+ real minutes and you can save it: it counts.
 - Input: works with keyboard and mouse and with controller. The Fortnite map sets work with any input; KovaaK's aim sets are mouse only (controller players can skip them in Free Play or pick Quick: Mechanics).
@@ -20,6 +20,13 @@ Sign in with Discord (free). Repline is an independent service, not affiliated w
 
 ## Personal Plan
 Page https://repline.pages.dev/#ai. Pick your time (15 to 90 min) and write what you want to train (weak spots, cup date, input). It builds a routine from Repline's sets. Standard 1 a day, Pro 3 a day. Free players get one once.
+Repline Bot (chat in the Personal Plan): after the routine is built it writes what to look out for in each set, and after the routine tips for real matches. Players can reply and ask about their routine.
+
+## Teams (own tab in the menu, Teams: https://repline.pages.dev/#teams)
+Duo or Trio (2 or 3 players) with up to 2 coaches, free. Create a team (name, size, your role: Coach, Player, or Coach and player) and share the invite code, or join with a code. Anyone can be a coach. Coaches see every player's training stats (playtime, routines, KovaaK's trend, training days) and write private notes, assign routines (players see them on Today and start them in one tap; counted Competitive Play routines tick them off), set a focus of the week (goes into every player's Personal Plan) and pick a team cup (everyone gets the Discord reminder 45 min before). After the cup players send their placement and what went wrong. A player can be in up to 5 teams.
+
+## Profile
+Tap your avatar: player card (played this week, weekly rank, routines, Share my card) and five areas: Account, Training (reminders, breaks, cup region), Overlay & sound, Friends & codes (invite link, creator code), Help (report a bug, suggest a feature, app version).
 
 ## Cups (Today page)
 Every Fortnite cup in your region, live from Epic, with a countdown and the next 7 days. Region button (EU, NA Central, NA East, NA West, Brazil, Asia, Oceania, Middle East). On a cup day: warm up hands 45 min before, Cup warm-up 40 min before. "Remind me 45 min before": the Repline Discord bot DMs you. Weekly cups not listed by Epic yet show as "expected". Join cups in Fortnite under Compete. This bot cannot see live cup times: point players to the Today page on https://repline.pages.dev for the exact times in their region.
@@ -32,15 +39,15 @@ Free; Standard 3.99 EUR a month (29.99 a year): every routine in every length, 2
 Launch month: every Pro feature is free for everyone signed in until 12 December 2026 (end of day). Payments are not open yet ("Coming soon").
 
 ## Windows app
-Overlay on top of Fortnite (use Windowed Fullscreen). Settings: overlay position, size, opacity, sound. Tracking: game detection reads only the list of running programs; KovaaK's tracking reads KovaaK's own result files (Aim page). Both can be turned off in Settings, Tracking. Starts with Windows (switch in Settings, App). If Windows shows "Windows protected your PC": More info, Run anyway (the app is not signed, it is safe).
+Overlay on top of Fortnite (use Windowed Fullscreen). Settings: overlay position, size, opacity, sound. Tracking: game detection reads only the list of running programs; KovaaK's tracking reads KovaaK's own result files (Aim page). Both can be turned off in Profile, Training, Tracking. Starts with Windows (switch in Profile, Help, App). If Windows shows "Windows protected your PC": More info, Run anyway (the app is not signed, it is safe).
 In-game Tools: Focus Cue (a cue word by voice), Focus Tunnel (Windows only, darkens the screen edges in drill sets), Look Around (voice callouts: check left, right, behind you, look up, minimap).
 
 ## Mind & Body
 Breathing (box, cyclic sighing, long exhale free; more in Pro), focus games, hand and arm warm-up with a 3D hand (3 or 6 min). Not medical advice.
 
 ## Reminders
-Settings, Reminder: time and days, by Discord DM, browser push or the Windows app. The bot can only DM you if you are in the Repline Discord (join from the Repline home page).
+Profile, Training, Reminder: time and days, by Discord DM, browser push or the Windows app. The bot can only DM you if you are in the Repline Discord (join from the Repline home page).
 
 ## Discord
-Invite https://discord.gg/3WeFB27Nk9. Bugs: <#1572181354353926165> (or Settings, Help, Report a bug). Ideas: <#1572183657177940049>. Partners and creators: <#1570387452609433690>. Creator codes: Settings, Creator code.
+Invite https://discord.gg/3WeFB27Nk9. Bugs: <#1572181354353926165> (or Profile, Help, Report a bug). Ideas: <#1572183657177940049>. Partners and creators: <#1570387452609433690>. Creator codes: Profile, Friends & codes.
 `;

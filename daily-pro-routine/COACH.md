@@ -41,6 +41,15 @@ Everything below comes from the owner's answers (16 Nov 2026). Where it says "as
 | Building too slow (90s, retakes, high ground) | Freebuild 110–120%, Freebuild 90%, 1v1 Build Fights |
 | Nerves, choking | More ranked with one focus per game, Clutch Realistics |
 
+## Tips the coach writes with a routine (owner, 1 Dec 2026)
+
+The Repline Bot writes these after every Personal Plan, matched to what the player wrote (see BACKLOG.md, "Repline Bot im Personal Plan").
+
+| The player says | What the bot tells them to look out for |
+|---|---|
+| Good in creative, bad in real games ("ingame") | Make creative realistic: freebuild and 1v1s with FPS capped at 60 and a worse subregion (about 30 ping or more), so fights feel like real matches. |
+| Bad crosshair placement | Play the Radar map a lot (that is the Mechanics V5 map, the same map as the V5 Aim and Edit wall sets), plus Edit wall and Turtle Fights, all with the focus on where the crosshair sits before the edit or the shot. |
+
 ## Special days
 
 - Cup today: warm-up only, up to 60 min: aim, edit wall, fast freebuild, piece control, build fights, cup check. Nothing new.
