@@ -82,6 +82,8 @@ const FAQ: Faq[] = [
     a: "Map creator, team, creator or coach? Tell us who you are in <#" + PARTNER_CH + "> and we'll get back to you." },
   { id: "remind", keys: [[/remind|erinner|notification|benachrichtig|push/, 3]],
     a: "**Reminders:** Settings → **Reminder**. Pick a time and days, then how you want it: Discord DM (stay in this server so the bot can message you), browser push or the Windows app. You can skip it on days you already trained.\nNot in the server yet? On the Repline home page click **Join the Repline Discord**: you're added in one click." },
+  { id: "cups", keys: [[/\bcups?\b|tournament|turnier|ranked cup|cash cup|fncs|when is the next|wann ist der n/, 3]],
+    a: "**Cups:** the Today page on " + SITE + " shows every Fortnite cup in your region, live from Epic, with a countdown and the next 7 days. On a cup day your warm-up gets times (hands 45 min before, then the Cup warm-up). Tap **Remind me 45 min before** and this bot DMs you. Change your region with the **EU ▾** button." },
   { id: "mapcode", keys: [[/map ?code|island code|code for|wo finde ich die map|which map|welche map/, 3]],
     a: "Every set shows its **map code** with a copy button. In Fortnite: Discover → search the code → play. The maps we use are listed in each routine before you start." },
   { id: "update", keys: [[/update|version|aktualis|new version|neue version|outdated|veraltet/, 2]],
