@@ -11,18 +11,25 @@
   - nur in Creative gut, ingame schlecht → Freebuild und 1v1 mit 60 FPS und schlechterer Subregion (ca. 30 Ping), damit es realistischer ist;
   - schlechtes Crosshair Placement → viel Radar-Map spielen (= Mechanics-V5-Map, dieselbe wie bei V5 Aim und Edit Wall), dazu Edit Wall und Turtle Fights.
 
-## Teams und Coaches (nächstes Update, Owner 1.12.2026, wird noch ausgearbeitet)
+## Teams und Coaches (nächstes Update, Owner 1.12.2026)
 
+- **Vorher überall eine Vorschau** (Artifact), erst nach OK bauen.
 - Neuer Tab **„Teams“** mit **Create team** und **Join team** (Einladungscode oder Link).
-- Beim Erstellen oder Beitreten wählt man die Rolle: **Coach**, **Spieler** oder **Coach und Spieler**.
+- Beim Erstellen: **Duo oder Trio** wählen. Beim Erstellen oder Beitreten die Rolle wählen: **Coach**, **Spieler** oder **Coach und Spieler**.
 - **Jeder darf Coach sein**, erstmal **kostenlos**.
-- **Live-Malen auf dem Bildschirm vorerst nicht** (später vielleicht, nur für Training/Scrims, nie in offiziellen Cups).
-- Gewünscht: Der Coach kann den Spielern **Text oder Aufgaben live ins Overlay schicken** (z. B. „nächstes Game: nur Zone-Rotation“).
-- Funktionsliste wird mit dem Owner ausgearbeitet (Brainstorm 1.12.2026 im Chat).
+- **Im ersten Update:**
+  1. **Routinen zuweisen** (z. B. „bis Freitag 3× diese Routine“), Spieler sehen sie auf Today, der Coach sieht, wer sie gemacht hat.
+  2. **Team-Übersicht:** Der Coach sieht **alle Statistiken** seiner Spieler (Spielzeit, Routinen, Aim-Werte, alles), so übersichtlich wie möglich.
+  3. **Notizen pro Spieler.**
+  4. **Fokus der Woche** fürs Team, der Personal Plan jedes Spielers baut ihn ein.
+  5. **Cup-Plan fürs Team:** Coach wählt einen Cup, alle bekommen Erinnerung und Cup-Warm-up zur selben Zeit.
+  6. **Review nach dem Cup:** Spieler tragen Platzierung und „was lief schief“ ein, der Coach sieht alles.
+- **Nicht gewollt:** Live-Nachrichten ins Overlay (Coach und Team sind sowieso im Call). Live-Malen vorerst nicht.
+- Noch offen: wie viele Coaches pro Team.
 
 ## 1v1-Suche mit Elo (Owner 1.12.2026)
 
-- **Match-Funktion** in Repline: einen 1v1-Gegner suchen, wenn ein Set 1v1 braucht oder einfach so.
+- **Später, nur vormerken (Owner 1.12.2026).** **Match-Funktion** in Repline: einen 1v1-Gegner suchen, wenn ein Set 1v1 braucht oder einfach so.
 - Mit **Elo-Wertung**, damit man ähnlich starke Gegner findet. Details (Region, Modus, wie das Ergebnis eingetragen wird) noch offen.
 
 ## Profil-Fenster im neuen Design (offen seit 2.0, 25.11.2026)
