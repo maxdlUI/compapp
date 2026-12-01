@@ -36,6 +36,7 @@
 
 - Das Fenster, das sich über das Profilbild unten links öffnet, hat noch das alte Design: Konto, Plan, Einladungen, Creator Code, Einstellungen, Set alerts, Overlay, Daten und Hilfe stehen alle untereinander.
 - Ziel: im 2.0-Look und aufgeteilt (siehe „Konto-Panel aufteilen“ unten).
+- **Entwurf vom Owner abgenommen (1.12.2026):** Spielerkarte oben (Bild, Name, Plan, Team, Spielzeit Woche, Wochen-Platz, gezählte Routinen, „Share my card“), darunter 5 Kacheln Account / Training / Overlay & sound / Friends & codes / Help, unten Version und Daten. Bauen, sobald der Owner „mach das Update“ sagt. Entwurf: https://claude.ai/artifact/K6FCmKn7Fd5ecRiqW7aEdG
 
 ## Custom Sound (kostenpflichtig)
 
