@@ -1448,6 +1448,20 @@ a.c-card:hover { box-shadow: inset 0 0 0 1px var(--steel); background: #141416; 
 .vh-how p { margin: 0; color: var(--ash); font-size: 15px; }
 @media (max-width: 900px) { .vhero { grid-template-columns: minmax(0, 1fr); } .vh-how { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { :root:not(.anim) .spine, :root:not(.anim) .sp-prog { transition: none; } }
+/* Repline Bot (1.33.0) */
+.bot { display: grid; gap: 12px; padding: 16px; border-radius: 20px; background: #0b0b0c; box-shadow: inset 0 0 0 1px #2c2c2e; min-width: 0; }
+.bot-h { display: flex; gap: 12px; align-items: center; } .bot-h b { display: block; font-size: 16px; } .bot-h > div { display: grid; }
+.bot-ic { width: 40px; height: 40px; border-radius: 14px; display: grid; place-items: center; flex: none; background: linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,.05)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), inset 0 1px 0 rgba(255,255,255,.5); }
+.bot-ic svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.bot-log { display: grid; gap: 8px; max-height: 420px; overflow-y: auto; overscroll-behavior: contain; }
+.bm { max-width: 92%; padding: 10px 13px; border-radius: 16px; font-size: 14.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.bm p { margin: 0; } .bm p + p { margin-top: 6px; }
+.bm.bt { justify-self: start; background: #1c1c1e; color: #e5e5ea; border-bottom-left-radius: 6px; }
+.bm.me { justify-self: end; background: var(--porcelain); color: #000; border-bottom-right-radius: 6px; }
+.bm.typing { display: flex; gap: 5px; padding: 14px; } .bm.typing i { width: 7px; height: 7px; border-radius: 50%; background: #8e8e93; animation: botDot 1.2s infinite ease-in-out; } .bm.typing i:nth-child(2) { animation-delay: .15s; } .bm.typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes botDot { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.bot-in { display: flex; gap: 8px; } .bot-in .pill { flex: none; }
+#done-bot { margin-top: 14px; }
 /* Profile panel (1.33.0) */
 .dr-back { font: inherit; font-size: 14px; color: var(--ash); background: none; border: 0; padding: 4px 0; cursor: pointer; }
 .dr-back:hover { color: var(--porcelain); }
@@ -4421,7 +4435,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       <div class="sbar" aria-hidden="true">${c.sets.map((x) => SETS[x.k] ? `<i style="flex:${x.min};background:${tcol(SETS[x.k])}"></i>` : "").join("")}</div>
       ${c.note ? `<p class="small" style="margin:0;color:var(--c1)">${esc(c.note)}</p>` : ""}
       <ol class="co-sets">${c.sets.filter((x) => SETS[x.k]).map((x, i) => `<li>${SETS[x.k].img ? `<img src="${esc(thumbOf(SETS[x.k].img))}" alt="" loading="lazy" decoding="async">` : `<span class="co-ph" style="background:${tcol(SETS[x.k])}"></span>`}<span style="min-width:0"><b>${i + 1} · ${esc(x.label || SETS[x.k].name)}</b><span class="small">${esc(x.why || "")}</span></span><span class="co-m">${x.min} min</span></li>`).join("")}</ol>
-      <div class="hero-cta" style="margin:0"><button class="pill big" type="button" id="co-start">Start this routine</button><button class="pill big out" type="button" id="co-new">Write a new one</button></div>`;
+      <div class="hero-cta" style="margin:0"><button class="pill big" type="button" id="co-start">Start this routine</button><button class="pill big out" type="button" id="co-new">Write a new one</button></div>${botHTML()}`;
   }
   async function buildCoach() {
     const body = $("coach-body");
@@ -4466,6 +4480,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       save(); go("plan");
     });
     const nw = $("co-new"); if (nw) nw.addEventListener("click", () => { const m = $("co-msg"); if (m) { m.focus(); m.select(); } });
+    bindBot();
   }
   // The AI reads the free text (Google Gemini free tier via edge function `ai`). 6 s at most, otherwise the old reading.
   async function coachAI(text) {
@@ -4478,6 +4493,97 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       if (!r.ok) return null;
       const j = await r.json(); return j && Array.isArray(j.focus) ? j : null;
     } catch (e) { return null; }
+  }
+
+  /* ---------- Repline Bot in the Personal Plan (1.33.0) ----------
+     After a plan is built the bot writes what to look out for in each set; after a coach routine it gives tips for real
+     matches. The player can reply and ask. AI: edge function `ai` {mode: "chat"} (Gemini free tier, 40 AI calls a player a day,
+     shared with the plan reading). Offline or over the limit: short tips from the owner's rules (COACH.md). Chat: localStorage rl.coachChat. */
+  const BOT_KEY = "rl.coachChat";
+  let botBusy = false;
+  const BOT_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 15.5h5"/></svg>';
+  const botState = () => { const c = store.get(BOT_KEY, null), p = store.get(COACH_KEY, null); return c && p && c.day === p.day && c.title === p.title ? c : null; };
+  const botRoutine = (c) => ({ title: c.title, text: c.text || "", sets: c.sets.filter((x) => SETS[x.k]).map((x) => ({ name: x.label || SETS[x.k].name, min: x.min })) });
+  function botLocal(kind, c, fb) {
+    const t = (c.text || "").toLowerCase(), names = c.sets.map((x) => SETS[x.k] ? (x.label || SETS[x.k].name) : "").filter(Boolean), has = (re) => names.find((n) => re.test(n));
+    const out = [];
+    if (/ingame|in game|real game|creative|kreativ/.test(t)) out.push("• Make creative realistic: cap your FPS at 60 and pick a worse subregion (about 30 ping), so fights feel like real matches.");
+    if (/crosshair|fadenkreuz|placement/.test(t)) out.push("• Crosshair placement: play the Radar map (Mechanics V5) a lot, plus Edit wall and Turtle Fights. Watch where your crosshair sits before every edit and shot.");
+    if (kind === "after") {
+      if (fb && fb.died) out.push(`• Today in your matches: when it's ${COACH.NICE[fb.died] || fb.died}, slow down for one second and take the safe option first.`);
+      out.push("• Play your first two real games with the same focus as your routine, nothing new.");
+      out.push(fb && fb.level === "hard" ? "• Next time: the same time with calmer drills, so you finish strong." : fb && fb.level === "easy" ? "• Next time: harder versions of the same sets, not more time." : "• Next time: tell the Personal Plan what killed you most.");
+      return out.slice(0, 4).join("\n");
+    }
+    const f90 = has(/90/); if (f90) out.push(`• ${f90}: slow and perfect. Only clean edits and crosshair placement, never rush it.`);
+    const fast = has(/fast|120|130/i); if (fast) out.push(`• ${fast}: pure speed, small mistakes are fine.`);
+    const tf = has(/turtle|box|build fight/i); if (tf) out.push(`• ${tf}: play every fight like a cup fight and reset when you lose height.`);
+    if (out.length < 2) out.push("• Keep one focus for the whole routine and say it to yourself before each set.");
+    return out.slice(0, 4).join("\n");
+  }
+  async function botAsk(kind, extra) {
+    const c = store.get(COACH_KEY, null); if (!c) return null;
+    const st = botState() || { msgs: [] };
+    if (sb && cloudUser && SB_URL) {
+      try {
+        const { data } = await sb.auth.getSession(); const tok = data && data.session && data.session.access_token;
+        if (tok) {
+          const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 15000);
+          const body = { mode: "chat", kind, routine: botRoutine(c), history: st.msgs.slice(-8).map((m) => ({ r: m.r, t: m.t })), text: (extra && extra.text) || "", feedback: (extra && extra.feedback) || null };
+          const r = await fetch(SB_URL + "/functions/v1/ai", { method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json", apikey: SB_KEY, Authorization: "Bearer " + tok }, body: JSON.stringify(body) });
+          clearTimeout(tm);
+          if (r.status === 429) return kind === "ask" ? "That's all the questions for today. Ask me again tomorrow." : botLocal(kind, c, extra && extra.feedback);
+          if (r.ok) { const j = await r.json(); if (j && j.answer) return String(j.answer); }
+        }
+      } catch (e) { /* offline: local tips below */ }
+    }
+    return kind === "ask" ? (sb && cloudUser ? "I can't reach the coach right now. Try again in a minute." : "Sign in to chat with the Repline Bot.") : botLocal(kind, c, extra && extra.feedback);
+  }
+  function botAdd(r, t) {
+    const c = store.get(COACH_KEY, null); if (!c || !t) return;
+    const st = botState() || { day: c.day, title: c.title, msgs: [] };
+    st.msgs.push({ r, t: String(t).slice(0, 1200) }); st.msgs = st.msgs.slice(-30); store.set(BOT_KEY, st); renderBot();
+  }
+  const botText = (t) => String(t).split(/\n+/).filter((x) => x.trim()).map((x) => `<p>${esc(x.trim())}</p>`).join("");
+  function botHTML() {
+    const st = botState(), msgs = st ? st.msgs : [];
+    return `<section class="bot" id="co-bot" aria-label="Repline Bot"><div class="bot-h"><span class="bot-ic">${BOT_IC}</span><div><b>Repline Bot</b><span class="tiny">Tips for this routine. Ask me anything about it.</span></div></div>
+      <div class="bot-log" id="bot-log" aria-live="polite">${msgs.map((m) => `<div class="bm ${m.r === "me" ? "me" : "bt"}">${botText(m.t)}</div>`).join("")}${botBusy ? '<div class="bm bt typing" aria-label="Repline Bot is writing"><i></i><i></i><i></i></div>' : ""}${!msgs.length && !botBusy ? '<p class="tiny" style="margin:0">Your tips show up here.</p>' : ""}</div>
+      <form class="bot-in" id="bot-form" autocomplete="off"><input class="tm-in" id="bot-q" maxlength="400" placeholder="Ask about your routine…" aria-label="Message to the Repline Bot"><button class="pill sm" type="submit" ${botBusy ? "disabled" : ""}>Send</button></form></section>`;
+  }
+  function renderBot() {
+    const el = $("co-bot"); if (!el) return;
+    const q = $("bot-q"), keep = q ? q.value : "", foc = document.activeElement === q;
+    el.outerHTML = botHTML(); bindBot();
+    const q2 = $("bot-q"); if (q2) { q2.value = keep; if (foc) q2.focus(); }
+    const lg = $("bot-log"); if (lg) lg.scrollTop = lg.scrollHeight;
+  }
+  function bindBot() {
+    const f = $("bot-form"); if (!f) return;
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault(); if (botBusy) return;
+      const q = $("bot-q"), t = q.value.trim(); if (t.length < 2) { q.focus(); return; }
+      q.value = ""; botAdd("me", t); botBusy = true; renderBot();
+      const a = await botAsk("ask", { text: t }); botBusy = false; botAdd("bot", a); renderBot();
+    });
+    const lg = $("bot-log"); if (lg) lg.scrollTop = lg.scrollHeight;
+  }
+  async function botTips() {
+    store.del(BOT_KEY); botBusy = true; renderBot();
+    const a = await botAsk("tips"); botBusy = false; botAdd("bot", a); renderBot();
+  }
+  // done page of a coach routine: tips for real matches, also saved in the chat
+  let botAfterT = 0;
+  function botAfter(fb, now) {
+    clearTimeout(botAfterT);
+    const run = async () => {
+      const el = $("done-bot"); if (!el || el.dataset.done) return;
+      el.dataset.done = "1";
+      el.innerHTML = `<div class="bot"><div class="bot-h"><span class="bot-ic">${BOT_IC}</span><div><b>Repline Bot</b><span class="tiny">Tips for your matches today</span></div></div><div class="bot-log"><div class="bm bt typing"><i></i><i></i><i></i></div></div></div>`;
+      const a = await botAsk("after", { feedback: fb }); botAdd("bot", a);
+      if ($("done-bot")) $("done-bot").innerHTML = `<div class="bot"><div class="bot-h"><span class="bot-ic">${BOT_IC}</span><div><b>Repline Bot</b><span class="tiny">Tips for your matches today</span></div></div><div class="bot-log"><div class="bm bt">${botText(a || "")}</div></div><a class="pill sm out" href="#ai" style="justify-self:start">Reply in Personal Plan</a></div>`;
+    };
+    if (now) run(); else botAfterT = setTimeout(run, 9000);
   }
   async function coachRun() {
     if (coachBusy) return;
@@ -4511,8 +4617,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       if (u.feel) got.push(["last time: too " + u.feel]);
       if (u.cup) got.push([u.cup === "later" ? `cup in ${u.cupDays} days` : "cup " + u.cup, "ok"]); if (u.tired) got.push(["tired"]);
       const c = { day: today(), title: r.title, note: r.note, got, text, sets: r.sets.map((x) => ({ k: x.k, min: x.min, label: x.label || null, why: x.why || "" })) };
-      store.set(COACH_KEY, c); store.del(COACH_FEED); COACH.setFeed(null);
-      $("co-out").innerHTML = coachResultHTML(c); bindCoachOut();
+      store.set(COACH_KEY, c); store.del(COACH_FEED); COACH.setFeed(null); store.del(BOT_KEY);
+      $("co-out").innerHTML = coachResultHTML(c); bindCoachOut(); botTips();
       $("co-left").textContent = coachLeftTxt(coachLeft, coachLimit());
       if (innerWidth < 900) $("co-out").scrollIntoView({ behavior: anim() ? "smooth" : "auto", block: "start" });
     } finally { coachBusy = false; const b = $("co-build"); if (b) b.disabled = false; }
@@ -4525,11 +4631,13 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     el.innerHTML = `<div class="vcheck co-fb"><b>Two quick questions for your Personal Plan</b>
       <div class="row"><span class="small">How was it?</span><div class="seg co-seg" data-fb="level"><button type="button" data-v="easy">Too easy</button><button type="button" data-v="ok">Just right</button><button type="button" data-v="hard">Too hard</button></div></div>
       <div class="row"><span class="small">What killed you most today?</span><div class="seg co-seg" data-fb="died"><button type="button" data-v="aim">Aim</button><button type="button" data-v="edits">Edits</button><button type="button" data-v="piece">Piece control</button><button type="button" data-v="boxfights">Box fights</button><button type="button" data-v="endgame">Endgame</button><button type="button" data-v="none">Nothing</button></div></div>
-      <span class="tiny" id="co-fb-ok">Your next Personal Plan uses this.</span></div>`;
+      <span class="tiny" id="co-fb-ok">Your next Personal Plan uses this.</span></div><div id="done-bot"></div>`;
+    botAfter(null);
     el.querySelectorAll("[data-fb]").forEach((g) => g.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
       fb[g.dataset.fb] = b.dataset.v; g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       store.set(COACH_FEED, { day: today(), level: fb.level === "ok" ? "" : fb.level, died: fb.died === "none" ? "" : fb.died });
       $("co-fb-ok").textContent = "Saved. Your next Personal Plan uses this.";
+      if (fb.level && fb.died) botAfter({ level: fb.level, died: fb.died === "none" ? "" : fb.died }, true);
     })));
   }
 
