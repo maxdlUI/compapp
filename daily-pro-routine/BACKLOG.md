@@ -25,7 +25,7 @@
   5. **Cup-Plan fürs Team:** Coach wählt einen Cup, alle bekommen Erinnerung und Cup-Warm-up zur selben Zeit.
   6. **Review nach dem Cup:** Spieler tragen Platzierung und „was lief schief“ ein, der Coach sieht alles.
 - **Nicht gewollt:** Live-Nachrichten ins Overlay (Coach und Team sind sowieso im Call). Live-Malen vorerst nicht.
-- Noch offen: wie viele Coaches pro Team.
+- **Höchstens 2 Coaches pro Team** (Owner 1.12.2026).
 
 ## 1v1-Suche mit Elo (Owner 1.12.2026)
 
