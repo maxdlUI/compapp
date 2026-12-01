@@ -1557,6 +1557,7 @@ select.tm-in { appearance: auto; }
   <a class="sp-it" href="#goal" data-sec="train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Train</a>
   <a class="sp-it" href="#stats" data-sec="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9M15 6h5v5"/></svg>Progress</a>
   <a class="sp-it" href="#board" data-sec="community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="16.5" cy="10" r="2.5"/><path d="M3 19c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5M15 15c2 0 4.5 1 5.5 3.5"/></svg>Community</a>
+  <a class="sp-it" href="#teams" data-sec="teams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Teams</a>
   <a class="sp-it" href="#news" data-sec="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.2h2.3L17 5.2v13.6l-11.2-5H3.5z"/><path d="M7 14l1.4 5h2.7l-1.2-4.1"/><path d="M19.5 9.8l1.6-.9M19.8 12h1.9M19.5 14.2l1.6.9"/></svg>News<span class="sp-badge" hidden></span></a>
   <a class="sp-it" href="#more" data-sec="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>More</a>
   <div class="sp-wk" id="sp-wk" aria-label="This week"></div>
@@ -6123,11 +6124,11 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   const SECTIONS = {
     train: [["goal", "Routines"], ["ai", "Personal Plan"]],
     progress: [["stats", "Stats"], ["aim", "Aim"]],
-    community: [["board", "Leaderboard"], ["teams", "Teams"], ["friends", "Friends"]],
+    community: [["board", "Leaderboard"], ["friends", "Friends"]],
     more: [["more", "Overview"], ["mind", "Mind & Body"], ["cue", "In-game Tools"], ["plans", "Plans"], ["partners", "Partners"]]
   };
-  const SEC_OF = { home: "home", goal: "train", length: "train", plan: "train", training: "train", done: "train", builder: "train", ai: "train", studio: "train", stats: "progress", aim: "progress", badges: "progress", board: "community", friends: "community", teams: "community", more: "more", mind: "more", cue: "more", plans: "more", partners: "more", news: "news" };
-  const SEC_TITLE = { home: "Today", train: "Train", progress: "Progress", community: "Community", news: "News", more: "More" };
+  const SEC_OF = { home: "home", goal: "train", length: "train", plan: "train", training: "train", done: "train", builder: "train", ai: "train", studio: "train", stats: "progress", aim: "progress", badges: "progress", board: "community", friends: "community", teams: "teams", more: "more", mind: "more", cue: "more", plans: "more", partners: "more", news: "news" };
+  const SEC_TITLE = { home: "Today", train: "Train", progress: "Progress", community: "Community", teams: "Teams", news: "News", more: "More" };
   /* News tab (1.29.0): one post per release with a screenshot (table news_posts, 027_news.sql).
      settings.newsSeen = highest post id the player has seen (synced), settings.newsToast = last post shown as the small card. */
   const NEWS = "rl.news";

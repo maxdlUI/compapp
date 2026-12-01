@@ -22,7 +22,7 @@ Sign in with Discord (free). Repline is an independent service, not affiliated w
 Page https://repline.pages.dev/#ai. Pick your time (15 to 90 min) and write what you want to train (weak spots, cup date, input). It builds a routine from Repline's sets. Standard 1 a day, Pro 3 a day. Free players get one once.
 Repline Bot (chat in the Personal Plan): after the routine is built it writes what to look out for in each set, and after the routine tips for real matches. Players can reply and ask about their routine.
 
-## Teams (Community, Teams: https://repline.pages.dev/#teams)
+## Teams (own tab in the menu, Teams: https://repline.pages.dev/#teams)
 Duo or Trio (2 or 3 players) with up to 2 coaches, free. Create a team (name, size, your role: Coach, Player, or Coach and player) and share the invite code, or join with a code. Anyone can be a coach. Coaches see every player's training stats (playtime, routines, KovaaK's trend, training days) and write private notes, assign routines (players see them on Today and start them in one tap; counted Competitive Play routines tick them off), set a focus of the week (goes into every player's Personal Plan) and pick a team cup (everyone gets the Discord reminder 45 min before). After the cup players send their placement and what went wrong. A player can be in up to 5 teams.
 
 ## Profile
