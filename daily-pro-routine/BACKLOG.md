@@ -256,3 +256,12 @@ Ersetzt Punkt 1 oben („Inhalte live laden“). Jede neue Version aktualisiert 
 ## Erledigt 2 Dez 2026 (Windows 1.33.0)
 - Teams (eigener Tab), Profil-Fenster neu, Repline Bot im Personal Plan. Details in CLAUDE.md.
 - Offen bleibt: 1v1-Suche mit Elo (später).
+
+## Später: Clipping-Tool (Owner, 2 Dez 2026, erst mal zurückgestellt)
+- Nur Windows-App: Replay-Puffer (letzte 30–60 s), Tastenkürzel für "guter Kill" und "Todesclip an Coach", später automatische Tod-Erkennung am Bildschirm.
+- Zwei Modi: Leistung (720p30 über Hardware-Encoder oder nur ShadowPlay/ReLive-Ordner verbinden) und Qualität (mind. 1080p60).
+- Todesclips im Team-Dashboard mit Coach-Notiz an Zeitstempel. Speicher: Vorschlag Cloudflare R2 (10 GB gratis), 14 Tage, max. 10 offene Clips pro Spieler. FFmpeg (+30–40 MB, Lizenz prüfen). Vorschau zuerst.
+
+## In Arbeit: 1v1 Ranked (Realistics)
+- Vorschau: https://claude.ai/artifact/GKYwBBmdLL7FWk9rXYYQks (wartet auf OK).
+- Fortnite Tracker blockt automatisches Lesen (Cloudflare); PR wird vom Spieler eingetragen, Tracker-Link sichtbar, Platzierungsspiele korrigieren, Start über Chrome nur mit Prüfung.
