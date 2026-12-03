@@ -1508,6 +1508,12 @@ a.c-card:hover { box-shadow: inset 0 0 0 1px var(--steel); background: #141416; 
 #home-me :is(.c-card, .dbox, .cuph)::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .6s; background: radial-gradient(240px circle at var(--lx, -999px) var(--ly, -999px), rgba(255,255,255,.6), transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 html.anim #home-me.lit :is(.c-card, .dbox, .cuph)::before { opacity: 1; }
 /* Map poll (3-5 Dec 2026) */
+.poll-card { position: relative; overflow: hidden; background: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.03)) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), inset 0 1px 0 rgba(255,255,255,.3) !important; }
+.poll-tag { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; background: var(--porcelain); color: #000; border-radius: 999px; padding: 3px 9px; }
+.poll-feats { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.poll-feats li { font-size: 13px; line-height: 1.4; color: var(--ash); padding-left: 14px; position: relative; }
+.poll-feats li::before { content: ""; position: absolute; left: 0; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--porcelain); }
+.poll-feats b { display: block; color: var(--porcelain); font-size: 14px; }
 .poll-opts { display: grid; gap: 8px; }
 .poll-opts button { font: inherit; font-size: 14px; text-align: left; color: var(--porcelain); background: #1d1d1f; border: 0; border-radius: 12px; padding: 11px 14px; cursor: pointer; box-shadow: inset 0 0 0 1px #2c2c2e; transition: background .2s; }
 .poll-opts button:hover { background: #2c2c2e; } .poll-opts button[aria-pressed="true"] { background: var(--porcelain); color: #000; box-shadow: none; }
@@ -6473,7 +6479,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   }
   // Map poll (034_map_poll.sql, 3-5 Dec 2026): card on Today, one vote per player, results once voted.
   const POLL_END = Date.parse("2026-12-05T20:30:00Z");
-  const POLL_Q = ["Yes, and I'd chip in to the map fund", "Yes, but I can't pay right now", "Maybe, show me first", "No, I don't need it"];
+  const POLL_Q = ["Yes, I'd use it every match", "Yes, and I'd support it to get it sooner", "Maybe, show me first", "Not for me"];
   let pollSt = null, pollAt = 0, pollEdit = false;
   async function loadPoll() {
     if (!(sb && cloudUser) || Date.now() > POLL_END) return null;
@@ -6485,7 +6491,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   function fillPoll() {
     const el = $("poll-card"); if (!el || !pollSt) return;
     const endTxt = new Date(POLL_END).toLocaleString("en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit" });
-    const head = `<span class="tiny">Poll · ends ${esc(endTxt)}</span><b style="font-size:19px">Repline Map</b><p class="tiny" style="margin:0">Every chest, rare chest, ammo box and vault on the island, inside Repline. The map data costs about €30 a month. Would you use it?</p>`;
+    const head = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="poll-tag">Your vote decides</span><span class="tiny">ends ${esc(endTxt)}</span></div><b style="font-size:22px;letter-spacing:-.4px">Match Planner</b><p class="tiny" style="margin:0">The next big Repline update could plan your whole match before you load in.</p><ul class="poll-feats"><li><b>Full island map</b>Every chest, rare chest, ammo box and vault, with how often each one really spawns. Plan your drop, loot path and rotation.</li><li><b>Replay breakdown</b>Your route, every storm circle and every fight on a timeline.</li><li><b>Cup tracker</b>Live cup leaderboards, your points per match and Power Rankings.</li></ul><p style="margin:0;font-weight:600;font-size:15px">Would you use it?</p>`;
     const mine = pollSt.mine, total = pollSt.total || 0, c = pollSt.counts || [0, 0, 0, 0];
     if (!mine || pollEdit) {
       el.innerHTML = head + `<div class="poll-opts">${POLL_Q.map((q, i) => `<button type="button" data-pv="${i + 1}" aria-pressed="${mine === i + 1}">${esc(q)}</button>`).join("")}</div>`;
