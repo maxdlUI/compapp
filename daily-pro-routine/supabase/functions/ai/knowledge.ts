@@ -42,6 +42,10 @@ Launch month: every Pro feature is free for everyone signed in until 12 December
 Overlay on top of Fortnite (use Windowed Fullscreen). Settings: overlay position, size, opacity, sound. Tracking: game detection reads only the list of running programs; KovaaK's tracking reads KovaaK's own result files (Aim page). Both can be turned off in Profile, Training, Tracking. Starts with Windows (switch in Profile, Help, App). If Windows shows "Windows protected your PC": More info, Run anyway (the app is not signed, it is safe).
 In-game Tools: Focus Cue (a cue word by voice), Focus Tunnel (Windows only, darkens the screen edges in drill sets), Look Around (voice callouts: check left, right, behind you, look up, minimap).
 
+## Winter (Christmas update 1.34.0)
+December to February snow falls on the Today page (it settles on the cards; move the mouse to blow it). Turn it off in Profile, Overlay & sound, Motion, "Winter snow on Today". There are a few hidden surprises; don't reveal them, just say there are some to find.
+Menu icons sit in tiles; the selected one is white.
+
 ## Mind & Body
 Breathing (box, cyclic sighing, long exhale free; more in Pro), focus games, hand and arm warm-up with a 3D hand (3 or 6 min). Not medical advice.
 
