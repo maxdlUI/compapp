@@ -1541,6 +1541,15 @@ a.c-card:hover { box-shadow: inset 0 0 0 1px var(--steel); background: #141416; 
 #home-me :is(.c-card, .dbox, .cuph) { position: relative; }
 #home-me :is(.c-card, .dbox, .cuph)::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .6s; background: radial-gradient(240px circle at var(--lx, -999px) var(--ly, -999px), rgba(255,255,255,.6), transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 html.anim #home-me.lit :is(.c-card, .dbox, .cuph)::before { opacity: 1; }
+/* Map poll (3-5 Dec 2026) */
+.poll-opts { display: grid; gap: 8px; }
+.poll-opts button { font: inherit; font-size: 14px; text-align: left; color: var(--porcelain); background: #1d1d1f; border: 0; border-radius: 12px; padding: 11px 14px; cursor: pointer; box-shadow: inset 0 0 0 1px #2c2c2e; transition: background .2s; }
+.poll-opts button:hover { background: #2c2c2e; } .poll-opts button[aria-pressed="true"] { background: var(--porcelain); color: #000; box-shadow: none; }
+.poll-res { display: grid; gap: 6px; }
+.poll-row { position: relative; overflow: hidden; display: flex; justify-content: space-between; gap: 8px; padding: 9px 12px; border-radius: 10px; background: #161618; font-size: 13px; }
+.poll-row span { position: absolute; inset: 0 auto 0 0; background: #2c2c2e; } .poll-row.me span { background: #48484a; }
+.poll-row em, .poll-row b { position: relative; font-style: normal; } .poll-row.me em::before { content: "✓ "; }
+.poll-chg { font: inherit; font-size: 13px; color: var(--ash); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
 /* Teams (1.33.0) */
 .tm-pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
 .tm-pick button, .tm-chips button { font: inherit; font-size: 14px; color: #e5e5ea; background: none; border: 0; box-shadow: inset 0 0 0 1px #3a3a3c; padding: 8px 14px; border-radius: 999px; cursor: pointer; min-height: 36px; }
@@ -6496,6 +6505,35 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     try { const { data, error } = await sb.rpc("my_teams"); if (!error && Array.isArray(data)) { const ch = JSON.stringify(data) !== JSON.stringify(myTeams); myTeams = data; store.set(TEAMS_KEY, data); if (ch && view === "home" && signedIn()) buildHomeMe(); } } catch (e) {}
     return myTeams;
   }
+  // Map poll (034_map_poll.sql, 3-5 Dec 2026): card on Today, one vote per player, results once voted.
+  const POLL_END = Date.parse("2026-12-05T20:30:00Z");
+  const POLL_Q = ["Yes, and I'd chip in to the map fund", "Yes, but I can't pay right now", "Maybe, show me first", "No, I don't need it"];
+  let pollSt = null, pollAt = 0, pollEdit = false;
+  async function loadPoll() {
+    if (!(sb && cloudUser) || Date.now() > POLL_END) return null;
+    if (Date.now() - pollAt < 60000) return pollSt;
+    pollAt = Date.now();
+    try { const { data, error } = await sb.rpc("poll_state", { p_poll: "map" }); if (!error && data) { pollSt = data; fillPoll(); } } catch (e) {}
+    return pollSt;
+  }
+  function fillPoll() {
+    const el = $("poll-card"); if (!el || !pollSt) return;
+    const endTxt = new Date(POLL_END).toLocaleString("en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit" });
+    const head = `<span class="tiny">Poll · ends ${esc(endTxt)}</span><b style="font-size:19px">Repline Map</b><p class="tiny" style="margin:0">Every chest, rare chest, ammo box and vault on the island, inside Repline. The map data costs about €30 a month. Would you use it?</p>`;
+    const mine = pollSt.mine, total = pollSt.total || 0, c = pollSt.counts || [0, 0, 0, 0];
+    if (!mine || pollEdit) {
+      el.innerHTML = head + `<div class="poll-opts">${POLL_Q.map((q, i) => `<button type="button" data-pv="${i + 1}" aria-pressed="${mine === i + 1}">${esc(q)}</button>`).join("")}</div>`;
+      el.querySelectorAll("[data-pv]").forEach((b) => b.addEventListener("click", () => votePoll(+b.dataset.pv)));
+    } else {
+      el.innerHTML = head + `<div class="poll-res">${POLL_Q.map((q, i) => { const pc = total ? Math.round(c[i] / total * 100) : 0; return `<div class="poll-row${mine === i + 1 ? " me" : ""}"><span style="width:${pc}%"></span><em>${esc(q)}</em><b>${pc}%</b></div>`; }).join("")}</div><div style="display:flex;justify-content:space-between;gap:8px"><span class="tiny">${total} vote${total === 1 ? "" : "s"} · thanks</span><button type="button" class="poll-chg" data-pchg>Change vote</button></div>`;
+      el.querySelector("[data-pchg]").addEventListener("click", () => { pollEdit = true; fillPoll(); });
+    }
+  }
+  async function votePoll(a) {
+    if (!(sb && cloudUser)) { startSignIn(); return; }
+    try { const { data, error } = await sb.rpc("poll_vote", { p_poll: "map", p_answer: a }); if (error) throw error; pollSt = data; pollEdit = false; fillPoll(); toast("Vote saved"); }
+    catch (e) { toast(String(e && e.message || "").includes("closed") ? "The poll has ended" : "Could not save your vote. Try again."); }
+  }
   // the focus a coach set for this week (used by the Personal Plan)
   const teamFocus = () => { const t = (myTeams || []).find((x) => x.focus && isPlayerRole(x.role)); return t ? { focus: t.focus, team: t.name } : null; };
   // open tasks from coaches (for Today)
@@ -6776,6 +6814,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     { const jc = joinCard(); if (jc) { $("me-cards").insertAdjacentHTML("afterbegin", jc); const jb = $("me-cards").querySelector("[data-join]"); if (jb) jb.addEventListener("click", () => { signingIn = false; startSignIn(); }); } }
     $("me-rem").addEventListener("click", () => { drawerTab = "training"; openDrawer(); setTimeout(() => { const r = $("rem-sec"); if (r) r.scrollIntoView({ block: "start" }); }, 60); });
     if (cup) $("me-cards").insertAdjacentHTML("afterbegin", `<button class="c-card" type="button" data-cupcard style="text-align:left;border:0;font:inherit;color:inherit;cursor:pointer"><span class="tiny">Next cup${cup.x ? " · expected" : ""}</span><span class="big-n">${cupDay(cup.s) === "Today" ? hm(new Date(cup.s)) : esc(new Date(cup.s).toLocaleDateString("en-GB", { weekday: "short" })) + " " + hm(new Date(cup.s))}</span><span class="tiny">${esc(cup.name)}</span></button>`);
+    if (sb && cloudUser && Date.now() < POLL_END) { $("me-cards").insertAdjacentHTML("afterbegin", `<div class="c-card poll-card" id="poll-card"></div>`); if (pollSt) fillPoll(); loadPoll(); }
     { const tk = teamTasks(); if (tk.length) { const k = tk[0]; $("me-cards").insertAdjacentHTML("afterbegin", `<div class="c-card tm-today"><span class="tiny">From your coach · ${esc(k.team)}</span><b style="font-size:19px">${esc(k.title)}</b><span class="tiny">${Math.min(k.done || 0, k.times)}/${k.times} done · ${esc(dueTxt(k.due))}${tk.length > 1 ? ` · +${tk.length - 1} more` : ""}</span><div style="display:flex;gap:12px;align-items:center"><button class="pill sm" type="button" data-ttoday>Start</button><a class="tiny" href="#teams">Team ›</a></div></div>`); $("me-cards").querySelector("[data-ttoday]").addEventListener("click", () => startTask(k)); } }
     loadMyTeams();
     const mm = $("home-me");

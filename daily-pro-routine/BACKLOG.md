@@ -265,3 +265,6 @@ Ersetzt Punkt 1 oben („Inhalte live laden“). Jede neue Version aktualisiert 
 ## In Arbeit: 1v1 Ranked (Realistics)
 - Vorschau: https://claude.ai/artifact/GKYwBBmdLL7FWk9rXYYQks (wartet auf OK).
 - Fortnite Tracker blockt automatisches Lesen (Cloudflare); PR wird vom Spieler eingetragen, Tracker-Link sichtbar, Platzierungsspiele korrigieren, Start über Chrome nur mit Prüfung.
+
+## Map-Umfrage (3.–5. Dez 2026)
+- Frage: Repline Map mit allen Truhen, Munitionskisten, Tresoren (api-fortnite.com Custom, ab 30 €/Monat, 3 Monate im Voraus). Website: Karte auf Today (`034_map_poll.sql`, `poll_vote`/`poll_state`, endet 5. Dez 20:30 UTC). Discord: native Umfrage in #announcements (Nachricht 1578144437312421928, 48 h). Updates alle 6 h (`trig_01HthdMarXgGDtbahXCu8ZWF`), Endauswertung 5. Dez 20:40 UTC (`trig_01DScCYEafLC6QgajUbZZgEh`). Danach entscheiden: Map-Kasse (Ko-fi, Ziel 90 €, Supporter-Rolle) oder nicht.
