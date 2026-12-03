@@ -1519,6 +1519,24 @@ a.c-card:hover { box-shadow: inset 0 0 0 1px var(--steel); background: #141416; 
 .pc-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12px; color: #6e6e73; padding: 0 4px; }
 .pc-foot button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; } .pc-foot button:hover { color: var(--porcelain); }
 @media (prefers-reduced-motion: reduce) { :root:not(.anim) .pcard::after { animation: none; } }
+/* Hover lift + Today light (owner, 3 Dec 2026): cards and buttons grow a little under the mouse; on Today a soft light and a dot grid follow the cursor behind the content. Mouse only, only with animations on. */
+@media (hover: hover) and (pointer: fine) {
+  html.anim :is(.c-card, .pc-a, .m-ex, .st-card, .mi-hcard, .rp-c, .rp-mode, .tm-big, .tm-box, .tm-pl, .tm-task, .tm-cupc, .nw-post, .focus-card, .dbox, .cuph, .goal) { transition: transform .35s var(--ease), box-shadow .3s, background .3s; }
+  html.anim :is(.c-card, .pc-a, .m-ex, .st-card, .mi-hcard, .rp-c, .rp-mode, .tm-big, .tm-box, .tm-pl, .tm-task, .tm-cupc, .nw-post, .focus-card):hover { transform: scale(1.025); }
+  html.anim :is(.dbox, .cuph, .goal):hover { transform: scale(1.012); }
+  html.anim .my-grid .goal:hover { transform: none; }
+  html.anim .pill:hover { transform: scale(1.04); }
+  html.anim .pill:active, html.anim .pc-a:active { transform: scale(.98); }
+}
+.me-glow { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .8s; }
+.me-glow.on { opacity: 1; }
+.me-glow::before, .me-glow::after { content: ""; position: absolute; inset: 0; }
+.me-glow::before { background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.1), rgba(255,255,255,.03) 45%, transparent 70%); }
+.me-glow::after { background-image: radial-gradient(rgba(255,255,255,.34) 1px, transparent 1.4px); background-size: 24px 24px; -webkit-mask-image: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 80%); mask-image: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 80%); }
+#home-me > :not(.me-glow) { position: relative; z-index: 1; }
+#home-me :is(.c-card, .dbox, .cuph) { position: relative; }
+#home-me :is(.c-card, .dbox, .cuph)::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .6s; background: radial-gradient(240px circle at var(--lx, -999px) var(--ly, -999px), rgba(255,255,255,.6), transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+html.anim #home-me.lit :is(.c-card, .dbox, .cuph)::before { opacity: 1; }
 /* Teams (1.33.0) */
 .tm-pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
 .tm-pick button, .tm-chips button { font: inherit; font-size: 14px; color: #e5e5ea; background: none; border: 0; box-shadow: inset 0 0 0 1px #3a3a3c; padding: 8px 14px; border-radius: 999px; cursor: pointer; min-height: 36px; }
@@ -1618,6 +1636,7 @@ select.tm-in { appearance: auto; }
 <!-- Home -->
 <main class="view" data-view="home" id="v-home">
   <section class="me wrap" id="home-me" hidden aria-labelledby="me-hi">
+    <div class="me-glow" id="me-glow" aria-hidden="true"></div>
     <p class="tiny me-date" id="me-date"></p>
     <h1 class="d-xl me-hi" id="me-hi"></h1>
     <p class="lead me-sub" id="me-sub"></p>
@@ -6425,6 +6444,23 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     });
   }
   setInterval(cupTick, 1000);
+  // Today light: follows the mouse behind the content (CSS "Hover lift + Today light").
+  (() => {
+    const g = $("me-glow"); if (!g || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    let x = 0, y = 0, raf = 0;
+    const home = $("home-me");
+    const paint = () => {
+      raf = 0; g.style.setProperty("--mx", x + "px"); g.style.setProperty("--my", y + "px");
+      if (home.hidden) return;
+      home.querySelectorAll(".c-card, .dbox, .cuph").forEach((c) => { const r = c.getBoundingClientRect(); if (r.bottom < -240 || r.top > innerHeight + 240) return; c.style.setProperty("--lx", (x - r.left) + "px"); c.style.setProperty("--ly", (y - r.top) + "px"); });
+    };
+    addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse" || !document.documentElement.classList.contains("anim")) return;
+      x = e.clientX; y = e.clientY; if (!raf) raf = requestAnimationFrame(paint);
+      g.classList.add("on"); $("home-me").classList.add("lit");
+    }, { passive: true });
+    document.addEventListener("mouseleave", () => { g.classList.remove("on"); $("home-me").classList.remove("lit"); });
+  })();
 
   /* ---------- Teams (Windows 1.33.0, 033_teams.sql, owner's draft https://claude.ai/artifact/4b3Ghy25GGXHVjjjaWTkC6) ----------
      Duo or Trio with up to 2 coaches, free, anyone can coach. Coaches see every player's stats, assign routines (players see
