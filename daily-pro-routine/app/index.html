@@ -3205,7 +3205,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.33.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.34.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -5066,7 +5066,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
         </div><p class="dr-foot">Repline updates itself. New versions download in the background and install when you restart the app.${autoSt && autoSt.available ? " With “Start with Windows” on, Repline waits in the taskbar after you turn on your PC." : ""}</p></section>`;
       }
     } else if (drawerTab === "look") {
-      h += `<section class="dr-sec"><h3>Motion</h3><div class="group">${sw("set-motion", "Animations", anim())}${sw("set-intro", "Start intro before a routine", settings.intro !== false)}${sw("set-teaser", "“Something big is coming” card", teaserOn())}</div></section>`;
+      h += `<section class="dr-sec"><h3>Motion</h3><div class="group">${sw("set-motion", "Animations", anim())}${sw("set-intro", "Start intro before a routine", settings.intro !== false)}${sw("set-teaser", "“Something big is coming” card", teaserOn())}${sw("set-snow", "Winter snow on Today", (() => { try { return localStorage.getItem("rl.snow") !== "off"; } catch (e) { return true; } })())}</div></section>`;
       if (DESK) h += `<section class="dr-sec"><h3>Discord</h3><div class="group">${sw("rpc-on", "Show my training on Discord", settings.rpc !== false)}${sw("rpc-name", "Show the routine name", settings.rpcName !== false)}</div><p class="dr-foot">While a routine runs, friends see “Playing Repline” with your set and time left on your Discord profile. Needs the Discord app open on this PC.</p></section>`;
       if (DESK) {
         const cs = store.get(CUSTOM, null), unlocked = hasCustom();
@@ -5225,6 +5225,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     on("set-awake", "change", (e) => { settings.awake = e.target.checked; saveSettings(); if (!settings.awake) keepAwake(false); });
     on("set-intro", "change", (e) => { settings.intro = e.target.checked; saveSettings(); });
     on("set-teaser", "change", (e) => { try { localStorage.setItem("rl.teaser", e.target.checked ? "on" : "off"); } catch (x) {} });
+    on("set-snow", "change", (e) => { try { localStorage.setItem("rl.snow", e.target.checked ? "on" : "off"); } catch (x) {} if (window.ReplineSnow) { window.ReplineSnow.clear(); window.ReplineSnow.kick(); } });
     on("set-motion", "change", (e) => { root.classList.toggle("anim", e.target.checked); store.set("rl.motion", e.target.checked ? "on" : "off"); });
     on("reset-today", "click", () => { confirmReset = confirmReset === "today" ? null : "today"; renderDrawer(); });
     on("rs-no", "click", () => { confirmReset = null; renderDrawer(); });
@@ -7477,6 +7478,99 @@ window.ReplineFX = (function () {
   // every time Repline is opened or reloaded, unless the player chose "Don't show again"
   setTimeout(teaser, 900);
   return { intro, teaser };
+})();
+</script>
+<style>
+/* Winter snow + easter eggs (Christmas update 1.34.0, owner 3 Dec 2026). Only on Today, December to February, off with Profile → Overlay & sound → Motion. */
+#rl-snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
+.rl-snowman { position: fixed; left: calc(var(--spine, 0px) + 12px); bottom: -150px; width: 110px; z-index: 61; transition: bottom .9s cubic-bezier(.2,1.3,.3,1); pointer-events: none; }
+.rl-snowman.on { bottom: 0; }
+.rl-snowman .arm { transform-origin: 78px 72px; animation: rlWave 1s ease-in-out infinite alternate; }
+@keyframes rlWave { to { transform: rotate(-28deg); } }
+.rl-stoast { position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); opacity: 0; background: #f5f5f7; color: #000; font-weight: 700; padding: 11px 18px; border-radius: 999px; z-index: 62; transition: .35s; pointer-events: none; white-space: nowrap; }
+.rl-stoast.on { opacity: 1; transform: translate(-50%, 0); }
+</style>
+<script>
+window.ReplineSnow = (function () {
+  const season = () => { const m = new Date().getMonth(); return m === 11 || m === 0 || m === 1; };
+  const enabled = () => { try { if (localStorage.getItem("rl.snow") === "off") return false; } catch (e) {} return document.documentElement.classList.contains("anim") && season(); };
+  const home = () => { const v = document.getElementById("v-home"); return v && !v.hidden && document.visibilityState === "visible"; };
+  let cv, cx, W = 0, H = 0, flakes = [], bits = [], caps = new Map(), storm = 0, mouse = { x: -999, y: -999, vx: 0 }, sleigh = null, raf = 0, man, tEl, lastSleigh = 0;
+  let seed = (Date.now() % 100000) + 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const target = () => Math.round(Math.min(140, W * H / 10000) * (reduce() ? .35 : 1) * (storm ? 4 : 1));
+  const make = (top) => { const z = .35 + rnd() * .65; return { x: rnd() * W, y: top ? -10 : rnd() * H, z, r: .8 + z * 2.1, ph: rnd() * 6.28, gold: rnd() < 1 / 1500 }; };
+  const toast = (t) => { tEl.textContent = t; tEl.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => tEl.classList.remove("on"), 2200); };
+  const resize = () => { if (!cv) return; const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); };
+  const cards = () => { const out = []; document.querySelectorAll("#v-home :is(.c-card, .dbox, .cuph, .goal)").forEach((el) => { if (out.length > 40) return; const r = el.getBoundingClientRect(); if (r.width > 60 && r.bottom > 0 && r.top < H) out.push({ el, r }); }); return out; };
+  const capOf = (el) => { if (!caps.has(el)) caps.set(el, new Float32Array(48)); return caps.get(el); };
+  function knock(el) { const c = caps.get(el); if (!c) return; const r = el.getBoundingClientRect(); c.forEach((h, i) => { if (h > .5) for (let k = 0; k < h / 2; k++) bits.push({ x: r.left + (i + rnd()) * r.width / c.length, y: r.top - rnd() * h, vx: (rnd() - .5) * 2, vy: -rnd() * 2, r: 1 + rnd() * 1.6, a: 1 }); }); c.fill(0); }
+  function frame() {
+    raf = 0;
+    cx.clearRect(0, 0, W, H);
+    if (!enabled() || !home()) return;
+    const cs = cards(), t = performance.now() / 1000, wind = (storm ? 3.2 : .35) + Math.sin(t * .3) * .3;
+    mouse.vx *= .92;
+    while (flakes.length < target()) flakes.push(make(true));
+    if (flakes.length > target() + 20) flakes.length = target();
+    for (const f of flakes) {
+      f.y += (.4 + f.z * 1.1) * (storm ? 2.2 : 1);
+      f.x += wind * f.z + Math.sin(t * 1.4 + f.ph) * .35 * f.z;
+      const dx = f.x - mouse.x, dy = f.y - mouse.y, d2 = dx * dx + dy * dy;
+      if (d2 < 9000) { const k = 1 - d2 / 9000; f.x += dx / 30 * k + mouse.vx * .12 * k; f.y += dy / 60 * k; }
+      if (f.x > W + 10) f.x = -10; if (f.x < -10) f.x = W + 10;
+      let landed = f.y > H + 10;
+      if (!landed && f.z > .55 && !f.gold) for (const c of cs) { if (f.x > c.r.left + 8 && f.x < c.r.right - 8 && f.y > c.r.top - 2 && f.y < c.r.top + 2 && rnd() < .3) { const a = capOf(c.el), i = Math.floor((f.x - c.r.left) / c.r.width * a.length); if (a[i] < 8) { a[i] += 1.4; if (i) a[i - 1] += .5; if (i < a.length - 1) a[i + 1] += .5; } landed = true; break; } }
+      if (landed) Object.assign(f, make(true));
+      cx.globalAlpha = f.gold ? 1 : .3 + f.z * .5;
+      cx.fillStyle = f.gold ? "#e8c35a" : "#fff";
+      cx.beginPath(); cx.arc(f.x, f.y, f.gold ? 3.4 : f.r, 0, 6.283); cx.fill();
+      if (f.gold) { cx.globalAlpha = .25; cx.beginPath(); cx.arc(f.x, f.y, 8, 0, 6.283); cx.fill(); }
+    }
+    cx.globalAlpha = 1; cx.fillStyle = "#f5f5f7";
+    for (const c of cs) { const a = caps.get(c.el); if (!a) continue; const r = c.r, n = a.length, w = r.width / n;
+      cx.beginPath(); cx.moveTo(r.left + 12, r.top + 1);
+      for (let i = 0; i < n; i++) { const h = (a[i] + (a[i - 1] || a[i]) + (a[i + 1] || a[i])) / 3; cx.lineTo(r.left + (i + .5) * w, r.top + 1 - h); }
+      cx.lineTo(r.right - 12, r.top + 1); cx.closePath(); cx.fill(); }
+    bits = bits.filter((b) => (b.vy += .15, b.x += b.vx, b.y += b.vy, b.a -= .012, b.a > 0 && b.y < H));
+    for (const b of bits) { cx.globalAlpha = b.a; cx.beginPath(); cx.arc(b.x, b.y, b.r, 0, 6.283); cx.fill(); }
+    const d = new Date();
+    if (!sleigh && d.getMonth() === 11 && d.getDate() === 24 && Date.now() - lastSleigh > 36e5) { lastSleigh = Date.now(); sleigh = { x: -180 }; }
+    if (sleigh) { sleigh.x += 3.2; const y = 70 + Math.sin(sleigh.x / 90) * 14; cx.globalAlpha = .9;
+      cx.beginPath(); cx.ellipse(sleigh.x, y, 22, 6, 0, 0, 6.283); cx.fill(); cx.fillRect(sleigh.x - 16, y - 12, 26, 8);
+      for (let k = 1; k <= 3; k++) { cx.beginPath(); cx.ellipse(sleigh.x + 26 + k * 26, y - 4 + Math.sin(sleigh.x / 20 + k) * 3, 10, 4, 0, 0, 6.283); cx.fill(); }
+      for (let k = 0; k < 2; k++) bits.push({ x: sleigh.x - 24, y: y + rnd() * 4, vx: -rnd(), vy: 0, r: 1 + rnd(), a: .8 });
+      if (sleigh.x > W + 140) sleigh = null; }
+    cx.globalAlpha = 1;
+    raf = requestAnimationFrame(frame);
+  }
+  const kick = () => { if (!raf && cv && enabled() && home()) raf = requestAnimationFrame(frame); };
+  const typing = (e) => { const t = e.target; return t && t.closest && t.closest("input, textarea, select, [contenteditable]"); };
+  const blizzard = () => { storm = 1; toast("Blizzard"); clearTimeout(blizzard.t); blizzard.t = setTimeout(() => storm = 0, 8000); };
+  const burst = () => { for (const f of flakes) { const a = Math.atan2(f.y - H / 2, f.x - W / 2); f.x += Math.cos(a) * 140 * f.z; f.y += Math.sin(a) * 140 * f.z; } toast("gg"); };
+  const showMan = () => { man.classList.add("on"); clearTimeout(showMan.t); showMan.t = setTimeout(() => man.classList.remove("on"), 6000); };
+  function init() {
+    cv = document.createElement("canvas"); cv.id = "rl-snow"; cv.setAttribute("aria-hidden", "true"); cx = cv.getContext("2d"); document.body.appendChild(cv);
+    tEl = document.createElement("div"); tEl.className = "rl-stoast"; tEl.setAttribute("role", "status"); document.body.appendChild(tEl);
+    document.body.insertAdjacentHTML("beforeend", '<svg class="rl-snowman" viewBox="0 -10 110 150" aria-hidden="true"><circle cx="55" cy="108" r="32" fill="#f5f5f7"/><circle cx="55" cy="62" r="22" fill="#f5f5f7"/><circle cx="55" cy="28" r="16" fill="#f5f5f7"/><path d="M38 14h34v-4H38zM43 10V-6h24v16z" fill="#1d1d1f"/><circle cx="49" cy="25" r="2" fill="#000"/><circle cx="61" cy="25" r="2" fill="#000"/><path d="M55 30l10 3-10 1z" fill="#a1a1a6"/><path d="M40 46h30v6H40z" fill="#3a3a3c"/><circle cx="55" cy="62" r="2" fill="#000"/><circle cx="55" cy="72" r="2" fill="#000"/><path d="M34 66L12 52" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round"/><path class="arm" d="M76 66l22-16M93 53l6-8" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round" fill="none"/></svg>');
+    man = document.body.lastElementChild;
+    resize(); for (let i = 0; i < target(); i++) flakes.push(make(false));
+    addEventListener("resize", resize);
+    addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; mouse.vx = mouse.vx * .6 + (e.clientX - mouse.x) * .4; mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+    addEventListener("click", (e) => { if (!raf) return;
+      for (const f of flakes) if (f.gold && Math.hypot(f.x - e.clientX, f.y - e.clientY) < 22) { let n = 1; try { n = +(localStorage.getItem("rl.snow.gold") || 0) + 1; localStorage.setItem("rl.snow.gold", n); } catch (x) {} Object.assign(f, make(true)); toast(n === 1 ? "You found a golden flake" : `Golden flakes found: ${n}`); return; }
+      for (const c of cards()) if (e.clientX > c.r.left && e.clientX < c.r.right && e.clientY > c.r.top - 10 && e.clientY < c.r.top + 10 && caps.get(c.el)) { knock(c.el); c.el.animate([{ translate: "0" }, { translate: "-4px 0" }, { translate: "4px 0" }, { translate: "0" }], { duration: 260 }); }
+    }, true);
+    const code = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"]; let ci = 0, lastG = 0;
+    addEventListener("keydown", (e) => { if (!raf || typing(e) || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      ci = k === code[ci] ? ci + 1 : (k === code[0] ? 1 : 0); if (ci === code.length) { ci = 0; blizzard(); }
+      if (k === "g") { if (performance.now() - lastG < 600) { burst(); lastG = 0; } else lastG = performance.now(); } });
+    let rc = 0, rt = 0; const ring = document.querySelector(".sp-lg");
+    if (ring) ring.addEventListener("click", () => { if (!raf) return; rc = performance.now() - rt < 900 ? rc + 1 : 1; rt = performance.now(); if (rc >= 5) { rc = 0; showMan(); } });
+    setInterval(kick, 1000); document.addEventListener("visibilitychange", kick); kick();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  return { kick, clear: () => caps.clear(), blizzard, burst, showMan, sleigh: () => { sleigh = { x: -180 }; } };
 })();
 </script>
 
