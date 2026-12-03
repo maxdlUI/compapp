@@ -1301,10 +1301,14 @@ body { padding-left: var(--spine); }
 .sp-lg svg { width: 48px; height: 48px; }
 .sp-lg span { position: absolute; font-size: 11px; font-weight: 700; font-family: var(--mono); }
 .sp-prog { transition: stroke-dasharray .6s var(--ease); }
-.sp-it { width: 72px; padding: 10px 0 8px; border-radius: 14px; display: grid; justify-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: var(--ash); position: relative; letter-spacing: 0; flex: none; }
-.sp-it svg { width: 22px; height: 22px; }
-.sp-it:hover { color: var(--porcelain); }
-.sp-it[aria-current="page"] { color: var(--porcelain); background: var(--carbon); }
+.sp-it { width: 72px; padding: 6px 0; border-radius: 14px; display: grid; justify-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: var(--ash); position: relative; letter-spacing: 0; flex: none; }
+.sp-it svg { width: 38px; height: 38px; padding: 9px; box-sizing: border-box; border-radius: 12px; background: #1d1d1f; color: #e5e5ea; stroke-width: 1.8; transition: background .2s, color .2s; }
+.sp-it[data-sec="more"] svg { stroke-width: 3; }
+.sp-it:hover { color: var(--porcelain); } .sp-it:hover svg { background: #2c2c2e; }
+.sp-it[aria-current="page"] { color: var(--porcelain); }
+.sp-it[aria-current="page"] svg { background: #f5f5f7; color: #000; }
+@media (max-height: 820px) { .sp-it svg { width: 32px; height: 32px; padding: 6px; border-radius: 10px; } .sp-it { padding: 4px 0; gap: 3px; } }
+@media (max-height: 700px) { .sp-it { font-size: 0; gap: 0; } .sp-it svg { width: 34px; height: 34px; } }
 .sp-badge { position: absolute; top: 4px; left: 42px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px; background: #ff3b30; color: #fff; font-size: 11.5px; font-weight: 700; line-height: 19px; text-align: center; box-shadow: 0 0 0 3px var(--ink, #000); }
 .sp-badge.pop { animation: nwPop .5s cubic-bezier(.2,1.6,.4,1); }
 @keyframes nwPop { from { transform: scale(0); } }
@@ -1571,13 +1575,13 @@ select.tm-in { appearance: auto; }
 </style>
 <nav class="spine" id="spine" aria-label="Main">
   <a class="sp-lg" href="#" aria-label="Today, your day so far"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="none" stroke="#2a2a2e" stroke-width="4"/><circle class="sp-prog" cx="24" cy="24" r="19" fill="none" stroke="var(--c1)" stroke-width="4" stroke-linecap="round" transform="rotate(-90 24 24)" stroke-dasharray="0 120"/></svg><span class="sp-n">0/3</span></a>
-  <a class="sp-it" href="#" data-sec="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"/></svg>Today</a>
-  <a class="sp-it" href="#goal" data-sec="train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Train</a>
-  <a class="sp-it" href="#stats" data-sec="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9M15 6h5v5"/></svg>Progress</a>
-  <a class="sp-it" href="#board" data-sec="community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="16.5" cy="10" r="2.5"/><path d="M3 19c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5M15 15c2 0 4.5 1 5.5 3.5"/></svg>Community</a>
-  <a class="sp-it" href="#teams" data-sec="teams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Teams</a>
-  <a class="sp-it" href="#news" data-sec="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.2h2.3L17 5.2v13.6l-11.2-5H3.5z"/><path d="M7 14l1.4 5h2.7l-1.2-4.1"/><path d="M19.5 9.8l1.6-.9M19.8 12h1.9M19.5 14.2l1.6.9"/></svg>News<span class="sp-badge" hidden></span></a>
-  <a class="sp-it" href="#more" data-sec="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>More</a>
+  <a class="sp-it" href="#" data-sec="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a8 8 0 1 1-8 8M12 8v4l3 2M4 12a8 8 0 0 1 4-6.9"/></svg>Today</a>
+  <a class="sp-it" href="#goal" data-sec="train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg>Train</a>
+  <a class="sp-it" href="#stats" data-sec="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-5M10 20v-8M15 20v-11M20 20V4"/></svg>Progress</a>
+  <a class="sp-it" href="#board" data-sec="community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20v-6h6v6M9 20V9h6v11M15 20v-8h6v8"/></svg>Community</a>
+  <a class="sp-it" href="#teams" data-sec="teams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10c-4-2-7-5.5-7-10V6zM12 8v8"/></svg>Teams</a>
+  <a class="sp-it" href="#news" data-sec="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20.5a2 2 0 0 0 4 0"/></svg>News<span class="sp-badge" hidden></span></a>
+  <a class="sp-it" href="#more" data-sec="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>More</a>
   <div class="sp-wk" id="sp-wk" aria-label="This week"></div>
   <button class="sp-me out" type="button" id="sp-me" aria-haspopup="dialog" aria-controls="drawer">Sign in</button>
 </nav>
