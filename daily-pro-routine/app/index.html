@@ -1673,8 +1673,8 @@ select.tm-in { appearance: auto; }
     </div>
     <div class="vh-how">
       <div><span>Every day</span><b>Pick a routine</b><p>From 15 minutes. Or tell the Personal Plan what you want to fix.</p></div>
-      <div><span>Set by set</span><b>Train with a timer</b><p>Map code, focus and time for every set. No skipping, so it really counts.</p></div>
-      <div><span>After</span><b>Watch it add up</b><p>Every minute you train goes on the leaderboard, with monthly prizes.</p></div>
+      <div><span>Set by set</span><b>Train with a timer</b><p>Map code, focus and time for every set. No skipping.</p></div>
+      <div><span>After</span><b>Watch it add up</b><p>Your training time goes on the leaderboard. Monthly prizes for the top 10.</p></div>
     </div>
   </section>
 
@@ -1731,7 +1731,6 @@ select.tm-in { appearance: auto; }
     <div class="progress rv">
       <div style="display:grid;gap:12px">
         <h2 id="h-prog" class="d-m">Your progress.</h2>
-        <p class="small">Every minute you train counts.</p>
         <div id="home-focus"></div>
       </div>
       <div style="display:grid;gap:20px">
@@ -6708,7 +6707,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     $("me-date").textContent = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
     $("me-hi").textContent = `${part}, ${account.name || "player"}.`;
     const s = streak(), t = trainedToday();
-    $("me-sub").textContent = t ? "Done for today. See you tomorrow." : "One routine today. Every minute counts on the leaderboard.";
+    $("me-sub").textContent = t ? "Done for today." : ""; $("me-sub").hidden = !t;
     // cup calendar: the next cup on top, and on a cup day the steps get times built back from the cup
     const cups = cupList(), cup = nextCup(cups), nowMs = Date.now();
     const cupToday = !!(cup && dkey(new Date(cup.s)) === dkey(now) && cup.s > nowMs);
@@ -6767,7 +6766,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (rank && account && account.real && rank.note === "Demo numbers") rank = null;
     $("me-cards").innerHTML = `
       <a class="c-card" href="#stats"><span class="tiny">This week</span><div style="display:flex;align-items:center;gap:16px"><svg width="72" height="72" viewBox="0 0 72 72" role="img" aria-label="${wd} of ${goalN} training days this week"><circle cx="36" cy="36" r="30" fill="none" stroke="#333336" stroke-width="8"></circle><circle cx="36" cy="36" r="30" fill="none" stroke="#d8d8d8" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(circ * frac).toFixed(1)} ${circ.toFixed(1)}" transform="rotate(-90 36 36)"></circle></svg><div><span class="big-n">${wd}<small> / ${goalN} days</small></span><br><span class="tiny">Stats ›</span></div></div><div class="wk" aria-hidden="true">${marks.join("")}</div></a>
-      <a class="c-card" href="#board"><span class="tiny">Played this week</span><span class="big-n">${fmtPlay(wmin)}</span><span class="tiny">Every minute counts on the leaderboard</span></a>
+      <a class="c-card" href="#board"><span class="tiny">Played this week</span><span class="big-n">${fmtPlay(wmin)}</span><span class="tiny">Since Monday</span></a>
       <a class="c-card" href="#board" id="me-rank"><span class="tiny">Weekly leaderboard</span><span class="big-n">${rank && rank.rank ? "#" + rank.rank + `<small> of ${rank.total}</small>` : "–"}</span><span class="tiny">${rank && rank.note ? esc(rank.note) : "Train to climb"}</span></a>
       <div class="c-card"><span class="tiny">Reminder</span>${rm ? `<b style="font-size:19px">${esc(rm.time)} · ${esc(rm.days)}</b><span class="tiny">${esc(rm.via || "Turn on a way to get it")}</span>` : `<b style="font-size:19px">No reminder yet</b><span class="tiny">Get a nudge on Windows or Discord.</span>`}<button class="pill sm out" type="button" id="me-rem" style="justify-self:start">${rm ? "Change" : "Set a reminder"}</button></div>`;
     { const jc = joinCard(); if (jc) { $("me-cards").insertAdjacentHTML("afterbegin", jc); const jb = $("me-cards").querySelector("[data-join]"); if (jb) jb.addEventListener("click", () => { signingIn = false; startSignIn(); }); } }
@@ -7406,7 +7405,7 @@ window.ReplineFX = (function () {
         <span class="k">COMING SOON</span>
         <p class="big" id="rft-t">Something big<br>is coming.</p>
         <span class="one" aria-hidden="true">#1</span>
-        <p>The top of the leaderboard is about to mean a lot more. Every minute you train from today counts.</p>
+        <p>The top of the leaderboard is about to mean a lot more.</p>
         <div class="acts"><button class="go" type="button">Keep training</button><button class="never" type="button">Don't show again</button></div>
       </div>`;
     document.body.appendChild(host);
