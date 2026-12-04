@@ -53,6 +53,10 @@ def main():
     players = json.load(open(sys.argv[1]))
     send = "--send" in sys.argv
     skip = discord_voters()
+    logf = sys.argv[1] + ".sent"  # ids already messaged, so a re-run never DMs anyone twice
+    try: done = set(open(logf).read().split())
+    except OSError: done = set()
+    skip |= done
     sent = failed = skipped = 0
     for p in players:
         did = str(p.get("discord_id") or "")
@@ -67,7 +71,8 @@ def main():
         if s != 200:
             failed += 1; print("no dm channel", name, s); continue
         s, _ = call("POST", f"/channels/{ch['id']}/messages", {"content": TEXT.format(name=name, link=LINK, end=END), "allowed_mentions": {"parse": []}})
-        if s == 200: sent += 1
+        if s == 200:
+            sent += 1; open(logf, "a").write(did + "\n")
         else: failed += 1; print("dm failed", name, s)
         time.sleep(1.2)
     print(f"sent {sent}, failed {failed}, skipped {skipped}")

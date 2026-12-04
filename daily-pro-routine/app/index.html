@@ -1523,24 +1523,20 @@ a.c-card:hover { box-shadow: inset 0 0 0 1px var(--steel); background: #141416; 
 .pc-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12px; color: #6e6e73; padding: 0 4px; }
 .pc-foot button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; } .pc-foot button:hover { color: var(--porcelain); }
 @media (prefers-reduced-motion: reduce) { :root:not(.anim) .pcard::after { animation: none; } }
-/* Hover lift + Today light (owner, 3 Dec 2026): cards and buttons grow a little under the mouse; on Today a soft light and a dot grid follow the cursor behind the content. Mouse only, only with animations on. */
+/* Hover lift (owner, 3 Dec 2026): cards and buttons grow a little under the mouse. Mouse only, only with animations on. The cursor light on Today was removed (owner, 4 Dec). */
 @media (hover: hover) and (pointer: fine) {
   html.anim :is(.c-card, .pc-a, .m-ex, .st-card, .mi-hcard, .rp-c, .rp-mode, .tm-big, .tm-box, .tm-pl, .tm-task, .tm-cupc, .nw-post, .focus-card, .dbox, .cuph, .goal) { transition: transform .35s var(--ease), box-shadow .3s, background .3s; }
   html.anim :is(.c-card, .pc-a, .m-ex, .st-card, .mi-hcard, .rp-c, .rp-mode, .tm-big, .tm-box, .tm-pl, .tm-task, .tm-cupc, .nw-post, .focus-card):hover { transform: scale(1.025); }
   html.anim :is(.dbox, .cuph, .goal):hover { transform: scale(1.012); }
   html.anim .my-grid .goal:hover { transform: none; }
-  html.anim .pill:hover { transform: scale(1.04); }
-  html.anim .pill:active, html.anim .pc-a:active { transform: scale(.98); }
+  html.anim :is(.pill, .go, .st-btn, .mbtn, .tm-glass, .discord, .phs-go, .play-s, .end-btn, .icon-btn, .lib-chips button, #plan-start, #co-build, #co-start, #wu-go):hover { transform: scale(1.04); }
+  html.anim .map-card { transition: transform .35s var(--ease), box-shadow .3s; }
+  html.anim .map-card:hover { transform: scale(1.03); box-shadow: 0 0 0 1px rgba(255,255,255,.25); }
+  /* pressed: stay a touch bigger instead of jumping below normal size (owner: the button slid left and back) */
+  html.anim :is(.pill, .go, .st-btn, .mbtn, .tm-glass, .discord, .phs-go, .play-s, .end-btn, .icon-btn, .lib-chips button, .map-card, #plan-start, #co-build, #co-start, #wu-go):hover:active { transform: scale(1.02); }
+  html.anim .pc-a:hover:active { transform: scale(1.015); }
 }
-.me-glow { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .8s; }
-.me-glow.on { opacity: 1; }
-.me-glow::before, .me-glow::after { content: ""; position: absolute; inset: 0; }
-.me-glow::before { background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.1), rgba(255,255,255,.03) 45%, transparent 70%); }
-.me-glow::after { background-image: radial-gradient(rgba(255,255,255,.34) 1px, transparent 1.4px); background-size: 24px 24px; -webkit-mask-image: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 80%); mask-image: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 80%); }
-#home-me > :not(.me-glow) { position: relative; z-index: 1; }
 #home-me :is(.c-card, .dbox, .cuph) { position: relative; }
-#home-me :is(.c-card, .dbox, .cuph)::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .6s; background: radial-gradient(240px circle at var(--lx, -999px) var(--ly, -999px), rgba(255,255,255,.6), transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-html.anim #home-me.lit :is(.c-card, .dbox, .cuph)::before { opacity: 1; }
 /* Map poll (3-5 Dec 2026) */
 .poll-card { position: relative; overflow: hidden; background: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.03)) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), inset 0 1px 0 rgba(255,255,255,.3) !important; }
 .poll-tag { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; background: var(--porcelain); color: #000; border-radius: 999px; padding: 3px 9px; }
@@ -1655,7 +1651,6 @@ select.tm-in { appearance: auto; }
 <!-- Home -->
 <main class="view" data-view="home" id="v-home">
   <section class="me wrap" id="home-me" hidden aria-labelledby="me-hi">
-    <div class="me-glow" id="me-glow" aria-hidden="true"></div>
     <p class="tiny me-date" id="me-date"></p>
     <h1 class="d-xl me-hi" id="me-hi"></h1>
     <p class="lead me-sub" id="me-sub"></p>
@@ -3205,7 +3200,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.34.1", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.34.2", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -3639,7 +3634,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     S.active = true; store.set("rl.last", { goal: S.goal, len: S.len }); save();
     // the start intro (owner's pick): logo, then the sets are dealt out, then the first timer
     const bl = list(), tot = totalMin(bl);
-    if (window.ReplineFX && settings.intro !== false && anim()) ReplineFX.intro({ title: `${goal(S.goal).name} · ${length(S.goal, S.len).name}`, sub: `${S.mode === "free" ? "Free Play" : "Competitive Play"} · ${bl.length} set${bl.length === 1 ? "" : "s"}`, sets: bl.map((b) => ({ name: b.name || "Set", kind: TYPES[b.type] ? TYPES[b.type].label : "", min: b.min })) }, () => go("training"));
+    if (window.ReplineFX && settings.intro !== false && anim()) ReplineFX.intro({ title: `${goal(S.goal).name} · ${length(S.goal, S.len).name}`, sub: `${S.mode === "free" ? "Free Play" : "Competitive Play"} · ${bl.length} set${bl.length === 1 ? "" : "s"}`, sets: bl.map((b) => ({ name: b.name || "Set", kind: TYPES[b.type] ? TYPES[b.type].label : "", min: b.min })), sound: !!settings.sound }, () => go("training"));
     else go("training");
   });
 
@@ -4860,7 +4855,10 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   let tt;
   function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2200); }
   function copyText(v, btn, okMsg) {
-    const ok = () => { if (btn) { const o = btn.textContent; btn.textContent = "Copied"; setTimeout(() => { btn.textContent = o; }, 1600); } toast(okMsg); };
+    // Cards (map codes) only swap their <code> line; the original text is kept on the element, so fast repeat clicks can't leave "Copied" behind.
+    const ok = () => { const el = btn && (btn.children.length ? btn.querySelector("code") : btn);
+      if (el) { if (el.dataset.orig == null) el.dataset.orig = el.textContent; el.textContent = "Copied"; clearTimeout(el._ct); el._ct = setTimeout(() => { el.textContent = el.dataset.orig; delete el.dataset.orig; }, 1600); }
+      toast(okMsg); };
     const fail = () => toast("Couldn't copy. Select the text and copy it yourself.");
     try { navigator.clipboard.writeText(v).then(ok, fail); } catch (err) { fail(); }
   }
@@ -6463,23 +6461,6 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     });
   }
   setInterval(cupTick, 1000);
-  // Today light: follows the mouse behind the content (CSS "Hover lift + Today light").
-  (() => {
-    const g = $("me-glow"); if (!g || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    let x = 0, y = 0, raf = 0;
-    const home = $("home-me");
-    const paint = () => {
-      raf = 0; g.style.setProperty("--mx", x + "px"); g.style.setProperty("--my", y + "px");
-      if (home.hidden) return;
-      home.querySelectorAll(".c-card, .dbox, .cuph").forEach((c) => { const r = c.getBoundingClientRect(); if (r.bottom < -240 || r.top > innerHeight + 240) return; c.style.setProperty("--lx", (x - r.left) + "px"); c.style.setProperty("--ly", (y - r.top) + "px"); });
-    };
-    addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse" || !document.documentElement.classList.contains("anim")) return;
-      x = e.clientX; y = e.clientY; if (!raf) raf = requestAnimationFrame(paint);
-      g.classList.add("on"); $("home-me").classList.add("lit");
-    }, { passive: true });
-    document.addEventListener("mouseleave", () => { g.classList.remove("on"); $("home-me").classList.remove("lit"); });
-  })();
 
   /* ---------- Teams (Windows 1.33.0, 033_teams.sql, owner's draft https://claude.ai/artifact/4b3Ghy25GGXHVjjjaWTkC6) ----------
      Duo or Trio with up to 2 coaches, free, anyone can coach. Coaches see every player's stats, assign routines (players see
@@ -7401,9 +7382,40 @@ window.ReplineFX = (function () {
     const R = 80, C = 2 * Math.PI * R, GAP = 6, SEG = C / 5 - GAP;
     return `<svg class="rf-ring" viewBox="0 0 200 200" aria-hidden="true">${GREYS.map((c, i) => `<circle class="seg" cx="100" cy="100" r="${R}" stroke="${c}" style="--len:${SEG}" transform="rotate(${-90 + i * 72 + (GAP / C) * 180} 100 100)"/>`).join("")}</svg>`;
   }
-  // info: { title, sub, sets: [{ name, kind, min }] }
+  /* Start sound "Clean" (owner's pick, 4 Dec 2026, test page https://claude.ai/artifact/GVAAAXcwkyQVCvQfAgdZUG):
+     generated in the browser, timed to the intro: plucks while the ring draws (0-0.4 s), bell chord on the flash (1.35 s),
+     soft taps as the sets are dealt (2.35 s + 0.14 s each), two notes as the first set zooms in (4.4 s). Follows the sound switch. */
+  let AC = null, verb = null, nbuf = null;
+  function startSound(nSets) {
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume();
+      const A = AC, out = A.createGain(); out.gain.value = .8; out.connect(A.destination);
+      if (!verb) { verb = A.createConvolver(); const len = A.sampleRate * 2.4, ir = A.createBuffer(2, len, A.sampleRate);
+        for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 3.2; } verb.buffer = ir; }
+      const vg = A.createGain(); vg.gain.value = .5; verb.connect(vg); vg.connect(out);
+      if (!nbuf) { nbuf = A.createBuffer(1, A.sampleRate * 2, A.sampleRate); const d = nbuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+      const send = (node, amt) => { node.connect(out); if (amt) { const g = A.createGain(); g.gain.value = amt; node.connect(g); g.connect(verb); } };
+      const tone = (t, f, dur, g, rv) => { const o = A.createOscillator(), e = A.createGain(); o.frequency.value = f;
+        e.gain.setValueAtTime(.0001, t); e.gain.linearRampToValueAtTime(g, t + .004); e.gain.exponentialRampToValueAtTime(.0001, t + dur);
+        o.connect(e); send(e, rv); o.start(t); o.stop(t + dur + .1); };
+      const air = (t, dur, f0, f1, g, swell, rv) => { const s = A.createBufferSource(), f = A.createBiquadFilter(), e = A.createGain(); s.buffer = nbuf; s.loop = true;
+        f.type = "highpass"; f.frequency.setValueAtTime(f0, t); if (f1) f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+        e.gain.setValueAtTime(.0001, t); if (swell) { e.gain.exponentialRampToValueAtTime(g, t + dur); e.gain.setValueAtTime(.0001, t + dur + .01); } else { e.gain.linearRampToValueAtTime(g, t + .005); e.gain.exponentialRampToValueAtTime(.0001, t + dur); }
+        s.connect(f); f.connect(e); send(e, rv); s.start(t); s.stop(t + dur + .2); };
+      const n = (m) => 440 * 2 ** ((m - 69) / 12), t = A.currentTime + .05;
+      [72, 74, 76, 79, 81].forEach((m, i) => tone(t + i * .1, n(m), .5, .09, .5));
+      air(t + .8, .55, 3000, 9000, .07, true);
+      [60, 67, 72, 76, 79, 84].forEach((m, i) => tone(t + 1.35 + i * .012, n(m), 2.6, .07, .8));
+      tone(t + 1.35, 65.4, 1.4, .3); air(t + 1.35, .5, 6000, 0, .08, false, .6);
+      for (let i = 0; i < Math.min(6, nSets); i++) tone(t + 2.4 + i * .14, n(84 + [0, 2, 4, 7, 9, 12][i]), .12, .04, .4);
+      tone(t + 4.6, n(79), .6, .07, .6); tone(t + 4.72, n(84), .9, .07, .7);
+      return () => { try { out.gain.setTargetAtTime(0, A.currentTime, .03); setTimeout(() => out.disconnect(), 300); } catch (e) { /* ok */ } };
+    } catch (e) { return () => {}; }
+  }
+  // info: { title, sub, sets: [{ name, kind, min }], sound }
   function intro(info, done) {
     if (reduce()) { done(); return; }
+    const hush = info.sound ? startSound((info.sets || []).length) : () => {};
     const host = document.createElement("div");
     host.className = "rfx"; host.setAttribute("role", "presentation");
     const sets = (info.sets || []).slice(0, 6), more = (info.sets || []).length - sets.length;
@@ -7430,8 +7442,9 @@ window.ReplineFX = (function () {
       done();
       host.classList.add("s-end"); setTimeout(() => host.remove(), 380);
     };
-    const onKey = (e) => { e.preventDefault(); e.stopPropagation(); finish(); };
-    host.addEventListener("click", finish); addEventListener("keydown", onKey, true);
+    const skip = () => { hush(); finish(); };
+    const onKey = (e) => { e.preventDefault(); e.stopPropagation(); skip(); };
+    host.addEventListener("click", skip); addEventListener("keydown", onKey, true);
     void host.offsetWidth; host.classList.add("s-logo");
     timers.push(setTimeout(() => {
       host.classList.add("s-list");
@@ -7582,9 +7595,9 @@ window.ReplineSnow = (function () {
     resize(); for (let i = 0; i < target(); i++) flakes.push(make(false));
     addEventListener("resize", resize);
     addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; mouse.vx = mouse.vx * .6 + (e.clientX - mouse.x) * .4; mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-    addEventListener("click", (e) => { if (!raf) return;
+    addEventListener("click", (e) => { if (!raf) return; const onCtl = e.target.closest && e.target.closest("button, a, input, select, textarea, label");
       for (const f of flakes) if (f.gold && Math.hypot(f.x - e.clientX, f.y - e.clientY) < 22) { let n = 1; try { n = +(localStorage.getItem("rl.snow.gold") || 0) + 1; localStorage.setItem("rl.snow.gold", n); } catch (x) {} Object.assign(f, make(true)); toast(n === 1 ? "You found a golden flake" : `Golden flakes found: ${n}`); return; }
-      for (const c of cards()) if (e.clientX > c.r.left && e.clientX < c.r.right && e.clientY > c.r.top - 10 && e.clientY < c.r.top + 10 && caps.get(c.el)) { knock(c.el); c.el.animate([{ translate: "0" }, { translate: "-4px 0" }, { translate: "4px 0" }, { translate: "0" }], { duration: 260 }); }
+      if (!onCtl) for (const c of cards()) if (e.clientX > c.r.left && e.clientX < c.r.right && e.clientY > c.r.top - 12 && e.clientY < c.r.top + 3 && caps.get(c.el)) { knock(c.el); c.el.animate([{ translate: "0" }, { translate: "-4px 0" }, { translate: "4px 0" }, { translate: "0" }], { duration: 260 }); }
     }, true);
     const code = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"]; let ci = 0, lastG = 0;
     addEventListener("keydown", (e) => { if (!raf || typing(e) || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
