@@ -3205,7 +3205,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.34.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.34.1", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -7482,6 +7482,7 @@ window.ReplineFX = (function () {
 </script>
 <style>
 /* Winter snow + easter eggs (Christmas update 1.34.0, owner 3 Dec 2026). Only on Today, December to February, off with Profile → Overlay & sound → Motion. */
+.rl-cap { position: absolute !important; height: 14px; pointer-events: none; z-index: 2 !important; margin: 0 !important; }
 #rl-snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
 .rl-snowman { position: fixed; left: calc(var(--spine, 0px) + 12px); bottom: -150px; width: 110px; z-index: 61; transition: bottom .9s cubic-bezier(.2,1.3,.3,1); pointer-events: none; }
 .rl-snowman.on { bottom: 0; }
@@ -7504,11 +7505,38 @@ window.ReplineSnow = (function () {
   const resize = () => { if (!cv) return; const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); };
   const cards = () => { const out = []; document.querySelectorAll("#v-home :is(.c-card, .dbox, .cuph, .goal)").forEach((el) => { if (out.length > 40) return; const r = el.getBoundingClientRect(); if (r.width > 60 && r.bottom > 0 && r.top < H) out.push({ el, r }); }); return out; };
   const capOf = (el) => { if (!caps.has(el)) caps.set(el, new Float32Array(48)); return caps.get(el); };
-  function knock(el) { const c = caps.get(el); if (!c) return; const r = el.getBoundingClientRect(); c.forEach((h, i) => { if (h > .5) for (let k = 0; k < h / 2; k++) bits.push({ x: r.left + (i + rnd()) * r.width / c.length, y: r.top - rnd() * h, vx: (rnd() - .5) * 2, vy: -rnd() * 2, r: 1 + rnd() * 1.6, a: 1 }); }); c.fill(0); }
+  /* Snow caps live in the page next to their card (not on the fixed canvas), so they scroll with it
+     without lagging a frame, stay under menus and popups, and never reach past the card's rounded corners. */
+  const CAP_H = 14, capEls = new Map();
+  function paintCaps() {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    for (const [el, a] of caps) {
+      let cv2 = capEls.get(el);
+      if (!el.isConnected || !el.offsetParent) { if (cv2) cv2.remove(); capEls.delete(el); if (!el.isConnected) caps.delete(el); continue; }
+      if (!a.some((h) => h > .2)) { if (cv2) cv2.hidden = true; continue; }
+      const inside = getComputedStyle(el).overflow === "visible", host = inside ? el : el.offsetParent, w = el.offsetWidth; // inside the card it also follows the hover lift
+      if (!cv2 || cv2.parentNode !== host) { if (cv2) cv2.remove(); cv2 = document.createElement("canvas"); cv2.className = "rl-cap"; cv2.setAttribute("aria-hidden", "true"); host.appendChild(cv2); capEls.set(el, cv2); }
+      cv2.hidden = false;
+      if (cv2.width !== Math.round(w * d)) { cv2.width = Math.round(w * d); cv2.height = CAP_H * d; cv2.style.width = w + "px"; }
+      cv2.style.left = (inside ? -el.clientLeft : el.offsetLeft) + "px"; cv2.style.top = ((inside ? -el.clientTop : el.offsetTop) - CAP_H + 1) + "px";
+      const g = cv2.getContext("2d"); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, CAP_H); g.fillStyle = "#f5f5f7";
+      const n = a.length, pad = 14, span = w - pad * 2;
+      g.beginPath(); g.moveTo(pad, CAP_H);
+      for (let i = 0; i < n; i++) {
+        const edge = Math.min(1, Math.min(i + .5, n - i - .5) / 4); // taper to nothing at both ends
+        const h = Math.min(CAP_H - 2, (a[i] + (a[i - 1] ?? a[i]) + (a[i + 1] ?? a[i])) / 3) * edge;
+        g.lineTo(pad + (i + .5) * span / n, CAP_H - h);
+      }
+      g.lineTo(w - pad, CAP_H); g.closePath(); g.fill();
+    }
+  }
+  const clearCaps = () => { caps.clear(); for (const c of capEls.values()) c.remove(); capEls.clear(); };
+  function knock(el) { const c = caps.get(el); if (!c) return; const r = el.getBoundingClientRect(); c.forEach((h, i) => { if (h > .5) for (let k = 0; k < h / 2; k++) bits.push({ x: r.left + 14 + (i + rnd()) * (r.width - 28) / c.length, y: r.top - rnd() * h, vx: (rnd() - .5) * 2, vy: -rnd() * 2, r: 1 + rnd() * 1.6, a: 1 }); }); c.fill(0); }
   function frame() {
     raf = 0;
     cx.clearRect(0, 0, W, H);
-    if (!enabled() || !home()) return;
+    if (!enabled()) { if (caps.size) clearCaps(); return; }
+    if (!home()) return;
     const cs = cards(), t = performance.now() / 1000, wind = (storm ? 3.2 : .35) + Math.sin(t * .3) * .3;
     mouse.vx *= .92;
     while (flakes.length < target()) flakes.push(make(true));
@@ -7520,7 +7548,7 @@ window.ReplineSnow = (function () {
       if (d2 < 9000) { const k = 1 - d2 / 9000; f.x += dx / 30 * k + mouse.vx * .12 * k; f.y += dy / 60 * k; }
       if (f.x > W + 10) f.x = -10; if (f.x < -10) f.x = W + 10;
       let landed = f.y > H + 10;
-      if (!landed && f.z > .55 && !f.gold) for (const c of cs) { if (f.x > c.r.left + 8 && f.x < c.r.right - 8 && f.y > c.r.top - 2 && f.y < c.r.top + 2 && rnd() < .3) { const a = capOf(c.el), i = Math.floor((f.x - c.r.left) / c.r.width * a.length); if (a[i] < 8) { a[i] += 1.4; if (i) a[i - 1] += .5; if (i < a.length - 1) a[i + 1] += .5; } landed = true; break; } }
+      if (!landed && f.z > .55 && !f.gold) for (const c of cs) { if (f.x > c.r.left + 14 && f.x < c.r.right - 14 && f.y > c.r.top - 2 && f.y < c.r.top + 2 && rnd() < .3) { const a = capOf(c.el), i = Math.min(a.length - 1, Math.floor((f.x - c.r.left - 14) / (c.r.width - 28) * a.length)); if (a[i] < 8) { a[i] += 1.4; if (i) a[i - 1] += .5; if (i < a.length - 1) a[i + 1] += .5; } landed = true; break; } }
       if (landed) Object.assign(f, make(true));
       cx.globalAlpha = f.gold ? 1 : .3 + f.z * .5;
       cx.fillStyle = f.gold ? "#e8c35a" : "#fff";
@@ -7528,10 +7556,7 @@ window.ReplineSnow = (function () {
       if (f.gold) { cx.globalAlpha = .25; cx.beginPath(); cx.arc(f.x, f.y, 8, 0, 6.283); cx.fill(); }
     }
     cx.globalAlpha = 1; cx.fillStyle = "#f5f5f7";
-    for (const c of cs) { const a = caps.get(c.el); if (!a) continue; const r = c.r, n = a.length, w = r.width / n;
-      cx.beginPath(); cx.moveTo(r.left + 12, r.top + 1);
-      for (let i = 0; i < n; i++) { const h = (a[i] + (a[i - 1] || a[i]) + (a[i + 1] || a[i])) / 3; cx.lineTo(r.left + (i + .5) * w, r.top + 1 - h); }
-      cx.lineTo(r.right - 12, r.top + 1); cx.closePath(); cx.fill(); }
+    paintCaps();
     bits = bits.filter((b) => (b.vy += .15, b.x += b.vx, b.y += b.vy, b.a -= .012, b.a > 0 && b.y < H));
     for (const b of bits) { cx.globalAlpha = b.a; cx.beginPath(); cx.arc(b.x, b.y, b.r, 0, 6.283); cx.fill(); }
     const d = new Date();
@@ -7570,7 +7595,7 @@ window.ReplineSnow = (function () {
     setInterval(kick, 1000); document.addEventListener("visibilitychange", kick); kick();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
-  return { kick, clear: () => caps.clear(), blizzard, burst, showMan, sleigh: () => { sleigh = { x: -180 }; } };
+  return { kick, clear: clearCaps, blizzard, burst, showMan, sleigh: () => { sleigh = { x: -180 }; } };
 })();
 </script>
 
