@@ -4358,8 +4358,13 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
         const total = Math.min(min, 60), out = [];
         const pick = [["kovaaks", "v5Flick"], ["editWall"], ["fast"], ["piece"], ["box"], ["prep"]];
         const share = [.17, .17, .17, .17, .17, .15];
-        pick.forEach((c, i) => { const k = c.find(usable) || c.find((x) => APP_SETS[x]); if (!k) return; out.push({ k, min: r5(total * share[i]), why: i === 5 ? "Settings, start time and first rotation checked. Nothing new before a cup." : "Warm hands for the cup. Only things you know, no new drills." }); });
-        if (out.length) out[Math.min(4, out.length - 1)].min += total - out.reduce((a, s) => a + s.min, 0);
+        // short warm-ups keep fewer sets (every set at least 5 min): aim, edits, box fight and the cup check go first
+        const keep = [0, 1, 4, 5, 2, 3].slice(0, Math.max(2, Math.min(6, Math.floor(total / 5))));
+        pick.forEach((c, i) => { if (!keep.includes(i)) return; const k = c.find(usable) || c.find((x) => APP_SETS[x]); if (!k) return; out.push({ k, min: Math.max(5, r5(total * share[i])), why: i === 5 ? "Settings, start time and first rotation checked. Nothing new before a cup." : "Warm hands for the cup. Only things you know, no new drills." }); });
+        for (let d = total - out.reduce((a, s) => a + s.min, 0), i = 0, guard = 0; d && guard < 60; guard++) {
+          const pool = out.filter((s2) => s2.k !== "prep" && (d > 0 || s2.min > 5)); if (!pool.length) break;
+          const s2 = pool[i++ % pool.length], step = d > 0 ? Math.min(5, d) : Math.max(-5, d, 5 - s2.min); s2.min += step; d -= step;
+        }
         out.forEach((s2) => { if (s2.k === "fast") s2.label = "Freebuild · 110%"; });
         return { u, min: total, sets: out, title: "Cup warm-up", note: min > 60 ? `Cup today: I kept it to ${total} min so you're fresh, not tired.` : "Cup today: warm-up only." };
       }
@@ -6439,7 +6444,11 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   }
   function cupWarm() {
     if (S.active && S.b > 0) { go("training"); return; }
-    S.goal = "cup"; S.len = "short"; resetRun(); save(); go("plan");
+    S.goal = "cup"; S.len = "short"; resetRun();
+    // the cup on Today sets "Your cup starts at", so the start times count back from the real cup
+    const now = Date.now(), c = cupRows.map((r) => Date.parse(r.starts_at)).filter((t) => t > now && new Date(t).toDateString() === new Date(now).toDateString()).sort((a, b) => a - b)[0];
+    if (c) S.cup = hm(new Date(c));
+    save(); go("plan");
   }
   function openCup(x) {
     openModal(`<h2 id="sheet-t">${esc(x.name)}</h2>${x.image ? `<div class="cupd-art" style="background-image:url('${esc(x.image)}')" aria-hidden="true"></div>` : ""}
