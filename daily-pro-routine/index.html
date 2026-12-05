@@ -816,6 +816,15 @@ html.anim .pro-row { animation: proShine 5s linear infinite; }
 .my-grid .goal { min-height: 200px; cursor: default; }
 .my-grid .goal:hover { transform: none; }
 .g-my { --bg: radial-gradient(90% 90% at 100% 0%, color-mix(in srgb, var(--mc, #c1c1c1) 55%, #000), #0a0a0c 62%, #000); }
+/* Routines saved from the Personal Plan: white keyline + chip, so they stand out in My routines */
+.g-coach { box-shadow: inset 0 0 0 1.5px rgba(245,245,247,.55), 0 0 0 1px rgba(0,0,0,.4), 0 18px 40px -22px rgba(245,245,247,.35); }
+.pp-chip { justify-self: start; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: #000; background: #f5f5f7; padding: 4px 10px; border-radius: 99px; }
+.co-save { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); margin-top: 4px; }
+.co-save > span { display: grid; gap: 2px; }
+.co-save .gi { width: 28px; height: 28px; }
+.co-save.saved { background: rgba(245,245,247,.08); box-shadow: inset 0 0 0 1.5px rgba(245,245,247,.5); }
+#done-save .co-save { margin: 14px 0 0; }
+@media (max-width: 520px) { .co-save { grid-template-columns: auto minmax(0, 1fr); } .co-save .pill { grid-column: 1 / -1; justify-self: start; } }
 .my-card-acts { display: flex; gap: 8px; flex-wrap: wrap; }
 .new-card { border: 1.5px dashed var(--slate); background: transparent; color: var(--porcelain); border-radius: 28px; min-height: 200px; display: grid; place-items: center; gap: 8px; text-align: center; cursor: pointer; padding: 24px; font: inherit; }
 .new-card:hover { border-color: var(--porcelain); }
@@ -3406,12 +3415,15 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   const planName = () => (PLANS.find((p) => p.id === planId()) || PLANS[0]).name;
   const routineLimit = () => ({ free: 1, standard: 2, pro: Infinity })[planId()];
   const customCache = {};
+  const isCoachRoutine = (r) => !!(r && Array.isArray(r.sets) && r.sets.some((x) => x && x.src === "coach"));
   function customGoal(rid) {
     const r = myRoutines().find((x) => x.id === rid); if (!r) return null;
     const key = r.id + "|" + (r.updated_at || "") + "|" + JSON.stringify(r.sets);
     if (customCache[rid] && customCache[rid].key === key) return customCache[rid].goal;
-    const sets = (r.sets || []).map((x) => setKey(x.key)).map((k, i) => [k, (r.sets[i] || {}).min]).filter(([k]) => SETS[k]).map(([k, m]) => [k, Math.max(1, Math.min(240, +m || 10))]);
-    const g = { id: "my-" + r.id, name: r.name || "My routine", text: "Your own routine.", icon: "i-up", custom: true, lengths: [L("custom", "Custom", sets)] };
+    // Routines saved from the Personal Plan keep the coach's set names and the "why" for each set.
+    const sets = (r.sets || []).map((x) => [setKey(x.key), x]).filter(([k]) => SETS[k]).map(([k, x]) => [k, Math.max(1, Math.min(240, +x.min || 10)), Object.assign(x.label ? { name: String(x.label).slice(0, 60) } : {}, x.why ? { tip: String(x.why).slice(0, 300) + (SETS[k].tip ? " " + SETS[k].tip : "") } : {})]);
+    const fromCoach = isCoachRoutine(r);
+    const g = { id: "my-" + r.id, name: r.name || "My routine", text: fromCoach ? "Saved from your Personal Plan." : "Your own routine.", icon: fromCoach ? "i-ki" : "i-up", custom: true, fromCoach, lengths: [L("custom", "Custom", sets)] };
     customCache[rid] = { key, goal: g };
     return g;
   }
@@ -3567,9 +3579,10 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     rs.forEach((r) => {
       const g = customGoal(r.id), bl = g ? g.lengths[0].sets : [], t = totalMin(bl);
       const c = document.createElement("div");
-      c.className = "goal g-my";
+      const fc = isCoachRoutine(r);
+      c.className = "goal g-my" + (fc ? " g-coach" : "");
       c.style.setProperty("--mc", bl[0] ? tcol(bl[0]) : "#c1c1c1");
-      c.innerHTML = `<svg class="gi" aria-hidden="true"><use href="#i-up"/></svg><span style="display:grid;gap:10px"><span class="gt">${esc(r.name || "My routine")}</span><span class="gd">${bl.length} sets · ${fmtMin(t || 0)}</span><span class="my-card-acts"><button class="pill sm" type="button" data-my-start="${esc(r.id)}" ${bl.length ? "" : "disabled"}>Start</button><button class="pill sm out" type="button" data-my-edit="${esc(r.id)}">Edit</button><button class="pill sm out" type="button" data-my-share="${esc(r.id)}">Share</button></span></span>`;
+      c.innerHTML = `<svg class="gi" aria-hidden="true"><use href="#${fc ? "i-ki" : "i-up"}"/></svg><span style="display:grid;gap:10px">${fc ? `<span class="pp-chip">✦ Personal Plan</span>` : ""}<span class="gt">${esc(r.name || "My routine")}</span><span class="gd">${bl.length} sets · ${fmtMin(t || 0)}</span><span class="my-card-acts"><button class="pill sm" type="button" data-my-start="${esc(r.id)}" ${bl.length ? "" : "disabled"}>Start</button><button class="pill sm out" type="button" data-my-edit="${esc(r.id)}">Edit</button><button class="pill sm out" type="button" data-my-share="${esc(r.id)}">Share</button></span></span>`;
       box.appendChild(c);
     });
     const full = signedIn() && rs.length >= lim;
@@ -3584,7 +3597,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     box.appendChild(n);
     box.querySelectorAll("[data-my-start]").forEach((b) => b.addEventListener("click", () => { if (!signedIn()) { askSignIn("goal"); return; } const gid = "my-" + b.dataset.myStart; if (S.goal !== gid) { S.goal = gid; S.len = "custom"; resetRun(); } S.len = "custom"; save(); go("plan"); }));
     box.querySelectorAll("[data-my-share]").forEach((b) => b.addEventListener("click", () => { if (!signedIn()) { askSignIn("goal"); return; } const r = myRoutines().find((x) => x.id === b.dataset.myShare); if (r) openShare(r); }));
-    box.querySelectorAll("[data-my-edit]").forEach((b) => b.addEventListener("click", () => { if (!signedIn()) { askSignIn("goal"); return; } const r = myRoutines().find((x) => x.id === b.dataset.myEdit); if (!r) return; draft = { id: r.id, name: r.name, sets: (r.sets || []).map((x) => ({ key: setKey(x.key), min: x.min })).filter((x) => SETS[x.key]) }; go("builder"); }));
+    box.querySelectorAll("[data-my-edit]").forEach((b) => b.addEventListener("click", () => { if (!signedIn()) { askSignIn("goal"); return; } const r = myRoutines().find((x) => x.id === b.dataset.myEdit); if (!r) return; draft = { id: r.id, name: r.name, sets: (r.sets || []).map((x) => Object.assign({}, x, { key: setKey(x.key), min: x.min })).filter((x) => SETS[x.key]) }; go("builder"); }));
   }
   function buildLen() {
     $("len-goal").textContent = goal(S.goal).name;
@@ -3631,7 +3644,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     const z = goal(S.goal), l = length(S.goal, S.len), bl = list(), t = totalMin(bl);
     const bk = $("v-plan").querySelector(".back"); bk.dataset.go = z.coach ? "ai" : z.custom ? "goal" : "length"; bk.textContent = z.coach ? "Personal Plan" : z.custom ? "Routines" : "Length";
     const swt = switchTotalSec(bl.length);
-    $("plan-sum").innerHTML = `${esc(z.name)} · ${esc(l.name)}${l.name === fmtMin(t) ? "" : " · " + fmtMin(t)} · ${bl.length} sets${swt ? `<br><span class="small">+ ${fmtSwitch(swt)} to switch between sets</span>` : ""}`;
+    $("plan-sum").innerHTML = `${z.fromCoach ? `<span class="pp-chip" style="display:inline-block;margin-bottom:8px">✦ Saved from your Personal Plan</span><br>` : ""}${esc(z.name)}${z.fromCoach ? "" : " · " + esc(l.name)}${l.name === fmtMin(t) ? "" : " · " + fmtMin(t)} · ${bl.length} sets${swt ? `<br><span class="small">+ ${fmtSwitch(swt)} to switch between sets</span>` : ""}`;
     $("plan-start").innerHTML = signedIn() ? "Start training" : `<svg aria-hidden="true" style="width:20px;height:20px;margin-right:10px;vertical-align:-4px"><use href="#i-discord"/></svg>Sign in to start`;
     renderModes();
     $("plan-bar").innerHTML = bl.map((b) => `<i style="flex:${b.min || 1};background:${tcol(b)}" title="${esc(b.name)}"></i>`).join("");
@@ -4686,7 +4699,42 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       <div class="sbar" aria-hidden="true">${c.sets.map((x) => SETS[x.k] ? `<i style="flex:${x.min};background:${tcol(SETS[x.k])}"></i>` : "").join("")}</div>
       ${c.note ? `<p class="small" style="margin:0;color:var(--c1)">${esc(c.note)}</p>` : ""}
       <ol class="co-sets">${c.sets.filter((x) => SETS[x.k]).map((x, i) => `<li>${SETS[x.k].img ? `<img src="${esc(thumbOf(SETS[x.k].img))}" alt="" loading="lazy" decoding="async">` : `<span class="co-ph" style="background:${tcol(SETS[x.k])}"></span>`}<span style="min-width:0"><b>${i + 1} · ${esc(x.label || SETS[x.k].name)}</b><span class="small">${esc(x.why || "")}</span></span><span class="co-m">${x.min} min</span></li>`).join("")}</ol>
-      <div class="hero-cta" style="margin:0"><button class="pill big" type="button" id="co-start">Start this routine</button><button class="pill big out" type="button" id="co-new">Write a new one</button></div>${botHTML()}`;
+      <div class="hero-cta" style="margin:0"><button class="pill big" type="button" id="co-start">Start this routine</button><button class="pill big out" type="button" id="co-new">Write a new one</button></div>${coachSaveHTML(c)}${botHTML()}`;
+  }
+  // Save a Personal Plan routine to My routines, so it can be played again any day.
+  const coachSavedId = (c) => c && c.savedId && myRoutines().some((r) => r.id === c.savedId) ? c.savedId : null;
+  function coachSaveHTML(c, where) {
+    const id = coachSavedId(c);
+    if (id) return `<div class="co-save saved"><svg class="gi" aria-hidden="true"><use href="#i-ki"/></svg><span><b>Saved in My routines</b><span class="tiny">Play it again any day from Train · My routines.</span></span><button class="pill sm out" type="button" data-co-mine>Open My routines</button></div>`;
+    return `<div class="co-save"><svg class="gi" aria-hidden="true"><use href="#i-ki"/></svg><span><b>${where === "done" ? "Liked this routine?" : "Keep this routine"}</b><span class="tiny">Save it to My routines and play it again whenever you want.</span></span><button class="pill sm" type="button" data-co-save>Save to My routines</button></div>`;
+  }
+  function bindCoachSave(root, where) {
+    if (!root) return;
+    const m = root.querySelector("[data-co-mine]"); if (m) m.addEventListener("click", () => { go("goal"); setTimeout(() => { const e = $("h-my"); if (e) e.scrollIntoView({ behavior: anim() ? "smooth" : "auto", block: "start" }); }, 80); });
+    const b = root.querySelector("[data-co-save]"); if (b) b.addEventListener("click", () => openCoachSave(where));
+  }
+  function openCoachSave(where) {
+    const c = store.get(COACH_KEY, null);
+    if (!c || !Array.isArray(c.sets) || !c.sets.length) { toast("Build a routine first"); return; }
+    if (!signedIn()) { askSignIn("ai"); return; }
+    if (myRoutines().length >= routineLimit()) { toast(planId() === "free" ? "Free includes 1 own routine. Standard gives you 2." : "Your plan's routines are full. Pro gives you unlimited."); go("plans"); return; }
+    const d = new Date(), def = `${c.title && c.title !== "Your routine" ? c.title : "Personal Plan"} · ${d.getDate()} ${d.toLocaleString("en", { month: "short" })}`.slice(0, 40);
+    openModal(`<h2 id="sheet-t">Save to My routines</h2><p class="small" style="margin:0">Same sets, same times and the coach's notes. You find it under Train · My routines.</p><label class="small" for="cs-name">Name</label><input type="text" id="cs-name" class="tm-in" maxlength="40" value="${esc(def)}" autocomplete="off"><div class="acts"><button class="pill out" type="button" data-close>Cancel</button><button class="pill" type="button" id="cs-go">Save routine</button></div>`, (sh, close) => {
+      const inp = sh.querySelector("#cs-name"); inp.focus(); inp.select();
+      const go2 = async () => {
+        const name = inp.value.trim(); if (!name) { inp.focus(); return; }
+        const btn = sh.querySelector("#cs-go"); btn.disabled = true;
+        draft = { id: null, name, sets: c.sets.filter((x) => SETS[x.k]).map((x) => ({ key: x.k, min: x.min, label: x.label || "", why: x.why || "", src: "coach" })) };
+        const id = await saveDraft(true); btn.disabled = false;
+        if (!id) return;
+        const cur = store.get(COACH_KEY, null); if (cur && cur.day === c.day && cur.title === c.title) { cur.savedId = id; store.set(COACH_KEY, cur); }
+        close(); toast(`“${name}” saved to My routines`);
+        const out = $("co-out"); if (out && out.querySelector(".co-save")) { const n = document.createElement("div"); n.innerHTML = coachSaveHTML(store.get(COACH_KEY, null)); out.querySelector(".co-save").replaceWith(n.firstElementChild); bindCoachSave(out); }
+        const dn = $("done-save"); if (dn) { dn.innerHTML = coachSaveHTML(store.get(COACH_KEY, null), "done"); bindCoachSave(dn, "done"); }
+      };
+      sh.querySelector("#cs-go").addEventListener("click", go2);
+      inp.addEventListener("keydown", (e) => { if (e.key === "Enter") go2(); });
+    });
   }
   async function buildCoach() {
     const body = $("coach-body");
@@ -4731,6 +4779,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       save(); go("plan");
     });
     const nw = $("co-new"); if (nw) nw.addEventListener("click", () => { const m = $("co-msg"); if (m) { m.focus(); m.select(); } });
+    bindCoachSave($("co-out"));
     bindBot();
   }
   // The AI reads the free text (Google Gemini free tier via edge function `ai`). 6 s at most, otherwise the old reading.
@@ -4882,7 +4931,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     el.innerHTML = `<div class="vcheck co-fb"><b>Two quick questions for your Personal Plan</b>
       <div class="row"><span class="small">How was it?</span><div class="seg co-seg" data-fb="level"><button type="button" data-v="easy">Too easy</button><button type="button" data-v="ok">Just right</button><button type="button" data-v="hard">Too hard</button></div></div>
       <div class="row"><span class="small">What killed you most today?</span><div class="seg co-seg" data-fb="died"><button type="button" data-v="aim">Aim</button><button type="button" data-v="edits">Edits</button><button type="button" data-v="piece">Piece control</button><button type="button" data-v="boxfights">Box fights</button><button type="button" data-v="endgame">Endgame</button><button type="button" data-v="none">Nothing</button></div></div>
-      <span class="tiny" id="co-fb-ok">Your next Personal Plan uses this.</span></div><div id="done-bot"></div>`;
+      <span class="tiny" id="co-fb-ok">Your next Personal Plan uses this.</span></div><div id="done-save">${coachSaveHTML(store.get(COACH_KEY, null), "done")}</div><div id="done-bot"></div>`;
+    bindCoachSave($("done-save"), "done");
     botAfter(null);
     el.querySelectorAll("[data-fb]").forEach((g) => g.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
       fb[g.dataset.fb] = b.dataset.v; g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
@@ -5801,7 +5851,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   }
   $("bld-name").addEventListener("input", (e) => { if (draft) draft.name = e.target.value.slice(0, 40); });
   async function saveDraft(silent) {
-    const name = (draft.name || "").trim(), sets = draft.sets.filter((x) => SETS[x.key]).map((x) => ({ key: x.key, min: x.min }));
+    const name = (draft.name || "").trim(), sets = draft.sets.filter((x) => SETS[x.key]).map((x) => Object.assign({ key: x.key, min: x.min }, x.label ? { label: String(x.label).slice(0, 60) } : {}, x.why ? { why: String(x.why).slice(0, 300) } : {}, x.src === "coach" ? { src: "coach" } : {}));
     if (!name) { toast("Give your routine a name."); $("bld-name").focus(); return; }
     if (!sets.length) { toast("Add at least one set."); return; }
     const all = myRoutines();
@@ -5822,7 +5872,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     const next = myRoutines().filter((x) => x.id !== id).concat([{ id, name, sets, updated_at: now }]);
     store.set(MYR, next);
     store.set("rl.built", true);
-    if (silent) { draft = null; checkBadges(); return true; }
+    if (silent) { draft = null; checkBadges(); return id; }
     toast("Routine saved"); draft = null; go("goal"); checkBadges();
   }
   async function deleteDraft() {
