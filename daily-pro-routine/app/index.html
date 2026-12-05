@@ -1622,10 +1622,8 @@ select.tm-in { appearance: auto; }
   <a class="sp-it" href="#" data-sec="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a8 8 0 1 1-8 8M12 8v4l3 2M4 12a8 8 0 0 1 4-6.9"/></svg>Today</a>
   <a class="sp-it" href="#goal" data-sec="train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg>Train</a>
   <a class="sp-it" href="#stats" data-sec="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-5M10 20v-8M15 20v-11M20 20V4"/></svg>Progress</a>
-  <a class="sp-it" href="#board" data-sec="community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20v-6h6v6M9 20V9h6v11M15 20v-8h6v8"/></svg>Community</a>
   <a class="sp-it" href="#teams" data-sec="teams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10c-4-2-7-5.5-7-10V6zM12 8v8"/></svg>Teams</a>
-  <a class="sp-it" href="#news" data-sec="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20.5a2 2 0 0 0 4 0"/></svg>News<span class="sp-badge" hidden></span></a>
-  <a class="sp-it" href="#more" data-sec="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>More</a>
+  <a class="sp-it" href="#more" data-sec="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>More<span class="sp-badge" hidden></span></a>
   <div class="sp-wk" id="sp-wk" aria-label="This week"></div>
   <button class="sp-me out" type="button" id="sp-me" aria-haspopup="dialog" aria-controls="drawer">Sign in</button>
 </nav>
@@ -1634,7 +1632,7 @@ select.tm-in { appearance: auto; }
 <header class="top">
   <div class="top-in">
     <a class="brand" href="#" aria-label="Repline, home">Repline</a>
-    <nav aria-label="Main"><a href="#goal">Routines</a><a href="#board">Leaderboards</a><a href="#plans">Plans</a><a href="#partners">Partners</a><a href="#ai">Personal Plan</a><a href="#mind">Mind &amp; Body</a><a href="#cue">In-game Tools</a><a href="#" data-scroll="faq">FAQ</a></nav>
+    <nav aria-label="Main"><a href="#goal">Routines</a><a href="#board">Leaderboards</a><a href="#plans">Plans</a><a href="#ai">Personal Plan</a><a href="#mind">Mind &amp; Body</a><a href="#cue">In-game Tools</a><a href="#" data-scroll="faq">FAQ</a></nav>
     <button class="pill sm out" type="button" id="acct-open-out" aria-haspopup="dialog" aria-controls="drawer">Sign in</button>
     <button class="acct-btn" type="button" id="acct-open-in" aria-haspopup="dialog" aria-controls="drawer" aria-label="Account" hidden></button>
   </div>
@@ -2141,14 +2139,13 @@ select.tm-in { appearance: auto; }
 </main>
 
 <main class="view wrap flowv" data-view="more" id="v-more" hidden>
-  <div class="vhead"><div><h1 class="d-l">More.</h1><p class="lead">Mind &amp; Body, in-game tools, plans and help.</p></div></div>
+  <div class="vhead"><div><h1 class="d-l">More.</h1><p class="lead">News, Mind &amp; Body, in-game tools, plans and help.</p></div></div>
   <div class="more-tiles">
     <a href="#mind"><b>Mind &amp; Body</b><span>Hand warm-up, breathing and focus games.</span></a>
     <a href="#cue"><b>In-game Tools</b><span>Focus Cue, Focus Tunnel, Look Around.</span></a>
     <a href="#ai"><b>Personal Plan</b><span>Tell it what to fix. It builds today's routine.</span></a>
-    <a href="#aim"><b>Aim progress</b><span>Your KovaaK's results as curves.</span></a>
+    <a href="#news"><b>News</b><span>What's new in each update.</span></a>
     <a href="#plans"><b>Plans</b><span>Free, Standard and Pro.</span></a>
-    <a href="#partners"><b>Partners</b><span>Creator codes and commission.</span></a>
   </div>
   <div class="more-row">
     <div><h2>Repline for Windows</h2><p class="small">Your routine as an overlay over the game, hotkeys, game detection for Verified runs and KovaaK's tracking. Never touches Fortnite.</p><span data-download="lg"></span></div>
@@ -2175,7 +2172,7 @@ select.tm-in { appearance: auto; }
 <div class="modal" id="modal" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t"></div></div>
 
 <footer>
-  <div class="wrap"><span>Repline · Independent service, not affiliated with Epic Games.</span><span><a href="/routines/">Routines</a> · <a href="/map-codes/">Map codes</a> · <a href="#plans">Plans</a> · <a href="#partners">Partners</a> · <span data-discord="text"></span> · <span data-download="text"></span> · <span id="ft-legal"></span></span></div>
+  <div class="wrap"><span>Repline · Independent service, not affiliated with Epic Games.</span><span><a href="/routines/">Routines</a> · <a href="/map-codes/">Map codes</a> · <a href="#plans">Plans</a> · <span data-discord="text"></span> · <span data-download="text"></span> · <span id="ft-legal"></span></span></div>
 </footer>
 
 <!-- Account drawer -->
@@ -3199,7 +3196,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.34.3", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.35.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -6202,11 +6199,10 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   }
   const SECTIONS = {
     train: [["goal", "Routines"], ["ai", "Personal Plan"]],
-    progress: [["stats", "Stats"], ["aim", "Aim"]],
-    community: [["board", "Leaderboard"], ["friends", "Friends"]],
-    more: [["more", "Overview"], ["mind", "Mind & Body"], ["cue", "In-game Tools"], ["plans", "Plans"], ["partners", "Partners"]]
+    progress: [["stats", "Stats"], ["aim", "Aim"], ["board", "Leaderboard"], ["friends", "Friends"]],
+    more: [["more", "Overview"], ["news", "News"], ["mind", "Mind & Body"], ["cue", "In-game Tools"], ["plans", "Plans"]]
   };
-  const SEC_OF = { home: "home", goal: "train", length: "train", plan: "train", training: "train", done: "train", builder: "train", ai: "train", studio: "train", stats: "progress", aim: "progress", badges: "progress", board: "community", friends: "community", teams: "teams", more: "more", mind: "more", cue: "more", plans: "more", partners: "more", news: "news" };
+  const SEC_OF = { home: "home", goal: "train", length: "train", plan: "train", training: "train", done: "train", builder: "train", ai: "train", studio: "train", stats: "progress", aim: "progress", badges: "progress", board: "progress", friends: "progress", teams: "teams", more: "more", mind: "more", cue: "more", plans: "more", partners: "more", news: "more" };
   const SEC_TITLE = { home: "Today", train: "Train", progress: "Progress", community: "Community", teams: "Teams", news: "News", more: "More" };
   /* News tab (1.29.0): one post per release with a screenshot (table news_posts, 027_news.sql).
      settings.newsSeen = highest post id the player has seen (synced), settings.newsToast = last post shown as the small card. */
@@ -6218,7 +6214,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     document.querySelectorAll(".sp-badge").forEach((b) => {
       const was = !b.hidden; b.hidden = !n; b.textContent = n > 9 ? "9+" : String(n);
       if (n && !was) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
-      const it = b.closest(".sp-it"); if (it) it.setAttribute("aria-label", n ? `News, ${n} new` : "News");
+      const it = b.closest(".sp-it"); if (it) it.setAttribute("aria-label", n ? `More, ${n} new in News` : "More");
     });
     const o = $("sp-open"); if (o) o.classList.toggle("nw-dot", !!n);
   }
