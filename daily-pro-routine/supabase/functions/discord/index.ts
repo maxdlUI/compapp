@@ -232,8 +232,8 @@ const field = (it: any, id: string) => { for (const row of it.data.components ||
 
 // ---------- Battle Pass giveaway (038_giveaway.sql) ----------
 const ANN = "1570387421269467186"; // #announcements
-function gwRow(id: number, n: number, ended = false) {
-  return [{ type: 1, components: [{ type: 2, style: 2, label: ended ? "Giveaway ended" : `Enter giveaway${n ? ` · ${n} in` : ""}`, emoji: { name: "🎟️" }, custom_id: `gw:${id}`, disabled: ended }] }];
+function gwRow(id: number, n: number, ended = false, cancelled = false) {
+  return [{ type: 1, components: [{ type: 2, style: 2, label: cancelled ? "Giveaway cancelled" : ended ? "Giveaway ended" : `Enter giveaway${n ? ` · ${n} in` : ""}`, emoji: { name: "🎟️" }, custom_id: `gw:${id}`, disabled: ended || cancelled }] }];
 }
 async function gwCount(id: number) {
   const { count } = await db.from("giveaway_entries").select("discord_id", { count: "exact", head: true }).eq("giveaway_id", id);
@@ -263,8 +263,17 @@ async function gwDraw() {
     const { data: entries } = await db.from("giveaway_entries").select("discord_id, user_id").eq("giveaway_id", g.id);
     const list = entries || [];
     const ch = g.channel_id || ANN;
-    if (!list.length) {
-      await api(`/channels/${ch}/messages`, "POST", { content: `The ${g.prize} giveaway has ended without entries.` });
+    const min = g.min_entries || 10;
+    if (list.length < min) {
+      // owner's rule (5 Dec 2026): fewer than `min` entries = cancelled, no winner
+      await db.from("giveaways").update({ cancelled: true }).eq("id", g.id);
+      if (g.message_id) await api(`/channels/${ch}/messages/${g.message_id}`, "PATCH", { components: gwRow(g.id, list.length, true, true) });
+      await api(`/channels/${ch}/messages`, "POST", {
+        content: `The **${g.prize}** giveaway is cancelled: ${list.length} player${list.length === 1 ? "" : "s"} entered, it needed at least ${min}. Thanks to everyone who took part.`,
+        message_reference: g.message_id ? { message_id: g.message_id, fail_if_not_exists: false } : undefined
+      });
+      for (const e of list) await dm(e.discord_id, { content: `The Repline ${g.prize} giveaway was cancelled because fewer than ${min} players entered. Thanks for taking part.` });
+      for (const d of await devIds()) await dm(d, { content: `🎟️ Giveaway #${g.id} (${g.prize}) cancelled: ${list.length} of ${min} entries.` });
       continue;
     }
     const r = new Uint32Array(1); crypto.getRandomValues(r);
