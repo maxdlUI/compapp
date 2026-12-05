@@ -103,7 +103,7 @@ main>section{min-height:0}
     <div class="card"><div class="k">Players</div><div class="v" id="players">0</div><div class="s" id="week">+0 this week</div></div>
     <div class="card"><div class="k">New today</div><div class="v" id="today">0</div><div class="s" id="newest">Newest: –</div></div>
     <div class="card"><div class="k">Revenue</div><div class="v" id="rev">€0.00</div><div class="s">all time</div></div>
-    <div class="card"><div class="k">Played today</div><div class="v" id="play">0m</div><div class="s" id="trained">0 players trained</div></div>
+    <div class="card"><div class="k">Played in total</div><div class="v" id="play">0m</div><div class="s" id="trained">Today 0m</div></div>
     <div class="card wide goal">
       <div class="row"><div class="k">Goal · first €100</div><div class="k" id="pct">0 %</div></div>
       <div class="v" id="goalv">€0 <span>/ €100</span></div>
@@ -244,8 +244,8 @@ main>section{min-height:0}
     count("today", s.new_today);
     $("newest").textContent = "Newest: " + (s.newest || "–");
     count("rev", s.revenue_cents, eur);
-    count("play", s.minutes_today, play);
-    $("trained").textContent = s.trained_today + (s.trained_today === 1 ? " player" : " players") + " trained · " + s.runs_today + " counted runs";
+    count("play", s.minutes_total != null ? s.minutes_total : s.minutes_today, play);
+    $("trained").textContent = "Today " + play(s.minutes_today) + " · " + s.trained_today + (s.trained_today === 1 ? " player" : " players") + " · week " + play(s.minutes_week || 0);
     var e = s.revenue_cents / 100, p = Math.min(100, e / GOAL * 100);
     $("goalv").innerHTML = "€" + e.toFixed(e < 10 ? 2 : 0) + " <span>/ €" + GOAL + "</span>";
     forecast(s);

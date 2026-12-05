@@ -60,11 +60,11 @@ const FAQ: Faq[] = [
   { id: "plans", keys: [[/price|preis|cost|kost|plan|abo|subscription|premium|\bpro\b|standard|pay|bezahl|kauf|buy|purchase|paypal|card|€|euro|free|kostenlos|gratis/, 2], [/how much|wie viel|when|wann|upgrade|get pro/, 2]],
     a: `**Plans:** Free · **Standard** €3.99 a month (€29.99 a year) · **Pro** €6.99 a month (€49.99 a year). Details: ${SITE}/#plans\n**Right now you don't need to pay anything:** it's launch month, and every Pro feature is free for everyone who is signed in until **12 December 2026**. Payments aren't open yet (“Coming soon”).` },
   { id: "count", keys: [[/count|zählt|zaehlt|verified|verifiziert|not counted|didn.?t count|no points|keine punkte|not on the leaderboard|minutes? missing|minuten fehlen/, 3], [/routine|training|set/, 1]],
-    a: "**A routine counts when you play it in Competitive Play and really train it:** sets can't be skipped, and our server checks that the real time has passed.\n**Verified** (Windows app): Fortnite or KovaaK's also has to be running during the game sets. A Verified routine gets a mark next to your name on the leaderboard.\n**Short on time?** End a routine after 15 minutes or more and you can **save** it: it counts on the leaderboard.\nA routine that doesn't count is saved, but its time doesn't go on the leaderboard. Pausing a lot or skipping ahead with the clock is the usual reason." },
+    a: "**Every minute you really play counts on the leaderboard.** Skip a set or end the routine early and the minutes up to then still count. Our server checks the time while the routine runs, so paused time, the switch countdown or a closed tab add nothing.\n**Verified** (Windows app): Fortnite or KovaaK's running during the game sets gives your routine a mark next to your name.\n**XP and ranks:** 10 XP a minute, 100 XP for a whole routine, 50 XP a training day. Ranks come from total playtime: Rookie, Grinder (5 h), Contender (20 h), Semi-Pro (50 h), Pro (120 h), Elite (300 h). Each new rank gives free plan days." },
   { id: "skip", keys: [[/skip|überspring|ueberspring|free play|competitive play|next set|nächste(n)? set|naechste(n)? set/, 3]],
-    a: "Before you start a routine you pick a mode. **Competitive Play** counts on the leaderboard, so sets can't be skipped: the next set starts when the current one is done. **Free Play** lets you skip sets, go back and end any time, but it doesn't count on the leaderboard.\nTo get to the next map faster, use the pause between sets (30 seconds by default, change it in **Profile → Training**). Keys: **Space** start/pause · **R** restart · **F** full screen. In the Windows app the same works in game with **Ctrl+Shift+Space / R**." },
+    a: "**Skip any set** with the skip button or **N**, go back with the back button, and end any time. There is one mode since 1.37: every minute you played still counts on the leaderboard.\nTo get to the next map faster, use the pause between sets (30 seconds by default, change it in **Profile → Training**). Keys: **Space** start/pause · **R** restart · **F** full screen. In the Windows app the same works in game with **Ctrl+Shift+Space / R**." },
   { id: "board", keys: [[/leaderboard|rangliste|rank|platz|points|punkte|playtime|spielzeit|prize|preis(e)?|gewinn|\bwin\b|reward|belohnung|top ?\d+/, 2], [/how|wie|get|bekomm|month|monat|week|woche/, 1]],
-    a: `**Ranked by playtime:** the minutes of your routines that count (server-checked, no skipping, pauses don't count). Weeks start Monday, months on the 1st (Berlin time).\n**Monthly prizes:** #1 3 months Pro · #2–3 1 month Pro · #4–10 1 month Standard. **Weekly Top 3** get a shout-out here.\nYou count from the day you sign up, one account per person. Leaderboard: ${SITE}/#board` },
+    a: `**Ranked by playtime:** every minute you really play counts, also when you skip a set or end early (server-checked, pauses don't count). Next to every name: rank (Rookie to Elite) and total playtime. Weeks start Monday, months on the 1st (Berlin time).\n**Monthly prizes:** #1 3 months Pro · #2–3 1 month Pro · #4–10 1 month Standard. **Weekly Top 3** get a shout-out here.\nYou count from the day you sign up, one account per person. Leaderboard: ${SITE}/#board` },
   { id: "remote", keys: [[/phone remote|remote|fernbedienung|second screen|zweiter bildschirm|(phone|handy).{0,20}(control|steuer|pause|skip|timer)/, 3]],
     a: "The **phone remote** is free for everyone: start a routine on your PC, then tap the **phone icon** on the training page (or *Use your phone as a remote* under Start training) and scan the QR code. Your phone shows the set, time left, the map code and what is next, with **Pause**, **Next set** and **Ready**. Or open repline.pages.dev on your phone with the same Discord account and tap *Phone remote*." },
   { id: "overlay", keys: [[/overlay|in.?game|hotkey|tastenkürzel|shortcut|keybind|taste/, 3]],
@@ -76,7 +76,7 @@ const FAQ: Faq[] = [
   { id: "coach", keys: [[/personal plan|coach|ai routine|ki routine|\bai\b|\bki\b|made for (me|you)|custom routine for me/, 3]],
     a: `**Personal Plan** (${SITE}/#ai): pick how much time you have (15 min to 90 min) and write what you want to train, like “my edits are bad, cup in 3 days”, and you get a routine made for you. Standard: 1 a day, Pro: 3 a day (during launch month everyone signed in counts as Pro).\nThe more you say (weak spots, cup date, input), the better it fits.` },
   { id: "short", keys: [[/short|quick|kurz|schnell|15 ?min|little time|wenig zeit|no time|keine zeit|too long|zu lang|first routine|erste routine|where (do i|to) start|wo anfangen|start here/, 3]],
-    a: `**Quick Start** is 15 minutes on one map: edits, building, piece control. Perfect for your first routine or a busy day: ${SITE}/#quick\nAnd if a longer routine runs late: end it after 15 minutes or more and **save** it. It still counts on the leaderboard.` },
+    a: `**Quick Start** is 15 minutes on one map: edits, building, piece control. Perfect for your first routine or a busy day: ${SITE}/#quick\nAnd if a longer routine runs late: just end it. Every minute you played still counts on the leaderboard.` },
   { id: "own", keys: [[/own routine|eigene routine|create (a )?routine|make (a )?routine|builder|erstell|import code|share code|teilen|share (my|a) routine/, 3]],
     a: "**Your own routines:** Home → **My routines → New**, pick sets and times. Free: 1 own routine, Standard: 2, Pro: unlimited.\nTo **share** one, open it and copy its code. To use a friend's, click **Import code** and paste it." },
   { id: "creator", keys: [[/creator code|support.?a.?creator|code von|creator/, 3]],
@@ -220,7 +220,7 @@ async function welcomeDms() {
   const { data: waiting } = await db.from("profiles").select("id, discord_id").not("welcome_dm_at", "is", null).is("nudge_dm_at", null)
     .not("discord_id", "is", null).lt("created_at", iso(now - 864e5)).gt("created_at", iso(now - 4 * 864e5)).limit(10);
   for (const p of waiting || []) {
-    const { count: runs } = await db.from("routine_runs").select("id", { count: "exact", head: true }).eq("user_id", p.id).eq("counted", true);
+    const { count: runs } = await db.from("routine_runs").select("id", { count: "exact", head: true }).eq("user_id", p.id).not("finished_at", "is", null);
     const { count: days } = await db.from("training_days").select("day", { count: "exact", head: true }).eq("user_id", p.id).gt("routines", 0);
     await db.from("profiles").update({ nudge_dm_at: iso(now) }).eq("id", p.id).is("nudge_dm_at", null);
     if ((runs || 0) + (days || 0) > 0) continue;
@@ -236,9 +236,9 @@ async function welcomeDms() {
   const since = new Date(now - 2 * 864e5).toISOString().slice(0, 10);
   for (const p of day3 || []) {
     await db.from("profiles").update({ nudge2_dm_at: iso(now) }).eq("id", p.id).is("nudge2_dm_at", null);
-    const { count: recent } = await db.from("routine_runs").select("id", { count: "exact", head: true }).eq("user_id", p.id).eq("counted", true).gte("day", since);
+    const { count: recent } = await db.from("routine_runs").select("id", { count: "exact", head: true }).eq("user_id", p.id).not("finished_at", "is", null).gte("day", since);
     if ((recent || 0) > 0) continue;
-    const { count: ever } = await db.from("routine_runs").select("id", { count: "exact", head: true }).eq("user_id", p.id).eq("counted", true);
+    const { count: ever } = await db.from("routine_runs").select("id", { count: "exact", head: true }).eq("user_id", p.id).not("finished_at", "is", null);
     await dm(String(p.discord_id), {
       content: (ever || 0) > 0
         ? "Ready for round two? 15 minutes today and you're on the leaderboard. 🔥"
@@ -268,7 +268,7 @@ async function comebackDms(now: number) {
     .or(`comeback_dm_at.is.null,comeback_dm_at.lt.${iso(now - 4 * 864e5)}`).limit(20);
   let sent = 0;
   for (const p of list || []) {
-    const { data: last } = await db.from("routine_runs").select("day").eq("user_id", p.id).eq("counted", true).order("day", { ascending: false }).limit(1).maybeSingle();
+    const { data: last } = await db.from("routine_runs").select("day").eq("user_id", p.id).not("finished_at", "is", null).order("day", { ascending: false }).limit(1).maybeSingle();
     const lastMs = last ? Date.parse(last.day + "T12:00:00Z") : 0;
     let count = p.comeback_count || 0;
     if (lastMs && p.comeback_dm_at && lastMs > Date.parse(p.comeback_dm_at)) count = 0; // trained since the last reminder

@@ -720,6 +720,28 @@ html.anim .pro-row { animation: proShine 5s linear infinite; }
 .vc-row b { color: var(--porcelain); font-weight: 600; }
 .vc-gain { font-size: 15px; font-weight: 600; color: var(--c1); }
 .vmark { width: 15px; height: 15px; color: var(--c1); vertical-align: -2px; margin-left: 5px; flex: none; }
+/* 1.37.0 · XP, ranks, fact after training */
+.xpbox { display: grid; gap: 10px; background: var(--carbon); border-radius: 22px; padding: 18px 22px; min-width: min(420px, 100%); max-width: 520px; }
+.xp-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.xp-top b { font-size: 21px; letter-spacing: -.3px; }
+.xp-rk, .lb-rk { font-size: 12px; font-weight: 600; color: var(--porcelain); border: 1px solid var(--keyline); border-radius: 99px; padding: 2px 9px; white-space: nowrap; }
+.lb-rk { margin-left: 8px; color: var(--ash); font-weight: 500; }
+.pod .lb-rk { margin: 2px 0 0; }
+.xp-gain { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
+.xp-bar { position: relative; height: 10px; border-radius: 99px; background: rgba(255,255,255,.1); overflow: hidden; }
+.xp-bar em, .xp-bar i { position: absolute; inset: 0 auto 0 0; border-radius: 99px; }
+.xp-bar em { background: rgba(245,245,247,.35); }
+.xp-bar i { background: #f5f5f7; transition: width 1s cubic-bezier(.2,.8,.2,1); }
+.xp-sub { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--ash); }
+.xp-list { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; font-size: 14px; color: var(--ash); border-top: 1px solid var(--keyline); padding-top: 8px; }
+.xp-list b { color: var(--porcelain); font-weight: 600; font-variant-numeric: tabular-nums; }
+.xp-up { background: #f5f5f7; color: #000; font-weight: 700; border-radius: 14px; padding: 9px 14px; justify-self: start; }
+.dfact { display: grid; gap: 8px; max-width: 520px; border: 1px solid var(--keyline); border-radius: 22px; padding: 16px 20px; background: linear-gradient(135deg, rgba(255,255,255,.07), rgba(255,255,255,.015)); }
+.dfact-b { background: none; border: 1px solid var(--keyline); color: var(--porcelain); border-radius: 99px; padding: 6px 14px; font: inherit; font-size: 13px; cursor: pointer; }
+.dfact-b:hover { border-color: var(--porcelain); }
+.dfact p { margin: 0; font-size: 16px; line-height: 1.5; }
+.dfact div { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--ash); }
+@media (prefers-reduced-motion: reduce) { .xp-bar i { transition: none; } }
 .aimt { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
 @media (max-width: 860px) { .aimt { grid-template-columns: minmax(0, 1fr); } }
 .aimt-txt { display: grid; gap: 16px; justify-items: start; }
@@ -1763,7 +1785,8 @@ select.tm-in { appearance: auto; }
     <div class="qa rv d1">
       <details open><summary>What is the Daily Pro Routine?<i></i></summary><p>Training in a fixed order, built from how pros practise. Every set has one focus.</p></details>
       <details><summary>What is a set?<i></i></summary><p>One part of your routine: a map, a mode or a review, with a time or a kill target.</p></details>
-      <details><summary>When does a routine count?<i></i></summary><p>When you play it in Competitive Play and really train it: sets can't be skipped, and our server checks that the real time has passed. Free Play lets you skip sets, but it never counts. In the Windows app, Fortnite or KovaaK's also has to run during the game sets: then your routine is <b>Verified</b> and gets a mark on the leaderboard. A routine that doesn't count is saved, but its time doesn't go on the leaderboard.</p></details>
+      <details><summary>What counts on the leaderboard?<i></i></summary><p>Every minute you really play. Skip a set or end early and the minutes up to that point still count. Our server checks the time while the routine runs, so a paused or closed routine adds nothing. In the Windows app with Fortnite or KovaaK's running during the game sets, your routine is <b>Verified</b> and gets a mark on the leaderboard.</p></details>
+      <details><summary>What are XP and ranks?<i></i></summary><p>You get 10 XP for every minute, 100 XP for a routine played to the end and 50 XP for each day you train. Your rank comes from your total playtime: Rookie, Grinder (5 h), Contender (20 h), Semi-Pro (50 h), Pro (120 h), Elite (300 h). Each new rank gives free plan days.</p></details>
       <details><summary>Can the Windows app get me banned?<i></i></summary><p>No. Repline never touches Fortnite: no memory, no game files, no network. It only looks at the list of running programs, like Task Manager or Discord does. For KovaaK's it reads the result files KovaaK's saves itself. Both can be turned off in Settings.</p></details>
       <details><summary>Do I need an account?<i></i></summary><p>To train, yes: sign in with Discord, it's free. You can look at every routine without one.</p></details>
       <details><summary>Do I stay signed in?<i></i></summary><p>Yes, on this device until you sign out. On iPhone, add Repline to your Home Screen: Safari clears website data after 7 days without a visit.</p></details>
@@ -1875,6 +1898,8 @@ select.tm-in { appearance: auto; }
       <h1 class="d-xl burst">Done.</h1>
       <p class="lead" id="done-sum"></p>
       <div id="done-check"></div>
+      <div id="done-xp"></div>
+      <div id="done-fact"></div>
       <div id="done-share"></div>
       <div id="done-coach"></div>
       <div id="done-mind"></div>
@@ -3201,7 +3226,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.36.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.37.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -3583,13 +3608,14 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   }
   const thumbOf = (u) => String(u).replace(/\.webp$/, "-s.webp");
   // Competitive Play or Free Play, picked before a routine (owner, 27 Nov 2026). The last pick is remembered.
-  const pickMode = () => (settings.playMode === "free" ? "free" : "comp");
+  const pickMode = () => "free"; // one mode since 1.37.0: skip, go back, end any time; every real minute counts
   const MODE_INFO = {
     comp: { name: "Competitive Play", icon: '<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', text: "The real thing. Your time goes on the leaderboard.", pts: [["✓", "Counts on the leaderboard"], ["✓", "Server-checked, Verified in the Windows app"], ["–", "No skipping, every set to the end"]] },
     free: { name: "Free Play", icon: '<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/>', text: "Just train. Skip sets, go back, end any time.", pts: [["✓", "Skip any set or go back"], ["✓", "Saved in your own stats"], ["–", "Doesn't count on the leaderboard"]] }
   };
   function renderModes() {
     const box = $("plan-mode"); if (!box) return;
+    box.hidden = true; $("plan-mode-note").textContent = "Every minute you play counts on the leaderboard. Skip a set or end any time."; return;
     const running = S.active && S.run, m = running ? (S.mode || "comp") : pickMode();
     box.innerHTML = ["comp", "free"].map((k) => { const x = MODE_INFO[k]; return `<button class="pm" type="button" role="radio" data-pm="${k}" aria-checked="${m === k}"${running && m !== k ? " disabled" : ""}><span class="pm-top"><svg viewBox="0 0 24 24" aria-hidden="true">${x.icon}</svg><span class="pm-dot" aria-hidden="true"></span></span><b>${x.name}</b><span class="pm-t">${x.text}</span><ul>${x.pts.map(([a, b]) => `<li><i>${a}</i>${esc(b)}</li>`).join("")}</ul></button>`; }).join("");
     $("plan-mode-note").textContent = running ? "This routine is already running. End it to change the mode." : m === "free" ? "Free Play: train how you like. It doesn't count on the leaderboard." : "Competitive Play: every set to the end, and your time goes on the leaderboard.";
@@ -3635,7 +3661,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     S.active = true; store.set("rl.last", { goal: S.goal, len: S.len }); save();
     // the start intro (owner's pick): logo, then the sets are dealt out, then the first timer
     const bl = list(), tot = totalMin(bl);
-    if (window.ReplineFX && settings.intro !== false && anim()) ReplineFX.intro({ title: `${goal(S.goal).name} · ${length(S.goal, S.len).name}`, sub: `${S.mode === "free" ? "Free Play" : "Competitive Play"} · ${bl.length} set${bl.length === 1 ? "" : "s"}`, sets: bl.map((b) => ({ name: b.name || "Set", kind: TYPES[b.type] ? TYPES[b.type].label : "", min: b.min })), sound: !!settings.sound }, () => go("training"));
+    if (window.ReplineFX && settings.intro !== false && anim()) ReplineFX.intro({ title: `${goal(S.goal).name} · ${length(S.goal, S.len).name}`, sub: `${bl.length} set${bl.length === 1 ? "" : "s"} · every minute counts`, sets: bl.map((b) => ({ name: b.name || "Set", kind: TYPES[b.type] ? TYPES[b.type].label : "", min: b.min })), sound: !!settings.sound }, () => go("training"));
     else go("training");
   });
 
@@ -3719,7 +3745,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     $("tr-pos").innerHTML = `<i style="background:${tcol(b)}"></i>${TYPES[b.type].label} · Set ${S.b + 1} of ${bl.length}`;
     $("tr-name").textContent = b.name || "***";
     const fr = isFree(), tm = $("tr-mode");
-    tm.textContent = fr ? "Free Play · doesn't count" : "Competitive Play · counts"; tm.classList.toggle("free", fr);
+    tm.textContent = "Every minute counts"; tm.classList.remove("free");
     $("b-skip").hidden = !fr; $("b-prev").hidden = !fr || S.b === 0; $("b-ph").hidden = fr;
     const nk = $("v-training").querySelector(".keys span:nth-child(3)"); if (nk) nk.innerHTML = fr ? "<kbd>N</kbd> Skip set" : "<kbd>N</kbd> Next set when done";
     const ti = $("tr-img"); ti.hidden = !b.img; if (b.img) { ti.src = b.img; ti.alt = b.alt || b.name; }
@@ -3786,7 +3812,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     document.title = swm ? `Get ready ${$("tr-clock").textContent} · Repline` : S.status === "laeuft" && !kill ? `${$("tr-clock").textContent} · Repline` : (window.__rlTitle = window.__rlTitle || document.title);
     pushOverlay();
   }
-  let lastTick = null, lastCount = 0;
+  let lastTick = null, lastCount = 0, lastBeat = 0;
   // After a set is done: move on to the switch countdown on its own (or finish a test routine).
   function autoNext() {
     const l = length(S.goal, S.len);
@@ -3826,6 +3852,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     const b = cur();
     gameTick();
     if (Date.now() - lastCount > 30000) { lastCount = Date.now(); countTime(); store.set(KEY, S); if (sb && cloudUser) cloudPush(); }
+    // heartbeat: the server only counts minutes it saw passing (1.37.0)
+    if (Date.now() - lastBeat > 55000 && S.run && S.run.id && sb && cloudUser) { lastBeat = Date.now(); sb.rpc("run_beat", { run_id: S.run.id }).then(() => {}, () => {}); }
     if (b.min != null) { const left = Math.ceil((b.min * 60000 - elapsed()) / 1000); if (left <= 3 && left >= 1 && left !== lastTick) { lastTick = left; tickSound(); } if (left > 3) lastTick = null; }
     if (b.min != null && elapsed() >= b.min * 60000) { clearInterval(raf); S.before = b.min * 60000; countTime(); S.status = "fertig"; S.done[S.b] = true; keepAwake(false); beep(); flash(); save(); render(); pushOverlay(true); autoNext(); return; }
     render();
@@ -3843,7 +3871,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   function restart() { if (S.status === "wechsel") { addSwitch(15); return; } countTime(); if (S.counted) S.counted[S.b] = 0; clearInterval(raf); S.before = 0; S.status = "bereit"; delete S.done[S.b]; S.kills[S.b] = {}; keepAwake(false); save(); buildTraining(); }
   // Competitive Play: no skipping, the next set only starts once this one is done (timer over, all targets ticked).
   // Free Play (owner, 27 Nov 2026): skip or go back any time; it never counts on the leaderboard.
-  const isFree = () => S.mode === "free";
+  const isFree = () => true; // 1.37.0: one mode, skip and go back always allowed
   const canNext = () => isFree() || S.status === "fertig" || (!isKill(cur()) && cur().min == null && elapsed() > 0);
   function nextBlock() {
     if (!canNext()) { toast("Finish this set first. In Competitive Play sets can't be skipped."); return; }
@@ -4024,7 +4052,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       const pct = st.total ? Math.max(0, Math.min(100, 100 * (left || 0) / st.total)) : 0;
       const code = sw && st.next ? st.next.code : st.code, nm = sw && st.next ? st.next.name : st.name;
       const word = { laeuft: "Running", pause: "Paused", bereit: "Ready", fertig: "Set done", wechsel: "Switch" }[st.status] || "";
-      html = `<div class="rm-top"><span class="rm-tag${run ? " ok" : ""}">${stale ? "PC not sending" : esc(word)}</span><span class="tiny">${st.mode === "free" ? "Free Play" : "Competitive Play"}</span></div>
+      html = `<div class="rm-top"><span class="rm-tag${run ? " ok" : ""}">${stale ? "PC not sending" : esc(word)}</span><span class="tiny">Every minute counts</span></div>
         <div class="rm-dots">${Array.from({ length: st.count }, (_, i) => `<i class="${i < st.idx || (i === st.idx && st.status === "fertig") ? "on" : i === st.idx ? "cur" : ""}"></i>`).join("")}</div>
         <div><span class="tiny">${sw ? "Next: load this map" : `Set ${st.idx + 1} of ${st.count}${st.min != null ? " · " + st.min + " min" : ""}`}</span><h1 class="d-m rm-h">${esc(nm)}</h1></div>
         <div class="rm-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle class="f" cx="50" cy="50" r="44" pathLength="100" stroke-dasharray="${sw ? 100 : pct.toFixed(1)} 100"/></svg>
@@ -4035,7 +4063,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
           : `<button class="pill big glass" type="button" data-rm="${run ? "pause" : "resume"}" ${st.status === "fertig" || st.kills ? "hidden" : ""}>${run ? "Pause" : "Start"}</button>
              ${st.canPrev ? `<button class="pill big out" type="button" data-rm="prev">Back</button>` : ""}
              <button class="pill big out" type="button" data-rm="next" ${st.canNext ? "" : "disabled"}>${st.idx + 1 >= st.count ? "Finish" : "Next set"}</button>`}</div>
-        ${!st.canNext && !sw ? `<p class="tiny">${st.mode === "free" ? "" : "Competitive Play: Next unlocks when the set is done."}</p>` : ""}`;
+        ${!st.canNext && !sw ? `<p class="tiny">${st.mode === "free" ? "" : "Next unlocks when the set is done."}</p>` : ""}`;
     }
     if (box.dataset.h !== html) { box.dataset.h = html; box.innerHTML = html; }
   }
@@ -4120,7 +4148,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   async function startRun() {
     if (!S.goal || !length(S.goal, S.len)) return;
     if (!S.run) { S.run = { at: Date.now(), id: null, planned: plannedLeft() }; S.game = { need: 0, got: 0 }; store.set(KEY, S); }
-    if (isFree() || S.run.id || runBusy || !(sb && cloudUser)) return;
+    if (S.run.id || runBusy || !(sb && cloudUser)) return;
     runBusy = true;
     try {
       const { data, error } = await sb.rpc("run_start", { client_day: S.day || today(), goal_id: String(S.goal).slice(0, 80), len_id: String(S.len || "").slice(0, 40), planned: S.run.planned, src: DESK ? "win" : "web" });
@@ -4133,7 +4161,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (sb && cloudUser) {
       if (!run || !run.id) return { error: true };
       try {
-        const { data, error } = await sb.rpc(early ? "run_save" : "run_finish", { run_id: run.id, detect_on: detect, game_s: Math.round(g.got / 1000), need_s: Math.round(g.need / 1000) });
+        const { data, error } = await sb.rpc("run_finish", { run_id: run.id, detect_on: detect, game_s: Math.round(g.got / 1000), need_s: Math.round(g.need / 1000) });
         if (!error && data && !data.error) return data;
       } catch (e) {}
       return { error: true };
@@ -4145,19 +4173,13 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     return { counted: ok, verified: ok && !!DESK && detect && n > 0, early: !!early && ok && real < plan * 0.95 - 30, reason: !tOk ? "too_fast" : !gOk ? "no_game" : null, real_sec: real, planned_sec: plan, game_sec: gs, need_sec: n, demo: true };
   }
   const fmtDur = (sec) => { const m = Math.round(sec / 60); return m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}` : `${m} min`; };
-  function doneCheckHTML(v) {
-    if (v.error) return `<div class="vcheck"><span class="vc-tag wait">Not checked</span><b>We couldn't reach the server.</b><span class="small">Your playtime on the leaderboard needs the check, so stay online while you train.</span></div>`;
-    const timeLine = `<span class="vc-row"><span>Real time</span><b>${fmtDur(v.real_sec)} of ${fmtDur(v.planned_sec)}</b></span>`;
+  function doneCheckHTML(v, playMin) {
+    if (v.error) return `<div class="vcheck"><span class="vc-tag wait">Not checked</span><b>We couldn't reach the server.</b><span class="small">Your minutes go on the leaderboard once the server can check them, so stay online while you train.</span></div>`;
+    const timeLine = `<span class="vc-row"><span>You played</span><b>${fmtDur((playMin || 0) * 60)}</b></span>`;
     const gameLine = v.need_sec > 0 ? `<span class="vc-row"><span>Game running</span><b>${fmtDur(v.game_sec)} of ${fmtDur(v.need_sec)}</b></span>` : "";
-    if (v.counted) {
-      const tag = v.verified ? `<span class="vc-tag ok">${VMARK}Verified</span>` : `<span class="vc-tag ok">${v.early ? "Saved" : "Counted"}</span>`;
-      const gain = `+${Math.round(v.planned_sec / 60)} min on the leaderboard`;
-      const tip = !v.verified && !DESK ? `<span class="tiny">Train in the Windows app with the game running and your routine is Verified: a mark next to your name on the leaderboard.</span>` : !v.verified && DESK && settings.gameDetect === false ? `<span class="tiny">Game detection is off, so this routine isn't Verified. Turn it on in Settings.</span>` : "";
-      return `<div class="vcheck${v.verified ? " ver" : ""}">${tag}<b>${v.early ? "Saved: counts on the leaderboard" : "Routine counted"}</b>${timeLine}${gameLine}<span class="vc-gain">${gain}</span>${tip}</div>`;
-    }
-    const why = v.reason === "no_game" ? "The game didn't run" : "Trained too short";
-    const help = v.reason === "no_game" ? `Start ${v.need_sec ? "Fortnite or KovaaK's" : "the game"} before the set, then it counts. On the website only the time is checked.` : "The server measures the real time from start to finish. Pausing is fine, rushing isn't.";
-    return `<div class="vcheck no"><span class="vc-tag">Not counted</span><b>${why}</b>${timeLine}${gameLine}<span class="small">Your routine is saved, but its time doesn't go on the leaderboard. ${help}</span></div>`;
+    const tag = v.verified ? `<span class="vc-tag ok">${VMARK}Verified</span>` : `<span class="vc-tag ok">Counted</span>`;
+    const tip = !v.verified && !DESK ? `<span class="tiny">Train in the Windows app with the game running and your routine is Verified: a mark next to your name on the leaderboard.</span>` : !v.verified && DESK && settings.gameDetect === false ? `<span class="tiny">Game detection is off, so this routine isn't Verified. Turn it on in Settings.</span>` : "";
+    return `<div class="vcheck${v.verified ? " ver" : ""}">${tag}<b>${v.counted ? "Whole routine played" : "Your minutes count"}</b>${timeLine}${gameLine}<span class="vc-gain">+${fmtPlay(playMin || 0)} on the leaderboard</span>${tip}</div>`;
   }
 
   /* ---------- 1.8 · KovaaK's aim progress ----------
@@ -4868,43 +4890,110 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   function finish(early) {
     countTime();
     const days = store.get(DAYS, []); const t = today();
-    // real time played (skipped sets in Free Play count only the seconds actually played)
+    // 1.37.0: every real minute counts, skipped sets only with the seconds actually played
     const realMin = Math.round(Object.values(S.counted || {}).reduce((a, v) => a + (+v || 0), 0) / 60000);
-    const empty = isFree() && realMin < 1;
-    if (!empty && days.indexOf(t) < 0) { days.push(t); store.set(DAYS, days.slice(-400)); }
+    const empty = realMin < 1;
+    const firstToday = days.indexOf(t) < 0;
+    if (!empty && firstToday) { days.push(t); store.set(DAYS, days.slice(-400)); }
     if (!empty) store.set(DONE, store.get(DONE, 0) + 1);
     store.set(FIN, store.get(FIN, []).concat([{ t: Date.now(), g: S.goal }]).slice(-300));
     afterFinish();
-    const run = S.run, game = S.game, wasFree = isFree();
+    const run = S.run, game = S.game, hr = new Date().getHours();
     coachDone(S.goal === "coach");
-    $("done-check").innerHTML = `<div class="vcheck"><span class="vc-tag wait">Checking</span><b>Checking your routine…</b></div>`;
+    $("done-check").innerHTML = `<div class="vcheck"><span class="vc-tag wait">Checking</span><b>Checking your minutes…</b></div>`;
+    if ($("done-xp")) $("done-xp").innerHTML = "";
     const z = goal(S.goal), l = length(S.goal, S.len);
-    $("done-sum").textContent = early ? `${z.name} · saved after ${Math.max(1, S.b)} of ${list().length} sets. Nice work.` : `${z.name} · ${l.name} · ${wasFree ? `${fmtMin(realMin)} played.` : `${list().length} sets done.`}${z.cupTime ? " Good luck in your cup." : ""}`;
-    const bl0 = list(), doneN = early ? Math.max(1, S.b) : bl0.length;
-    shareLast = { name: z.name, sets: bl0.length, done: doneN, min: wasFree ? realMin : bl0.slice(0, doneN).reduce((a, b) => a + (b.min || 0), 0), counted: false };
-    rmDone = { at: Date.now(), name: z.name, min: shareLast.min, counted: false };
+    const bl0 = list(), doneN = early ? Math.min(bl0.length, Object.keys(S.done || {}).length) : bl0.length;
+    $("done-sum").textContent = `${z.name} · ${l.name} · ${fmtMin(realMin)} played${early ? ` · ${doneN} of ${bl0.length} sets` : ""}.${z.cupTime ? " Good luck in your cup." : ""}`;
+    shareLast = { name: z.name, sets: bl0.length, done: Math.max(doneN, 1), min: realMin, counted: false };
+    rmDone = { at: Date.now(), name: z.name, min: realMin, counted: false };
     if ($("done-share")) $("done-share").innerHTML = "";
     const keep = { goal: S.goal, len: S.len, cup: S.cup };
     S = Object.assign(fresh(), keep); store.del(KEY);
     pushOverlay(true); watchGames();
     cloudPush();
     go("done");
-    if (wasFree && empty) { $("done-check").innerHTML = `<div class="vcheck"><span class="vc-tag wait">Free Play</span><b>Under a minute played</b><span class="small">Nothing was saved. Play a set for at least a minute and it goes into your stats.</span></div>`; return; }
-    if (wasFree) {
-      $("done-check").innerHTML = `<div class="vcheck"><span class="vc-tag wait">Free Play</span><b>Saved in your stats</b><span class="small">Free Play doesn't go on the leaderboard. Pick Competitive Play next time to climb.</span></div>`;
-      if (run) aimAfterRun(run.at);
-      shareAfterRun(false);
-      return;
+    const ctx = { min: realMin, full: !early, sets: doneN, hr, firstToday };
+    if (empty) {
+      if (run && run.id) judgeRun(run, game, true).then(() => {}, () => {});
+      $("done-check").innerHTML = `<div class="vcheck"><span class="vc-tag wait">Under a minute</span><b>Nothing to count yet</b><span class="small">Play a set for at least a minute and it goes on the leaderboard.</span></div>`;
+      doneFact(ctx); return;
     }
     judgeRun(run, game, early).then((v) => {
       const rt = store.get(ROUT, {});
       rt[t] = (rt[t] || 0) + (v.counted || v.error ? 1 : 0); store.set(ROUT, rt);
       cloudDay();
-      if ($("done-check")) $("done-check").innerHTML = doneCheckHTML(v);
-      if (v && v.counted && rmDone) { rmDone.counted = true; rmSent = 0; remotePush(true); }
-      shareAfterRun(v && v.counted);
+      if ($("done-check")) $("done-check").innerHTML = doneCheckHTML(v, realMin);
+      if (rmDone) { rmDone.counted = !v.error; rmSent = 0; remotePush(true); }
+      shareLast.counted = !v.error;
+      shareAfterRun(!v.error);
       if (run) aimAfterRun(run.at);
+      ctx.full = !!v.counted;
+      doneXP(ctx);
+      doneFact(ctx);
     });
+  }
+  /* ---------- 1.37.0 · XP and ranks ----------
+     10 XP a minute, 100 for a routine played to the end, 50 for each training day, 300 once for the first one.
+     The server adds it up (my_progress); ranks come from the total playtime. */
+  const RANKS = [["Rookie", 0], ["Grinder", 300], ["Contender", 1200], ["Semi-Pro", 3000], ["Pro", 7200], ["Elite", 18000]];
+  const rankOfMin = (m) => RANKS.filter((r) => m >= r[1]).pop()[0];
+  const nextRankOf = (m) => RANKS.find((r) => r[1] > m) || null;
+  const xpNeed = (lv) => Math.round(300 + 180 * Math.pow(lv - 1, 1.35));
+  function levelOf(xp) { let l = 1; xp = Math.max(0, Math.floor(xp || 0)); while (xp >= xpNeed(l) && l < 999) { xp -= xpNeed(l); l++; } return { l, rest: xp, need: xpNeed(l) }; }
+  async function loadProgress() {
+    if (!(sb && cloudUser)) return store.get("rl.prog", null);
+    try { const { data, error } = await sb.rpc("my_progress"); if (!error && data) { store.set("rl.prog", data); return data; } } catch (e) {}
+    return store.get("rl.prog", null);
+  }
+  async function doneXP(ctx) {
+    const box = $("done-xp"); if (!box) return;
+    const before = store.get("rl.prog", null), p = await loadProgress(); if (!p || view !== "done") return;
+    const g = [[`${ctx.min} min played`, ctx.min * 10]];
+    if (ctx.full) g.push(["Whole routine", 100]);
+    if (ctx.firstToday) g.push(["Training day", 50]);
+    if (p.days === 1 && ctx.firstToday) g.push(["First routine ever", 300]);
+    const gain = g.reduce((a, b) => a + b[1], 0), A = levelOf(Math.max(0, p.xp - gain)), B = levelOf(p.xp);
+    const rk = p.rank || rankOfMin(p.life_min), nx = nextRankOf(p.life_min), rkUp = before && before.rank && before.rank !== rk;
+    box.innerHTML = `<div class="xpbox"><div class="xp-top"><b>Level ${B.l}</b><span class="xp-rk">${esc(rk)}</span><span class="xp-gain">+${gain} XP</span></div>
+      <div class="xp-bar"><em style="width:${B.l > A.l ? 0 : A.rest / A.need * 100}%"></em><i style="width:${B.l > A.l ? 0 : A.rest / A.need * 100}%"></i></div>
+      <div class="xp-sub"><span>${B.rest} / ${B.need} XP</span><span>${nx ? `${esc(nx[0])} at ${Math.round(nx[1] / 60)} h · you have ${fmtPlay(p.life_min)}` : `${fmtPlay(p.life_min)} played`}</span></div>
+      <div class="xp-list">${g.map(([k, v]) => `<span>${esc(k)}</span><b>+${v}</b>`).join("")}</div>
+      ${rkUp ? `<div class="xp-up">New rank: ${esc(rk)}</div>` : B.l > A.l ? `<div class="xp-up">Level up · Level ${B.l}</div>` : ""}</div>`;
+    const bar = box.querySelector(".xp-bar i"); requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.width = (B.rest / B.need * 100) + "%"; }));
+    if (rkUp) setTimeout(() => cloudNotices(), 1500);
+  }
+  /* ---------- 1.37.0 · a fact after training ----------
+     Picked by context, never the same card twice in 14 days. Lab results are named as lab results; no invented numbers. */
+  const FACTS = [
+    { id: "sleep", w: (c) => c.hr >= 21 || c.hr < 4, t: "Sleep is part of training. In a lab study, people were about 20 % faster at a finger sequence after one night of sleep. The same 12 hours awake gave no real gain.", s: "Walker et al., Neuron 2002" },
+    { id: "sleep2", w: (c) => c.hr >= 4 && c.hr < 21, t: "What you trained today gets locked in tonight. In a lab test, a practised finger sequence got about 20 % faster after sleep, not after the same time awake.", s: "Walker et al., Neuron 2002" },
+    { id: "space", w: () => true, t: "Short sessions on many days beat one long one. A review of 63 studies put spaced practice clearly ahead of crammed practice.", s: "Donovan & Radosevich, J. Applied Psychology 1999" },
+    { id: "keep", w: (c) => !c.newbie, t: "Spreading practice over days helps you keep a motor skill, not just perform it on the day.", s: "Lee & Genovese, review of 47 studies, 1988" },
+    { id: "rest", w: (c) => !c.full, t: "Breaks are not wasted. In a 2019 study, most early gains in a new hand skill happened during short rests, not while practising.", s: "Bönstrup et al., Current Biology 2019" },
+    { id: "mix", w: (c) => c.sets >= 3, t: "Mixing drills feels harder and sticks better. Practice in mixed order looked worse during training and won on the later test.", s: "Shea & Morgan 1979" },
+    { id: "early", w: (c) => c.newbie, t: "The first hours bring the biggest jumps. Skill grows fastest at the start and slows later, so your first weeks show the most.", s: "Newell & Rosenbloom, power law of practice, 1981" },
+    { id: "react", w: () => true, t: "Action game training made people react faster without losing accuracy. The studies used 10 to 50 hours spread over weeks.", s: "Dye, Green & Bavelier 2009" },
+    { id: "cold", w: (c) => c.hr >= 5 && c.hr < 12, t: "Cold fingers are slow fingers. Hand dexterity drops once finger skin cools below about 15 °C. The hand warm-up in Mind & Body takes 3 min.", s: "Heus, Daanen & Havenith, Ergonomics 1995" },
+    { id: "me1", w: (c) => c.min >= 5, t: (c) => `${c.min} min today. Do this on 5 days and that is ${fmtPlay(c.min * 5)} this week.`, s: "Your numbers" },
+    { id: "me2", w: (c) => c.min >= 5 && c.life != null && nextRankOf(c.life), t: (c) => { const n = nextRankOf(c.life); return `At ${c.min} min a day you reach ${n[0]} in about ${Math.max(1, Math.ceil((n[1] - c.life) / c.min))} days.`; }, s: "Your numbers" },
+    { id: "me3", w: (c) => c.week >= 30, t: (c) => `${fmtPlay(c.week)} this week so far. Every one of those minutes is on the leaderboard.`, s: "Your numbers" }
+  ];
+  function doneFact(ctx) {
+    const box = $("done-fact"); if (!box) return;
+    const p = store.get("rl.prog", null), c = Object.assign({ life: p ? p.life_min : null, newbie: !p || p.life_min < 300, week: weekMin() }, ctx);
+    const seen = store.get("rl.facts", {}), now = Date.now();
+    let pool = FACTS.filter((f) => { try { return f.w(c); } catch (e) { return false; } });
+    const fresh = pool.filter((f) => !seen[f.id] || now - seen[f.id] > 14 * 864e5);
+    pool = fresh.length ? fresh : pool;
+    let cur = null;
+    const show = () => {
+      const left = pool.filter((f) => !cur || f.id !== cur.id); cur = left[Math.floor(Math.random() * left.length)] || cur; if (!cur) return;
+      seen[cur.id] = now; store.set("rl.facts", seen);
+      box.innerHTML = `<div class="dfact"><p>${esc(typeof cur.t === "function" ? cur.t(c) : cur.t)}</p><div><span>${esc(cur.s)}</span>${pool.length > 1 ? '<button class="dfact-b" type="button">Another fact</button>' : ""}</div></div>`;
+      const b = box.querySelector("button"); if (b) b.addEventListener("click", show);
+    };
+    show();
   }
   function streak() {
     const set = new Set(store.get(DAYS, []).concat(store.get("rl.frozen", []))); let n = 0; const d = new Date();
@@ -5147,7 +5236,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     const pl = planName() + (launchActive() && !devMode() ? " · free until 12 Dec" : "");
     const av = account.avatar ? `<img class="pc-av" src="${esc(account.avatar)}" alt="">` : `<span class="pc-av">${esc((account.name || "?").slice(0, 1).toUpperCase())}</span>`;
     return `<section class="pcard"><div class="pc-who">${av}<div><b>${esc(account.name || "Player")}${account.real ? (account.isDev ? '<span class="badge">Dev</span>' : "") : '<span class="badge">Demo</span>'}</b><span class="pc-plan">${esc(pl.toUpperCase())}</span>${tm ? `<a class="pc-team" href="#teams">${esc(tm.name)} · ${tm.size === 2 ? "Duo" : "Trio"}</a>` : '<a class="pc-team" href="#teams">No team yet · create or join</a>'}</div></div>
-      <div class="pc-nums"><div><b>${fmtPlay(weekMin())}</b><span>played this week</span></div><div><b>${rank && rank.rank ? "#" + rank.rank : "–"}</b><span>weekly board</span></div><div><b>${store.get(DONE, 0)}</b><span>routines done</span></div></div>
+      <div class="pc-nums">${(() => { const pg = store.get("rl.prog", null); return pg ? `<div><b>${esc(pg.rank || rankOfMin(pg.life_min))}</b><span>Level ${levelOf(pg.xp).l} · ${fmtPlay(pg.life_min)}</span></div>` : ""; })()}<div><b>${fmtPlay(weekMin())}</b><span>played this week</span></div><div><b>${rank && rank.rank ? "#" + rank.rank : "–"}</b><span>weekly board</span></div><div><b>${store.get(DONE, 0)}</b><span>routines done</span></div></div>
       <button class="pc-share" type="button" id="pc-share">Share my card</button></section>
       <div class="pc-areas">${DR_AREAS.map(([k, n, sub, ic], i) => `<button type="button" class="pc-a${i === DR_AREAS.length - 1 ? " wide" : ""}" data-tab="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><span><b>${esc(n)}</b><small>${esc(sub)}</small></span>${i === DR_AREAS.length - 1 ? '<i aria-hidden="true">›</i>' : ""}</button>`).join("")}</div>
       <div class="pc-foot"><span>Repline ${esc(SITE.download.version || "")}</span><span><button type="button" data-tab="account">Sign out · Delete account</button></span></div>`;
@@ -5988,13 +6077,12 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       <b class="rp-big">Choose your routine.</b>
       <span class="rp-sub">Tap one and it starts right away. No setup.</span>
       <div class="rp-grid">${cards}</div>
-      <div class="rp-mode"><span class="pmode-tag free">Free Play</span>Skip and go back any time. Doesn't count on the leaderboard.</div>
+      <div class="rp-mode">Skip and go back any time. Every minute you play counts on the leaderboard.</div>
       <div class="wl-links"><button type="button" id="wl-pp">Build my Personal Plan</button><button type="button" data-close>Later</button></div>`,
       (sh, close) => {
         sh.classList.add("wl", "rp");
         sh.querySelectorAll(".rp-c").forEach((b) => b.addEventListener("click", () => {
           const p = PICKS[+b.dataset.k]; started = true; close();
-          settings.playMode = "free"; saveSettings();
           S.goal = p.g; S.len = p.l; resetRun(); save(); go("plan");
           setTimeout(() => { const x = $("plan-start"); if (x && view === "plan") x.click(); }, 250);
         }));
@@ -6027,20 +6115,15 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   const trainedSec = () => S.run && S.run.at ? Math.round((Date.now() - S.run.at) / 1000) : 0;
   function askEnd() {
     if (!(S.goal && S.active)) return;
-    if (isFree()) {
-      openModal(`<h2 id="sheet-t">End this routine?</h2><p class="small">Free Play: your time so far is saved in your stats.</p><div class="acts"><button class="pill out" type="button" data-close>Keep training</button><button class="pill" type="button" id="end-yes">End routine</button></div>`,
-        (sh, close) => { sh.querySelector("#end-yes").addEventListener("click", () => { close(); endRoutine(); }); });
+    countTime();
+    const sec = Math.round(Object.values(S.counted || {}).reduce((x, v) => x + (+v || 0), 0) / 1000);
+    if (sec >= 60) {
+      openModal(`<h2 id="sheet-t">Done for today?</h2><p class="small">You played <b>${fmtDur(sec)}</b>. Every minute counts on the leaderboard.</p><div class="acts"><button class="pill out" type="button" data-close>Keep training</button><button class="pill" type="button" id="end-save">End and save</button></div>`,
+        (sh, close) => { sh.querySelector("#end-save").addEventListener("click", () => { close(); clearInterval(raf); keepAwake(false); finish(true); }); });
       return;
     }
-    const sec = trainedSec(), canSave = sec >= EARLY_SEC && signedIn();
-    const left = Math.ceil((EARLY_SEC - sec) / 60);
-    openModal(canSave
-      ? `<h2 id="sheet-t">Done for today?</h2><p class="small">You trained <b>${fmtDur(sec)}</b>. Save it: it counts on the leaderboard.</p><div class="acts"><button class="pill out" type="button" data-close>Keep training</button><button class="pill out" type="button" id="end-yes">Throw it away</button><button class="pill" type="button" id="end-save">Save ${fmtDur(sec)}</button></div>`
-      : `<h2 id="sheet-t">End this routine?</h2><p class="small">Your progress in it is lost. It doesn't go on the leaderboard.${S.run && S.run.at && sec > 60 && sec < EARLY_SEC ? ` Train <b>${left} more min</b> and you can save it: it counts on the leaderboard.` : ""}</p><div class="acts"><button class="pill out" type="button" data-close>Keep training</button><button class="pill red" type="button" id="end-yes">End routine</button></div>`,
-      (sh, close) => {
-        sh.querySelector("#end-yes").addEventListener("click", () => { close(); endRoutine(); });
-        const sv = sh.querySelector("#end-save"); if (sv) sv.addEventListener("click", () => { close(); countTime(); clearInterval(raf); keepAwake(false); finish(true); });
-      });
+    openModal(`<h2 id="sheet-t">End this routine?</h2><p class="small">You played under a minute, so nothing is saved yet.</p><div class="acts"><button class="pill out" type="button" data-close>Keep training</button><button class="pill red" type="button" id="end-yes">End routine</button></div>`,
+      (sh, close) => { sh.querySelector("#end-yes").addEventListener("click", () => { close(); endRoutine(); }); });
   }
   function endRoutine() {
     countTime(); clearInterval(raf); keepAwake(false);
@@ -6108,6 +6191,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   async function cloudNotices() {
     if (!sb || !cloudUser) return;
     const out = [];
+    loadProgress();
     try { const r = await sb.rpc("claim_rewards"); (r.data || []).forEach((x) => out.push(x)); } catch (e) {}
     try { const n = await sb.from("notices").select("id, kind, payload").is("seen_at", null).order("created_at"); (n.data || []).forEach((x) => out.push(Object.assign({}, x.payload || {}, { kind: x.kind, notice: x.id }))); } catch (e) {}
     if (!out.length) return;
@@ -6140,6 +6224,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (x.kind === "gift") { t = `A gift from ${x.from || "Repline"}`; b = `You got <b>${planWord(x.plan)} for ${monthsWord(+x.months || 1)}</b>. ${x.note ? esc(x.note) : "Thanks for helping make Repline better."}`; }
     else if (x.kind === "idea") { ic = x.status === "fixed" ? "star" : "check"; t = x.status === "fixed" ? "Your idea is live" : x.status === "working" ? "Your idea is planned" : "Thanks for your idea"; b = x.status === "fixed" ? `Idea #${esc(String(x.id))} (“${esc(x.what || "")}”) is now in Repline. <b>Thank you</b> for suggesting it!` : x.status === "working" ? `Idea #${esc(String(x.id))} (“${esc(x.what || "")}”) is planned. We'll let you know when it's live.` : `Idea #${esc(String(x.id))} (“${esc(x.what || "")}”) isn't planned right now, but we keep every idea in mind. Thanks!`; }
     else if (x.kind === "bug") { ic = "check"; t = x.status === "fixed" ? "Your bug is fixed" : "Thanks for your report"; b = x.status === "fixed" ? `Bug #${esc(String(x.id))} (“${esc(x.what || "")}”) is fixed. <b>Thank you</b> for reporting it, you helped make Repline better!` : `We checked bug #${esc(String(x.id))} (“${esc(x.what || "")}”): it works as intended. Thanks for taking the time to report it!`; }
+    else if (x.kind === "rank") { ic = "star"; t = `New rank: ${x.rank_name || ""}`; b = `You reached <b>${esc(x.rank_name || "")}</b>. <b>${x.days} days ${planWord(x.plan)}</b> are yours${launchActive() ? ", starting when the launch month ends" : ""}.`; }
     else if (x.kind === "invite") { t = "Invite reward"; b = "3 friends trained with Repline. <b>1 month Standard</b> is yours. Thanks for spreading the word."; ic = "share"; }
     else if (x.kind === "monthly") { ic = x.rank === 1 ? "star" : x.rank <= 10 ? "crown" : "medal"; t = `#${x.rank} last month`; b = x.rank === 1 ? "You won the month. <b>3 months Pro</b> are yours." : x.rank <= 3 ? "You made the podium. <b>1 month Pro</b> is yours." : "Top 10. <b>1 month Standard</b> is yours."; }
     else if (x.kind === "weekly_top3") { ic = "medal"; t = `#${x.rank} last week`; b = "You finished in the Top 3. Look out for your shout-out on our Discord."; }
@@ -6186,12 +6271,16 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
         <span class="tiny">Pro and Standard from prizes add to a plan you already have.</span></div>
       <div class="c-card"><b style="font-size:22px">How it's ranked</b>
         <div class="kv"><span>Ranked by</span><b>Playtime</b></div>
-        <div class="kv"><span>What counts</span><b>Minutes of routines that count</b></div>
-        <span class="tiny">Only routines our server checked count: real time, no skipping. Paused time and the switch countdown don't count. Weeks start Monday 00:00, months on the 1st (Berlin time).</span></div>
+        <div class="kv"><span>What counts</span><b>Every minute you play</b></div>
+        <span class="tiny">Skipped or ended early, the minutes up to then still count. Our server checks the time while you train; paused time and the switch countdown don't count. Weeks start Monday 00:00, months on the 1st (Berlin time).</span>
+        <div class="kv"><span>Ranks</span><b>Rookie → Elite</b></div>
+        <span class="tiny">From your total playtime: Grinder 5 h, Contender 20 h, Semi-Pro 50 h, Pro 120 h, Elite 300 h. Each new rank gives free plan days.</span></div>
       <div class="c-card" style="background:var(--graphite);box-shadow:inset 0 0 0 1px var(--keyline)"><b>Fair play</b><span class="tiny" style="font-size:13px;line-height:1.5">Signed-in accounts only, you count from day one. One account per person. Suspicious timers are checked and can be removed. Team accounts don't win prizes.</span></div>
     </div>`;
   }
   const nameStyle = () => "";
+  // 1.37.0: rank and total playtime next to every name
+  const rkChip = (r) => r && r.life != null ? `<span class="lb-rk">${esc(r.title || rankOfMin(+r.life || 0))} · ${fmtPlay(r.life)}</span>` : "";
   // Minutes trained this week (Monday to today), from this device's tracked time.
   const weekMin = () => { let m = 0; const wk = weekStart(new Date()); for (let i = 0; i < 7; i++) { const d = dShift(wk, i); if (d <= new Date()) m += dayMin(today(d)); } return m; };
   // Playtime in minutes, shown as "3 h 05" or "45 min".
@@ -6211,7 +6300,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     const me = rows.find((r) => r.is_me);
     let pod = "";
     if (top.length >= 3 && !fo) {
-      pod = `<div class="podium">${[top[1], top[0], top[2]].map((r, i) => `<div class="pod p${[2, 1, 3][i]}">${avHTML(r.username, r.avatar_url, " lg")}<b${nameStyle(r)}>${esc(r.username)}${r.verified ? VMARK : ""}</b><span class="tiny">${val(r)}</span><span class="pl">${[2, 1, 3][i]}</span></div>`).join("")}</div>`;
+      pod = `<div class="podium">${[top[1], top[0], top[2]].map((r, i) => `<div class="pod p${[2, 1, 3][i]}">${avHTML(r.username, r.avatar_url, " lg")}<b${nameStyle(r)}>${esc(r.username)}${r.verified ? VMARK : ""}</b><span class="tiny">${val(r)}</span>${rkChip(r)}<span class="pl">${[2, 1, 3][i]}</span></div>`).join("")}</div>`;
     }
     const shown = rows.filter((r) => !(pod && r.rank <= 3)).filter((r) => r.rank <= 50 || r.is_me);
     let h = `<div class="lb head"><span>Rank</span><span></span><span>Player</span><span>${st ? "Streak" : "Playtime"}</span><span></span></div>`;
@@ -6219,11 +6308,11 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     shown.forEach((r) => {
       if (r.rank > lastRank + 1 && r.is_me) h += `<div class="tiny" style="text-align:center;padding:4px">· · ·</div>`;
       lastRank = r.rank;
-      h += `<div class="lb${r.is_me ? " me" : ""}"><b>${r.rank}</b>${avHTML(r.username, r.avatar_url)}<span>${r.is_me ? "<b>You</b> · " : ""}<span${nameStyle(r)}>${esc(r.username)}</span>${r.verified ? VMARK : ""}${r.training_now ? '<span class="live">Training now</span>' : ""}</span><span>${val(r)}</span><span class="tiny"></span></div>`;
+      h += `<div class="lb${r.is_me ? " me" : ""}"><b>${r.rank}</b>${avHTML(r.username, r.avatar_url)}<span>${r.is_me ? "<b>You</b> · " : ""}<span${nameStyle(r)}>${esc(r.username)}</span>${r.verified ? VMARK : ""}${rkChip(r)}${r.training_now ? '<span class="live">Training now</span>' : ""}</span><span>${val(r)}</span><span class="tiny"></span></div>`;
     });
     const others = rows.filter((r) => !r.is_me && (st ? r.streak > 0 : r.points > 0)).length;
     let note = "";
-    if (!fo && !me) note = "Finish a Competitive Play routine to get on the board.";
+    if (!fo && !me) note = "Play a routine and every minute goes on the board.";
     else if (fo && others === 0) note = "No friends on the board yet. Add them on the Friends page.";
     else if (!others && !me) note = "No playtime yet. Train to get on the board.";
     h += `<p class="tiny" style="margin:10px 14px 6px">${note ? esc(note) + " " : ""}${fo ? `<a href="#friends">Friends</a>` : `${rows.length ? (rows[0].total || rows.length) + " players" : ""}`}</p>`;
@@ -6260,7 +6349,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
         <div class="c-card" style="background:linear-gradient(135deg,#12361f 0%,var(--carbon) 65%)">
           <span class="tiny" style="color:var(--pos);text-transform:uppercase;letter-spacing:1.4px">Invite reward</span>
           <b style="font-size:24px;letter-spacing:-.4px">Bring 3 friends. Get 1 month Standard.</b>
-          <span class="small">A friend counts once they sign up with your link and finish a Competitive Play routine on 3 days.</span>
+          <span class="small">A friend counts once they sign up with your link and play a whole routine on 3 days.</span>
           <div class="inv-slots">${slots.map((x) => `<div class="${x.ok ? "ok" : ""}">${x.u ? avHTML(x.u) : `<span class="av" style="background:var(--steel);color:var(--ash)">${x.ok ? "✓" : "+"}</span>`}<span>${esc(x.name)}</span></div>`).join("")}</div>
           <div class="inline-in"><code style="flex:1;min-width:0;font-size:14px;background:#000;padding:12px 14px;border-radius:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(refLink().replace(/^https?:\/\//, ""))}</code><button class="pill" type="button" id="inv-copy">Copy link</button></div>
           <span class="tiny">${earned ? `${monthsWord(earned)} earned so far. ` : ""}Every 3 friends = another month. Already on Standard or Pro? The month is added on top.</span>
@@ -6696,7 +6785,6 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   function startTask(k) {
     if (S.active && S.b > 0) { go("training"); return; }
     S.goal = k.goal; S.len = k.len; resetRun(); save();
-    if (settings.playMode === "free") { settings.playMode = "comp"; saveSettings(); toast("Competitive Play: only counted routines tick off your coach's task"); }
     go("plan");
   }
   const dueTxt = (d) => { const t = new Date(d + "T12:00:00"); const n = Math.round((t - new Date(today() + "T12:00:00")) / 864e5); return n <= 0 ? "today" : n === 1 ? "tomorrow" : "until " + t.toLocaleDateString("en-GB", { weekday: "long" }); };
@@ -6821,7 +6909,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     return `${tHead(t)}<div class="tm-grid"><div class="tm-col">
       <div class="tm-box"><h3>From your coach <small>also on your Today page</small></h3>
         ${tasks.length ? tasks.map((k) => { const n = (k.done || {})[me.id] || 0; let d = ""; for (let i = 0; i < k.times; i++) d += `<i class="${i < n ? "ok" : ""}">${i + 1}</i>`; return `<div class="tm-task"><b>${esc(k.title)}</b><span class="tm-dots">${d}</span><small>${k.times}× ${esc(dueTxt(k.due))} · ${Math.min(n, k.times)} done${n >= k.times ? " ✓" : ""}</small>${n < k.times && goal(k.goal) ? `<button class="pill sm" type="button" data-tstart="${k.id}">Start</button>` : ""}</div>`; }).join("") : '<p class="tm-mut">No tasks right now. Your coach can assign routines here.</p>'}
-        <p class="tm-mut" style="margin:0">Only Competitive Play routines count for tasks.</p></div>
+        <p class="tm-mut" style="margin:0">Only routines played to the end count for tasks.</p></div>
       <div class="tm-box"><h3>Your team this week</h3>${t.members.filter((m) => isPlayerRole(m.role)).map((m) => `<div class="tm-mem">${avHTML(m.name, m.avatar)}<b>${esc(m.name)}${m.me ? " (you)" : ""}</b><small>${m.week_routines} routines · ${fmtPlay(m.week_min)}</small></div>`).join("")}</div>
       ${tReviewForm(t)}
     </div><div class="tm-col">${tFocusBox(t, false)}${tCupBox(t, false)}
@@ -6866,7 +6954,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       const gs = GOALS.filter((g) => !g.custom && g.lengths && g.lengths.length);
       let gi = gs[0].id, li = gs[0].lengths[0].id, times = 3, days = 7;
       const lens = () => (gs.find((g) => g.id === gi) || gs[0]).lengths;
-      openModal(`<h2 id="sheet-t">Assign a routine</h2><p class="small">Your players see it on Today and start it in one tap. Counted Competitive Play routines tick it off.</p>
+      openModal(`<h2 id="sheet-t">Assign a routine</h2><p class="small">Your players see it on Today and start it in one tap. Routines played to the end tick it off.</p>
         <label class="tm-lbl" for="ta-g">Routine</label><select class="tm-in" id="ta-g">${gs.map((g) => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</select>
         <label class="tm-lbl" for="ta-l">Length</label><select class="tm-in" id="ta-l"></select>
         <span class="tm-lbl">How often</span><div class="tm-chips" id="ta-t">${[1, 2, 3, 5, 7].map((n) => `<button type="button" data-v="${n}" aria-pressed="${n === times}">${n}×</button>`).join("")}</div>
