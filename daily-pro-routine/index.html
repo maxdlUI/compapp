@@ -265,7 +265,7 @@ html.anim .stage[data-status="wechsel"] .state i { animation: blink 1s ease-in-o
 .upd-gate { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px; background: rgba(0, 0, 0, .78); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); }
 .upd-gate[hidden] { display: none; }
 .ug-box { width: min(520px, 100%); display: grid; gap: 16px; justify-items: center; text-align: center; padding: 36px 28px; border-radius: 32px; background: var(--carbon); box-shadow: inset 0 0 0 1px var(--steel); }
-html.anim .ug-box { animation: updrise .5s var(--ease); }
+html.anim .ug-box { animation: boxrise .5s var(--ease); }
 .ug-box h2 { margin: 0; font-size: clamp(28px, 4vw, 40px); letter-spacing: -.8px; }
 .ug-bar { width: 100%; height: 8px; border-radius: 4px; background: var(--steel); overflow: hidden; }
 .ug-bar i { display: block; height: 100%; background: var(--porcelain); border-radius: 4px; transition: width .4s var(--ease); }
@@ -388,7 +388,7 @@ a.c-card:hover { text-decoration: none; box-shadow: inset 0 0 0 1px var(--steel)
 .modal { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: rgba(0, 0, 0, .6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .modal[hidden] { display: none; }
 .sheet { width: min(480px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: var(--carbon); border-radius: 28px; padding: 28px; display: grid; gap: 16px; box-shadow: inset 0 0 0 1px var(--steel); }
-html.anim .sheet { animation: updrise .4s var(--ease); }
+html.anim .sheet { animation: boxrise .4s var(--ease); }
 .sheet h2 { margin: 0; font-size: 26px; letter-spacing: -.4px; }
 .sheet .acts { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
 .sheet ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 15px; }
@@ -434,6 +434,8 @@ html.anim .sheet { animation: updrise .4s var(--ease); }
 .upd-bar { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 70; display: flex; align-items: center; gap: 14px; padding: 10px 10px 10px 18px; border-radius: 999px; background: rgba(29, 29, 31, .92); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); max-width: calc(100vw - 32px); }
 .upd-bar[hidden] { display: none; }
 html.anim .upd-bar { animation: updrise .5s var(--ease); }
+/* boxrise: for boxes centred by their parent (grid). updrise keeps the -50% X shift of the bars centred with left:50%; on a grid-centred box that shift made it slide in from the left. */
+@keyframes boxrise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @keyframes updrise { from { opacity: 0; transform: translate(-50%, 24px); } to { opacity: 1; transform: translate(-50%, 0); } }
 .upd-dot { width: 10px; height: 10px; border-radius: 50%; background: #30d158; box-shadow: 0 0 10px #30d158; flex: none; }
 .upd-txt { display: grid; line-height: 1.2; font-size: 14px; }
@@ -3230,7 +3232,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.37.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.37.1", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -5909,10 +5911,18 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     gateOn = true; g.hidden = false; root.classList.add("no-scroll");
     if (drawerOpen) closeDrawer();
     const v = esc(u.version), pct = Math.max(0, Math.min(100, u.progress || 0));
+    // while downloading, only move the bar and the number: rebuilding the box on every progress step replayed its entry animation
+    const key = u.state + "|" + u.version;
+    if (u.state === "downloading" && g.dataset.key === key) {
+      const t = g.querySelector("#ug-pct"), b = g.querySelector(".ug-bar i");
+      if (t) t.textContent = pct + " %"; if (b) b.style.width = pct + "%";
+      return;
+    }
+    g.dataset.key = key;
     let body;
     if (u.state === "ready") body = `<p class="small">Repline ${v} is downloaded. It installs in a few seconds and opens again by itself.</p><button class="pill big" type="button" id="ug-go">Update now</button>`;
     else if (u.state === "error") body = `<p class="small">The update didn't download. Check your internet and try again.</p><div class="hero-cta" style="margin:0"><button class="pill big" type="button" id="ug-retry">Try again</button><a class="pill big out" href="https://repline.pages.dev/download/windows" target="_blank" rel="noopener">Download from the website</a></div>`;
-    else body = `<p class="small">Downloading Repline ${v}… ${pct} %</p><div class="ug-bar" aria-hidden="true"><i style="width:${pct}%"></i></div>`;
+    else body = `<p class="small">Downloading Repline ${v}… <span id="ug-pct">${pct} %</span></p><div class="ug-bar" aria-hidden="true"><i style="width:${pct}%"></i></div>`;
     g.innerHTML = `<div class="ug-box"><div class="ug-ver" aria-hidden="true"><span>Version</span><b>${esc(String(u.version || "").replace(/\.0$/, ""))}</b></div><h2 id="ug-t">A new Repline is here.</h2><p class="lead" style="margin:0">Update to keep training. Your progress and routines stay exactly as they are.</p>${body}<span class="tiny">You're on ${esc(u.current || "an older version")}. Old versions can't be used.</span></div>`;
     const go = $("ug-go"); if (go) go.addEventListener("click", installUpdate);
     const rt = $("ug-retry"); if (rt) rt.addEventListener("click", () => { DESK.updates.check(); upd = Object.assign({}, upd, { state: "downloading", progress: 0 }); renderUpdGate(); });
