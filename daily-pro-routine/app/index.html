@@ -121,10 +121,9 @@ button, input, textarea { font: inherit; color: inherit; letter-spacing: inherit
 
 /* Views */
 .view { min-height: calc(100svh - 62px); }
-html.anim .view.enter-f { animation: inF .7s var(--ease) both; }
-html.anim .view.enter-b { animation: inB .7s var(--ease) both; }
-@keyframes inF { from { opacity: 0; transform: translateX(48px); } to { opacity: 1; transform: none; } }
-@keyframes inB { from { opacity: 0; transform: translateX(-48px); } to { opacity: 1; transform: none; } }
+/* page change: a short fade only. A sideways slide made pages (and fixed popups inside them) drift from the middle to the left */
+html.anim .view.enter-f, html.anim .view.enter-b { animation: inF .28s ease-out both; }
+@keyframes inF { from { opacity: 0; } to { opacity: 1; } }
 html.anim .rv { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
 html.anim .rv.in { opacity: 1; transform: none; }
 html.anim .d1 { transition-delay: .08s; } html.anim .d2 { transition-delay: .16s; } html.anim .d3 { transition-delay: .24s; } html.anim .d4 { transition-delay: .32s; }
@@ -3200,7 +3199,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.34.2", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.34.3", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -4715,26 +4714,31 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
 
   /* ---------- Done & streak ---------- */
   function finish(early) {
+    countTime();
     const days = store.get(DAYS, []); const t = today();
-    if (days.indexOf(t) < 0) { days.push(t); store.set(DAYS, days.slice(-400)); }
-    store.set(DONE, store.get(DONE, 0) + 1);
+    // real time played (skipped sets in Free Play count only the seconds actually played)
+    const realMin = Math.round(Object.values(S.counted || {}).reduce((a, v) => a + (+v || 0), 0) / 60000);
+    const empty = isFree() && realMin < 1;
+    if (!empty && days.indexOf(t) < 0) { days.push(t); store.set(DAYS, days.slice(-400)); }
+    if (!empty) store.set(DONE, store.get(DONE, 0) + 1);
     store.set(FIN, store.get(FIN, []).concat([{ t: Date.now(), g: S.goal }]).slice(-300));
     afterFinish();
     const run = S.run, game = S.game, wasFree = isFree();
     coachDone(S.goal === "coach");
     $("done-check").innerHTML = `<div class="vcheck"><span class="vc-tag wait">Checking</span><b>Checking your routine…</b></div>`;
     const z = goal(S.goal), l = length(S.goal, S.len);
-    $("done-sum").textContent = early ? `${z.name} · saved after ${Math.max(1, S.b)} of ${list().length} sets. Nice work.` : `${z.name} · ${l.name} · ${list().length} sets done.${z.cupTime ? " Good luck in your cup." : ""}`;
+    $("done-sum").textContent = early ? `${z.name} · saved after ${Math.max(1, S.b)} of ${list().length} sets. Nice work.` : `${z.name} · ${l.name} · ${wasFree ? `${fmtMin(realMin)} played.` : `${list().length} sets done.`}${z.cupTime ? " Good luck in your cup." : ""}`;
     const bl0 = list(), doneN = early ? Math.max(1, S.b) : bl0.length;
-    shareLast = { name: z.name, sets: bl0.length, done: doneN, min: bl0.slice(0, doneN).reduce((a, b) => a + (b.min || 0), 0), counted: false };
+    shareLast = { name: z.name, sets: bl0.length, done: doneN, min: wasFree ? realMin : bl0.slice(0, doneN).reduce((a, b) => a + (b.min || 0), 0), counted: false };
     if ($("done-share")) $("done-share").innerHTML = "";
     const keep = { goal: S.goal, len: S.len, cup: S.cup };
     S = Object.assign(fresh(), keep); store.del(KEY);
     pushOverlay(true); watchGames();
     cloudPush();
     go("done");
+    if (wasFree && empty) { $("done-check").innerHTML = `<div class="vcheck"><span class="vc-tag wait">Free Play</span><b>Under a minute played</b><span class="small">Nothing was saved. Play a set for at least a minute and it goes into your stats.</span></div>`; return; }
     if (wasFree) {
-      $("done-check").innerHTML = `<div class="vcheck"><span class="vc-tag">Free Play</span><b>Saved in your stats</b><span class="small">Free Play doesn't go on the leaderboard. Pick Competitive Play next time to climb.</span></div>`;
+      $("done-check").innerHTML = `<div class="vcheck"><span class="vc-tag wait">Free Play</span><b>Saved in your stats</b><span class="small">Free Play doesn't go on the leaderboard. Pick Competitive Play next time to climb.</span></div>`;
       if (run) aimAfterRun(run.at);
       shareAfterRun(false);
       return;
@@ -4905,7 +4909,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     window.replineDesktop.overlay.onSettings((s) => { ov = s; if (drawerOpen) renderDrawer(); });
   }
   function refCode() { const a = "abcdefghjkmnpqrstuvwxyz23456789"; let s = ""; for (let i = 0; i < 6; i++) s += a[Math.floor(Math.random() * a.length)]; return s; }
-  function refLink() { return account ? `${SITE.url ? SITE.url.replace(/\/$/, "") : "***"}/r/${account.ref}` : ""; }
+  function refLink() { return account && account.ref ? `${SITE.url ? SITE.url.replace(/\/$/, "") : "***"}/r/${account.ref}` : ""; }
   function applyDev() {
     const was = testOn;
     testOn = !!(account && account.real && devMode());
