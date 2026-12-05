@@ -46,6 +46,7 @@ In-game Tools: Focus Cue (a cue word by voice), Focus Tunnel (Windows only, dark
 December to February snow falls on the Today page (it settles on the cards; move the mouse to blow it). Turn it off in Profile, Overlay & sound, Motion, "Winter snow on Today". There are a few hidden surprises; don't reveal them, just say there are some to find.
 Menu icons sit in tiles; the selected one is white.
 Menu (1.35.0): Today, Train (Routines, Personal Plan), Progress (Stats, Aim, Leaderboard, Friends), Teams, More (News, Mind & Body, In-game Tools, Plans). Free Play saves only the minutes really played; under one minute is not saved.
+Phone remote (1.36.0, free for everyone): while a routine runs on the PC (website or Windows app), the phone shows the set, time left, the map code (tap to copy) and what is next, and has Pause/Start, Next set (in Competitive Play only once the set is done), Back (Free Play) and in the switch break "Ready" and +15 s. Connect: phone icon on the training page or "Use your phone as a remote" under Start training shows a QR code and a 6-digit code; or open repline.pages.dev on the phone signed in with the same Discord account and tap Phone remote (route #remote). It is the free stand-in for the in-game overlay, which comes with Standard and Pro.
 
 ## Mind & Body
 Breathing (box, cyclic sighing, long exhale free; more in Pro), focus games, hand and arm warm-up with a 3D hand (3 or 6 min). Not medical advice.
