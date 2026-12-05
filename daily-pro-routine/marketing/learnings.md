@@ -2,6 +2,13 @@
 
 Running log for the daily TikTok task. Read it before each new video, add what you learn after each analysis. Newest on top.
 
+## 5 Dec 2026: first breakout ("1 min box breathing")
+
+- Numbers after ~17 h (owner's screenshots): **5,011 views, 314 likes, 222 saves (4.4 % of views), 55 shares, 15 comments, 31 new followers**, avg watch 10.9 s, 55 % watched on average, 20.7 % watched to the end, most drop-off at 0:01. Two view waves (peak ~1K/h, then a second rise to ~490/h at hour 16).
+- Why it worked: it is a **tool, not a tip**. Viewers can use it right now (breathe along) and save it to use again before a game, so saves were 6x our old best (37). The square path with the moving dot loops by itself, so rewatches come free. "Used by Navy SEALs to stay calm under pressure" gives a reason to trust it. A comment asked to "scale this".
+- Effect on Repline the same day: 27 new sign-ups (68 total), Discord 41, 3 played routines and 2 counted. Most visitors came on phones and showed up as "google"/"direct" (people search "repline" or open the bio link in the browser), so the bio link should carry `?src=tiktok`.
+- Next: more **follow-along tools** in the same look (dark app screen, big two-line title, the tool itself running): 1 min hand warm-up, 30 s focus dot before a cup, 4-7-8 breathing, "pre-cup 60 s". Keep the hook visible in frame 1 because the biggest drop is at 0:01.
+
 ## 30 Nov 2026
 
 - Profile numbers (owner's screenshot, 29 Nov): app-demo posts were the weakest ("Play like the pros" 243, "Focus Cue" 279 views after ~1 day). The best are still full-screen gameplay tips with one clear task (Coach 1.6K, Edits Part 1 1.2K, Edits Part 2 873, "Stop freebuilding" ~800).
