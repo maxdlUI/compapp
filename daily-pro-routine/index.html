@@ -6885,6 +6885,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   }
   function gwAct() {
     const s = gwSt;
+    if (!s.open && s.cancelled) return `<p class="gw-st">The giveaway was cancelled: fewer than ${s.min || 10} players entered.</p>`;
     if (!s.open) return s.won ? `<p class="gw-st"><b>You won the Battle Pass!</b> Check your Discord DMs.</p>` : `<p class="gw-st">The giveaway has ended. ${s.winner ? `Winner: <b>${esc(s.winner)}</b>` : "The winner was posted in Discord."}</p>`;
     if (!(cloudUser && signedIn())) return `<button class="pill gw-btn" type="button" data-gw="in">Sign in with Discord to enter</button>`;
     if (s.entered) return `<p class="gw-st"><b>✓ You're in.</b> The winner is drawn ${esc(gwEndTxt())} and posted in Discord.</p>`;
@@ -6910,7 +6911,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   function fillGw() {
     const el = $("gw-card"); if (!el) return;
     el.hidden = !gwSt; if (!gwSt) return;
-    el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="poll-tag gw-tag">Giveaway</span><span class="tiny">${esc(gwSt.open ? gwLeft() : "ended")}</span></div><b style="font-size:22px;letter-spacing:-.4px">Battle Pass</b><p class="tiny" style="margin:0">1 winner, drawn at random on ${esc(gwEndTxt())}. Open to everyone who has played a Repline routine. ${gwSt.entries} player${gwSt.entries === 1 ? "" : "s"} in.</p>${gwAct()}<span class="gw-fine">Not sponsored by or affiliated with Epic Games.</span>`;
+    el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="poll-tag gw-tag">Giveaway</span><span class="tiny">${esc(gwSt.open ? gwLeft() : "ended")}</span></div><b style="font-size:22px;letter-spacing:-.4px">Battle Pass</b><p class="tiny" style="margin:0">1 winner, drawn at random on ${esc(gwEndTxt())}. Open to everyone who has played a Repline routine. Needs at least ${gwSt.min || 10} players. ${gwSt.entries} player${gwSt.entries === 1 ? "" : "s"} in.</p>${gwAct()}<span class="gw-fine">Not sponsored by or affiliated with Epic Games.</span>`;
     bindGw(el);
   }
   function gwPopup() {
@@ -6919,7 +6920,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     gwPopShown = true;
     openModal(`<h2 id="sheet-t" class="sr-only">Battle Pass giveaway</h2>
       <div id="gw-pop" style="display:flex;flex-direction:column;gap:16px">${gwTicket()}<div id="gw-act">${gwAct()}</div></div>
-      <p class="rp-sub" style="margin:0">One entry per account. The winner gets a Discord DM to send the Battle Pass to their Epic account.</p>
+      <p class="rp-sub" style="margin:0">One entry per account. Needs at least ${gwSt.min || 10} players, otherwise it is cancelled. The winner gets a Discord DM to send the Battle Pass to their Epic account.</p>
       <div class="wl-links"><button type="button" id="gw-later" data-close>Later</button></div>
       <span class="gw-fine">Not sponsored by or affiliated with Epic Games.${cloudUser ? " You'll find the giveaway on Today." : ""}</span>`,
       (sh, close) => { sh.classList.add("wl", "rp"); bindGw(sh, close); },
