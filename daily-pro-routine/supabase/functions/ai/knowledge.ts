@@ -45,6 +45,7 @@ In-game Tools: Focus Cue (a cue word by voice), Focus Tunnel (Windows only, dark
 ## Winter (Christmas update 1.34.0)
 December to February snow falls on the Today page (it settles on the cards; move the mouse to blow it). Turn it off in Profile, Overlay & sound, Motion, "Winter snow on Today". There are a few hidden surprises; don't reveal them, just say there are some to find.
 Menu icons sit in tiles; the selected one is white.
+Menu (1.35.0): Today, Train (Routines, Personal Plan), Progress (Stats, Aim, Leaderboard, Friends), Teams, More (News, Mind & Body, In-game Tools, Plans). Free Play saves only the minutes really played; under one minute is not saved.
 
 ## Mind & Body
 Breathing (box, cyclic sighing, long exhale free; more in Pro), focus games, hand and arm warm-up with a 3D hand (3 or 6 min). Not medical advice.
