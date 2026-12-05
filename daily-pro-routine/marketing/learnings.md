@@ -50,3 +50,4 @@ Running log for the daily TikTok task. Read it before each new video, add what y
 - 28 Nov: g3 9.0–10.9, g1 24.0–25.5 (hook only)
 - 28 Nov (Focus Cue): g1 14.0–16.3, 0.2–2.4, 26.0–26.6, 27.6–28.7, 28.65–29.75
 - g3 stalls (misedits): 27.5–28.5 and 33–34, never use
+- 5 Dec (app tour + Battle Pass): g3 32.2–34.5 as the "fail" hook only (misedit, "Unable to Edit Building"); the rest is real app footage (Playwright, demo data). Voice Liam, silences cut + 1.08x tempo to fit 19.8 s.
