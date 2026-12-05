@@ -230,6 +230,57 @@ const ideaModal = () => modal("idea_modal", "Suggest a feature", [
 ]);
 const field = (it: any, id: string) => { for (const row of it.data.components || []) for (const c of row.components || []) if (c.custom_id === id) return String(c.value || "").trim(); return ""; };
 
+// ---------- Battle Pass giveaway (038_giveaway.sql) ----------
+const ANN = "1570387421269467186"; // #announcements
+function gwRow(id: number, n: number, ended = false) {
+  return [{ type: 1, components: [{ type: 2, style: 2, label: ended ? "Giveaway ended" : `Enter giveaway${n ? ` · ${n} in` : ""}`, emoji: { name: "🎟️" }, custom_id: `gw:${id}`, disabled: ended }] }];
+}
+async function gwCount(id: number) {
+  const { count } = await db.from("giveaway_entries").select("discord_id", { count: "exact", head: true }).eq("giveaway_id", id);
+  return count || 0;
+}
+async function gwEnter(id: number, uid: string, wait: (p: Promise<unknown>) => void) {
+  const say = (content: string) => json({ type: 4, data: { flags: EPH, content } });
+  const { data: g } = await db.from("giveaways").select("*").eq("id", id).maybeSingle();
+  if (!g) return say("This giveaway doesn't exist any more.");
+  if (g.drawn_at || new Date(g.ends_at).getTime() <= Date.now()) return say("This giveaway has ended.");
+  const { data: prof } = await db.from("profiles").select("id").eq("discord_id", uid).maybeSingle();
+  if (!prof) return say("You need a Repline account with this Discord account first.\n1. Sign in with Discord at https://repline.pages.dev\n2. Play any routine (Quick Start takes 15 min)\n3. Press the button again.");
+  const { data: ok } = await db.rpc("ever_played", { u: prof.id });
+  if (ok !== true) return say("Almost there. Only players who have played a routine can enter.\nPlay any routine at https://repline.pages.dev (Quick Start takes 15 min), then press the button again.");
+  const { error } = await db.from("giveaway_entries").insert({ giveaway_id: id, discord_id: uid, user_id: prof.id });
+  if (error) return say(`You're already in. The winner is drawn <t:${Math.floor(new Date(g.ends_at).getTime() / 1000)}:R>. Good luck!`);
+  wait((async () => {
+    if (g.channel_id && g.message_id) await api(`/channels/${g.channel_id}/messages/${g.message_id}`, "PATCH", { components: gwRow(id, await gwCount(id)) });
+  })());
+  return say(`You're in! 🎟️ The winner is drawn <t:${Math.floor(new Date(g.ends_at).getTime() / 1000)}:R> and announced in <#${ANN}>. Good luck!`);
+}
+async function gwDraw() {
+  const { data: due } = await db.from("giveaways").select("*").is("drawn_at", null).lte("ends_at", new Date().toISOString());
+  for (const g of due || []) {
+    const { data: lock } = await db.from("giveaways").update({ drawn_at: new Date().toISOString() }).eq("id", g.id).is("drawn_at", null).select("id");
+    if (!lock || !lock.length) continue;
+    const { data: entries } = await db.from("giveaway_entries").select("discord_id, user_id").eq("giveaway_id", g.id);
+    const list = entries || [];
+    const ch = g.channel_id || ANN;
+    if (!list.length) {
+      await api(`/channels/${ch}/messages`, "POST", { content: `The ${g.prize} giveaway has ended without entries.` });
+      continue;
+    }
+    const r = new Uint32Array(1); crypto.getRandomValues(r);
+    const w = list[r[0] % list.length];
+    await db.from("giveaways").update({ winner_discord_id: w.discord_id, winner_user_id: w.user_id }).eq("id", g.id);
+    if (g.message_id) await api(`/channels/${ch}/messages/${g.message_id}`, "PATCH", { components: gwRow(g.id, list.length, true) });
+    await api(`/channels/${ch}/messages`, "POST", {
+      content: `## 🎉 Giveaway winner\n<@${w.discord_id}> wins the **${g.prize}**!\n\n${list.length} player${list.length === 1 ? "" : "s"} entered, one was drawn at random. We'll DM you to send it over.\nThanks to everyone who took part.`,
+      allowed_mentions: { users: [w.discord_id] },
+      message_reference: g.message_id ? { message_id: g.message_id, fail_if_not_exists: false } : undefined
+    });
+    await dm(w.discord_id, { content: `🎉 You won the **${g.prize}** in the Repline giveaway!\nA Repline dev will message you here within 24 hours to send it to your Epic account. Please keep your DMs open.` });
+    for (const d of await devIds()) await dm(d, { content: `🎟️ Giveaway #${g.id} (${g.prize}) drawn: <@${w.discord_id}> won out of ${list.length} entries. Please contact them to send the prize.` });
+  }
+}
+
 async function handle(it: any, wait: (p: Promise<unknown>) => void) {
   const user = it.member ? it.member.user : it.user;
   const uid = user ? String(user.id) : "";
@@ -240,6 +291,8 @@ async function handle(it: any, wait: (p: Promise<unknown>) => void) {
     const id: string = it.data.custom_id || "";
     if (id === "bug_open") return json(reportModal());
     if (id === "idea_open") return json(ideaModal());
+    const gw = /^gw:(\d+)$/.exec(id);
+    if (gw) return gwEnter(+gw[1], uid, wait);
     if (id === "bug_mine" || id === "idea_mine") {
       const idea = id === "idea_mine";
       const { data } = await db.from("bug_reports").select("id, what, status, votes").eq("discord_id", uid).eq("kind", idea ? "idea" : "bug").order("id", { ascending: false }).limit(10);
@@ -342,5 +395,6 @@ Deno.serve(async (req) => {
   }
   let b: any = {}; try { b = JSON.parse(body); } catch { /* ignore */ }
   if (b && b.bugs && (await cronOk(req))) { await processPending(); return json({ ok: true }); }
+  if (b && b.giveaway_draw && (await cronOk(req))) { await gwDraw(); return json({ ok: true }); }
   return json({ ok: false }, 400);
 });
