@@ -1231,6 +1231,23 @@ a { text-decoration-color: rgba(245,245,247,.35); }
 @media (prefers-reduced-motion: reduce) { :root:not(.anim) .dstep.now .dbox::after { animation: none; display: none; } }
 
 .sheet.rp { width: min(640px, 100%); gap: 16px; }
+/* Battle Pass giveaway (038/039, 5-8 Dec 2026) */
+.pill.gw-btn { color: #fff; font-weight: 600; background: linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,255,255,.10)); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.45), inset 0 1px 0 rgba(255,255,255,.8), 0 10px 24px -10px rgba(0,0,0,.8); }
+.pill.gw-btn:hover { color: #fff; background: linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,.16)); }
+.gw-tk { position: relative; display: grid; grid-template-columns: 1fr auto; background: #f5f5f7; color: #0c0c0e; border-radius: 22px; overflow: hidden; }
+.gw-tk > div { padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.gw-tk .gw-stub { border-left: 2px dashed #b8b8be; align-items: center; justify-content: center; text-align: center; padding: 18px 22px; }
+.gw-tk .gw-stub b { font-size: 28px; line-height: 1; letter-spacing: -.02em; }
+.gw-tk .gw-stub span { font-size: 12px; color: #6e6e76; }
+.gw-tk .gw-k { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #6e6e76; }
+.gw-tk .gw-t { font-size: clamp(34px, 6vw, 48px); font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+.gw-tk .gw-m { font-size: 14px; color: #3a3a40; }
+.gw-st { margin: 0; font-size: 14px; color: #c7c7cc; }
+.gw-st b { color: #f5f5f7; }
+.gw-fine { font-size: 11px; color: #6e6e76; }
+.gw-card .gw-tag { align-self: flex-start; }
+@media (max-width: 520px) { .gw-tk { grid-template-columns: 1fr; } .gw-tk .gw-stub { border-left: 0; border-top: 2px dashed #b8b8be; } }
+
 .rp-big { font-size: clamp(28px, 4vw, 36px); line-height: 1.08; letter-spacing: -.02em; font-weight: 700; }
 .rp-sub { font-size: 14px; color: #a1a1a6; margin-top: -8px; }
 .rp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -5761,6 +5778,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     refreshView();
     cloudNotices();
     welcomeCheck();
+    gwCheck();
   }
   // Referral links: repline.pages.dev/r/abc123 (or ?ref=abc123)
   (function () {
@@ -6882,6 +6900,68 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     try { const { data, error } = await sb.rpc("poll_vote", { p_poll: "map", p_answer: a }); if (error) throw error; pollSt = data; pollEdit = false; fillPoll(); toast("Vote saved"); }
     catch (e) { toast(String(e && e.message || "").includes("closed") ? "The poll has ended" : "Could not save your vote. Try again."); }
   }
+
+  // Battle Pass giveaway (038/039, 5-8 Dec 2026): popup on every app open until the player is in, card on Today.
+  // Same entries as the button in Discord #announcements; the `discord` function draws and posts the winner.
+  let gwSt = null, gwAt = 0, gwPopShown = false;
+  async function loadGw(force) {
+    if (!sb) return null;
+    if (!force && Date.now() - gwAt < 60000) return gwSt;
+    gwAt = Date.now();
+    try { const { data, error } = await sb.rpc("giveaway_state"); if (!error) { gwSt = data || null; fillGw(); } } catch (e) {}
+    return gwSt;
+  }
+  const gwEndTxt = () => new Date(gwSt.ends_at).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  function gwLeft() {
+    const ms = new Date(gwSt.ends_at) - Date.now(); if (ms <= 0) return "drawing now";
+    const h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+    return h >= 24 ? `${Math.floor(h / 24)}d ${h % 24}h left` : h ? `${h}h ${m}m left` : `${Math.max(1, m)}m left`;
+  }
+  function gwAct() {
+    const s = gwSt;
+    if (!s.open) return s.won ? `<p class="gw-st"><b>You won the Battle Pass!</b> Check your Discord DMs.</p>` : `<p class="gw-st">The giveaway has ended. ${s.winner ? `Winner: <b>${esc(s.winner)}</b>` : "The winner was posted in Discord."}</p>`;
+    if (!(cloudUser && signedIn())) return `<button class="pill gw-btn" type="button" data-gw="in">Sign in with Discord to enter</button>`;
+    if (s.entered) return `<p class="gw-st"><b>✓ You're in.</b> The winner is drawn ${esc(gwEndTxt())} and posted in Discord.</p>`;
+    if (!s.eligible) return `<p class="gw-st">Play one routine to enter. Any routine counts, Quick Start takes 15 min.</p><div><button class="pill gw-btn" type="button" data-gw="play">Play Quick Start</button></div>`;
+    return `<div><button class="pill gw-btn" type="button" data-gw="enter">Enter giveaway</button></div>`;
+  }
+  const gwTicket = () => `<div class="gw-tk"><div><span class="gw-k">Repline giveaway · ${esc(gwSt.open ? gwLeft() : "ended")}</span><span class="gw-t">Battle Pass</span><span class="gw-m">1 winner, drawn at random on ${esc(gwEndTxt())}. ${gwSt.entries} player${gwSt.entries === 1 ? "" : "s"} in.</span></div><div class="gw-stub"><b>${gwSt.entries}</b><span>entered</span></div></div>`;
+  function bindGw(root, close) {
+    root.querySelectorAll("[data-gw]").forEach((b) => b.addEventListener("click", async () => {
+      const k = b.dataset.gw;
+      if (k === "in") { if (close) close(); startSignIn(); return; }
+      if (k === "play") { if (close) close(); S.goal = "quick"; S.len = "15"; resetRun(); save(); go("plan"); return; }
+      b.disabled = true;
+      try {
+        const { data, error } = await sb.rpc("giveaway_enter", { p_id: gwSt.id }); if (error) throw error;
+        if (data && data.error) { b.disabled = false; toast({ ended: "The giveaway has ended", not_played: "Play one routine first", no_discord: "Sign in with Discord to enter", sign_in: "Sign in first" }[data.error] || "Couldn't enter. Try again."); return; }
+        gwSt = data; toast("You're in the giveaway"); fillGw();
+        const pop = document.querySelector("#gw-pop"); if (pop) { pop.innerHTML = gwTicket() + `<div id="gw-act">${gwAct()}</div>`; }
+        const l = document.querySelector("#gw-later"); if (l) l.textContent = "Done";
+      } catch (e) { b.disabled = false; toast("Couldn't enter. Try again."); }
+    }));
+  }
+  function fillGw() {
+    const el = $("gw-card"); if (!el) return;
+    el.hidden = !gwSt; if (!gwSt) return;
+    el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="poll-tag gw-tag">Giveaway</span><span class="tiny">${esc(gwSt.open ? gwLeft() : "ended")}</span></div><b style="font-size:22px;letter-spacing:-.4px">Battle Pass</b><p class="tiny" style="margin:0">1 winner, drawn at random on ${esc(gwEndTxt())}. Open to everyone who has played a Repline routine. ${gwSt.entries} player${gwSt.entries === 1 ? "" : "s"} in.</p>${gwAct()}<span class="gw-fine">Not sponsored by or affiliated with Epic Games.</span>`;
+    bindGw(el);
+  }
+  function gwPopup() {
+    if (gwPopShown || !gwSt || !gwSt.open || gwSt.entered) return;
+    if (document.querySelector(".rft") || !$("modal").hidden || (S.active && S.b > 0) || view === "training") { let n = 0; const t = setInterval(() => { if (++n > 240 || gwPopShown) return clearInterval(t); if (!document.querySelector(".rft") && $("modal").hidden && !(S.active && S.b > 0)) { clearInterval(t); gwPopup(); } }, 500); return; }
+    gwPopShown = true;
+    openModal(`<h2 id="sheet-t" class="sr-only">Battle Pass giveaway</h2>
+      <div id="gw-pop" style="display:flex;flex-direction:column;gap:16px">${gwTicket()}<div id="gw-act">${gwAct()}</div></div>
+      <p class="rp-sub" style="margin:0">One entry per account. The winner gets a Discord DM to send the Battle Pass to their Epic account.</p>
+      <div class="wl-links"><button type="button" id="gw-later" data-close>Later</button></div>
+      <span class="gw-fine">Not sponsored by or affiliated with Epic Games.${cloudUser ? " You'll find the giveaway on Today." : ""}</span>`,
+      (sh, close) => { sh.classList.add("wl", "rp"); bindGw(sh, close); },
+      () => { sh0().classList.remove("wl", "rp"); });
+  }
+  async function gwCheck() { await loadGw(true); setTimeout(gwPopup, 1500); }
+  // signed-out visitors see it too, on PC and phone
+  setTimeout(() => { let tok = null; try { tok = localStorage.getItem("sb-wjwjvwjwlipjxsgufffj-auth-token"); } catch (e) {} if (!tok && !cloudUser) gwCheck(); }, 2500);
   // the focus a coach set for this week (used by the Personal Plan)
   const teamFocus = () => { const t = (myTeams || []).find((x) => x.focus && isPlayerRole(x.role)); return t ? { focus: t.focus, team: t.name } : null; };
   // open tasks from coaches (for Today)
@@ -7162,6 +7242,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     { const jc = joinCard(); if (jc) { $("me-cards").insertAdjacentHTML("afterbegin", jc); const jb = $("me-cards").querySelector("[data-join]"); if (jb) jb.addEventListener("click", () => { signingIn = false; startSignIn(); }); } }
     $("me-rem").addEventListener("click", () => { drawerTab = "training"; openDrawer(); setTimeout(() => { const r = $("rem-sec"); if (r) r.scrollIntoView({ block: "start" }); }, 60); });
     if (cup) $("me-cards").insertAdjacentHTML("afterbegin", `<button class="c-card" type="button" data-cupcard style="text-align:left;border:0;font:inherit;color:inherit;cursor:pointer"><span class="tiny">Next cup${cup.x ? " · expected" : ""}</span><span class="big-n">${cupDay(cup.s) === "Today" ? hm(new Date(cup.s)) : esc(new Date(cup.s).toLocaleDateString("en-GB", { weekday: "short" })) + " " + hm(new Date(cup.s))}</span><span class="tiny">${esc(cup.name)}</span></button>`);
+    if (sb && cloudUser) { $("me-cards").insertAdjacentHTML("afterbegin", `<div class="c-card poll-card gw-card" id="gw-card" hidden></div>`); fillGw(); loadGw(); }
     if (sb && cloudUser && Date.now() < POLL_END) { $("me-cards").insertAdjacentHTML("afterbegin", `<div class="c-card poll-card" id="poll-card"></div>`); if (pollSt) fillPoll(); loadPoll(); }
     { const tk = teamTasks(); if (tk.length) { const k = tk[0]; $("me-cards").insertAdjacentHTML("afterbegin", `<div class="c-card tm-today"><span class="tiny">From your coach · ${esc(k.team)}</span><b style="font-size:19px">${esc(k.title)}</b><span class="tiny">${Math.min(k.done || 0, k.times)}/${k.times} done · ${esc(dueTxt(k.due))}${tk.length > 1 ? ` · +${tk.length - 1} more` : ""}</span><div style="display:flex;gap:12px;align-items:center"><button class="pill sm" type="button" data-ttoday>Start</button><a class="tiny" href="#teams">Team ›</a></div></div>`); $("me-cards").querySelector("[data-ttoday]").addEventListener("click", () => startTask(k)); } }
     loadMyTeams();
