@@ -748,6 +748,11 @@ html.anim .pro-row { animation: proShine 5s linear infinite; }
 .gstat i { width: 8px; height: 8px; border-radius: 50%; background: #ffb340; box-shadow: 0 0 0 3px rgba(255,179,64,.18); }
 .gstat.on { color: var(--porcelain); }
 .gstat.on i { background: var(--pos); box-shadow: 0 0 0 3px rgba(94,211,154,.2); }
+.len-tag { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 700; background: #f5f5f7; color: #0e0e0e; border-radius: 999px; padding: 2px 10px; }
+.tmr { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; justify-content: space-between; background: var(--carbon); border-radius: 22px; padding: 16px 20px; max-width: 520px; }
+.tmr > div { display: grid; gap: 2px; min-width: 0; flex: 1 1 220px; }
+.tmr span { color: var(--muted, #9a9aa0); font-size: 14px; }
+.tmr.done b::before { content: "✓ "; color: #1fae5b; }
 .vcheck { display: grid; gap: 8px; background: var(--carbon); border-radius: 22px; padding: 20px 22px; min-width: min(420px, 100%); max-width: 520px; justify-items: start; }
 .vcheck > b { font-size: 21px; letter-spacing: -.3px; }
 .vcheck.ver { box-shadow: inset 0 0 0 1px rgba(216,216,216,.35); }
@@ -1802,11 +1807,12 @@ select.tm-in { appearance: auto; }
   </section>
   <!-- Phone visitors (1 Dec 2026): Repline is trained on PC, so phones get a start that works there -->
   <section class="phs wrap" id="phone-start" hidden aria-labelledby="phs-t">
-    <h1 class="phs-t" id="phs-t">You train on PC. Start right here.</h1>
-    <p class="phs-p">Repline runs your daily Fortnite routine on your PC. Get it ready now, train tonight.</p>
+    <h1 class="phs-t" id="phs-t">Train on console or PC.</h1>
+    <p class="phs-p">On PS5, Xbox or Switch, keep this page open next to your TV: timer, map code and next set, right on your phone. On PC, we DM you the link.</p>
     <button class="phs-go" type="button" id="phs-in"><b>Sign in with Discord</b><span>We DM you the link for your PC, plus a reminder tonight</span></button>
     <p class="phs-p" style="margin-top:6px">Try it now on your phone:</p>
     <div class="phs-list">
+      <button type="button" data-phs="console"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9h12a3 3 0 0 1 3 3v3a2 2 0 0 1-3.4 1.4L15 14H9l-2.6 2.4A2 2 0 0 1 3 15v-3a3 3 0 0 1 3-3zM8 11v2M7 12h2M16 12h.01"/></svg><span><b>I play on console</b><small>Quick Start · 15 min, runs on this phone</small></span></button>
       <button type="button" data-phs="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><span><b>Box breathing</b><small>2 min · calm before a game</small></span></button>
       <button type="button" data-phs="warm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-12 0v-2a1.5 1.5 0 0 1 3 0"/></svg><span><b>Hand warm-up</b><small>3 min · follow the 3D hand</small></span></button>
       <button type="button" data-phs="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span><b>Build your Personal Plan</b><small>Ready on your PC tonight</small></span></button>
@@ -2028,6 +2034,7 @@ select.tm-in { appearance: auto; }
       <div id="done-check"></div>
       <div id="done-xp"></div>
       <div id="done-fact"></div>
+      <div id="done-tmr"></div>
       <div id="done-share"></div>
       <div id="done-coach"></div>
       <div id="done-mind"></div>
@@ -3726,13 +3733,16 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   function buildLen() {
     $("len-goal").textContent = goal(S.goal).name;
     const box = $("pick-len"); box.innerHTML = "";
-    goal(S.goal).lengths.forEach((l) => {
+    // 6 Dec 2026: of 7 started plans over 3 h none was finished, while 15-60 min plans were finished 2 of 3 times.
+    // New players get the shortest length marked; long ones say how long they really are.
+    const ls = goal(S.goal).lengths, newP = !store.get("rl.last", null), shortest = ls.reduce((a, l) => (totalMin(l.sets) < totalMin(a.sets) ? l : a), ls[0]);
+    ls.forEach((l) => {
       const bl = l.sets, t = totalMin(bl);
       const b = document.createElement("button");
       b.type = "button"; b.className = "len"; b.setAttribute("aria-pressed", S.len === l.id ? "true" : "false");
       const locked = lengthLocked(goal(S.goal), l);
       if (locked) b.classList.add("locked");
-      b.innerHTML = `<span class="small">${esc(l.name)}${locked ? ' <span class="lock">🔒 <b>Standard</b></span>' : ""}</span><span><span class="stat">${fmtMin(t)}</span><br><span class="small">${bl.length} sets</span></span>`;
+      b.innerHTML = `<span class="small">${esc(l.name)}${locked ? ' <span class="lock">🔒 <b>Standard</b></span>' : ""}</span><span><span class="stat">${fmtMin(t)}</span><br><span class="small">${bl.length} sets</span>${newP && l === shortest ? '<br><span class="len-tag">Start here</span>' : t >= 180 ? `<br><span class="small">End any time, every minute counts</span>` : ""}</span>`;
       b.addEventListener("click", () => { if (locked) { toast("Standard unlocks every length."); go("plans"); return; } if (S.len !== l.id) { S.len = l.id; resetRun(); } save(); go("plan"); });
       box.appendChild(b);
     });
@@ -5089,6 +5099,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     shareLast = { name: z.name, sets: bl0.length, done: Math.max(doneN, 1), min: realMin, counted: false };
     rmDone = { at: Date.now(), name: z.name, min: realMin, counted: false };
     if ($("done-share")) $("done-share").innerHTML = "";
+    tmrCard();
     const keep = { goal: S.goal, len: S.len, cup: S.cup };
     S = Object.assign(fresh(), keep); store.del(KEY);
     pushOverlay(true); watchGames();
@@ -5268,6 +5279,20 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     el.querySelector('[data-sh="go"]').addEventListener("click", (e) => shareGo(fmt, d, e.currentTarget));
     el.querySelector('[data-sh="save"]').addEventListener("click", () => shareDraw(fmt, d).toBlob((b) => b && shareSave(b, fmt), "image/png"));
     el.querySelector('[data-sh="link"]').addEventListener("click", (e) => copyText(shareUrl(), e.currentTarget, "Invite link copied"));
+  }
+  // 6 Dec 2026: only 9 of 46 players ever trained on a second day and 5 had a reminder. One tap after a routine
+  // sets a daily Discord reminder at this time (Profile → Training → Reminder changes it).
+  function tmrCard() {
+    const el = $("done-tmr"); if (!el) return;
+    const r = remGet();
+    if (!cloudUser || (r.on && (r.dc || r.push || (r.win && DESK)))) { el.innerHTML = ""; return; }
+    const d = new Date(), m = Math.round((d.getHours() * 60 + d.getMinutes()) / 15) * 15 % 1440;
+    const t = `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+    el.innerHTML = `<div class="tmr"><div><b>Same time tomorrow?</b><span>The Repline bot sends you a Discord message at ${t} each day. Not on days you already trained.</span></div><button class="pill" type="button" id="tmr-on">Remind me at ${t}</button></div>`;
+    $("tmr-on").addEventListener("click", () => {
+      saveRem({ on: true, time: t, days: [1, 2, 3, 4, 5, 6, 7], skip: true, dc: true });
+      el.innerHTML = `<div class="tmr done"><div><b>Reminder set for ${t}.</b><span>Change it in Profile → Training → Reminder.</span></div></div>`;
+    });
   }
   function shareAfterRun(counted) {
     const el = $("done-share"); if (!el || !shareLast) return;
@@ -6303,7 +6328,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   ];
   function openWelcome(force) {
     if (pickerOpen || (pickerShown && !force)) return;
-    if (isPhoneUA() && !DESK && !force) { pickerShown = true; toast("Repline runs on your PC: open repline.pages.dev there"); return; }
+    if (isPhoneUA() && !DESK && !force) { pickerShown = true; toast("On PC? The link is in your Discord DMs."); }
     if (document.querySelector(".rft") || (!$("modal").hidden)) { let n = 0; const t = setInterval(() => { if (++n > 120) return clearInterval(t); if (!document.querySelector(".rft") && $("modal").hidden) { clearInterval(t); openWelcome(force); } }, 500); return; }
     if (S.active && S.b > 0) return;
     pickerOpen = true; pickerShown = true;
@@ -6819,6 +6844,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   { const pi = $("phs-in"); if (pi) pi.addEventListener("click", () => { signingIn = false; startSignIn(); }); }
   document.querySelectorAll("[data-phs]").forEach((b) => b.addEventListener("click", () => {
     const k = b.dataset.phs;
+    if (k === "console") { go("quick"); return; }
     if (k === "box") { try { sessionStorage.setItem("rl.mindPick", "box"); } catch (e) {} go("mind"); }
     else if (k === "warm") { go("mind"); setTimeout(() => { if (window.ReplineWarm) ReplineWarm.open({ start: true }); }, 150); }
     else if (k === "remote") go("remote");
@@ -7069,9 +7095,12 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     bindGw(el);
   }
   function gwPopup() {
-    if (gwPopShown || !gwSt || !gwSt.open || gwSt.entered) return;
+    // 6 Dec 2026: "Later" was the most pressed button on Today (8 players, 14 times): at most once a day per device,
+    // and not in a visit that already showed the routine picker.
+    if (gwPopShown || !gwSt || !gwSt.open || gwSt.entered || pickerShown || store.get("rl.gwPop", "") === today()) return;
     if (document.querySelector(".rft") || !$("modal").hidden || (S.active && S.b > 0) || view === "training") { let n = 0; const t = setInterval(() => { if (++n > 240 || gwPopShown) return clearInterval(t); if (!document.querySelector(".rft") && $("modal").hidden && !(S.active && S.b > 0)) { clearInterval(t); gwPopup(); } }, 500); return; }
-    gwPopShown = true;
+    if (pickerShown) return;
+    gwPopShown = true; store.set("rl.gwPop", today());
     openModal(`<h2 id="sheet-t" class="sr-only">Battle Pass giveaway</h2>
       <div id="gw-pop" style="display:flex;flex-direction:column;gap:16px">${gwTicket()}<div id="gw-act">${gwAct()}</div></div>
       <p class="rp-sub" style="margin:0">One entry per account. Needs at least ${gwSt.min || 10} players, otherwise it is cancelled. The winner gets a Discord DM to send the Battle Pass to their Epic account.</p>
