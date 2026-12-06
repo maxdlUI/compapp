@@ -20,7 +20,7 @@ Sign in with Discord (free). Repline is an independent service, not affiliated w
 - After sign-in a "Choose your routine" popup starts a routine in one tap.
 
 ## Personal Plan
-Page https://repline.pages.dev/#ai. Pick your time (15 to 90 min) and write what you want to train (weak spots, cup date, input). It builds a routine from Repline's sets. Standard 1 a day, Pro 3 a day. Free players get one once.
+Page https://repline.pages.dev/#ai. Pick your time (15 to 90 min) and write what you want to train (weak spots, cup date, input). It builds a routine from Repline's sets. Free 1 a week (Monday to Sunday), Standard 1 a day, Pro 3 a day. New players also get one extra free plan once.
 Repline Bot (chat in the Personal Plan): after the routine is built it writes what to look out for in each set, and after the routine tips for real matches. Players can reply and ask about their routine.
 
 ## Teams (own tab in the menu, Teams: https://repline.pages.dev/#teams)
@@ -36,7 +36,7 @@ Every Fortnite cup in your region, live from Epic, with a countdown and the next
 Ranked by playtime: every minute really played (server-checked, pauses don't count). Weeks start Monday, months on the 1st (Berlin time). Monthly prizes: #1 3 months Pro, #2-3 1 month Pro, #4-10 1 month Standard. Weekly Top 3 get a Discord shout-out. One account per person. Verified mark (Windows app): Fortnite or KovaaK's running during game sets.
 
 ## Plans
-Free; Standard 3.99 EUR a month (29.99 a year): every routine in every length, 2 own routines, Personal Plan 1 a day, in-game overlay; Pro 6.99 EUR a month (49.99 a year): unlimited own routines, Personal Plan 3 a day, more customization, Pro routines.
+Free; Standard 3.99 EUR a month (29.99 a year): every routine in every length, 2 own routines, Personal Plan 1 a day, in-game overlay (Free: Personal Plan 1 a week); Pro 6.99 EUR a month (49.99 a year): unlimited own routines, Personal Plan 3 a day, more customization, Pro routines.
 Launch month: every Pro feature is free for everyone signed in until 12 December 2026 (end of day). Payments are not open yet ("Coming soon").
 
 ## Windows app
@@ -48,6 +48,7 @@ December to February snow falls on the Today page (it settles on the cards; move
 Menu icons sit in tiles; the selected one is white.
 Menu (1.38.0): Today, Train (Routines, Personal Plan), Progress (Stats, Aim, Leaderboard, Friends), Teams, Map, More (News, Mind & Body, In-game Tools, Plans).
 Map tab (1.38.0, new layout 1.39.0, free): the current Fortnite island from fortnite-api.com with all place names (can be hidden). Tools on the left with a key each: move, select, pen, arrow, circle, rectangle or square, text, pin, buddy (a person shape in a colour, optional name above, drag to move), base (top-down brick base in small, medium or large at true size, turn 0 or 45 degrees, stays visible when zoomed out), ruler in metres with the 280 m sight range (what is within 280 m of an enemy turns red), eraser. On the right: a tool card with only the options of the current tool, the list of everything on the map, and view switches (names, small places, grid A-J / 1-10, dim). Everything placed is standalone; groups only exist if the player makes one (+ Group, rename by double-tap, hide, move things into a group from the selection card). Signed in, the board is saved to the account and opens live on the phone (button "On your phone"). No storm or zone prediction: there is no official source for zone data. Font of the whole app: Barlow. Under one minute played is not saved.
+Console players on a phone: the phone start page has "I play on console", which starts Quick Start on the phone; keep it next to the TV. After a routine, "Remind me at …" sets a daily Discord reminder at that time.
 Phone remote (1.36.0, free for everyone): while a routine runs on the PC (website or Windows app), the phone shows the set, time left, the map code (tap to copy) and what is next, and has Pause/Start, Next set, Back and in the switch break "Ready" and +15 s. Connect: phone icon on the training page or "Use your phone as a remote" under Start training shows a QR code and a 6-digit code; or open repline.pages.dev on the phone signed in with the same Discord account and tap Phone remote (route #remote). It is the free stand-in for the in-game overlay, which comes with Standard and Pro.
 
 ## Mind & Body

@@ -1,0 +1,2 @@
+-- 043 (6 Dec 2026): Free players get 1 Personal Plan a week (Mon-Sun, Berlin), so the most used feature stays after
+-- the launch month. The one-time welcome plan stays on top of it. Applied as migration "free_weekly_plan".
