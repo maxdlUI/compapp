@@ -3331,7 +3331,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.40.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.39.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -7860,7 +7860,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
 
     // Windows + sources
     const dl = k.downloads || 0, ins = k.installs || 0, insR = dl >= 5 ? inPct(ins, dl) : null;
-    const wv = (k.installs_total || 0) < 3 ? inVerdict("wait", "Install pings start with Windows 1.40.0; older apps report once they update.") : inVerdict(insR == null ? inRate(inPct(k.apps_active7, k.installs_total), 40, 20) : inRate(insR, 70, 50), insR != null ? `${insR} % of downloads get installed and opened (70 % is good). ${inNum(k.apps_active7)} of ${inNum(k.installs_total)} apps were opened this week.` : `${inNum(k.apps_active7)} of ${inNum(k.installs_total)} installed apps were opened this week (40 % is good).`);
+    const wv = (k.installs_total || 0) < 3 ? inVerdict("wait", "Install counts start with the next Windows app update. Downloads from the site are counted already.") : inVerdict(insR == null ? inRate(inPct(k.apps_active7, k.installs_total), 40, 20) : inRate(insR, 70, 50), insR != null ? `${insR} % of downloads get installed and opened (70 % is good). ${inNum(k.apps_active7)} of ${inNum(k.installs_total)} apps were opened this week.` : `${inNum(k.apps_active7)} of ${inNum(k.installs_total)} installed apps were opened this week (40 % is good).`);
     if (insR != null && insR < 50) fixes.push(`Only ${insR} % of Windows downloads get opened. Check the installer warning (no code signing) and explain it on the download page.`);
     const vers = (d.versions || []).map((v) => `<span>${esc(v.version || "?")} <b>${v.n}</b></span>`).join(" · ");
     const rs = d.run_src || {}, rsT = Object.values(rs).reduce((a, b) => a + b, 0);
