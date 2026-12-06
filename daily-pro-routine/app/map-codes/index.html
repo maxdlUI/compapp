@@ -13,7 +13,10 @@
 <style>
 :root{color-scheme:dark;--bg:#000;--card:#111113;--line:#28282b;--text:#f5f5f7;--dim:#a1a1a6;--blue:#a0a0a0;--link:#c0c0c0}
 *{box-sizing:border-box}html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(/vendor/barlow-400.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(/vendor/barlow-600.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(/vendor/barlow-700.woff2) format("woff2")}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 Barlow,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:880px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
 header{border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}

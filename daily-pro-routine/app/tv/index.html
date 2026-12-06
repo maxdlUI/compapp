@@ -8,9 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap; src: url("/vendor/barlow-400.woff2") format("woff2"); }@font-face { font-family: "Barlow"; font-style: normal; font-weight: 500; font-display: swap; src: url("/vendor/barlow-500.woff2") format("woff2"); }@font-face { font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap; src: url("/vendor/barlow-600.woff2") format("woff2"); }@font-face { font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap; src: url("/vendor/barlow-700.woff2") format("woff2"); }@font-face { font-family: "Barlow"; font-style: normal; font-weight: 800; font-display: swap; src: url("/vendor/barlow-800.woff2") format("woff2"); }
 :root{--fg:#f5f5f7;--dim:rgba(245,245,247,.58);--faint:rgba(245,245,247,.14);--glass:rgba(20,20,22,.38);--green:#30d158;--gold:#e8c66a;--silver:#c9ccd1;--bronze:#c98d5a}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#000;color:var(--fg);font-family:Inter,system-ui,sans-serif;overflow:hidden;cursor:none}
+html,body{height:100%;background:#000;color:var(--fg);font-family:Barlow,system-ui,sans-serif;overflow:hidden;cursor:none}
 body.cur{cursor:default}
 /* background photos, black and white, slow drift */
 .bg{position:fixed;inset:-4%;background-size:cover;background-position:center;filter:saturate(1.5) brightness(.78) contrast(1.05);opacity:0;transition:opacity 4s ease;animation:drift 60s ease-in-out infinite alternate}
