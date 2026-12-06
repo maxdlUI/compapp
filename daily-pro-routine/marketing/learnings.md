@@ -35,6 +35,7 @@ Running log for the daily TikTok task. Read it before each new video, add what y
 
 | Date | Video | Length | Views | Likes | Saves | Notes |
 |---|---|---|---|---|---|---|
+| 6 Dec | 30 s hand warm-up (follow-along like box breathing: dark screen, the Repline 3D hand doing 4 moves × 3.5 s, countdown, "Save this", loops; `hand-warmup/`) | 18.8 s | – | – | – | hook "Cold hands = lost first fight" in frame 1, voice Liam |
 | 30 Nov | Rate these edits 1–10 (Edits Part 3) | 13.7 s | – | – | – | g3 28.6/30.9/9.0, g2 35.3, g1 0.6/30.0 |
 | 28 Nov | Focus Cue (fight makes you forget, Repline calls it out; cursor + camera, real in-game cue clip; `gen_cue.py`) | 17 s | – | – | – | g1 14.0 / 0.2 / 26.0 (3x replay) / 27.6 / 28.65 half speed |
 | 28 Nov | Play like the pros (app demo: Windows cursor, camera follows it; `gen_cursor.py`) | 17 s | – | – | – | hook over g3 9.0 / g1 24.0, then only app footage. Owner liked this style a lot: reuse cursor + camera app demos |

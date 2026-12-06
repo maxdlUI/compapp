@@ -1,0 +1,81 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: B; src: url(barlow-800.woff2); font-weight: 800; }
+@font-face { font-family: B; src: url(barlow-600.woff2); font-weight: 600; }
+html, body { margin: 0; width: 1080px; height: 1920px; background: #0e0e0e; overflow: hidden; font-family: B, sans-serif; color: #f5f5f7; }
+#cv { position: absolute; left: -150px; top: 180px; width: 1380px; height: 1380px; }
+.fade { position: absolute; left: 0; right: 0; top: 1450px; height: 470px; background: linear-gradient(rgba(14,14,14,0), #0e0e0e 45%); }
+.top { position: absolute; left: 70px; right: 70px; top: 150px; height: 400px; }
+.chip { display: inline-flex; gap: 14px; align-items: center; font-weight: 600; font-size: 38px; letter-spacing: .04em; color: #0e0e0e; background: #f5f5f7; border-radius: 999px; padding: 10px 26px; }
+.chip.ghost { background: transparent; color: #f5f5f7; border: 3px solid #f5f5f7; }
+h1 { margin: 26px 0 0; font-weight: 800; font-size: 116px; line-height: .95; letter-spacing: -.01em; text-transform: uppercase; }
+h1 .mark { background: #f5f5f7; color: #0e0e0e; padding: 0 16px; border-radius: 10px; }
+.sub { margin-top: 18px; font-weight: 600; font-size: 52px; color: #b9b9be; }
+.bar { position: absolute; left: 70px; right: 70px; top: 1620px; height: 14px; border-radius: 9px; background: #2a2a2e; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: #f5f5f7; border-radius: 9px; }
+.dots { position: absolute; left: 70px; top: 1670px; display: flex; gap: 14px; }
+.dots b { width: 54px; height: 10px; border-radius: 6px; background: #2a2a2e; }
+.dots b.on { background: #f5f5f7; }
+.sec { position: absolute; right: 70px; top: 1650px; font-weight: 800; font-size: 96px; font-variant-numeric: tabular-nums; }
+.foot { position: absolute; left: 70px; bottom: 90px; font-weight: 600; font-size: 34px; color: #8d8d93; }
+.save { position: absolute; inset: 0; display: none; background: rgba(14,14,14,.86); }
+.save .in { position: absolute; left: 70px; right: 70px; top: 700px; }
+.save h2 { margin: 0; font-weight: 800; font-size: 170px; line-height: .92; text-transform: uppercase; }
+.save p { margin: 24px 0 0; font-weight: 600; font-size: 60px; color: #d0d0d4; }
+</style></head>
+<body>
+<canvas id="cv" width="1080" height="1080"></canvas><div class="fade"></div>
+<div class="top"><span class="chip" id="chip"></span><h1 id="h1"></h1><div class="sub" id="sub"></div></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="dots" id="dots"><b></b><b></b><b></b><b></b></div>
+<div class="sec" id="sec"></div>
+<div class="foot">Full 3-min warm-up free on Repline</div>
+<div class="save" id="save"><div class="in"><h2>Save this</h2><p>for your next game.</p></div></div>
+<script src="warm.js"></script>
+<script>
+const { render, STEPS } = window.__WR;
+const S = (id) => STEPS.find((s) => s.id === id);
+const EX = [
+  { s: S("rub"), t0: 3.05, name: ["Rub your", "<span class=mark>hands</span>"], sub: "Fast. Until they feel warm." },
+  { s: S("circle"), t0: 6.55, name: ["Wrist", "<span class=mark>circles</span>"], sub: "Big ones. Both ways." },
+  { s: S("spread"), t0: 10.05, name: ["Spread your", "<span class=mark>fingers</span>"], sub: "Wide. Then close." },
+  { s: S("touch"), t0: 13.55, name: ["Thumb to", "<span class=mark>every finger</span>"], sub: "Quick and light." },
+];
+const LEN = 3.5, END = 17.05, $ = (id) => document.getElementById(id);
+let lastKey = "";
+window.setT = (t) => {
+  const cv = $("cv");
+  let ex = null, k = -1;
+  for (let j = EX.length - 1; j >= 0; j--) if (t >= EX[j].t0) { ex = EX[j]; k = j; break; }
+  if (!ex) {
+    // hook: the rub animation runs behind the title
+    render(cv, "clay", S("rub"), t);
+    const key = t < 2.1 ? "h1" : "h2";
+    if (key !== lastKey) {
+      lastKey = key;
+      $("chip").className = "chip ghost"; $("chip").textContent = "Hand warm-up";
+      $("h1").innerHTML = key === "h1" ? "Cold hands =<br><span class=mark>lost</span> first<br>fight" : "Do this<br><span class=mark>with me</span>";
+      $("sub").textContent = "";
+    }
+    $("bar").style.width = "0%"; $("sec").textContent = ""; [...$("dots").children].forEach((b) => b.classList.remove("on"));
+    $("save").style.display = "none";
+    return;
+  }
+  const lt = t - ex.t0;
+  render(cv, "clay", ex.s, lt + (ex.s.id === "touch" ? 0 : 0));
+  const key = "e" + k;
+  if (key !== lastKey) {
+    lastKey = key;
+    $("chip").className = "chip"; $("chip").textContent = `${k + 1} / 4`;
+    $("h1").innerHTML = ex.name.join("<br>"); $("sub").textContent = ex.sub;
+  }
+  const p = Math.min(1, lt / LEN);
+  $("bar").style.width = (p * 100).toFixed(2) + "%";
+  $("sec").textContent = Math.max(1, Math.ceil(LEN - lt));
+  [...$("dots").children].forEach((b, j) => b.classList.toggle("on", j <= k));
+  $("save").style.display = t >= END ? "block" : "none";
+};
+window.ready = document.fonts.ready.then(() => true);
+</script>
+</body></html>
