@@ -575,6 +575,18 @@ function autoInit() {
 ipcMain.handle("autostart:get", () => ({ on: autoGet(), available: app.isPackaged }));
 ipcMain.handle("autostart:set", (_e, on) => autoSet(!!on));
 
+// Install counter for the dev Insights page (042_insights.sql): a random install id in %APPDATA%/Repline/install.json,
+// one ping per app start with the version. No name, no account, no PC data.
+function installPing() {
+  if (!app.isPackaged) return;
+  const f = path.join(app.getPath("userData"), "install.json");
+  let id = null;
+  try { id = JSON.parse(fs.readFileSync(f, "utf8")).id; } catch (e) {}
+  if (!/^[a-z0-9-]{8,40}$/.test(id || "")) { id = require("crypto").randomUUID(); try { fs.writeFileSync(f, JSON.stringify({ id })); } catch (e) {} }
+  const key = "sb_publishable_xA1CO4em6oz2mocDqBC5jg_4WhlX13q";
+  fetch("https://wjwjvwjwlipjxsgufffj.supabase.co/rest/v1/rpc/app_ping", { method: "POST", headers: { apikey: key, "Content-Type": "application/json" }, body: JSON.stringify({ p_id: id, p_ver: app.getVersion() }) }).catch(() => {});
+}
+
 app.on("second-instance", () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
 app.whenReady().then(() => {
   Menu.setApplicationMenu(null);
@@ -584,6 +596,7 @@ app.whenReady().then(() => {
   kvLoad();
   try { setupUpdates(); } catch (e) { ulog("update setup failed", e); }
   try { autoInit(); } catch (e) { ulog("autostart init failed", e); }
+  try { installPing(); } catch (e) {}
   createMain();
   try { if (overlaySettings.enabled) createOverlay(); } catch (e) { ulog("overlay failed", e); }
   try { registerHotkeys(); } catch (e) {}

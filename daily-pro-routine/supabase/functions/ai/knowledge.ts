@@ -40,7 +40,7 @@ Free; Standard 3.99 EUR a month (29.99 a year): every routine in every length, 2
 Launch month: every Pro feature is free for everyone signed in until 12 December 2026 (end of day). Payments are not open yet ("Coming soon").
 
 ## Windows app
-Overlay on top of Fortnite (use Windowed Fullscreen). Settings: overlay position, size, opacity, sound. Tracking: game detection reads only the list of running programs; KovaaK's tracking reads KovaaK's own result files (Aim page). Both can be turned off in Profile, Training, Tracking. Starts with Windows (switch in Profile, Help, App). If Windows shows "Windows protected your PC": More info, Run anyway (the app is not signed, it is safe).
+Overlay on top of Fortnite (use Windowed Fullscreen). Settings: overlay position, size, opacity, sound. Tracking: game detection reads only the list of running programs; KovaaK's tracking reads KovaaK's own result files (Aim page). Both can be turned off in Profile, Training, Tracking. Usage data: the website counts anonymously which pages and buttons are used, to make Repline better: no name, no IP address, nothing typed, kept 90 days. Switch it off in Profile, Help, Privacy ("Share anonymous usage data"). Starts with Windows (switch in Profile, Help, App). If Windows shows "Windows protected your PC": More info, Run anyway (the app is not signed, it is safe).
 In-game Tools: Focus Cue (a cue word by voice), Focus Tunnel (Windows only, darkens the screen edges in drill sets), Look Around (voice callouts: check left, right, behind you, look up, minimap).
 
 ## Winter (Christmas update 1.34.0)
