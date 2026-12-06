@@ -1792,7 +1792,7 @@ select.tm-in { appearance: auto; }
       <span class="vh-eye">Fortnite training, every day</span>
       <h1 class="vh-h">Train like the pros. 15 minutes is enough to start.</h1>
       <p class="lead">Daily routines set by set, with timers, map codes and one focus per set. Free.</p>
-      <div class="hero-cta"><button class="discord vh-dc" type="button" id="hero-signin"><svg aria-hidden="true"><use href="#i-discord"/></svg>Sign in with Discord</button><a class="pill big out" href="#goal">Look at the routines</a><a class="pill big out" href="#training" id="resume" hidden>Continue</a></div>
+      <div class="hero-cta"><button class="discord vh-dc" type="button" id="hero-signin"><svg aria-hidden="true"><use href="#i-discord"/></svg>Sign in with Discord</button><a class="pill big out" href="#quick">Try 15 min, no account</a><a class="pill big out" href="#goal">Look at the routines</a><a class="pill big out" href="#training" id="resume" hidden>Continue</a></div>
       <div class="vh-chips"><span>Personal Plan</span><span>Windows overlay</span><span>Monthly prizes</span><span>Hand warm-up</span></div>
     </div>
     <div class="vh-demo">
@@ -1804,7 +1804,7 @@ select.tm-in { appearance: auto; }
     </div>
     <div class="vh-how">
       <div><span>Every day</span><b>Pick a routine</b><p>From 15 minutes. Or tell the Personal Plan what you want to fix.</p></div>
-      <div><span>Set by set</span><b>Train with a timer</b><p>Map code, focus and time for every set. No skipping.</p></div>
+      <div><span>Set by set</span><b>Train with a timer</b><p>Map code, focus and time for every set. Skip or go back any time.</p></div>
       <div><span>After</span><b>Watch it add up</b><p>Your training time goes on the leaderboard. Monthly prizes for the top 10.</p></div>
     </div>
   </section>
@@ -1931,6 +1931,7 @@ select.tm-in { appearance: auto; }
       <div class="pmodes" id="plan-mode" role="radiogroup" aria-label="How do you want to play it?"></div>
       <p class="note" id="plan-mode-note"></p>
       <button class="pill big" type="button" id="plan-start">Start training</button>
+      <p class="small" id="plan-guest" hidden style="margin:10px 0 0">No account needed. <a href="#" id="plan-guest-in">Sign in with Discord</a> to count it on the leaderboard.</p>
       <button class="rm-link" type="button" data-phone-remote><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Use your phone as a remote: timer, map code, pause and next set</button>
     </div>
     <div><div class="sbar" id="plan-bar" aria-hidden="true"></div><div class="blocks" id="plan-blocks"></div></div>
@@ -2833,7 +2834,7 @@ function drawHand(ctx, style, list, S, trail) {
       }
     } });
   });
-  cap(ctx, arm.a, arm.b, arm.w + ow, "rgba(0,0,0,.5)"); cap(ctx, arm.a, arm.b, arm.w, "#2c3442");
+  cap(ctx, arm.a, arm.b, arm.w + ow, "rgba(0,0,0,.5)"); cap(ctx, arm.a, arm.b, arm.w, "#3a3a3c");
   groups.sort((x, y) => y.z - x.z).forEach((g) => { g.draw(0); g.draw(1); });
 }
 /* ---------- the exercises ---------- */
@@ -2878,7 +2879,7 @@ function drawBody(ctx, style, kind, t, W, H) {
     [neck, shL, shR, elL, elR, wrL, wrR].forEach((q) => { const pq = p(q); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(pq[0], pq[1], 6.5, 0, 7); ctx.fill(); });
     ctx.shadowBlur = 0; return;
   }
-  const skin = "#eedccb", hood = "#2c3442", line = "rgba(0,0,0,.45)";
+  const skin = "#eedccb", hood = "#3a3a3c", line = "rgba(0,0,0,.45)";
   const torso = [shL, [shL[0] - .05, shL[1] - .3], [-.62, -.95], [.62, -.95], [shR[0] + .05, shR[1] - .3], shR, neck].map(p);
   poly(ctx, torso, null, line, .3 * S + 3); poly(ctx, torso, hood, hood, .3 * S);
   [[shL, elL, wrL], [shR, elR, wrR]].forEach(([s1, e1, w1]) => {
@@ -3549,6 +3550,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   if (S && S.day !== today()) { S = null; store.del(KEY); }
   if (!S) S = fresh();
   S.live = S.live || {}; S.checks = S.checks || {};
+  // Guests (not signed in) can play a routine too (6 Dec 2026); it runs on this device only and never counts.
+  const canTrain = () => signedIn() || !!S.guest;
   function fresh() { return { day: today(), goal: null, len: null, cup: "19:00", b: 0, status: "bereit", before: 0, done: {}, kills: {}, live: {}, checks: {}, active: false }; }
   function save() { store.set(KEY, S); cloudPush(); }
   const list = () => blocksFor(S.goal, S.len);
@@ -3745,7 +3748,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     const bk = $("v-plan").querySelector(".back"); bk.dataset.go = z.coach ? "ai" : z.custom ? "goal" : "length"; bk.textContent = z.coach ? "Personal Plan" : z.custom ? "Routines" : "Length";
     const swt = switchTotalSec(bl.length);
     $("plan-sum").innerHTML = `${z.fromCoach ? `<span class="pp-chip" style="display:inline-block;margin-bottom:8px">✦ Saved from your Personal Plan</span><br>` : ""}${esc(z.name)}${z.fromCoach ? "" : " · " + esc(l.name)}${l.name === fmtMin(t) ? "" : " · " + fmtMin(t)} · ${bl.length} sets${swt ? `<br><span class="small">+ ${fmtSwitch(swt)} to switch between sets</span>` : ""}`;
-    $("plan-start").innerHTML = signedIn() ? "Start training" : `<svg aria-hidden="true" style="width:20px;height:20px;margin-right:10px;vertical-align:-4px"><use href="#i-discord"/></svg>Sign in to start`;
+    $("plan-start").textContent = "Start training";
+    if ($("plan-guest")) $("plan-guest").hidden = signedIn();
     renderModes();
     $("plan-bar").innerHTML = bl.map((b) => `<i style="flex:${b.min || 1};background:${tcol(b)}" title="${esc(b.name)}"></i>`).join("");
     $("cup-field").hidden = !z.cupTime; $("cup-note").hidden = !z.cupTime;
@@ -3773,9 +3777,10 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       box.appendChild(c);
     }
   }
+  $("plan-guest-in").addEventListener("click", (e) => { e.preventDefault(); askSignIn("plan"); });
   $("cup-time").addEventListener("input", (e) => { S.cup = e.target.value; save(); buildPlan(); });
   $("plan-start").addEventListener("click", () => {
-    if (!signedIn()) { askSignIn("plan"); return; }
+    if (!signedIn()) S.guest = true; else delete S.guest;
     if (!S.run) S.mode = pickMode();
     S.active = true; store.set("rl.last", { goal: S.goal, len: S.len }); save();
     // the start intro (owner's pick): logo, then the sets are dealt out, then the first timer
@@ -3956,7 +3961,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   function addSwitch(sec) { S.swEnd = Math.max(Date.now(), S.swEnd || 0) + sec * 1000; lastTick = null; save(); render(); pushOverlay(true); }
   function ensureLoop() {
     clearInterval(raf);
-    if (!signedIn() || !S.active) return;
+    if (!canTrain() || !S.active) return;
     if ((S.status === "laeuft" && S.runAt) || S.status === "wechsel") { raf = setInterval(loop, 200); keepAwake(true); }
   }
   function loop() {
@@ -4214,7 +4219,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     DESK.onHotkey((name) => {
       if (name === "cueYes" || name === "cueNo") { if (window.ReplineCue) ReplineCue.answer(name === "cueYes"); return; }
       if (typeof gateOn !== "undefined" && gateOn) return;
-      if (!(S.active && length(S.goal, S.len) && signedIn())) return;
+      if (!(S.active && length(S.goal, S.len) && canTrain())) return;
       if (name === "toggle") { if (!$("b-main").disabled) mainAction(); else toast("Tick all targets first"); }
       else if (name === "next") { if (canNext()) nextBlock(); else toast("Finish this set first"); }
       else if (name === "restart") restart();
@@ -5054,7 +5059,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (!empty) store.set(DONE, store.get(DONE, 0) + 1);
     store.set(FIN, store.get(FIN, []).concat([{ t: Date.now(), g: S.goal }]).slice(-300));
     afterFinish();
-    const run = S.run, game = S.game, hr = new Date().getHours();
+    const run = S.run, game = S.game, hr = new Date().getHours(), guest = !!S.guest && !signedIn();
     coachDone(S.goal === "coach");
     $("done-check").innerHTML = `<div class="vcheck"><span class="vc-tag wait">Checking</span><b>Checking your minutes…</b></div>`;
     if ($("done-xp")) $("done-xp").innerHTML = "";
@@ -5072,6 +5077,11 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     cloudPush();
     go("done");
     const ctx = { min: realMin, full: !early, sets: doneN, hr, firstToday };
+    if (guest) {
+      $("done-check").innerHTML = `<div class="vcheck"><span class="vc-tag wait">Played as guest</span><b>${realMin >= 1 ? esc(fmtMin(realMin)) + " played" : "Nice start"}</b><span class="small">Sign in with Discord to count your next routine on the leaderboard, get your Elo and keep your stats on every device. Free.</span><button class="pill" type="button" id="guest-in" style="margin-top:12px">Sign in with Discord</button></div>`;
+      const gi = $("guest-in"); if (gi) gi.addEventListener("click", () => askSignIn("home"));
+      doneFact(ctx); return;
+    }
     if (empty) {
       if (run && run.id) judgeRun(run, game, true).then(() => {}, () => {});
       $("done-check").innerHTML = `<div class="vcheck"><span class="vc-tag wait">Under a minute</span><b>Nothing to count yet</b><span class="small">Play a set for at least a minute and it goes on the leaderboard.</span></div>`;
@@ -7064,7 +7074,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     // 6 Dec 2026: "Later" was the most pressed button on Today (8 players, 14 times): at most once a day per device,
     // and not in a visit that already showed the routine picker.
     if (gwPopShown || !gwSt || !gwSt.open || gwSt.entered || pickerShown || store.get("rl.gwPop", "") === today()) return;
-    if (document.querySelector(".rft") || !$("modal").hidden || (S.active && S.b > 0) || view === "training") { let n = 0; const t = setInterval(() => { if (++n > 240 || gwPopShown) return clearInterval(t); if (!document.querySelector(".rft") && $("modal").hidden && !(S.active && S.b > 0)) { clearInterval(t); gwPopup(); } }, 500); return; }
+    if (document.querySelector(".rft") || !$("modal").hidden || S.active || view === "training") { let n = 0; const t = setInterval(() => { if (++n > 240 || gwPopShown) return clearInterval(t); if (!document.querySelector(".rft") && $("modal").hidden && !S.active && view !== "training" && view !== "done") { clearInterval(t); gwPopup(); } }, 500); return; }
     if (pickerShown) return;
     gwPopShown = true; store.set("rl.gwPop", today());
     openModal(`<h2 id="sheet-t" class="sr-only">Battle Pass giveaway</h2>
@@ -7753,7 +7763,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   /* ---------- Resume bar ---------- */
   function updateResume() {
     const bar = $("resume-bar"), l = S.goal && length(S.goal, S.len);
-    const show = !!(l && S.active && signedIn() && view && view !== "training" && !drawerOpen);
+    const show = !!(l && S.active && canTrain() && view && view !== "training" && !drawerOpen);
     bar.hidden = !show;
     document.body.classList.toggle("has-resume", show);
     if (!show) return;
@@ -7954,7 +7964,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (name === "builder" && (!draft || !signedIn())) name = "goal";
     if (name === "studio" && !(account && account.isDev)) name = "";
     if (name === "insights" && !(account && account.isDev)) name = "";
-    if (name === "training" && !signedIn()) name = S.goal && length(S.goal, S.len) ? "plan" : "goal";
+    if (name === "training" && !canTrain()) name = S.goal && length(S.goal, S.len) ? "plan" : "goal";
     if ((name === "plan" || name === "training") && (!S.goal || !length(S.goal, S.len))) name = S.goal ? "length" : "goal";
     if (name !== asked) { try { history.replaceState(null, "", name ? "#" + name : location.pathname + location.search); } catch (e) {} }
     if (name === "training") S.active = true;
