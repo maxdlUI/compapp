@@ -47,6 +47,8 @@ export default {
       if (!env || !env.DOWNLOADS) return new Response("Download is not available right now.", { status: 503, headers: { "content-type": "text/plain" } });
       const head = { "content-type": "application/octet-stream", "content-disposition": `attachment; filename="${W.filename}"`, "cache-control": "no-store", "x-content-type-options": "nosniff" };
       if (request.method === "HEAD") return new Response(null, { headers: { ...head, "content-length": String(W.bytes) } });
+      // Count site downloads for the dev Insights page (not the auto-updates, they use /download/win/<file>).
+      if (path !== "/download/win/" + W.filename && ctx && ctx.waitUntil) ctx.waitUntil(fetch("https://wjwjvwjwlipjxsgufffj.supabase.co/rest/v1/rpc/count_download", { method: "POST", headers: { apikey: "sb_publishable_xA1CO4em6oz2mocDqBC5jg_4WhlX13q", "content-type": "application/json" }, body: "{}" }).catch(() => {}));
       // Served from Cloudflare's edge cache when it can, so many downloads (or someone hammering the link)
       // don't turn into many R2 reads. The cache key carries the version, so a new release is never stale.
       const ck = new Request("https://repline-cache.internal/dl/" + RELEASE.version + "/" + W.filename);
