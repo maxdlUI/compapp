@@ -934,6 +934,61 @@ img.avatar { object-fit: cover; display: block; }
 .pill.red:hover { background: #ff3b30; }
 .dr-foot { font-size: 12px; color: var(--ash); letter-spacing: -0.12px; line-height: 1.4; margin: 0; }
 html.no-scroll { overflow: hidden; }
+/* ---------- Insights (dev) ---------- */
+#v-insights.wrap { max-width: 1240px; }
+.in-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px; margin-bottom: 18px; }
+.in-seg { display: flex; background: #111113; border: 1px solid var(--keyline); border-radius: 99px; padding: 4px; }
+.in-seg button { border: 0; background: none; color: var(--ash); padding: 8px 14px; border-radius: 99px; font: 600 14px var(--text); cursor: pointer; }
+.in-seg button.on { background: var(--c1); color: #000; }
+.in-fix { background: #151517; border: 1px solid var(--keyline); border-radius: 18px; padding: 16px 18px; margin-bottom: 14px; }
+.in-fix h2 { font: 700 22px/1.2 var(--display); margin: 0 0 8px; }
+.in-fix ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.in-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.in-kpi { background: #111113; border: 1px solid #1f1f22; border-radius: 16px; padding: 14px 16px; min-width: 0; }
+.in-kpi span { display: block; color: var(--ash); font-size: 13px; }
+.in-kpi b { display: block; font: 700 clamp(24px, 2.6vw, 32px)/1.15 var(--display); white-space: nowrap; }
+.in-kpi i { font-style: normal; font-size: 13px; color: var(--ash); }
+.in-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin-top: 14px; }
+@media (max-width: 860px) { .in-grid { grid-template-columns: minmax(0, 1fr); } }
+.in-card { background: #111113; border: 1px solid #1f1f22; border-radius: 18px; padding: 18px 20px; min-width: 0; }
+.in-card h2 { font: 700 20px/1.2 var(--display); margin: 0 0 4px; }
+.in-card .sub { color: var(--ash); font-size: 14px; margin: 0 0 12px; }
+.in-v { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding-top: 12px; border-top: 1px solid #1f1f22; font-size: 14px; line-height: 1.45; }
+.in-v b.tg { flex: none; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; }
+.in-v.good b.tg { background: rgba(48,209,88,.16); color: var(--green); }
+.in-v.ok b.tg { background: rgba(232,198,106,.16); color: #e8c66a; }
+.in-v.bad b.tg { background: rgba(255,69,58,.16); color: #ff453a; }
+.in-v.wait b.tg { background: #222; color: var(--ash); }
+.in-fun .row { display: grid; grid-template-columns: minmax(120px, 200px) minmax(0, 1fr) 96px; gap: 12px; align-items: center; padding: 6px 0; }
+.in-fun .lbl { font-weight: 600; font-size: 15px; }
+.in-fun .lbl small { display: block; color: var(--ash); font-weight: 400; font-size: 13px; }
+.in-bar { height: 28px; background: #1a1a1d; border-radius: 8px; position: relative; overflow: hidden; }
+.in-bar i { position: absolute; inset: 0 auto 0 0; background: var(--c1); border-radius: 8px; }
+.in-fun .val { text-align: right; font-weight: 700; white-space: nowrap; }
+.in-fun .val small { display: block; color: var(--ash); font-weight: 500; font-size: 12px; }
+@media (max-width: 600px) { .in-fun .row { grid-template-columns: minmax(0, 1fr) 80px; } .in-fun .in-bar { grid-column: 1 / 3; order: 3; } }
+.in-list { display: grid; gap: 8px; }
+.in-li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; font-size: 15px; }
+.in-li .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.in-li .t small { color: var(--ash); }
+.in-li .n { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.in-li .b { grid-column: 1 / 3; height: 6px; background: #1a1a1d; border-radius: 99px; overflow: hidden; }
+.in-li .b i { display: block; height: 100%; background: var(--c1); border-radius: 99px; }
+.in-li .b i.red { background: #ff453a; }
+.in-scroll { overflow-x: auto; }
+.in-tab { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.in-tab th { text-align: left; color: var(--ash); font-weight: 500; padding: 6px 8px; border-bottom: 1px solid var(--keyline); white-space: nowrap; }
+.in-tab td { padding: 8px; border-bottom: 1px solid #1f1f22; white-space: nowrap; }
+.in-tab td.c { text-align: center; border-radius: 6px; }
+.in-split { display: flex; height: 32px; border-radius: 9px; overflow: hidden; margin: 6px 0 10px; background: #1a1a1d; }
+.in-split i { display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 13px; color: #000; white-space: nowrap; overflow: hidden; }
+.in-hours { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 2px; align-items: end; height: 70px; margin-top: 8px; }
+.in-hours i { background: var(--c1); border-radius: 2px 2px 0 0; min-height: 2px; }
+.in-hl { display: flex; justify-content: space-between; color: var(--ash); font-size: 12px; margin-top: 4px; }
+.in-feed { display: grid; font-size: 14px; max-height: 420px; overflow: auto; }
+.in-feed div { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 10px; padding: 6px 0; border-bottom: 1px solid #1f1f22; }
+.in-feed time { color: var(--ash); font-variant-numeric: tabular-nums; }
+.in-empty { color: var(--ash); font-size: 14px; }
 /* ---------- Routine Studio (dev) ---------- */
 #v-studio.wrap { max-width: 1320px; }
 .st-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -2227,6 +2282,12 @@ select.tm-in { appearance: auto; }
   </div>
 </main>
 
+<main class="view wrap flowv" data-view="insights" id="v-insights" hidden>
+  <div class="in-top"><div><h1 class="d-m" id="in-title">Insights</h1><p class="small" id="in-lead">Dev accounts only.</p></div>
+    <div class="in-seg" id="in-seg"><button type="button" data-d="0">Today</button><button type="button" data-d="7" class="on">7 days</button><button type="button" data-d="30">30 days</button><button type="button" data-d="365">All</button></div></div>
+  <div id="in-body"><p class="in-empty">Loading…</p></div>
+</main>
+
 <main class="view wrap flowv" data-view="studio" id="v-studio" hidden>
   <button class="back" type="button" data-go="">Home</button>
   <div class="vhead"><div><h1 class="d-l">Routine Studio.</h1><p class="lead">Edit the public routines and blocks. Dev accounts only.</p></div></div>
@@ -3270,7 +3331,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.39.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.40.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -4195,7 +4256,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   function plannedLeft() { return Math.max(0, Math.round(list().slice(S.b).reduce((a, b) => a + (b.min || 0), 0) - elapsed() / 60000)); }
   async function startRun() {
     if (!S.goal || !length(S.goal, S.len)) return;
-    if (!S.run) { S.run = { at: Date.now(), id: null, planned: plannedLeft() }; S.game = { need: 0, got: 0 }; store.set(KEY, S); }
+    if (!S.run) { S.run = { at: Date.now(), id: null, planned: plannedLeft() }; S.game = { need: 0, got: 0 }; store.set(KEY, S); try { RT.ev("run_start", { label: /^my-/.test(S.goal) ? "my routine" : S.goal, n: S.b, of: list().length }); } catch (e) {} }
     if (S.run.id || runBusy || !(sb && cloudUser)) return;
     runBusy = true;
     try {
@@ -4989,6 +5050,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if ($("done-xp")) $("done-xp").innerHTML = "";
     const z = goal(S.goal), l = length(S.goal, S.len);
     const bl0 = list(), doneN = early ? Math.min(bl0.length, Object.keys(S.done || {}).length) : bl0.length;
+    try { RT.ev("run_end", { label: early ? "early" : "done", n: doneN, of: bl0.length, ms: realMin * 60000 }); } catch (e) {}
     $("done-sum").textContent = `${z.name} · ${l.name} · ${fmtMin(realMin)} played${early ? ` · ${doneN} of ${bl0.length} sets` : ""}.${z.cupTime ? " Good luck in your cup." : ""}`;
     shareLast = { name: z.name, sets: bl0.length, done: Math.max(doneN, 1), min: realMin, counted: false };
     rmDone = { at: Date.now(), name: z.name, min: realMin, counted: false };
@@ -5352,7 +5414,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     } else {
       h += `<section class="dr-sec"><div class="profile">${account.avatar ? `<img class="avatar" src="${esc(account.avatar)}" alt="">` : `<div class="avatar" aria-hidden="true">${esc((account.name || "?").slice(0, 1).toUpperCase())}</div>`}<div><b>${esc(account.name || "Player")}${account.real ? (account.isDev ? '<span class="badge">Dev</span>' : "") : '<span class="badge">Demo</span>'}</b><span class="small">Signed in with Discord${account.real ? " · synced" : ""}</span></div></div></section>`;
       if (account.isDev) h += devHTML();
-      h += `<section class="dr-sec"><div class="group">${account.isDev ? '<button class="row go" type="button" data-nav="studio">Routine Studio <span class="tiny" style="color:var(--c1)">Dev</span></button>' : ""}<button class="row go" type="button" data-nav="stats">Your stats</button><button class="row go" type="button" data-nav="aim">Aim progress</button></div></section>`;
+      h += `<section class="dr-sec"><div class="group">${account.isDev ? '<button class="row go" type="button" data-nav="studio">Routine Studio <span class="tiny" style="color:var(--c1)">Dev</span></button><button class="row go" type="button" data-nav="insights">Insights <span class="tiny" style="color:var(--c1)">Dev</span></button>' : ""}<button class="row go" type="button" data-nav="stats">Your stats</button><button class="row go" type="button" data-nav="aim">Aim progress</button></div></section>`;
       h += `<section class="dr-sec"><h3>Subscription</h3><div class="group"><div class="row"><span>Plan</span><span class="val">${planName()}${devMode() ? " · all unlocked (dev)" : viewAs() ? " · view as (dev)" : launchActive() ? " · free in launch month" : account.bonusPlan && account.bonusUntil && new Date(account.bonusUntil) > new Date() ? ` · ${planWord(account.bonusPlan)} until ${new Date(account.bonusUntil).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}` : ""}</span></div><button class="row go" type="button" id="to-plans">See plans</button><div class="row"><span>Manage subscription</span><span class="soon">Coming Soon</span></div></div><p class="dr-foot">Creator code and your invite link are under Friends &amp; codes.</p></section>`;
     }
     if (account) {
@@ -5393,6 +5455,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
         ${SITE.contactEmail ? `<div class="row"><span>Contact</span><span class="val">${esc(SITE.contactEmail)}</span></div>` : ""}
         ${linkRow("Terms of service", SITE.termsUrl)}${linkRow("Privacy policy", SITE.privacyUrl)}${linkRow("Imprint", SITE.imprintUrl)}
       </div></section>`;
+      h += `<section class="dr-sec"><h3>Privacy</h3><div class="group">${sw("set-track", "Share anonymous usage data", (() => { try { return localStorage.getItem("rl.track") !== "off"; } catch (e) { return true; } })())}</div><p class="dr-foot">Which pages and buttons are used, so we can make Repline better. No name, no IP address, nothing you type. Kept 90 days.</p></section>`;
       if (DESK && DESK.updates) {
         const u = upd || {}, st = u.state || "idle";
         const txt = { checking: "Checking for updates…", downloading: `Downloading ${esc(u.version || "")} · ${u.progress || 0} %`, ready: `Version ${esc(u.version || "")} is ready`, latest: "Up to date", error: "Couldn't check. Try again later." }[st] || (u.enabled === false ? "Updates work in the installed app" : "Automatic");
@@ -5561,6 +5624,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     on("trk-del", "click", async () => { if (!(sb && cloudUser)) return; const { error } = await sb.from("aim_scores").delete().eq("user_id", cloudUser.id); if (error) { toast("Couldn't delete. Please try again."); return; } settings.aimSynced = ""; saveSettings(); aimRows = null; aimLoading = null; DESK.kovaaks.forget(); renderDrawer(); toast("Your KovaaK's results were deleted"); });
     on("set-awake", "change", (e) => { settings.awake = e.target.checked; saveSettings(); if (!settings.awake) keepAwake(false); });
     on("set-intro", "change", (e) => { settings.intro = e.target.checked; saveSettings(); });
+    on("set-track", "change", (e) => { try { if (!e.target.checked) RT.flush(); localStorage.setItem("rl.track", e.target.checked ? "on" : "off"); } catch (x) {} });
     on("set-snow", "change", (e) => { try { localStorage.setItem("rl.snow", e.target.checked ? "on" : "off"); } catch (x) {} if (window.ReplineSnow) { window.ReplineSnow.clear(); window.ReplineSnow.kick(); } });
     on("set-motion", "change", (e) => { root.classList.toggle("anim", e.target.checked); store.set("rl.motion", e.target.checked ? "on" : "off"); });
     on("reset-today", "click", () => { confirmReset = confirmReset === "today" ? null : "today"; renderDrawer(); });
@@ -5790,6 +5854,50 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       if (v !== today() && sb) { store.set("rl.visit", today()); sb.rpc("track_visit", { p_src: s, p_device: d }).then(() => {}); }
       if (q.has("src") || q.has("utm_source") || q.has("ttclid")) history.replaceState(null, "", location.pathname + location.hash);
     } catch (e) {}
+  })();
+
+  /* ---------- Insights tracking (dev page #insights, 042_insights.sql) ----------
+     Anonymous: a random id per browser (rl.anon), no names, no IP, no typed text. Page views, time per page,
+     presses on buttons and links (their label), routine start/end, errors. Off when rl.track = "off" (Settings → Help). */
+  const RT = (function () {
+    const on = () => { try { return localStorage.getItem("rl.track") !== "off"; } catch (e) { return true; } };
+    const rid = (n) => { const a = new Uint8Array(n); try { crypto.getRandomValues(a); } catch (e) { for (let i = 0; i < n; i++) a[i] = Math.floor(Math.random() * 256); } return Array.from(a, (b) => (b % 36).toString(36)).join(""); };
+    let anon = null;
+    try { anon = localStorage.getItem("rl.anon"); if (!/^[a-z0-9]{8,40}$/.test(anon || "")) { anon = rid(16); localStorage.setItem("rl.anon", anon); } } catch (e) { anon = rid(16); }
+    const sess = rid(10), t0 = Date.now(), ua = navigator.userAgent || "";
+    const device = DESK ? "app" : /Mobi|Android|iPhone|iPad/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua)) ? "phone" : "pc";
+    let q = [], page = null, pageAt = Date.now(), errs = 0, ended = false;
+    const cur = () => { const v = document.querySelector("main.view:not([hidden])"); return v ? v.dataset.view : ""; };
+    const src = () => { const x = store.get("rl.src", null); return x && x.s ? String(x.s).slice(0, 40) : "direct"; };
+    function ev(name, o) { if (!on()) return; q.push(Object.assign({ name, page: cur(), t: Date.now() }, o || {})); if (q.length >= 30) flush(); }
+    function payload(list) { return { anon, sess, src: src(), device, ver: DESK ? String(SITE.download.version || "") : "web", signed: !!(account && account.real), ev: list.map((e) => ({ name: e.name, page: e.page || null, label: e.label == null ? null : String(e.label).slice(0, 60), n: e.n, of: e.of, ms: e.ms, ago: Date.now() - e.t })) }; }
+    function flush(beacon) {
+      if (!on()) { q = []; return; }
+      while (q.length) {
+        const body = { p: payload(q.splice(0, 40)) };
+        if (beacon || !sb) { try { fetch(SB_URL + "/rest/v1/rpc/track", { method: "POST", keepalive: true, headers: { apikey: SB_KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) }).catch(() => {}); } catch (e) {} }
+        else sb.rpc("track", body).then(() => {}, () => {});
+      }
+    }
+    function pageView() { const p = cur(); if (!p || p === page) return; if (page) ev("page_time", { page, ms: Date.now() - pageAt }); page = p; pageAt = Date.now(); ev("page", { page: p }); }
+    // Labels: the button's own text or aria-label. Rows that hold player names only send their kind, never the name.
+    function label(el) {
+      if (el.closest("#v-board, #v-friends, #v-teams .tm-mem, .lb, .lb-row, #v-remote")) return el.id || el.dataset.track || (el.getAttribute("class") || "row").split(" ")[0];
+      const t = el.dataset.track || el.getAttribute("aria-label") || el.getAttribute("title") || (el.textContent || "").replace(/\s+/g, " ").trim() || el.id || "";
+      return t.slice(0, 50);
+    }
+    document.addEventListener("click", (e) => {
+      const el = e.target && e.target.closest && e.target.closest("button, a, [data-nav], [data-go], [data-tab], [role=button], summary");
+      if (!el || el.closest("input, textarea, [contenteditable]")) return;
+      const l = label(el); if (l) ev("click", { label: l });
+    }, true);
+    addEventListener("error", (e) => { if (errs++ < 5) ev("error", { label: String((e && e.message) || "error").slice(0, 60) }); });
+    addEventListener("unhandledrejection", (e) => { if (errs++ < 5) ev("error", { label: "promise: " + String((e && e.reason && (e.reason.message || e.reason)) || "").slice(0, 50) }); });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) flush(true); });
+    addEventListener("pagehide", () => { if (ended) return; ended = true; if (page) ev("page_time", { page, ms: Date.now() - pageAt }); ev("session_end", { ms: Date.now() - t0 }); flush(true); });
+    setInterval(() => flush(), 15000);
+    ev("session", { label: document.referrer ? "ref" : "open" });
+    return { ev, page: pageView, flush };
   })();
   // Sessions are kept in this browser until you sign out. If the network is down when the page opens,
   // the saved account stays and the session is refreshed once you're back online.
@@ -6214,7 +6322,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     countTime();
     const sec = Math.round(Object.values(S.counted || {}).reduce((x, v) => x + (+v || 0), 0) / 1000);
     if (sec >= 60) {
-      openModal(`<h2 id="sheet-t">Done for today?</h2><p class="small">You played <b>${fmtDur(sec)}</b>. Every minute counts on the leaderboard.</p><div class="acts"><button class="pill out" type="button" data-close>Keep training</button><button class="pill" type="button" id="end-save">End and save</button></div>`,
+      openModal(`<h2 id="sheet-t">Done for today?</h2><p class="small">You played <b>${fmtDur(sec)}</b>. It goes on the leaderboard.</p><div class="acts"><button class="pill out" type="button" data-close>Keep training</button><button class="pill" type="button" id="end-save">End and save</button></div>`,
         (sh, close) => { sh.querySelector("#end-save").addEventListener("click", () => { close(); clearInterval(raf); keepAwake(false); finish(true); }); });
       return;
     }
@@ -6223,6 +6331,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   }
   function endRoutine() {
     countTime(); clearInterval(raf); keepAwake(false);
+    try { RT.ev("run_end", { label: "quit", n: Object.keys(S.done || {}).length, of: list().length }); } catch (e) {}
     S = fresh(); store.del(KEY); cloudPush(); pushOverlay(true); updateResume();
     toast("Routine ended"); go("goal");
   }
@@ -6547,7 +6656,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     progress: [["stats", "Stats"], ["aim", "Aim"], ["board", "Leaderboard"], ["friends", "Friends"]],
     more: [["more", "Overview"], ["news", "News"], ["mind", "Mind & Body"], ["cue", "In-game Tools"], ["plans", "Plans"]]
   };
-  const SEC_OF = { home: "home", goal: "train", length: "train", plan: "train", training: "train", done: "train", builder: "train", ai: "train", studio: "train", stats: "progress", aim: "progress", badges: "progress", board: "progress", friends: "progress", teams: "teams", map: "map", more: "more", mind: "more", cue: "more", plans: "more", partners: "more", news: "more", remote: "home" };
+  const SEC_OF = { home: "home", goal: "train", length: "train", plan: "train", training: "train", done: "train", builder: "train", ai: "train", studio: "train", insights: "more", stats: "progress", aim: "progress", badges: "progress", board: "progress", friends: "progress", teams: "teams", map: "map", more: "more", mind: "more", cue: "more", plans: "more", partners: "more", news: "more", remote: "home" };
   const SEC_TITLE = { home: "Today", train: "Train", progress: "Progress", community: "Community", teams: "Teams", map: "Map", news: "News", more: "More" };
   /* News tab (1.29.0): one post per release with a screenshot (table news_posts, 027_news.sql).
      settings.newsSeen = highest post id the player has seen (synced), settings.newsToast = last post shown as the small card. */
@@ -7646,7 +7755,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   }, { passive: true });
 
   /* ---------- Routing ---------- */
-  const ORDER = ["", "goal", "length", "plan", "training", "done", "ai", "plans", "partners", "builder", "board", "stats", "aim", "friends", "studio", "mind", "cue", "more", "news", "teams", "remote", "map"];
+  const ORDER = ["", "goal", "length", "plan", "training", "done", "ai", "plans", "partners", "builder", "board", "stats", "aim", "friends", "studio", "mind", "cue", "more", "news", "teams", "remote", "map", "insights"];
   let view = null;
   document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => go(b.dataset.go)));
   document.querySelectorAll("[data-scroll]").forEach((a) => a.addEventListener("click", (e) => {
@@ -7655,6 +7764,151 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (view !== "home") { go(""); setTimeout(doIt, 60); } else doIt();
   }));
   function go(name) { if (("#" + name) === location.hash || (!name && !location.hash)) route(); else location.hash = name ? name : ""; }
+
+  /* ---------- Insights (dev page, 042_insights.sql) ----------
+     One call to insights(days). Every card ends with an automatic verdict: Good / OK / Needs work, against
+     common numbers for small free-to-play / consumer apps (sources in the notes of each rule). */
+  let inDays = 7, inBusy = false;
+  const inPct = (a, b) => b > 0 ? Math.round(a / b * 100) : null;
+  const inNum = (n) => Number(n || 0).toLocaleString("en-US");
+  const inDur = (ms) => { const s = Math.round((ms || 0) / 1000); return s >= 60 ? `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, "0")}s` : `${s}s`; };
+  // level: good | ok | bad | wait (not enough data yet)
+  function inVerdict(level, text) { const tag = { good: "Good", ok: "OK", bad: "Needs work", wait: "Not enough data" }[level]; return `<div class="in-v ${level}"><b class="tg">${tag}</b><span>${esc(text)}</span></div>`; }
+  const inRate = (v, good, ok) => v == null ? "wait" : v >= good ? "good" : v >= ok ? "ok" : "bad";
+  function inList(rows, red) { const m = Math.max(1, ...rows.map((r) => r.v)); return `<div class="in-list">${rows.map((r, i) => `<div class="in-li"><span class="t">${esc(r.t)}${r.s ? ` <small>${esc(r.s)}</small>` : ""}</span><span class="n">${esc(r.n != null ? r.n : inNum(r.v))}</span><span class="b"><i class="${red === i ? "red" : ""}" style="width:${(r.v / m * 100).toFixed(1)}%"></i></span></div>`).join("")}</div>`; }
+  const PAGE_NAMES = { home: "Today", goal: "Pick a routine", length: "Length", plan: "Plan", training: "Training", done: "Done", ai: "Personal Plan", plans: "Plans", partners: "Partners", builder: "Builder", board: "Leaderboard", stats: "Your stats", aim: "Aim", friends: "Friends", studio: "Studio", mind: "Mind & Body", cue: "In-game Tools", more: "More", news: "News", teams: "Teams", remote: "Phone remote", map: "Map", insights: "Insights" };
+  async function buildInsights() {
+    const body = $("in-body"); if (!body || inBusy) return;
+    document.querySelectorAll("#in-seg button").forEach((b) => { b.classList.toggle("on", +b.dataset.d === inDays); b.onclick = () => { inDays = +b.dataset.d; buildInsights(); }; });
+    if (!(sb && cloudUser)) { body.innerHTML = '<p class="in-empty">Sign in with a dev account to see Insights.</p>'; return; }
+    inBusy = true;
+    let d = null;
+    try { const r = await sb.rpc("insights", { p_days: inDays }); if (!r.error) d = r.data; } catch (e) {}
+    inBusy = false;
+    if (!d) { body.innerHTML = '<p class="in-empty">Couldn’t load Insights. Try again in a moment.</p>'; return; }
+    const k = d.kpi || {}, f = d.funnel || {}, fixes = [];
+    const since = d.tracking_since ? new Date(d.tracking_since) : null;
+    const evNew = !since || (Date.now() - since.getTime()) < 3 * 864e5;
+    const per = inDays === 0 ? "today" : inDays >= 365 ? "all time" : `last ${inDays} days`;
+    $("in-lead").textContent = `${per} · click data since ${since ? since.toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "the next visit"} · anonymous, kept 90 days`;
+    let h = "";
+
+    // KPIs
+    const visitors = Math.max(k.visitors_ev || 0, 0) || k.visitors_days || 0;
+    h += `<section class="in-kpis">
+      <div class="in-kpi"><span>Players</span><b>${inNum(k.players)}</b><i>+${inNum(k.new_players)} ${per}</i></div>
+      <div class="in-kpi"><span>Trained</span><b>${inNum(k.trained)}</b><i>${inPct(k.trained, k.players) ?? 0} % of players</i></div>
+      <div class="in-kpi"><span>Ever started a routine</span><b>${inPct(k.ever_started, k.players) ?? 0} %</b><i>${inNum(k.ever_started)} of ${inNum(k.players)}</i></div>
+      <div class="in-kpi"><span>Visitors</span><b>${inNum(visitors)}</b><i>${k.visitors_ev ? "browsers" : "visits (daily count)"}</i></div>
+      <div class="in-kpi"><span>Windows downloads</span><b>${inNum(k.downloads)}</b><i>${inNum(k.installs)} installed · ${inNum(k.apps_active7)} active</i></div>
+      <div class="in-kpi"><span>Avg. visit</span><b>${k.avg_session_ms ? inDur(k.avg_session_ms) : "–"}</b><i>${inNum(k.sessions)} visits</i></div>
+    </section>`;
+
+    // Funnel
+    const fVis = f.visitors || k.visitors_days || 0;
+    const steps = [["Visited", f.visitors ? "unique browsers" : "visits (daily count)", fVis], ["Signed up", "new accounts", f.signed_up], ["Started a routine", "of the new players", f.started], ["Finished a routine", "full or saved run", f.finished], ["Came back on a 2nd day", "of the new players", f.second_day], ["Paid", "Standard or Pro", f.paid]];
+    const top = Math.max(1, ...steps.map((x) => x[2] || 0));
+    let fh = "";
+    steps.forEach((x, i) => {
+      const prev = i ? steps[i - 1][2] : null, pc = i && prev ? inPct(x[2] || 0, prev) : null;
+      fh += `<div class="row"><div class="lbl">${esc(x[0])}<small>${esc(x[1])}</small></div><div class="in-bar"><i style="width:${Math.max((x[2] || 0) / top * 100, x[2] ? 1 : 0)}%"></i></div><div class="val">${inNum(x[2])}<small>${pc != null ? pc + " % of step before" : ""}</small></div></div>`;
+    });
+    const startR = inPct(f.started, f.signed_up), finR = inPct(f.finished, f.started), d2R = inPct(f.second_day, f.signed_up), signR = fVis >= 30 ? inPct(f.signed_up, fVis) : null;
+    const fl = [];
+    const sl = inRate(startR, 60, 40);
+    if (f.signed_up < 5) fl.push(["wait", "Fewer than 5 new players in this period."]);
+    else {
+      fl.push([sl, `${startR} % of new players start a routine (good apps get 60 % or more on day one).`]);
+      if (finR != null) fl.push([inRate(finR, 60, 35), `${finR} % of starters finish one.`]);
+      fl.push([inRate(d2R, 30, 15), `${d2R} % train on a second day (30 % is good, under 15 % means most try it once).`]);
+    }
+    if (signR != null) fl.push([inRate(signR, 10, 4), `${signR} % of visitors sign up (4–10 % is normal for a free app).`]);
+    const worst = fl.find((x) => x[0] === "bad") || fl.find((x) => x[0] === "ok") || fl[0];
+    if (sl === "bad" && f.signed_up >= 5) fixes.push(`Only ${startR} % of new players start a routine. Make the first routine one tap after sign-in and shorter.`);
+    if (inRate(d2R, 30, 15) === "bad" && f.signed_up >= 5) fixes.push(`Only ${d2R} % come back on a second day. A reminder the next evening and a reason to return (rank, team task) help most.`);
+    h += `<section class="in-card in-fun"><h2>From first visit to paying player</h2><p class="sub">${esc(per)}</p>${fh}${fl.map((x) => inVerdict(x[0], x[1])).join("")}</section>`;
+
+    // Clicks + pages
+    const clicks = (d.clicks || []).map((c) => ({ t: c.label, s: PAGE_NAMES[c.page] || c.page || "", v: c.players, n: `${c.players} · ${c.n}×` }));
+    const plan = f.opened_plan || 0, pressed = f.pressed_start || 0;
+    let cv;
+    if (!clicks.length) cv = inVerdict("wait", "Click data starts with this update. Check back in a few days.");
+    else if (plan >= 10) { const r = inPct(pressed, plan); cv = inVerdict(inRate(r, 60, 35), `${r} % of people who open a plan press Start (${pressed} of ${plan}). ${r < 35 ? "The plan page loses people: put Start higher, cut text." : "The plan page works."}`); if (r < 35) fixes.push(`${100 - r} % leave the plan page without pressing Start. Put Start at the top, show the total time clearly.`); }
+    else cv = inVerdict("wait", "Fewer than 10 people opened a plan yet.");
+    const pages = d.pages || [];
+    const exitTop = pages.filter((p) => p.views >= 10).map((p) => ({ p, r: p.exits / p.views })).sort((a, b) => b.r - a.r)[0];
+    let pv;
+    if (!pages.length) pv = inVerdict("wait", "Page data starts with this update.");
+    else if (exitTop) { const r = Math.round(exitTop.r * 100), nm = PAGE_NAMES[exitTop.p.page] || exitTop.p.page; pv = inVerdict(r > 45 ? "bad" : r > 25 ? "ok" : "good", `Most people leave Repline on “${nm}” (${r} % of its views end the visit).${r > 45 ? " Look at what that page asks of them." : ""}`); if (r > 45 && nm !== "Done") fixes.push(`“${nm}” ends ${r} % of visits. Check what is confusing or missing there.`); }
+    else pv = inVerdict("wait", "Not enough page views yet.");
+    h += `<div class="in-grid"><section class="in-card"><h2>What people press</h2><p class="sub">Players · presses</p>${clicks.length ? inList(clicks.slice(0, 12)) : '<p class="in-empty">No presses yet.</p>'}${cv}</section>
+      <section class="in-card"><h2>Pages</h2><p class="sub">Views, people, time on page, visits that ended there</p>${pages.length ? `<div class="in-scroll"><table class="in-tab"><thead><tr><th>Page</th><th>Views</th><th>People</th><th>Avg. time</th><th>Left here</th></tr></thead><tbody>${pages.map((p) => `<tr><td>${esc(PAGE_NAMES[p.page] || p.page)}</td><td>${inNum(p.views)}</td><td>${inNum(p.players)}</td><td>${p.avg_ms ? inDur(p.avg_ms) : "–"}</td><td>${p.views ? Math.round(p.exits / p.views * 100) : 0} %</td></tr>`).join("")}</tbody></table></div>` : '<p class="in-empty">No page views yet.</p>'}${pv}</section></div>`;
+
+    // Cohort + quit
+    const co = d.cohort || [];
+    const cell = (v, n) => v == null ? '<td class="c" style="color:var(--ash)">–</td>' : `<td class="c" style="background:rgba(245,245,247,${(0.06 + v / Math.max(n, 1) * 0.9).toFixed(2)});color:${v / Math.max(n, 1) > 0.45 ? "#000" : "var(--c1)"}">${inPct(v, n)} %</td>`;
+    const w1 = co.filter((c) => c.w1 != null && c.n >= 5), w1r = w1.length ? inPct(w1.reduce((a, c) => a + c.w1, 0), w1.reduce((a, c) => a + c.n, 0)) : null;
+    const cvv = w1r == null ? inVerdict("wait", "No sign-up week of 5+ players is two weeks old yet.") : inVerdict(inRate(w1r, 25, 10), `${w1r} % of players still train in their second week (25 % is good for a free app, under 10 % means almost nobody stays).`);
+    if (w1r != null && w1r < 10) fixes.push(`Only ${w1r} % train in their second week. Weekly goals, team tasks and the leaderboard prize need to be visible from day one.`);
+    const qq = d.quit || [], ends = d.run_ends || 0;
+    const qName = { 1: "Set 1", 2: "Set 2", 3: "Set 3", 4: "Set 4", 5: "Set 5 or later", 99: "Finished" };
+    const q1 = (qq.find((x) => x.k === 1) || {}).runs || 0, qd = (qq.find((x) => x.k === 99) || {}).runs || 0;
+    const qv = ends < 10 ? inVerdict("wait", "Fewer than 10 routines ended since tracking started.") : inVerdict(inRate(inPct(qd, ends), 50, 30), `${inPct(qd, ends)} % of routines are finished, ${inPct(q1, ends)} % end in the first set.${inPct(q1, ends) > 30 ? " The first set loses people: make it shorter or easier to start." : ""}`);
+    if (ends >= 10 && inPct(q1, ends) > 30) fixes.push(`${inPct(q1, ends)} % of routines end in set 1. Shorten the first set or explain it better.`);
+    h += `<div class="in-grid"><section class="in-card"><h2>Do they come back?</h2><p class="sub">Share of each sign-up week that trained in week 0, 1 and 2</p><div class="in-scroll"><table class="in-tab"><thead><tr><th>Signed up</th><th>Players</th><th>Week 0</th><th>Week 1</th><th>Week 2</th></tr></thead><tbody>${co.map((c) => `<tr><td>${new Date(c.wk).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</td><td>${c.n}</td>${cell(c.w0, c.n)}${cell(c.w1, c.n)}${cell(c.w2, c.n)}</tr>`).join("")}</tbody></table></div>${cvv}</section>
+      <section class="in-card"><h2>Where routines end</h2><p class="sub">The set players were on when they stopped</p>${qq.length ? inList(qq.map((x) => ({ t: qName[x.k] || "Set " + x.k, v: x.runs, n: `${x.runs} runs` })), qq.findIndex((x) => x.k === 1)) : '<p class="in-empty">No routines ended since tracking started.</p>'}${qv}</section></div>`;
+
+    // Windows + sources
+    const dl = k.downloads || 0, ins = k.installs || 0, insR = dl >= 5 ? inPct(ins, dl) : null;
+    const wv = (k.installs_total || 0) < 3 ? inVerdict("wait", "Install pings start with Windows 1.40.0; older apps report once they update.") : inVerdict(insR == null ? inRate(inPct(k.apps_active7, k.installs_total), 40, 20) : inRate(insR, 70, 50), insR != null ? `${insR} % of downloads get installed and opened (70 % is good). ${inNum(k.apps_active7)} of ${inNum(k.installs_total)} apps were opened this week.` : `${inNum(k.apps_active7)} of ${inNum(k.installs_total)} installed apps were opened this week (40 % is good).`);
+    if (insR != null && insR < 50) fixes.push(`Only ${insR} % of Windows downloads get opened. Check the installer warning (no code signing) and explain it on the download page.`);
+    const vers = (d.versions || []).map((v) => `<span>${esc(v.version || "?")} <b>${v.n}</b></span>`).join(" · ");
+    const rs = d.run_src || {}, rsT = Object.values(rs).reduce((a, b) => a + b, 0);
+    h += `<div class="in-grid"><section class="in-card"><h2>Windows app</h2><p class="sub">Downloads from the site, first starts, apps opened this week</p>
+      <div class="in-split"><i style="flex:${Math.max(dl, 1)};background:var(--c1)">${inNum(dl)} downloads</i></div>
+      <div class="in-split"><i style="flex:${Math.max(ins, 0.01)};background:var(--c3)">${inNum(ins)} installed</i>${dl > ins ? `<i style="flex:${dl - ins};background:#1a1a1d;color:var(--ash)">${inNum(dl - ins)} not opened</i>` : ""}</div>
+      <p class="small">Active versions (14 days): ${vers || "–"}${d.never_opened ? ` · opened once and never again: ${inNum(d.never_opened)}` : ""}</p>
+      <p class="small" style="margin-top:6px">Routines ${esc(per)}: ${inNum(rs.win || 0)} in the app, ${inNum(rs.web || 0)} on the website${rsT ? ` (${inPct(rs.win || 0, rsT)} % app)` : ""}.</p>${wv}</section>`;
+    const srcs = d.sources || [];
+    const best = srcs.filter((x) => x.visits >= 10).map((x) => ({ x, r: Math.min(1, x.signups / x.visits) })).sort((a, b) => b.r - a.r)[0];
+    const sv = !srcs.length ? inVerdict("wait", "No visits in this period.") : best ? inVerdict(best.r >= 0.1 ? "good" : best.r >= 0.04 ? "ok" : "bad", `Best source: ${best.x.src} (${Math.round(best.r * 100)} % of visits sign up). ${srcs[0].src !== best.x.src ? `Most visits come from ${srcs[0].src}, so put more effort into ${best.x.src}.` : "It is also the biggest one."}`) : inVerdict("wait", "No source has 10+ visits yet.");
+    h += `<section class="in-card"><h2>Where they come from</h2><p class="sub">Visits per source and how many signed up</p>${srcs.length ? inList(srcs.map((x) => ({ t: x.src, v: x.visits, n: `${inNum(x.visits)} · ${x.signups} signed up` }))) : '<p class="in-empty">No visits.</p>'}${sv}</section></div>`;
+
+    // Features + devices
+    const goals = d.goals || [];
+    const GN = { coach: "Personal Plan", better: "Better at Fortnite", quick: "Quick Start", cup: "Cup prep", aim: "Aim", mechanics: "Mechanics", "my routines": "My routines" };
+    const featPages = ["map", "teams", "mind", "cue", "ai", "board", "friends", "aim"].map((p) => pages.find((x) => x.page === p)).filter(Boolean);
+    const topGoal = goals[0];
+    const gv = !goals.length ? inVerdict("wait", "No routines in this period.") : inVerdict("good", `Most played: ${GN[topGoal.goal] || topGoal.goal} (${topGoal.runs} runs by ${topGoal.players} players). ${goals.length > 2 ? `Least played: ${GN[goals[goals.length - 1].goal] || goals[goals.length - 1].goal}.` : ""}`);
+    h += `<div class="in-grid"><section class="in-card"><h2>Features</h2><p class="sub">Routines by goal, and visits to the other tabs</p>${goals.length ? inList(goals.map((g) => ({ t: GN[g.goal] || g.goal, v: g.runs, n: `${g.runs} run${g.runs === 1 ? "" : "s"} · ${g.players} player${g.players === 1 ? "" : "s"}` }))) : '<p class="in-empty">No routines.</p>'}${featPages.length ? `<div style="margin-top:14px">${inList(featPages.map((p) => ({ t: PAGE_NAMES[p.page], v: p.players, n: `${p.players} people` })))}</div>` : ""}${gv}</section>`;
+    const dv = d.devices || {}, dT = (dv.pc || 0) + (dv.phone || 0) + (dv.app || 0);
+    const hrs = d.hours || [], hm = Math.max(1, ...hrs);
+    const peak = hrs.length ? hrs.indexOf(Math.max(...hrs)) : -1;
+    const ph = inPct(dv.phone || 0, dT);
+    const dvv = !dT ? inVerdict("wait", "Device data starts with this update.") : inVerdict(ph > 50 ? "ok" : "good", `${ph} % of visitors are on a phone, where they can't train. ${ph > 50 ? "Make the phone page push them to the PC (reminder, link by DM)." : "Most visitors are on a PC, where they can train."}${peak >= 0 && Math.max(...hrs) ? ` Busiest hour: ${peak}:00.` : ""}`);
+    h += `<section class="in-card"><h2>Devices and hours</h2><p class="sub">Visitors by device, routine starts by hour (Berlin)</p>
+      ${dT ? `<div class="in-split">${[["pc", "Desktop", "var(--c1)"], ["phone", "Phone", "var(--c3)"], ["app", "App", "var(--c5)"]].filter((x) => dv[x[0]]).map((x) => `<i style="flex:${dv[x[0]]};background:${x[2]};${x[0] === "app" ? "color:#fff" : ""}">${x[1]} ${inPct(dv[x[0]], dT)} %</i>`).join("")}</div>` : ""}
+      <div class="in-hours">${hrs.map((c, i) => `<i style="height:${(c / hm * 100).toFixed(0)}%" title="${i}:00 · ${c}"></i>`).join("")}</div><div class="in-hl"><span>0:00</span><span>12:00</span><span>23:00</span></div>${dvv}</section></div>`;
+
+    // Errors + feed
+    const er = d.errors || [], ec = d.error_count || 0;
+    const evv = evNew ? inVerdict("wait", "Error data starts with this update.") : inVerdict(ec === 0 ? "good" : ec <= 5 ? "ok" : "bad", ec === 0 ? "No errors." : `${ec} error${ec === 1 ? "" : "s"} ${per}. ${ec > 5 ? "Open the newest one first." : ""}`);
+    if (!evNew && ec > 5) fixes.push(`${ec} errors ${per}, newest: “${er[0] && er[0].label}”.`);
+    const ago = (t) => { const s = Math.round((Date.now() - new Date(t).getTime()) / 1000); return s < 60 ? "now" : s < 3600 ? Math.round(s / 60) + "m" : s < 86400 ? Math.round(s / 3600) + "h" : Math.round(s / 86400) + "d"; };
+    const EVN = { page: "opened", click: "pressed", run_start: "started a routine", run_end: "ended a routine", session: "opened Repline", session_end: "left after", page_time: "spent", error: "error" };
+    const feedLine = (e) => {
+      const who = `${e.device === "app" ? "App" : e.device === "phone" ? "Phone" : "PC"}${e.signed ? " · signed in" : ""}`;
+      const what = e.name === "page" ? `opened ${PAGE_NAMES[e.page] || e.page}` : e.name === "click" ? `pressed “${e.label}” on ${PAGE_NAMES[e.page] || e.page}` : e.name === "run_end" ? `ended a routine (${e.label})` : e.name === "run_start" ? `started ${e.label || "a routine"}` : e.name === "error" ? `error: ${e.label}` : e.name === "session" ? `opened Repline${e.src ? " from " + e.src : ""}` : (EVN[e.name] || e.name);
+      return `${who}: ${what}`;
+    };
+    const feed = (d.feed || []).filter((e) => e.name !== "page_time" && e.name !== "session_end");
+    h += `<div class="in-grid"><section class="in-card"><h2>Live</h2><p class="sub">Newest first, reload to update</p>${feed.length ? `<div class="in-feed">${feed.map((e) => `<div><time>${ago(e.at)}</time><span>${esc(feedLine(e))}</span></div>`).join("")}</div>` : '<p class="in-empty">Nothing yet.</p>'}</section>
+      <section class="in-card"><h2>Errors</h2><p class="sub">Newest first, with page and version</p>${er.length ? `<div class="in-feed">${er.map((e) => `<div><time>${ago(e.at)}</time><span>${esc(e.label || "")} <span class="tiny">${esc(PAGE_NAMES[e.page] || e.page || "")} · ${esc(e.ver || "")} · ${esc(e.device || "")}</span></span></div>`).join("")}</div>` : '<p class="in-empty">No errors.</p>'}${evv}</section></div>`;
+
+    // What to fix first (top of the page)
+    const fixHTML = fixes.length ? `<section class="in-fix"><h2>Fix first</h2><ol>${fixes.slice(0, 4).map((x) => `<li>${esc(x)}</li>`).join("")}</ol></section>` : (worst ? `<section class="in-fix"><h2>Overall</h2>${inVerdict(worst[0], worst[1])}</section>` : "");
+    body.innerHTML = fixHTML + h;
+  }
   function route() {
     let name = location.hash.replace("#", "");
     let importCode = null;
@@ -7670,6 +7924,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (name === "length" && goal(S.goal) && goal(S.goal).custom) name = S.len ? "plan" : "goal";
     if (name === "builder" && (!draft || !signedIn())) name = "goal";
     if (name === "studio" && !(account && account.isDev)) name = "";
+    if (name === "insights" && !(account && account.isDev)) name = "";
     if (name === "training" && !signedIn()) name = S.goal && length(S.goal, S.len) ? "plan" : "goal";
     if ((name === "plan" || name === "training") && (!S.goal || !length(S.goal, S.len))) name = S.goal ? "length" : "goal";
     if (name !== asked) { try { history.replaceState(null, "", name ? "#" + name : location.pathname + location.search); } catch (e) {} }
@@ -7696,6 +7951,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (id === "teams") buildTeams();
     if (window.ReplineMap) { if (id === "map") ReplineMap.open(); else ReplineMap.close(); }
     if (id === "studio") buildStudio();
+    if (id === "insights") buildInsights();
     if (id === "news") buildNews();
     if (id === "remote") buildRemote(); else stopRemote();
     newsToast();
@@ -7709,6 +7965,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (!first || id !== "home") scrollTo(0, 0);
     updateResume();
     try { spineSync(id); } catch (e) { /* spine is optional */ }
+    try { RT.page(); } catch (e) {}
   }
   addEventListener("hashchange", route);
   // A routine saved before the routines changed may point past its last set: start it fresh.
