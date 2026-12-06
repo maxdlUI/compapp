@@ -2,9 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; media-src 'self' file:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; media-src 'self' file:">
 <title>Repline overlay</title>
 <style>
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap; src: url("app/vendor/barlow-400.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 500; font-display: swap; src: url("app/vendor/barlow-500.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap; src: url("app/vendor/barlow-600.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap; src: url("app/vendor/barlow-700.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 800; font-display: swap; src: url("app/vendor/barlow-800.woff2") format("woff2"); }
 /* In-game overlay: one dark capsule. Ring = whole routine, text = current set, number = time left. */
 :root {
   --op: 0.92;
@@ -14,7 +19,7 @@
   --ash: #8e8e93;
   --track: rgba(255, 255, 255, 0.10);
   --blue: #b6b6b6;
-  --display: -apple-system, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --display: "Barlow", -apple-system, "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
   --ease: cubic-bezier(.28, .11, .32, 1);
   color-scheme: dark;
 }

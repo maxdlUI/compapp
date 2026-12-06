@@ -3,6 +3,12 @@
 <meta name="description" content="Free Fortnite practice routines set by set: timers, training map codes, KovaaK's playlists, a playtime leaderboard and an in-game overlay for Windows.">
 <meta name="google-site-verification" content="7mVo_gKC8LazPNKQIws5H411NuXmAYM7s0j5V1eNXQE">
 <style>
+/* Barlow (owner, 6 Dec 2026): one font for the whole app, self-hosted in vendor/ (SIL OFL). */
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap; src: url("vendor/barlow-400.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 500; font-display: swap; src: url("vendor/barlow-500.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap; src: url("vendor/barlow-600.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap; src: url("vendor/barlow-700.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 800; font-display: swap; src: url("vendor/barlow-800.woff2") format("woff2"); }
 /* Layout: black Apple product page (iPhone 18 Pro, Refero). A home screen, then a guided flow
    goal → length → plan → training → done. Blue only for primary actions; set-type colours are the "device finish". */
 :root {
@@ -24,8 +30,8 @@
   --green: #30d158;
   --keyline: #282828;
   --c1: #f5f5f7; --c2: #d1d1d6; --c3: #aeaeb2; --c4: #8e8e93; --c5: #636366;
-  --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Inter", Arial, sans-serif;
-  --text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Inter", Arial, sans-serif;
+  --display: "Barlow", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --text: "Barlow", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --ease: cubic-bezier(.28, .11, .32, 1);
   --gut-l: max(16px, env(safe-area-inset-left, 0px));
@@ -33,7 +39,7 @@
 }
 * { box-sizing: border-box; }
 html { background: var(--obsidian); }
-body { margin: 0; background: var(--obsidian); color: var(--porcelain); font-family: var(--text); font-size: 17px; line-height: 1.47; letter-spacing: -0.374px; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body { margin: 0; background: var(--obsidian); color: var(--porcelain); font-family: var(--text); font-size: 17px; line-height: 1.47; letter-spacing: 0; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--obsidian); }
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -45,10 +51,10 @@ button, input, textarea { font: inherit; color: inherit; letter-spacing: inherit
 .ph { color: var(--ash); letter-spacing: .08em; }
 
 /* Typo */
-.d-xl { font-family: var(--display); font-weight: 600; font-size: clamp(44px, 7vw, 88px); line-height: 1.04; letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
-.d-l { font-family: var(--display); font-weight: 600; font-size: clamp(36px, 5vw, 64px); line-height: 1.06; letter-spacing: -0.012em; margin: 0; text-wrap: balance; }
-.d-m { font-family: var(--display); font-weight: 600; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; letter-spacing: -0.003em; margin: 0; text-wrap: balance; }
-.h3 { font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.17; letter-spacing: 0.009em; margin: 0; }
+.d-xl { font-family: var(--display); font-weight: 700; font-size: clamp(44px, 7vw, 88px); line-height: 1.04; letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
+.d-l { font-family: var(--display); font-weight: 700; font-size: clamp(36px, 5vw, 64px); line-height: 1.06; letter-spacing: -0.012em; margin: 0; text-wrap: balance; }
+.d-m { font-family: var(--display); font-weight: 700; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; letter-spacing: -0.003em; margin: 0; text-wrap: balance; }
+.h3 { font-family: var(--display); font-weight: 700; font-size: 24px; line-height: 1.17; letter-spacing: 0.009em; margin: 0; }
 .lead { font-size: clamp(17px, 1.6vw, 21px); line-height: 1.38; color: var(--ash); margin: 0; max-width: 46ch; letter-spacing: 0.01em; }
 .small { font-size: 14px; line-height: 1.43; letter-spacing: -0.224px; color: var(--ash); margin: 0; }
 .tiny { font-size: 12px; line-height: 1.33; letter-spacing: -0.12px; color: var(--ash); }
@@ -1673,6 +1679,7 @@ select.tm-in { appearance: auto; }
   <a class="sp-it" href="#goal" data-sec="train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg>Train</a>
   <a class="sp-it" href="#stats" data-sec="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-5M10 20v-8M15 20v-11M20 20V4"/></svg>Progress</a>
   <a class="sp-it" href="#teams" data-sec="teams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10c-4-2-7-5.5-7-10V6zM12 8v8"/></svg>Teams</a>
+  <a class="sp-it" href="#map" data-sec="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5zM9 4v13.5M15 6.5V20"/></svg>Map</a>
   <a class="sp-it" href="#more" data-sec="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>More<span class="sp-badge" hidden></span></a>
   <div class="sp-wk" id="sp-wk" aria-label="This week"></div>
   <button class="sp-me out" type="button" id="sp-me" aria-haspopup="dialog" aria-controls="drawer">Sign in</button>
@@ -2188,6 +2195,11 @@ select.tm-in { appearance: auto; }
 </main>
 
 
+<main class="view mapv" data-view="map" id="v-map" hidden>
+  <div class="gm-head"><div><h1 class="d-l">Map</h1><p class="small" id="gm-sub">The current island. Draw on layers, measure with the 280 m sight range.</p></div><button class="gm-glass" type="button" id="gm-phone">On your phone</button></div>
+  <div class="gm-app" id="gm-app"></div>
+</main>
+
 <main class="view wrap flowv" data-view="teams" id="v-teams" hidden>
   <div class="vhead"><div><h1 class="d-l">Teams.</h1><p class="lead">Your duo or trio, with a coach who sees everything.</p></div></div>
   <div id="teams-body"></div>
@@ -2356,7 +2368,7 @@ function drawVis(ctx, W, e, st, mini) {
       const f = k < i ? 1 : k === i ? p : 0; if (f <= 0) continue;
       ctx.strokeStyle = k === i ? C_IN : C_HOLD; ctx.beginPath(); ctx.arc(c, c, R, a0, a0 + (a1 - a0) * f); ctx.stroke();
     }
-    if (mini) { ctx.fillStyle = C_IN; ctx.font = `800 ${W * .3}px Inter, Arial`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(String(total), c, c + 2); }
+    if (mini) { ctx.fillStyle = C_IN; ctx.font = `800 ${W * .3}px Barlow, Arial`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(String(total), c, c + 2); }
     return;
   }
   if (e.vis === "focus") {
@@ -2383,7 +2395,7 @@ function drawVis(ctx, W, e, st, mini) {
     [["L", c - W * .44 - (mini ? 0 : 0), "L"], ["R", c + W * .44, "R"]].forEach(([s, x]) => {
       const on = side === s; ctx.fillStyle = on ? (k === "out" ? C_OUT : C_IN) : C_TRACK;
       ctx.beginPath(); ctx.arc(x, c, mini ? W * .07 : 26, 0, Math.PI * 2); ctx.fill();
-      if (!mini) { ctx.fillStyle = on ? "#000" : C_HOLD; ctx.font = "800 24px Inter, Arial"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(s, x, c + 1); }
+      if (!mini) { ctx.fillStyle = on ? "#000" : C_HOLD; ctx.font = "800 24px Barlow, Arial"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(s, x, c + 1); }
     });
   }
 }
@@ -2501,7 +2513,7 @@ function loopGame(now) {
     ring(t / G.seconds);
     if (!gs.cur && t >= gs.next) gs.cur = { go: rnd() > .3, at: t, tapped: false };
     if (gs.cur && t - gs.cur.at > .9) { if (gs.cur.go && !gs.cur.tapped) gs.miss++; gs.cur = null; gs.next = t + .5 + rnd() * .9; }
-    if (gs.cur) { gx.fillStyle = gs.cur.go ? C_IN : C_OUT; gx.beginPath(); gx.arc(360, 360, 120, 0, Math.PI * 2); gx.fill(); gx.fillStyle = "#000"; gx.font = "800 54px Inter, Arial"; gx.textAlign = "center"; gx.textBaseline = "middle"; gx.fillText(gs.cur.go ? "TAP" : "WAIT", 360, 362); }
+    if (gs.cur) { gx.fillStyle = gs.cur.go ? C_IN : C_OUT; gx.beginPath(); gx.arc(360, 360, 120, 0, Math.PI * 2); gx.fill(); gx.fillStyle = "#000"; gx.font = "800 54px Barlow, Arial"; gx.textAlign = "center"; gx.textBaseline = "middle"; gx.fillText(gs.cur.go ? "TAP" : "WAIT", 360, 362); }
     $("gp-phase").textContent = gs.cur ? (gs.cur.go ? "Tap!" : "Don't tap") : "Get ready"; $("gp-count").textContent = `${gs.hits} hits · ${gs.false} wrong taps · ${Math.ceil(G.seconds - t)} s`;
   }
   if (G.id === "follow") {
@@ -3258,7 +3270,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.37.1", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.38.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -5254,7 +5266,6 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     try { spineSync(); } catch (e) { /* not ready yet */ }
   }
   function linkRow(label, url) { return url ? `<a class="row" href="${esc(url)}" target="_blank" rel="noopener"><span>${label}</span></a>` : ""; }
-  const teaserOn = () => { try { return localStorage.getItem("rl.teaser") !== "off"; } catch (e) { return true; } };
   let autoSt = null; // Start with Windows (Windows app 1.30.0+)
   if (DESK && DESK.autostart) DESK.autostart.get().then((v) => { autoSt = v; }).catch(() => {});
   function sw(id, label, on) { return `<div class="row"><label for="${id}">${label}</label><span class="switch"><input type="checkbox" id="${id}" ${on ? "checked" : ""}><i></i></span></div>`; }
@@ -5392,7 +5403,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
         </div><p class="dr-foot">Repline updates itself. New versions download in the background and install when you restart the app.${autoSt && autoSt.available ? " With “Start with Windows” on, Repline waits in the taskbar after you turn on your PC." : ""}</p></section>`;
       }
     } else if (drawerTab === "look") {
-      h += `<section class="dr-sec"><h3>Motion</h3><div class="group">${sw("set-motion", "Animations", anim())}${sw("set-intro", "Start intro before a routine", settings.intro !== false)}${sw("set-teaser", "“Something big is coming” card", teaserOn())}${sw("set-snow", "Winter snow on Today", (() => { try { return localStorage.getItem("rl.snow") !== "off"; } catch (e) { return true; } })())}</div></section>`;
+      h += `<section class="dr-sec"><h3>Motion</h3><div class="group">${sw("set-motion", "Animations", anim())}${sw("set-intro", "Start intro before a routine", settings.intro !== false)}${sw("set-snow", "Winter snow on Today", (() => { try { return localStorage.getItem("rl.snow") !== "off"; } catch (e) { return true; } })())}</div></section>`;
       if (DESK) h += `<section class="dr-sec"><h3>Discord</h3><div class="group">${sw("rpc-on", "Show my training on Discord", settings.rpc !== false)}${sw("rpc-name", "Show the routine name", settings.rpcName !== false)}</div><p class="dr-foot">While a routine runs, friends see “Playing Repline” with your set and time left on your Discord profile. Needs the Discord app open on this PC.</p></section>`;
       if (DESK) {
         const cs = store.get(CUSTOM, null), unlocked = hasCustom();
@@ -5550,7 +5561,6 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     on("trk-del", "click", async () => { if (!(sb && cloudUser)) return; const { error } = await sb.from("aim_scores").delete().eq("user_id", cloudUser.id); if (error) { toast("Couldn't delete. Please try again."); return; } settings.aimSynced = ""; saveSettings(); aimRows = null; aimLoading = null; DESK.kovaaks.forget(); renderDrawer(); toast("Your KovaaK's results were deleted"); });
     on("set-awake", "change", (e) => { settings.awake = e.target.checked; saveSettings(); if (!settings.awake) keepAwake(false); });
     on("set-intro", "change", (e) => { settings.intro = e.target.checked; saveSettings(); });
-    on("set-teaser", "change", (e) => { try { localStorage.setItem("rl.teaser", e.target.checked ? "on" : "off"); } catch (x) {} });
     on("set-snow", "change", (e) => { try { localStorage.setItem("rl.snow", e.target.checked ? "on" : "off"); } catch (x) {} if (window.ReplineSnow) { window.ReplineSnow.clear(); window.ReplineSnow.kick(); } });
     on("set-motion", "change", (e) => { root.classList.toggle("anim", e.target.checked); store.set("rl.motion", e.target.checked ? "on" : "off"); });
     on("reset-today", "click", () => { confirmReset = confirmReset === "today" ? null : "today"; renderDrawer(); });
@@ -5661,6 +5671,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: "pkce", detectSessionInUrl: true, persistSession: true, autoRefreshToken: true, storage: AUTH_STORE } })
     : null;
   var cloudUser = null, cloudT = 0, cloudBusy = false;
+  window.replineCloud = () => (sb && cloudUser ? { sb, uid: cloudUser.id } : null); // the Map tab saves its board with this
   let cloudPending = false;
   const cloudSend = () => { cloudPending = false; return sb.from("user_state").upsert({ user_id: cloudUser.id, settings, focus: store.get(FOCUS, null), session: store.get(KEY, null), updated_at: new Date().toISOString() }).then(() => {}); };
   function cloudPush() {
@@ -6536,8 +6547,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     progress: [["stats", "Stats"], ["aim", "Aim"], ["board", "Leaderboard"], ["friends", "Friends"]],
     more: [["more", "Overview"], ["news", "News"], ["mind", "Mind & Body"], ["cue", "In-game Tools"], ["plans", "Plans"]]
   };
-  const SEC_OF = { home: "home", goal: "train", length: "train", plan: "train", training: "train", done: "train", builder: "train", ai: "train", studio: "train", stats: "progress", aim: "progress", badges: "progress", board: "progress", friends: "progress", teams: "teams", more: "more", mind: "more", cue: "more", plans: "more", partners: "more", news: "more", remote: "home" };
-  const SEC_TITLE = { home: "Today", train: "Train", progress: "Progress", community: "Community", teams: "Teams", news: "News", more: "More" };
+  const SEC_OF = { home: "home", goal: "train", length: "train", plan: "train", training: "train", done: "train", builder: "train", ai: "train", studio: "train", stats: "progress", aim: "progress", badges: "progress", board: "progress", friends: "progress", teams: "teams", map: "map", more: "more", mind: "more", cue: "more", plans: "more", partners: "more", news: "more", remote: "home" };
+  const SEC_TITLE = { home: "Today", train: "Train", progress: "Progress", community: "Community", teams: "Teams", map: "Map", news: "News", more: "More" };
   /* News tab (1.29.0): one post per release with a screenshot (table news_posts, 027_news.sql).
      settings.newsSeen = highest post id the player has seen (synced), settings.newsToast = last post shown as the small card. */
   const NEWS = "rl.news";
@@ -7635,7 +7646,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   }, { passive: true });
 
   /* ---------- Routing ---------- */
-  const ORDER = ["", "goal", "length", "plan", "training", "done", "ai", "plans", "partners", "builder", "board", "stats", "aim", "friends", "studio", "mind", "cue", "more", "news", "teams", "remote"];
+  const ORDER = ["", "goal", "length", "plan", "training", "done", "ai", "plans", "partners", "builder", "board", "stats", "aim", "friends", "studio", "mind", "cue", "more", "news", "teams", "remote", "map"];
   let view = null;
   document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => go(b.dataset.go)));
   document.querySelectorAll("[data-scroll]").forEach((a) => a.addEventListener("click", (e) => {
@@ -7683,6 +7694,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (window.ReplineCue && id === "cue") ReplineCue.open();
     if (id === "friends") buildFriends();
     if (id === "teams") buildTeams();
+    if (window.ReplineMap) { if (id === "map") ReplineMap.open(); else ReplineMap.close(); }
     if (id === "studio") buildStudio();
     if (id === "news") buildNews();
     if (id === "remote") buildRemote(); else stopRemote();
@@ -7755,34 +7767,10 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
 @keyframes rfBar { to { width: 100%; } }
 .rfx .rf-skip { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); font: 11px var(--mono); color: #48484a; letter-spacing: .12em; }
 
-/* teaser */
-.rft { position: fixed; inset: 0; z-index: 290; display: grid; place-items: center; padding: 20px max(16px, env(safe-area-inset-right, 0px)) 20px max(16px, env(safe-area-inset-left, 0px)); background: rgba(0,0,0,.35); -webkit-backdrop-filter: blur(16px) brightness(.5); backdrop-filter: blur(16px) brightness(.5); perspective: 1100px; animation: rfFade .6s ease both; opacity: 0; overflow: hidden; }
-.rft.out { animation: rfFadeOut .35s ease forwards; opacity: 1; }
-.rft .bl, .rft .br { position: absolute; top: -20%; width: 40%; height: 140%; background: linear-gradient(180deg, rgba(255,255,255,.45), rgba(255,255,255,0) 75%); filter: blur(18px); opacity: 0; transform-origin: 50% 0; clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%); pointer-events: none; }
-.rft .bl { left: 5%; animation: rftL 1.6s .2s cubic-bezier(.3,1,.3,1) forwards; }
-.rft .br { right: 5%; animation: rftR 1.6s .35s cubic-bezier(.3,1,.3,1) forwards; }
-@keyframes rftL { 0% { opacity: 0; transform: rotate(-40deg); } 100% { opacity: 1; transform: rotate(-16deg); } }
-@keyframes rftR { 0% { opacity: 0; transform: rotate(40deg); } 100% { opacity: 1; transform: rotate(16deg); } }
-.rft .card { position: relative; width: min(100%, 540px); padding: clamp(24px, 4vw, 40px); border-radius: 30px; display: grid; gap: 14px; justify-items: center; text-align: center; color: #f5f5f7; background: linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,.03)); -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22), inset 0 1px 0 rgba(255,255,255,.5), 0 40px 100px -30px #000; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(.7); opacity: 0; overflow: hidden; animation: rftPop .9s .7s cubic-bezier(.2,1.3,.3,1) forwards; }
-.rft.live .card { animation: none; opacity: 1; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .15s; }
-@keyframes rftPop { to { opacity: 1; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1); } }
-.rft .card::after { content: ""; position: absolute; inset: 0; background: radial-gradient(40% 50% at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,.18), transparent 70%); pointer-events: none; }
-.rft .k { font: 600 12px var(--mono); letter-spacing: .3em; color: #d1d1d6; }
-.rft .big { margin: 0; font: 800 clamp(34px, 6vw, 60px)/1 var(--display); letter-spacing: -.03em; }
-.rft .one { font: 900 clamp(80px, 15vw, 150px)/.9 var(--display); background: linear-gradient(100deg, #8a6d1a, #ffd60a 35%, #fff6c8 50%, #ffd60a 65%, #8a6d1a); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: rftShine 3s 1.2s ease-in-out infinite; }
-@keyframes rftShine { 0% { background-position: 100% 0; } 60%, 100% { background-position: -50% 0; } }
-.rft p { margin: 0; color: #d1d1d6; max-width: 40ch; font-size: clamp(15px, 1.9vw, 17px); }
-.rft .acts { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; justify-content: center; position: relative; z-index: 1; }
-.rft .go { font: 600 16px var(--text); border: 0; cursor: pointer; padding: 13px 26px; border-radius: 999px; color: #fff; background: linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,255,255,.10)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.45), inset 0 1px 0 rgba(255,255,255,.8), 0 10px 24px -10px rgba(0,0,0,.8); }
-.rft .never { font: 500 14px var(--text); border: 0; background: none; color: rgba(255,255,255,.6); text-decoration: underline; cursor: pointer; padding: 8px 4px; }
-.rft .never:hover { color: #fff; }
-.rft .go:hover { background: linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,.16)); }
-.rft .x { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,.1); color: #f5f5f7; font-size: 18px; cursor: pointer; z-index: 2; }
-.rft .go:focus-visible, .rft .x:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { :root:not(.anim) .rfx *, :root:not(.anim) .rft, :root:not(.anim) .rft * { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; } }
 </style>
 <script>
-/* Start intro + Esports teaser. Intro: window.ReplineFX.intro(info, done). Teaser: shows on every app open or reload, closes with a click. */
+/* Start intro: window.ReplineFX.intro(info, done). The "Something big is coming" teaser was removed (owner, 6 Dec 2026). */
 window.ReplineFX = (function () {
   const GREYS = ["#f5f5f7", "#d1d1d6", "#aeaeb2", "#8e8e93", "#636366"];
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -7868,39 +7856,7 @@ window.ReplineFX = (function () {
     timers.push(setTimeout(finish, 4950));
   }
 
-  function teaser() {
-    if (document.querySelector(".rft")) return;
-    try { if (localStorage.getItem("rl.teaser") === "off") return; } catch (e) {} // "Don't show again" (Settings → Motion turns it back on)
-    const host = document.createElement("div");
-    host.className = "rft"; host.setAttribute("role", "dialog"); host.setAttribute("aria-modal", "true"); host.setAttribute("aria-labelledby", "rft-t");
-    host.innerHTML = `<div class="bl"></div><div class="br"></div>
-      <div class="card"><button class="x" type="button" aria-label="Close">✕</button>
-        <span class="k">COMING SOON</span>
-        <p class="big" id="rft-t">Something big<br>is coming.</p>
-        <span class="one" aria-hidden="true">#1</span>
-        <p>The top of the leaderboard is about to mean a lot more.</p>
-        <div class="acts"><button class="go" type="button">Keep training</button><button class="never" type="button">Don't show again</button></div>
-      </div>`;
-    document.body.appendChild(host);
-    const card = host.querySelector(".card");
-    const close = () => { host.classList.add("out"); removeEventListener("keydown", onKey); setTimeout(() => host.remove(), 360); };
-    const onKey = (e) => { if (e.key === "Escape") close(); };
-    host.querySelector(".x").addEventListener("click", close);
-    host.querySelector(".go").addEventListener("click", close);
-    host.querySelector(".never").addEventListener("click", () => { try { localStorage.setItem("rl.teaser", "off"); } catch (e) {} close(); });
-    host.addEventListener("click", (e) => { if (e.target === host) close(); });
-    addEventListener("keydown", onKey);
-    setTimeout(() => { host.classList.add("live"); try { host.querySelector(".go").focus({ preventScroll: true }); } catch (e) {} }, 1700);
-    host.addEventListener("pointermove", (e) => {
-      if (reduce()) return;
-      const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      card.style.setProperty("--ry", (Math.max(-.6, Math.min(.6, x)) * 16).toFixed(2) + "deg"); card.style.setProperty("--rx", (-Math.max(-.6, Math.min(.6, y)) * 12).toFixed(2) + "deg");
-      card.style.setProperty("--mx", ((x + .5) * 100).toFixed(1) + "%"); card.style.setProperty("--my", ((y + .5) * 100).toFixed(1) + "%");
-    });
-  }
-  // every time Repline is opened or reloaded, unless the player chose "Don't show again"
-  setTimeout(teaser, 900);
-  return { intro, teaser };
+  return { intro };
 })();
 </script>
 <style>
@@ -7914,6 +7870,441 @@ window.ReplineFX = (function () {
 .rl-stoast { position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); opacity: 0; background: #f5f5f7; color: #000; font-weight: 700; padding: 11px 18px; border-radius: 999px; z-index: 62; transition: .35s; pointer-events: none; white-space: nowrap; }
 .rl-stoast.on { opacity: 1; transform: translate(-50%, 0); }
 </style>
+<style>
+/* ---------- Map tab (6 Dec 2026, owner's draft https://claude.ai/artifact/DujeQMPCFzYS3ur8uDDr1R) ----------
+   Current island from fortnite-api.com (free, no key), labels drawn by us in Barlow, layers like an image editor,
+   circles / rectangles / arrows / pen / text / pins, a ruler with the 280 m sight range. Board saved per player
+   (localStorage rl.map + table map_boards, 041_map_boards.sql) so the phone shows it live as a second screen. */
+.mapv { padding: 22px var(--gut-r) 24px var(--gut-l); display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.gm-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+.gm-head .d-l { font-size: clamp(30px, 4.4vw, 44px); }
+.gm-head .small { margin-top: 4px; }
+.gm-glass { background: linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.06)); border: 1px solid rgba(255,255,255,.28); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-radius: 999px; padding: 10px 18px; font-weight: 600; font-size: 15px; cursor: pointer; white-space: nowrap; color: var(--porcelain); }
+.gm-app { display: grid; grid-template-columns: minmax(0, 1fr) 310px; height: calc(100svh - 170px); min-height: 460px; border-radius: 20px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--keyline); background: var(--graphite); }
+.gm-stage { position: relative; overflow: hidden; background: #06121f; touch-action: none; cursor: grab; }
+.gm-stage.draw { cursor: crosshair; }
+.gm-world { position: absolute; left: 0; top: 0; width: 2048px; height: 2048px; transform-origin: 0 0; }
+.gm-world img { position: absolute; inset: 0; width: 2048px; height: 2048px; max-width: none; user-select: none; -webkit-user-drag: none; }
+.gm-world svg { position: absolute; inset: 0; width: 2048px; height: 2048px; overflow: visible; }
+.gm-lbl { paint-order: stroke; stroke: #000; stroke-linejoin: round; fill: #fff; text-anchor: middle; dominant-baseline: middle; pointer-events: none; font-family: var(--display); }
+.gm-tools { position: absolute; left: 10px; top: 10px; display: flex; flex-direction: column; gap: 3px; padding: 6px; background: rgba(13,13,15,.9); border: 1px solid var(--keyline); border-radius: 16px; z-index: 3; }
+.gm-tools hr { border: 0; border-top: 1px solid var(--keyline); margin: 3px 4px; }
+.gm-tb { width: 40px; height: 40px; border-radius: 11px; border: 0; background: none; display: grid; place-items: center; cursor: pointer; position: relative; color: var(--porcelain); padding: 0; }
+.gm-tb svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.gm-tb:hover { background: var(--steel); }
+.gm-tb.on { background: var(--porcelain); color: #000; }
+.gm-tb[data-tip]:hover::after { content: attr(data-tip); position: absolute; left: 48px; top: 50%; transform: translateY(-50%); background: #000; border: 1px solid var(--keyline); padding: 4px 8px; border-radius: 7px; font-size: 13px; white-space: nowrap; color: var(--porcelain); z-index: 5; }
+.gm-zoom { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 4px; padding: 5px; background: rgba(13,13,15,.9); border: 1px solid var(--keyline); border-radius: 14px; z-index: 3; }
+.gm-hint { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); background: rgba(0,0,0,.82); border: 1px solid var(--keyline); border-radius: 999px; padding: 6px 14px; font-size: 14px; z-index: 3; white-space: nowrap; pointer-events: none; }
+.gm-hint:empty { display: none; }
+.gm-msg { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; z-index: 2; color: var(--ash); }
+.gm-selbar { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; background: rgba(13,13,15,.95); border: 1px solid var(--keyline); border-radius: 999px; padding: 6px 10px; z-index: 4; flex-wrap: wrap; justify-content: center; max-width: calc(100% - 24px); }
+.gm-panel { border-left: 1px solid var(--keyline); overflow-y: auto; padding: 4px 16px 20px; }
+.gm-sec { padding: 14px 0; border-bottom: 1px solid var(--keyline); }
+.gm-sec:last-child { border-bottom: 0; }
+.gm-sec h2 { font-size: 17px; margin: 0 0 10px; font-weight: 700; }
+.gm-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 5px 0; font-size: 15px; }
+.gm-row input[type=range] { max-width: 150px; accent-color: #fff; }
+.gm-sw { appearance: none; -webkit-appearance: none; width: 44px; height: 26px; border-radius: 99px; background: var(--steel); position: relative; cursor: pointer; flex: none; margin: 0; transition: background .2s; }
+.gm-sw::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: left .2s; }
+.gm-sw:checked { background: var(--green); }
+.gm-sw:checked::after { left: 21px; }
+.gm-cols { display: flex; gap: 8px; flex-wrap: wrap; }
+.gm-col { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--steel); cursor: pointer; padding: 0; flex: none; }
+.gm-col.on { outline: 2px solid #fff; outline-offset: 2px; }
+.gm-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.gm-btn { border: 1px solid var(--keyline); background: var(--carbon); border-radius: 10px; padding: 7px 12px; cursor: pointer; font-size: 14px; font-weight: 500; color: var(--porcelain); }
+.gm-btn:hover { background: var(--steel); }
+.gm-btn.on { background: var(--porcelain); color: #000; }
+.gm-out { background: var(--carbon); border: 1px solid var(--keyline); border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: 15px; }
+.gm-out b { display: block; font-size: 26px; font-weight: 700; line-height: 1.1; }
+.gm-layers { display: flex; flex-direction: column; gap: 4px; }
+.gm-ly { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 6px; padding: 4px 8px 4px 4px; border: 1px solid var(--keyline); border-radius: 11px; background: var(--carbon); cursor: pointer; }
+.gm-ly.on { border-color: var(--porcelain); background: var(--steel); }
+.gm-ly.off .gm-nm { opacity: .45; }
+.gm-eye { width: 30px; height: 30px; border: 0; background: none; border-radius: 8px; display: grid; place-items: center; cursor: pointer; color: var(--porcelain); padding: 0; }
+.gm-eye svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.gm-nm { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 15px; }
+.gm-nm input { width: 100%; background: #000; border: 1px solid var(--porcelain); border-radius: 6px; padding: 2px 6px; font-size: 16px; }
+.gm-cnt { color: var(--ash); font-size: 13px; }
+.gm-txt { position: absolute; z-index: 4; background: #000; color: #fff; border: 1px solid #fff; border-radius: 8px; padding: 6px 8px; font-size: 16px; width: 180px; }
+.gm-qr { width: 168px; height: 168px; background: #fff; border-radius: 14px; padding: 8px; margin: 10px 0; }
+.gm-qr svg { width: 100%; height: 100%; display: block; }
+@media (max-width: 1000px) { .gm-app { grid-template-columns: minmax(0, 1fr) 270px; } }
+@media (max-width: 760px) {
+  .mapv { padding-top: 10px; }
+  .gm-glass { display: none; }
+  .gm-app { grid-template-columns: minmax(0, 1fr); height: auto; overflow: visible; }
+  .gm-stage { height: 66svh; border-radius: 20px 20px 0 0; }
+  .gm-tools { flex-direction: row; left: 8px; right: 8px; top: auto; bottom: 8px; overflow-x: auto; border-radius: 14px; }
+  .gm-tools hr { border-top: 0; border-left: 1px solid var(--keyline); margin: 4px 3px; }
+  .gm-tb { flex: none; }
+  .gm-tb[data-tip]:hover::after { display: none; }
+  .gm-zoom { bottom: 68px; right: 8px; }
+  .gm-panel { border-left: 0; border-top: 1px solid var(--keyline); }
+}
+</style>
+<script>
+window.ReplineMap = (function () {
+"use strict";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const API = "https://fortnite-api.com/v1/map";
+/* World (cm) to pixels on fortnite-api's 2048 px image, fitted on 6 Dec 2026 from their labelled map (14 named POIs, error ~3 px).
+   On a new chapter: check that the names still sit on their places; if not, re-fit (diff map.png against map_en.png). */
+const CAL = { ax: 0.0066016, bx: 978.18, ay: 0.0066036, by: 1017.09 };
+const MPP = 1 / 0.6603, SIGHT = 280 / MPP; // metres per map pixel, 280 m in pixels
+const COLS = ["#f5f5f7", "#ff453a", "#30d158", "#ffd60a", "#8e8e93", "#000000"];
+const TOOLS = [
+  ["move", "Move (V)", "M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"],
+  ["select", "Select (A)", "M5 3l14 8-6 1.5L10 19z"],
+  ["sep"],
+  ["pen", "Pen (P)", "M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"],
+  ["arrow", "Arrow (W)", "M5 19L19 5M10 5h9v9"],
+  ["circle", "Circle (C)", "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18"],
+  ["rect", "Rectangle, Shift for a square (R)", "M4 6h16v12H4z"],
+  ["text", "Text (T)", "M5 6V4h14v2M12 4v16M9 20h6"],
+  ["pin", "Pin (M)", "M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11zM12 8.5v3"],
+  ["sep"],
+  ["ruler", "Ruler (L)", "M3 17L17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2"],
+  ["sight", "280 m sight range (S)", "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6"],
+  ["sep"],
+  ["erase", "Eraser (E)", "M8 20h12M5 15l9-9 5 5-8 8H8z"]
+];
+const HINTS = { move: "", select: "Tap a drawing", pen: "Draw on the map", arrow: "Drag for an arrow", circle: "Drag from the centre", rect: "Drag, hold Shift for a square", text: "Tap where the text goes", pin: "Tap to drop a pin", ruler: "Drag to measure", sight: "Tap an enemy", erase: "Tap a drawing to remove it" };
+const EYE = '<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYEOFF = '<svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3.2 3.9M6.6 6.6C3.8 8.4 2 12 2 12s4 7 10 7a9.6 9.6 0 0 0 4.4-1.1"/></svg>';
+const NS = "http://www.w3.org/2000/svg";
+const ui = Object.assign({ names: true, small: true, grid: false, outline: 1, dim: 0, sight: true, w: 4, fill: false, col: COLS[0] }, store.get("rl.map.ui", {}));
+const blank = () => ({ active: 1, savedAt: 0, layers: [{ id: 1, name: "Zone 1", vis: true, items: [] }, { id: 2, name: "Rotation", vis: true, items: [] }] });
+let doc = store.get("rl.map", null); if (!doc || !Array.isArray(doc.layers) || !doc.layers.length) doc = blank();
+let built = false, isOpen = false, tool = "move", sel = null, hist = [], fut = [], view = { x: 0, y: 0, k: .4 }, pois = [], sc = 1, act = null, pinch = null, pollT = 0, saveT = 0, ro = null;
+const ptrs = new Map();
+const uid = () => Math.max(0, ...doc.layers.map((l) => l.id)) + 1;
+const L = () => doc.layers.find((l) => l.id === doc.active) || doc.layers[doc.layers.length - 1];
+
+function build() {
+  built = true;
+  $("gm-app").innerHTML = `<div class="gm-stage" id="gm-stage">
+    <div class="gm-world" id="gm-world"><img id="gm-img" alt="Current Fortnite map" draggable="false" hidden><svg viewBox="0 0 2048 2048"><g id="gm-grid"></g><g id="gm-lbls"></g><g id="gm-draw"></g><g id="gm-sel"></g><g id="gm-live"></g></svg></div>
+    <div class="gm-msg" id="gm-msg">Loading the current map…</div>
+    <div class="gm-tools" id="gm-tools">${TOOLS.map((t) => t[0] === "sep" ? "<hr>" : `<button class="gm-tb" type="button" data-t="${t[0]}" data-tip="${t[1]}" aria-label="${t[1]}"><svg viewBox="0 0 24 24"><path d="${t[2]}"/></svg></button>`).join("")}</div>
+    <div class="gm-zoom"><button class="gm-tb" type="button" id="gm-zin" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="gm-tb" type="button" id="gm-zout" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="gm-tb" type="button" id="gm-zfit" aria-label="Whole map"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+    <div class="gm-hint" id="gm-hint"></div>
+    <div class="gm-selbar" id="gm-selbar" hidden><div class="gm-cols" id="gm-selcols"></div><button class="gm-btn" type="button" id="gm-selfill">Fill</button><button class="gm-btn" type="button" id="gm-seldel">Delete</button><button class="gm-btn" type="button" id="gm-seldone">Done</button></div>
+  </div>
+  <aside class="gm-panel">
+    <section class="gm-sec"><h2>Layers</h2><div class="gm-layers" id="gm-layers"></div>
+      <div class="gm-btns"><button class="gm-btn" type="button" id="gm-lyadd">+ New layer</button><button class="gm-btn" type="button" id="gm-lyup" aria-label="Move layer up">↑</button><button class="gm-btn" type="button" id="gm-lydown" aria-label="Move layer down">↓</button><button class="gm-btn" type="button" id="gm-lydel">Delete</button></div>
+      <p class="tiny" style="margin:8px 0 0">New drawings go on the selected layer. Double-tap a layer to rename it, tap the eye to hide it.</p></section>
+    <section class="gm-sec"><h2>Colour and shape</h2><div class="gm-cols" id="gm-cols"></div>
+      <div class="gm-row"><span>Line width</span><input type="range" id="gm-w" min="2" max="12" value="${ui.w}"></div>
+      <label class="gm-row"><span>Fill circles and rectangles</span><input type="checkbox" class="gm-sw" id="gm-fill"${ui.fill ? " checked" : ""}></label>
+      <p class="tiny" style="margin:4px 0 0">Use Select to tap a drawing, then change its colour or fill, drag it or delete it.</p>
+      <div class="gm-btns"><button class="gm-btn" type="button" id="gm-undo">Undo</button><button class="gm-btn" type="button" id="gm-redo">Redo</button><button class="gm-btn" type="button" id="gm-clear">Clear layer</button></div></section>
+    <section class="gm-sec"><h2>Show</h2>
+      <label class="gm-row"><span>Place names</span><input type="checkbox" class="gm-sw" id="gm-names"${ui.names ? " checked" : ""}></label>
+      <label class="gm-row"><span>Small places (vaults, ruins)</span><input type="checkbox" class="gm-sw" id="gm-small"${ui.small ? " checked" : ""}></label>
+      <label class="gm-row"><span>Grid A–J / 1–10</span><input type="checkbox" class="gm-sw" id="gm-gridsw"${ui.grid ? " checked" : ""}></label>
+      <div class="gm-row"><span>Black outline</span><input type="range" id="gm-outline" min="0" max="2" step=".1" value="${ui.outline}"></div>
+      <div class="gm-row"><span>Dim the map</span><input type="range" id="gm-dim" min="0" max=".6" step=".05" value="${ui.dim}"></div></section>
+    <section class="gm-sec"><h2>Ruler</h2>
+      <label class="gm-row"><span>280 m sight range at the start</span><input type="checkbox" class="gm-sw" id="gm-sightsw"${ui.sight ? " checked" : ""}></label>
+      <p class="tiny" style="margin:4px 0 0">Anything within 280 m of an enemy turns red, so you see if your path stays out of their sight.</p>
+      <div class="gm-out" id="gm-ruler">Pick the ruler and drag on the map.</div></section>
+    <p class="tiny" id="gm-src" style="margin:10px 0 0">Map: fortnite-api.com</p>
+  </aside>`;
+  const colHTML = () => COLS.map((c) => `<button class="gm-col" type="button" data-c="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join("");
+  $("gm-cols").innerHTML = colHTML(); $("gm-selcols").innerHTML = colHTML(); markCols($("gm-cols"), ui.col);
+  $("gm-tools").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (b) setTool(b.dataset.t); });
+  $("gm-cols").addEventListener("click", (e) => { const b = e.target.closest("[data-c]"); if (!b) return; ui.col = b.dataset.c; saveUi(); markCols($("gm-cols"), ui.col); if (sel) recolor(ui.col); });
+  $("gm-selcols").addEventListener("click", (e) => { const b = e.target.closest("[data-c]"); if (b) recolor(b.dataset.c); });
+  $("gm-w").addEventListener("input", (e) => { ui.w = +e.target.value; saveUi(); });
+  $("gm-fill").addEventListener("change", (e) => { ui.fill = e.target.checked; saveUi(); });
+  $("gm-names").addEventListener("change", (e) => { ui.names = e.target.checked; saveUi(); drawLabels(); });
+  $("gm-small").addEventListener("change", (e) => { ui.small = e.target.checked; saveUi(); drawLabels(); });
+  $("gm-gridsw").addEventListener("change", (e) => { ui.grid = e.target.checked; saveUi(); drawGrid(); });
+  $("gm-outline").addEventListener("input", (e) => { ui.outline = +e.target.value; saveUi(); drawLabels(); });
+  $("gm-dim").addEventListener("input", (e) => { ui.dim = +e.target.value; saveUi(); dim(); });
+  $("gm-sightsw").addEventListener("change", (e) => { ui.sight = e.target.checked; saveUi(); drawItems(); });
+  $("gm-undo").addEventListener("click", undo); $("gm-redo").addEventListener("click", redo);
+  $("gm-clear").addEventListener("click", () => { if (!L().items.length) return; snap(); L().items = []; setSel(null); changed(); });
+  $("gm-selfill").addEventListener("click", () => { const it = selItem(); if (!it) return; snap(); it.f = !it.f; $("gm-selfill").classList.toggle("on", it.f); changed(); });
+  $("gm-seldel").addEventListener("click", () => { const it = selItem(); if (!it) return; snap(); layerOf(sel.l).items.splice(sel.i, 1); setSel(null); changed(); });
+  $("gm-seldone").addEventListener("click", () => setSel(null));
+  $("gm-zin").addEventListener("click", () => zc(1.4)); $("gm-zout").addEventListener("click", () => zc(1 / 1.4)); $("gm-zfit").addEventListener("click", fit);
+  layerEvents(); stageEvents();
+  $("gm-phone").addEventListener("click", phoneSheet);
+  ro = new ResizeObserver(() => { if (isOpen) fit(); }); ro.observe($("gm-stage"));
+  setTool("move"); dim(); renderLayers(); load();
+}
+const saveUi = () => store.set("rl.map.ui", ui);
+const markCols = (box, c) => box.querySelectorAll(".gm-col").forEach((x) => x.classList.toggle("on", x.dataset.c === c));
+const dim = () => { const i = $("gm-img"); if (i) i.style.filter = ui.dim ? `brightness(${1 - ui.dim})` : ""; };
+
+/* Map data: live from fortnite-api.com, cached for 6 hours on the device */
+async function load() {
+  const c = store.get("rl.map.api", null);
+  if (c && c.pois) use(c);
+  if (c && Date.now() - c.at < 6 * 3600e3) return;
+  try {
+    const r = await fetch(API, { cache: "no-cache" }); const j = await r.json(); const d = j && j.data;
+    if (!d || !d.images || !d.images.blank) throw new Error("no map");
+    const list = (d.pois || []).map((p) => [String(p.name || ""), CAL.ax * p.location.x + CAL.bx, CAL.ay * p.location.y + CAL.by, /POI\.Generic/.test(p.id) ? 1 : 0]).filter((p) => p[0] && isFinite(p[1]) && isFinite(p[2]));
+    let h = 0; for (const p of list) h = (h * 31 + Math.round(p[1] * 7 + p[2] * 13) + p[0].length) >>> 0;
+    const v = { at: Date.now(), img: d.images.blank + "?v=" + h.toString(36), pois: list };
+    store.set("rl.map.api", v); use(v);
+  } catch (e) { if (!c) $("gm-msg").innerHTML = 'Could not load the map. Check your connection.<br><button class="gm-btn" type="button" id="gm-retry" style="margin-top:10px">Try again</button>', $("gm-retry").addEventListener("click", () => { $("gm-msg").textContent = "Loading the current map…"; load(); }); }
+}
+function use(v) {
+  pois = v.pois; const img = $("gm-img");
+  if (img.dataset.src !== v.img) {
+    img.dataset.src = v.img;
+    img.onload = () => { sc = (img.naturalWidth || 2048) / 2048; $("gm-msg").hidden = true; img.hidden = false; fit(); };
+    img.onerror = () => { $("gm-msg").textContent = "Could not load the map picture. Try again later."; };
+    img.src = v.img;
+  } else redraw();
+}
+
+/* Board: device first, cloud when signed in (the phone reads it live) */
+const cloud = () => { try { return window.replineCloud ? window.replineCloud() : null; } catch (e) { return null; } };
+function save() {
+  doc.savedAt = Date.now(); store.set("rl.map", doc);
+  clearTimeout(saveT); saveT = setTimeout(push, 1500);
+}
+async function push() {
+  const c = cloud(); if (!c) return;
+  try { await c.sb.from("map_boards").upsert({ user_id: c.uid, doc, updated_at: new Date().toISOString() }); } catch (e) {}
+}
+async function pull() {
+  const c = cloud(); if (!c || act || document.hidden) return;
+  try {
+    const { data } = await c.sb.from("map_boards").select("doc").eq("user_id", c.uid).maybeSingle();
+    const d = data && data.doc;
+    if (d && Array.isArray(d.layers) && d.layers.length && (+d.savedAt || 0) > (+doc.savedAt || 0) && !act) {
+      doc = d; store.set("rl.map", doc); if (sel && !selItem()) setSel(null); renderLayers(); drawItems();
+    } else if (!d && doc.savedAt) push();
+  } catch (e) {}
+}
+function snap() { hist.push(JSON.stringify(doc)); if (hist.length > 80) hist.shift(); fut = []; }
+function changed() { save(); renderLayers(); drawItems(); }
+function undo() { if (!hist.length) return; fut.push(JSON.stringify(doc)); doc = JSON.parse(hist.pop()); setSel(null); changed(); }
+function redo() { if (!fut.length) return; hist.push(JSON.stringify(doc)); doc = JSON.parse(fut.pop()); setSel(null); changed(); }
+const layerOf = (id) => doc.layers.find((x) => x.id === id);
+
+/* Layers */
+function renderLayers() {
+  if (!built) return;
+  $("gm-layers").innerHTML = doc.layers.slice().reverse().map((l) => `<div class="gm-ly${l.id === doc.active ? " on" : ""}${l.vis ? "" : " off"}" data-id="${l.id}"><button class="gm-eye" type="button" data-eye="${l.id}" aria-label="Show or hide ${esc(l.name)}">${l.vis ? EYE : EYEOFF}</button><span class="gm-nm">${esc(l.name)}</span><span class="gm-cnt">${l.items.length}</span></div>`).join("");
+}
+function layerEvents() {
+  $("gm-layers").addEventListener("click", (e) => {
+    const eye = e.target.closest("[data-eye]");
+    if (eye) { const l = layerOf(+eye.dataset.eye); snap(); l.vis = !l.vis; if (sel && sel.l === l.id) setSel(null); changed(); return; }
+    const r = e.target.closest(".gm-ly"); if (!r || e.target.tagName === "INPUT") return; doc.active = +r.dataset.id; save(); renderLayers();
+  });
+  $("gm-layers").addEventListener("dblclick", (e) => {
+    const r = e.target.closest(".gm-ly"); if (!r) return; const l = layerOf(+r.dataset.id), nm = r.querySelector(".gm-nm");
+    nm.innerHTML = `<input id="gm-lyname" maxlength="24" value="${esc(l.name)}">`; const i = nm.firstChild; i.focus(); i.select();
+    let done = false; const fin = () => { if (done) return; done = true; const v = i.value.trim().slice(0, 24); if (v && v !== l.name) { snap(); l.name = v; } changed(); };
+    i.addEventListener("keydown", (k) => { if (k.key === "Enter") fin(); if (k.key === "Escape") { done = true; renderLayers(); } }); i.addEventListener("blur", fin);
+  });
+  $("gm-lyadd").addEventListener("click", () => { if (doc.layers.length >= 20) return; snap(); const n = doc.layers.filter((l) => /^Zone \d+$/.test(l.name)).length + 1; const l = { id: uid(), name: "Zone " + n, vis: true, items: [] }; doc.layers.splice(doc.layers.indexOf(L()) + 1, 0, l); doc.active = l.id; changed(); });
+  $("gm-lydel").addEventListener("click", () => { if (doc.layers.length < 2) return; snap(); const i = doc.layers.indexOf(L()); doc.layers.splice(i, 1); doc.active = doc.layers[Math.max(0, i - 1)].id; setSel(null); changed(); });
+  const mv = (d) => { const i = doc.layers.indexOf(L()), j = i + d; if (j < 0 || j >= doc.layers.length) return; snap(); [doc.layers[i], doc.layers[j]] = [doc.layers[j], doc.layers[i]]; changed(); };
+  $("gm-lyup").addEventListener("click", () => mv(1)); $("gm-lydown").addEventListener("click", () => mv(-1));
+}
+
+/* View */
+function setTool(t) { tool = t; if (t !== "select") setSel(null); document.querySelectorAll("#gm-tools [data-t]").forEach((b) => b.classList.toggle("on", b.dataset.t === t)); $("gm-stage").classList.toggle("draw", t !== "move"); $("gm-hint").textContent = sel ? "" : HINTS[t]; }
+function apply() { $("gm-world").style.transform = `translate(${view.x}px,${view.y}px) scale(${view.k})`; }
+let rq = 0; function redraw() { if (rq) return; rq = requestAnimationFrame(() => { rq = 0; drawLabels(); drawGrid(); drawItems(); }); }
+function fit() { const r = $("gm-stage").getBoundingClientRect(); if (!r.width) return; view.k = Math.min(r.width / 1500, r.height / 1450); view.x = r.width / 2 - 900 * view.k; view.y = r.height / 2 - 1010 * view.k; apply(); redraw(); }
+function zoomAt(cx, cy, f) { const k = Math.max(.15, Math.min(6, view.k * f)), r = $("gm-stage").getBoundingClientRect(), px = cx - r.left, py = cy - r.top; view.x = px - (px - view.x) * k / view.k; view.y = py - (py - view.y) * k / view.k; view.k = k; apply(); redraw(); }
+const zc = (f) => { const r = $("gm-stage").getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, f); };
+const toMap = (cx, cy) => { const r = $("gm-stage").getBoundingClientRect(); return [(cx - r.left - view.x) / view.k, (cy - r.top - view.y) / view.k]; };
+
+/* Drawing */
+const el = (tag, a, txt) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); if (txt != null) n.textContent = txt; return n; };
+const S = (v) => v / view.k;
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+const meters = (px) => Math.round(px * MPP);
+const ns = { "vector-effect": "non-scaling-stroke" };
+function drawLabels() {
+  const g = $("gm-lbls"); if (!g) return; g.innerHTML = ""; if (!ui.names) return;
+  const grow = Math.pow(view.k, .35);
+  pois.forEach(([n, x0, y0, main]) => {
+    if (!main && !ui.small) return;
+    const x = x0, y = y0, fs = S((main ? 17 : 12) * grow);
+    if (!main) g.append(el("circle", { cx: x, cy: y, r: S(2.6), fill: "#fff", stroke: "#000", "stroke-width": S(1.2) }));
+    g.append(el("text", { class: "gm-lbl", x, y: main ? y : y - S(10), "font-size": fs, "font-weight": main ? 800 : 600, "letter-spacing": main ? ".03em" : "0", "stroke-width": fs * (main ? .26 : .22) * ui.outline, "stroke-opacity": ui.outline ? 1 : 0 }, main ? n.toUpperCase() : n));
+  });
+}
+function drawGrid() {
+  const g = $("gm-grid"); if (!g) return; g.innerHTML = ""; if (!ui.grid) return; const c = 2048 / 10, fs = S(14);
+  for (let i = 1; i < 10; i++) { g.append(el("line", Object.assign({ x1: i * c, y1: 0, x2: i * c, y2: 2048, stroke: "rgba(255,255,255,.35)", "stroke-width": 1 }, ns))); g.append(el("line", Object.assign({ x1: 0, y1: i * c, x2: 2048, y2: i * c, stroke: "rgba(255,255,255,.35)", "stroke-width": 1 }, ns))); }
+  for (let i = 0; i < 10; i++) { g.append(el("text", { class: "gm-lbl", x: i * c + c / 2, y: S(14), "font-size": fs, "font-weight": 700, "stroke-width": fs * .3 }, "ABCDEFGHIJ"[i])); g.append(el("text", { class: "gm-lbl", x: S(14), y: i * c + c / 2, "font-size": fs, "font-weight": 700, "stroke-width": fs * .3 }, String(i + 1))); }
+}
+const ln = (a, b, c, w, x) => el("line", Object.assign({ x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: c, "stroke-width": w, "stroke-linecap": "round" }, ns, x || {}));
+function arrowHead(g, a, b, c, w) { const an = Math.atan2(b[1] - a[1], b[0] - a[0]), Ln = S(10 + w * 2); [.5, -.5].forEach((d) => g.append(ln(b, [b[0] - Ln * Math.cos(an + d), b[1] - Ln * Math.sin(an + d)], c, w))); }
+const okCol = (c) => COLS.indexOf(c) >= 0 ? c : COLS[0];
+const fillOf = (it) => it.f ? okCol(it.c) + "40" : "none";
+function sightCircle(g, p, dashed) { g.append(el("circle", Object.assign({ cx: p[0], cy: p[1], r: SIGHT, fill: "rgba(255,69,58,.10)", stroke: "rgba(255,255,255,.9)", "stroke-width": 1.5, "stroke-dasharray": dashed ? "6 5" : "" }, ns))); const fs = S(13); g.append(el("text", { class: "gm-lbl", x: p[0], y: p[1] - SIGHT + S(11), "font-size": fs, "font-weight": 700, "stroke-width": fs * .3 }, "280 m")); g.append(el("circle", { cx: p[0], cy: p[1], r: S(5), fill: "#ff453a", stroke: "#000", "stroke-width": S(1.5) })); }
+function inside(a, b, c) { const dx = b[0] - a[0], dy = b[1] - a[1], fx = a[0] - c[0], fy = a[1] - c[1], A = dx * dx + dy * dy, B = 2 * (fx * dx + fy * dy), C = fx * fx + fy * fy - SIGHT * SIGHT, D = B * B - 4 * A * C; if (D < 0 || A === 0) return null; const s = Math.sqrt(D), t0 = Math.max(0, (-B - s) / (2 * A)), t1 = Math.min(1, (-B + s) / (2 * A)); return t1 > t0 ? [t0, t1] : null; }
+function ruler(g, a, b, sights) {
+  const d = dist(a, b), an = Math.atan2(b[1] - a[1], b[0] - a[0]), nx = -Math.sin(an), ny = Math.cos(an);
+  if (ui.sight) sightCircle(g, a, true);
+  g.append(ln(a, b, "#000", 4)); g.append(ln(a, b, "#fff", 2));
+  const raw = sights.concat(ui.sight ? [a] : []).map((c) => inside(a, b, c)).filter(Boolean).sort((x, y) => x[0] - y[0]), zones = [];
+  raw.forEach((z) => { const l = zones[zones.length - 1]; if (l && z[0] <= l[1]) l[1] = Math.max(l[1], z[1]); else zones.push(z.slice()); });
+  zones.forEach(([t0, t1]) => g.append(ln([a[0] + (b[0] - a[0]) * t0, a[1] + (b[1] - a[1]) * t0], [a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1], "#ff453a", 3)));
+  const step = 50 / MPP; for (let s = step, i = 1; s < d; s += step, i++) { const Ln = S(i % 2 ? 3 : 6), p = [a[0] + Math.cos(an) * s, a[1] + Math.sin(an) * s]; g.append(ln([p[0] - nx * Ln, p[1] - ny * Ln], [p[0] + nx * Ln, p[1] + ny * Ln], "#fff", 1.2)); }
+  [a, b].forEach((p) => g.append(el("circle", { cx: p[0], cy: p[1], r: S(6), fill: "#fff", stroke: "#000", "stroke-width": S(2) })));
+  const fs = S(15); g.append(el("text", { class: "gm-lbl", x: (a[0] + b[0]) / 2 + nx * S(16), y: (a[1] + b[1]) / 2 + ny * S(16), "font-size": fs, "font-weight": 700, "stroke-width": fs * .32 }, meters(d) + " m"));
+  return zones;
+}
+function draw1(g, it, sights) {
+  const w = Math.max(1, Math.min(12, +it.w || 4)), c = okCol(it.c);
+  if (it.t === "pen" && Array.isArray(it.p)) g.append(el("polyline", Object.assign({ points: it.p.map((p) => (+p[0]) + "," + (+p[1])).join(" "), fill: "none", stroke: c, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, ns)));
+  if (it.t === "arrow") { g.append(ln(it.a, it.b, c, w)); arrowHead(g, it.a, it.b, c, w); }
+  if (it.t === "circle") g.append(el("circle", Object.assign({ cx: it.a[0], cy: it.a[1], r: Math.abs(+it.r || 0), fill: fillOf(it), stroke: c, "stroke-width": w }, ns)));
+  if (it.t === "rect") { const x = Math.min(it.a[0], it.b[0]), y = Math.min(it.a[1], it.b[1]); g.append(el("rect", Object.assign({ x, y, width: Math.abs(it.b[0] - it.a[0]), height: Math.abs(it.b[1] - it.a[1]), fill: fillOf(it), stroke: c, "stroke-width": w, "stroke-linejoin": "round" }, ns))); }
+  if (it.t === "text") { const fs = S(19); g.append(el("text", { class: "gm-lbl", x: it.p[0], y: it.p[1], "font-size": fs, "font-weight": 700, fill: c, style: "fill:" + c, stroke: c === "#000000" ? "#fff" : "#000", "stroke-width": fs * .22 }, String(it.s || "").slice(0, 40))); }
+  if (it.t === "pin") { const p = it.p, r = S(13); g.append(el("path", { d: `M${p[0]} ${p[1]}c${-r * .8} ${-r * 1.1} ${-r} ${-r * 1.4} ${-r} ${-r * 2}a${r} ${r} 0 1 1 ${2 * r} 0c0 ${r * .6} ${-r * .2} ${r * .9} ${-r} ${r * 2}z`, fill: c, stroke: "#000", "stroke-width": S(1.5) })); g.append(el("text", { x: p[0], y: p[1] - r * 2, "font-size": S(13), "font-family": "Barlow, sans-serif", "font-weight": 800, "text-anchor": "middle", "dominant-baseline": "middle", fill: ["#f5f5f7", "#ffd60a", "#30d158"].indexOf(c) >= 0 ? "#000" : "#fff" }, String(+it.n || 1))); }
+  if (it.t === "sight") sightCircle(g, it.p, false);
+  if (it.t === "ruler") return ruler(g, it.a, it.b, sights);
+}
+function bbox(it) {
+  const pts = it.t === "pen" ? it.p : it.t === "circle" ? [[it.a[0] - it.r, it.a[1] - it.r], [it.a[0] + it.r, it.a[1] + it.r]] : it.t === "sight" ? [[it.p[0] - SIGHT, it.p[1] - SIGHT], [it.p[0] + SIGHT, it.p[1] + SIGHT]] : (it.t === "text" || it.t === "pin") ? [[it.p[0] - S(24), it.p[1] - S(30)], [it.p[0] + S(24), it.p[1] + S(10)]] : [it.a, it.b];
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+}
+function drawItems(live) {
+  const g = $("gm-draw"); if (!g) return; g.innerHTML = "";
+  const vis = doc.layers.filter((l) => l.vis), sights = vis.flatMap((l) => l.items.filter((i) => i.t === "sight").map((i) => i.p));
+  let last = null;
+  vis.forEach((l) => { const lg = el("g", {}); l.items.forEach((it) => { try { const z = draw1(lg, it, sights); if (it.t === "ruler") last = [it, z]; } catch (e) {} }); g.append(lg); });
+  const lv = $("gm-live"); lv.innerHTML = ""; if (live) { const z = draw1(lv, live, sights); if (live.t === "ruler") last = [live, z]; }
+  const gs = $("gm-sel"); gs.innerHTML = "";
+  const it = selItem(); if (it) { const [x0, y0, x1, y1] = bbox(it), p = S(8); gs.append(el("rect", Object.assign({ x: x0 - p, y: y0 - p, width: x1 - x0 + 2 * p, height: y1 - y0 + 2 * p, fill: "none", stroke: "#fff", "stroke-width": 1.5, "stroke-dasharray": "5 4" }, ns))); }
+  const out = $("gm-ruler");
+  if (last) { const [r, z] = last, d = meters(dist(r.a, r.b)), red = Math.round(z.reduce((s, [t0, t1]) => s + (t1 - t0), 0) * d); out.innerHTML = `<b>${d} m</b>` + (z.length ? `${red} m of it within 280 m (red).` : "The whole path stays outside 280 m."); }
+  else out.textContent = "Pick the ruler and drag on the map.";
+}
+
+/* Select */
+const selItem = () => { if (!sel) return null; const l = layerOf(sel.l); return l && l.vis ? l.items[sel.i] || null : null; };
+function setSel(s) { sel = s; const it = selItem(); $("gm-selbar").hidden = !it; $("gm-hint").textContent = it ? "" : HINTS[tool] || ""; if (it) { markCols($("gm-selcols"), it.c); $("gm-selfill").hidden = !(it.t === "circle" || it.t === "rect"); $("gm-selfill").classList.toggle("on", !!it.f); $("gm-selcols").hidden = !it.c; } drawItems(); }
+function recolor(c) { const it = selItem(); if (!it || !it.c) return; snap(); it.c = c; changed(); markCols($("gm-selcols"), c); }
+function segD(p, a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], Q = dx * dx + dy * dy; let t = Q ? ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / Q : 0; t = Math.max(0, Math.min(1, t)); return dist(p, [a[0] + t * dx, a[1] + t * dy]); }
+function hitD(m, it) {
+  if (it.t === "pen") { let d = 1e9; for (let j = 1; j < it.p.length; j++) d = Math.min(d, segD(m, it.p[j - 1], it.p[j])); return d; }
+  if (it.t === "arrow" || it.t === "ruler") return segD(m, it.a, it.b);
+  if (it.t === "circle") { const d = dist(m, it.a); return it.f && d < it.r ? 0 : Math.abs(d - it.r); }
+  if (it.t === "rect") { const [x0, y0, x1, y1] = bbox(it); if (it.f && m[0] >= x0 && m[0] <= x1 && m[1] >= y0 && m[1] <= y1) return 0; return Math.min(segD(m, [x0, y0], [x1, y0]), segD(m, [x1, y0], [x1, y1]), segD(m, [x1, y1], [x0, y1]), segD(m, [x0, y1], [x0, y0])); }
+  if (it.t === "text" || it.t === "pin") return Math.max(0, dist(m, it.p) - S(16));
+  if (it.t === "sight") return Math.min(Math.max(0, dist(m, it.p) - S(8)), Math.abs(dist(m, it.p) - SIGHT));
+  return 1e9;
+}
+function hit(m) { const tol = S(14); for (let li = doc.layers.length - 1; li >= 0; li--) { const l = doc.layers[li]; if (!l.vis) continue; for (let i = l.items.length - 1; i >= 0; i--) if (hitD(m, l.items[i]) < tol) return { l: l.id, i }; } return null; }
+
+/* Input */
+function add(it) { const l = L(); if (l.items.length >= 400) return; l.vis = true; snap(); l.items.push(it); changed(); }
+function shift(it, dx, dy) { const mv = (p) => [p[0] + dx, p[1] + dy]; if (it.p) it.p = Array.isArray(it.p[0]) ? it.p.map(mv) : mv(it.p); if (it.a) it.a = mv(it.a); if (it.b) it.b = mv(it.b); }
+const r1 = (p) => [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10];
+function stageEvents() {
+  const st = $("gm-stage");
+  st.addEventListener("wheel", (e) => { e.preventDefault(); zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * .0015)); }, { passive: false });
+  st.addEventListener("contextmenu", (e) => e.preventDefault());
+  st.addEventListener("pointerdown", (e) => {
+    if (e.target.closest(".gm-tools,.gm-zoom,.gm-selbar,.gm-txt,.gm-msg button")) return;
+    st.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+    if (ptrs.size === 2) { act = null; $("gm-live").innerHTML = ""; const [p, q] = [...ptrs.values()]; pinch = { d: Math.hypot(p[0] - q[0], p[1] - q[1]), c: [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2] }; return; }
+    const m = r1(toMap(e.clientX, e.clientY)), t = tool;
+    if (t === "move" || e.button === 1 || e.button === 2) { act = { pan: [e.clientX, e.clientY, view.x, view.y] }; return; }
+    if (t === "select") { const h = hit(m); if (h) { doc.active = h.l; renderLayers(); setSel(h); act = { drag: m, orig: JSON.stringify(selItem()), moved: false }; } else { setSel(null); act = { pan: [e.clientX, e.clientY, view.x, view.y] }; } return; }
+    const base = { c: ui.col, w: ui.w };
+    if (t === "pen") act = Object.assign({ t: "pen", p: [m] }, base);
+    if (t === "arrow") act = Object.assign({ t: "arrow", a: m, b: m }, base);
+    if (t === "circle") act = Object.assign({ t: "circle", a: m, r: 0, f: ui.fill }, base);
+    if (t === "rect") act = Object.assign({ t: "rect", a: m, b: m, f: ui.fill }, base);
+    if (t === "ruler") act = { t: "ruler", a: m, b: m };
+    if (t === "pin") add({ t: "pin", p: m, c: ui.col, n: L().items.filter((i) => i.t === "pin").length + 1 });
+    if (t === "sight") add({ t: "sight", p: m });
+    if (t === "text") textAt(e.clientX, e.clientY, m);
+    if (t === "erase") { const h = hit(m); if (h) { snap(); layerOf(h.l).items.splice(h.i, 1); changed(); } }
+  });
+  st.addEventListener("pointermove", (e) => {
+    if (!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pinch && ptrs.size === 2) { const [p, q] = [...ptrs.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]), c = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; view.x += c[0] - pinch.c[0]; view.y += c[1] - pinch.c[1]; zoomAt(c[0], c[1], d / pinch.d); pinch = { d, c }; return; }
+    if (!act) return; const m = r1(toMap(e.clientX, e.clientY));
+    if (act.pan) { view.x = act.pan[2] + e.clientX - act.pan[0]; view.y = act.pan[3] + e.clientY - act.pan[1]; apply(); return; }
+    if (act.drag) { const it = selItem(); if (!it) return; if (!act.moved) { snap(); act.moved = true; } Object.assign(it, JSON.parse(act.orig)); shift(it, m[0] - act.drag[0], m[1] - act.drag[1]); drawItems(); return; }
+    if (act.t === "pen") { const lp = act.p[act.p.length - 1]; if (dist(lp, m) >= S(3)) act.p.push(m); }
+    if (act.t === "arrow" || act.t === "ruler") act.b = m;
+    if (act.t === "rect") { act.b = m; if (e.shiftKey) { const s = Math.max(Math.abs(m[0] - act.a[0]), Math.abs(m[1] - act.a[1])); act.b = [act.a[0] + Math.sign(m[0] - act.a[0] || 1) * s, act.a[1] + Math.sign(m[1] - act.a[1] || 1) * s]; } }
+    if (act.t === "circle") act.r = Math.round(dist(act.a, m) * 10) / 10;
+    drawItems(act);
+  });
+  const up = (e) => {
+    ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null;
+    if (!act || act.pan) { act = null; return; }
+    if (act.drag) { const mv = act.moved; act = null; if (mv) changed(); return; }
+    const a = act; act = null; $("gm-live").innerHTML = "";
+    const tiny = (a.t === "pen" && a.p.length < 2) || ((a.t === "arrow" || a.t === "ruler" || a.t === "rect") && dist(a.a, a.b) < S(6)) || (a.t === "circle" && a.r < S(4));
+    if (tiny) { drawItems(); return; }
+    if (a.t === "pen" && a.p.length > 600) a.p = a.p.filter((p, i) => i % 2 === 0 || i === a.p.length - 1);
+    add(a);
+  };
+  st.addEventListener("pointerup", up); st.addEventListener("pointercancel", up);
+}
+function textAt(cx, cy, m) {
+  const st = $("gm-stage"), r = st.getBoundingClientRect(), inp = document.createElement("input");
+  inp.className = "gm-txt"; inp.id = "gm-txtin"; inp.maxLength = 40; inp.placeholder = "Text, then Enter"; inp.style.left = Math.min(cx - r.left, r.width - 190) + "px"; inp.style.top = (cy - r.top - 18) + "px";
+  st.append(inp); setTimeout(() => inp.focus(), 0);
+  let done = false; const fin = (ok) => { if (done) return; done = true; const v = inp.value.trim().slice(0, 40); inp.remove(); if (ok && v) add({ t: "text", p: m, s: v, c: ui.col }); };
+  inp.addEventListener("keydown", (e) => { e.stopPropagation(); if (e.key === "Enter") fin(true); if (e.key === "Escape") fin(false); });
+  inp.addEventListener("blur", () => fin(true));
+}
+document.addEventListener("keydown", (e) => {
+  if (!isOpen || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.target.isContentEditable) return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
+  if ((e.key === "Delete" || e.key === "Backspace") && selItem()) { e.preventDefault(); $("gm-seldel").click(); return; }
+  if (e.key === "Escape" && sel) { setSel(null); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = { v: "move", a: "select", p: "pen", w: "arrow", c: "circle", r: "rect", t: "text", m: "pin", l: "ruler", s: "sight", e: "erase" }[e.key.toLowerCase()];
+  if (k) setTool(k);
+});
+
+/* Second screen: the same board on the phone, live while this tab is open there */
+function phoneSheet() {
+  const url = "https://repline.pages.dev/#map", c = cloud();
+  const sh = document.createElement("div");
+  sh.className = "sheet-back"; sh.style.cssText = "position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:16px";
+  sh.innerHTML = `<div role="dialog" aria-modal="true" aria-label="Map on your phone" style="background:var(--graphite);border:1px solid var(--keyline);border-radius:22px;padding:22px;max-width:440px;width:100%">
+    <h3 class="h3" style="margin:0 0 6px">Map on your phone</h3>
+    <p class="small">Scan the code or open repline.pages.dev/#map on your phone. Sign in there with the same Discord account and your layers show up live.</p>
+    <div class="gm-qr" id="gm-qr"></div>
+    ${c ? "" : '<p class="small" style="color:var(--porcelain)">Sign in on this device first, so your board is saved to your account.</p>'}
+    <div class="gm-btns"><button class="gm-btn" type="button" data-x>Close</button></div></div>`;
+  document.body.appendChild(sh);
+  try { const q = qrcode(0, "M"); q.addData(url); q.make(); sh.querySelector("#gm-qr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch (e) { sh.querySelector("#gm-qr").hidden = true; }
+  const close = () => sh.remove();
+  sh.addEventListener("click", (e) => { if (e.target === sh || e.target.closest("[data-x]")) close(); });
+  sh.querySelector("[data-x]").focus();
+}
+
+function open() {
+  if (!built) build();
+  isOpen = true; requestAnimationFrame(fit);
+  pull(); clearInterval(pollT); pollT = setInterval(pull, 4000);
+}
+function close() { if (!isOpen) return; isOpen = false; clearInterval(pollT); pollT = 0; if (saveT) { clearTimeout(saveT); push(); } }
+if (location.hash === "#map") setTimeout(() => { if (!isOpen && !$("v-map").hidden) open(); }, 0);
+return { open, close };
+})();
+</script>
+
 <script>
 window.ReplineSnow = (function () {
   const season = () => { const m = new Date().getMonth(); return m === 11 || m === 0 || m === 1; };

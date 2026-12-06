@@ -10,7 +10,7 @@ APP = os.path.join(ROOT, "app")
 OUT = os.path.join(ROOT, "dist-worker")
 
 TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".webmanifest": "application/manifest+json",
-         ".png": "image/png", ".webp": "image/webp", ".ico": "image/x-icon", ".svg": "image/svg+xml", ".json": "application/json", ".css": "text/css; charset=utf-8", ".xml": "application/xml; charset=utf-8", ".txt": "text/plain; charset=utf-8"}
+         ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2", ".ico": "image/x-icon", ".svg": "image/svg+xml", ".json": "application/json", ".css": "text/css; charset=utf-8", ".xml": "application/xml; charset=utf-8", ".txt": "text/plain; charset=utf-8"}
 NO_CACHE = {"/index.html", "/sw.js", "/manifest.webmanifest", "/sitemap.xml", "/robots.txt"}
 
 REL = json.load(open(os.path.join(ROOT, "release.json")))
