@@ -3421,7 +3421,7 @@ const ALERT_SOUNDS = [["chime", "Chime"], ["bell", "Bell"], ["marimba", "Marimba
 const ALERT_ANIMS = [["wave", "Wave"], ["flash", "Flash"], ["shake", "Shake"], ["glow", "Glow"], ["confetti", "Confetti"], ["slide", "Slide"], ["minimal", "Minimal"]];
 /* Plans: what each one unlocks. Payments open later (Stripe); the plan is stored on the profile. */
 const PLANS = [
-  { id: "free", name: "Free", price: 0, perks: ["Short version of every routine", "1 own routine", "Focus and replay review", "Phone remote: timer, map code, Pause and Next on your phone"] },
+  { id: "free", name: "Free", price: 0, perks: ["Short version of every routine", "1 own routine", "Personal Plan: 1 routine a week", "Focus and replay review", "Phone remote: timer, map code, Pause and Next on your phone"] },
   { id: "standard", name: "Standard", price: 3.99, year: 29.99, perks: ["Every routine in every length", "2 own routines", "Personal Plan: 1 routine a day, made for you", "In-game overlay (Windows app)", "Everything in Free"] },
   { id: "pro", name: "Pro", price: 6.99, year: 49.99, perks: ["Unlimited own routines", "More customization, e.g. custom sound (Windows app)", "Pro routines", "Personal Plan: 3 routines a day", "Everything in Standard"], soon: ["Pro routines"] }
 ];
@@ -4749,7 +4749,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   })(SETS);
   const COACH_KEY = "rl.coach", COACH_FEED = "rl.coachFeed", COACH_FIRST = "rl.coachFirst";
   const coachProf = () => Object.assign({ platform: "pc", kovaaks: true, level: "unreal", goal: "all" }, settings.coach || {});
-  const coachLimit = () => Math.max(({ free: 0, standard: 1, pro: 3 })[planId()], account && account.welcomePlan ? 1 : 0);
+  const coachLimit = () => ({ free: 1, standard: 1, pro: 3 })[planId()] || 1; // Free: 1 a week (043), Standard 1 / Pro 3 a day
   let coachLeft = null, coachBusy = false, coachText = "", coachMin = 0;
   // Never finished a routine (server + this device): the first one is kept short.
   const firstTimer = () => !(account && account.trained) && !store.get(DONE, 0) && !streak();
@@ -4775,7 +4775,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   async function coachStatus() {
     if (!signedIn()) return null;
     if (sb && cloudUser) { try { const { data } = await sb.rpc("coach_use", { client_day: today(), take: false }); if (data && data.ok) return data.limit - data.used; } catch (e) {} return null; }
-    const u = store.get("rl.coachUses", {}); return coachLimit() - (u.day === today() ? u.n : 0);
+    const u = store.get("rl.coachUses", {}); return coachLimit() - (u.day === today() ? u.n : 0); // demo only
   }
   async function coachTake() {
     if (sb && cloudUser) { const { data, error } = await sb.rpc("coach_use", { client_day: today(), take: true }); if (error || !data) return { error: true }; if (data.ok && data.once && account) { account.welcomePlan = false; store.set(ACC, account); } return data.ok ? { left: data.limit - data.used } : { none: true }; }
@@ -4871,7 +4871,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     bindCoachOut();
     if (coachLeft == null) coachStatus().then((n) => { if (n == null) return; coachLeft = n; const el = $("co-left"); if (el) el.textContent = coachLeftTxt(n, lim); });
   }
-  const coachLeftTxt = (n, lim) => n > 0 && planId() === "free" ? "Your free Personal Plan (once)" : n > 0 ? `${n} of ${lim} left today` : "No routines left today. New ones tomorrow.";
+  const coachLeftTxt = (n, lim) => planId() === "free" ? (n > 0 ? (account && account.welcomePlan ? "Your free Personal Plan" : "1 free Personal Plan this week") : "Used this week. Your next one comes Monday. Standard: 1 a day.") : n > 0 ? `${n} of ${lim} left today` : "No routines left today. New ones tomorrow.";
   function bindCoachOut() {
     const st = $("co-start"); if (st) st.addEventListener("click", () => {
       if (!coachGoal()) { toast("Build a routine first"); return; }
@@ -4995,7 +4995,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     try {
       const t = await coachTake();
       if (t.error) { toast("Couldn't reach the server. Please try again."); return; }
-      if (t.none) { coachLeft = 0; $("co-left").textContent = coachLeftTxt(0, coachLimit()); toast("No Personal Plans left today"); return; }
+      if (t.none) { coachLeft = 0; $("co-left").textContent = coachLeftTxt(0, coachLimit()); toast(planId() === "free" ? "Your free Personal Plan is used this week" : "No Personal Plans left today"); return; }
       coachLeft = t.left;
       if (!store.get(COACH_FIRST, null)) store.set(COACH_FIRST, today());
       const feed = store.get(COACH_FEED, null); COACH.setFeed(feed && feed.day !== today() ? feed : (feed && feed.day === today() ? feed : null));
