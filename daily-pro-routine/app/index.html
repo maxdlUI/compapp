@@ -2230,7 +2230,7 @@ select.tm-in { appearance: auto; }
 
 
 <main class="view mapv" data-view="map" id="v-map" hidden>
-  <div class="gm-head"><div><h1 class="d-l">Map</h1><p class="small" id="gm-sub">The current island. Draw on layers, measure with the 280 m sight range.</p></div><button class="gm-glass" type="button" id="gm-phone">On your phone</button></div>
+  <h1 class="sr-only">Map</h1>
   <div class="gm-app" id="gm-app"></div>
 </main>
 
@@ -3304,7 +3304,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.38.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.39.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -7905,77 +7905,105 @@ window.ReplineFX = (function () {
 .rl-stoast.on { opacity: 1; transform: translate(-50%, 0); }
 </style>
 <style>
-/* ---------- Map tab (6 Dec 2026, owner's draft https://claude.ai/artifact/DujeQMPCFzYS3ur8uDDr1R) ----------
-   Current island from fortnite-api.com (free, no key), labels drawn by us in Barlow, layers like an image editor,
-   circles / rectangles / arrows / pen / text / pins, a ruler with the 280 m sight range. Board saved per player
+/* ---------- Map tab (6 Dec 2026, redesign 1.39.0, owner's preview https://claude.ai/artifact/Bfhj3gCT4LnDSGakKqYy3P) ----------
+   Current island from fortnite-api.com (free, no key), labels drawn by us in Barlow. Layout: tool rail | map | notebook
+   (tool card that shows only what the current tool needs, the board list, view switches). Everything placed is standalone;
+   groups exist only when the player makes one (no default groups, owner 6 Dec 2026). Buddies are person shapes with an
+   optional name, bases are brick (true size 5.12 m a tile, with a minimum size on screen). Board saved per player
    (localStorage rl.map + table map_boards, 041_map_boards.sql) so the phone shows it live as a second screen. */
-.mapv { padding: 22px var(--gut-r) 24px var(--gut-l); display: flex; flex-direction: column; gap: 14px; min-height: 0; }
-.gm-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
-.gm-head .d-l { font-size: clamp(30px, 4.4vw, 44px); }
-.gm-head .small { margin-top: 4px; }
-.gm-glass { background: linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.06)); border: 1px solid rgba(255,255,255,.28); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-radius: 999px; padding: 10px 18px; font-weight: 600; font-size: 15px; cursor: pointer; white-space: nowrap; color: var(--porcelain); }
-.gm-app { display: grid; grid-template-columns: minmax(0, 1fr) 310px; height: calc(100svh - 170px); min-height: 460px; border-radius: 20px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--keyline); background: var(--graphite); }
-.gm-stage { position: relative; overflow: hidden; background: #06121f; touch-action: none; cursor: grab; }
+.mapv { padding: 14px var(--gut-r) 14px var(--gut-l); min-height: 0; }
+.gm-app { display: grid; grid-template-columns: 60px minmax(0, 1fr) 300px; gap: 10px; height: calc(100svh - 28px); min-height: 480px; }
+.gm-rail { display: flex; flex-direction: column; gap: 2px; padding: 6px; background: var(--graphite); border: 1px solid var(--keyline); border-radius: 14px; overflow-y: auto; scrollbar-width: none; }
+.gm-rail i { display: block; height: 1px; background: var(--keyline); margin: 6px 4px; flex: none; }
+.gm-tb { position: relative; width: 46px; height: 42px; border: 0; background: none; border-radius: 9px; display: grid; place-items: center; cursor: pointer; flex: none; color: var(--porcelain); padding: 0; }
+.gm-tb svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.gm-tb kbd { position: absolute; right: 4px; bottom: 2px; font: 600 9px/1 var(--text); color: var(--ash); }
+.gm-tb:hover { background: var(--steel); }
+.gm-tb.on { background: var(--porcelain); color: #000; }
+.gm-tb.on kbd { color: #555; }
+.gm-stage { position: relative; overflow: hidden; border-radius: 14px; background: #06121f; touch-action: none; cursor: grab; border: 1px solid var(--keyline); }
 .gm-stage.draw { cursor: crosshair; }
 .gm-world { position: absolute; left: 0; top: 0; width: 2048px; height: 2048px; transform-origin: 0 0; }
 .gm-world img { position: absolute; inset: 0; width: 2048px; height: 2048px; max-width: none; user-select: none; -webkit-user-drag: none; }
 .gm-world svg { position: absolute; inset: 0; width: 2048px; height: 2048px; overflow: visible; }
 .gm-lbl { paint-order: stroke; stroke: #000; stroke-linejoin: round; fill: #fff; text-anchor: middle; dominant-baseline: middle; pointer-events: none; font-family: var(--display); }
-.gm-tools { position: absolute; left: 10px; top: 10px; display: flex; flex-direction: column; gap: 3px; padding: 6px; background: rgba(13,13,15,.9); border: 1px solid var(--keyline); border-radius: 16px; z-index: 3; }
-.gm-tools hr { border: 0; border-top: 1px solid var(--keyline); margin: 3px 4px; }
-.gm-tb { width: 40px; height: 40px; border-radius: 11px; border: 0; background: none; display: grid; place-items: center; cursor: pointer; position: relative; color: var(--porcelain); padding: 0; }
-.gm-tb svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.gm-tb:hover { background: var(--steel); }
-.gm-tb.on { background: var(--porcelain); color: #000; }
-.gm-tb[data-tip]:hover::after { content: attr(data-tip); position: absolute; left: 48px; top: 50%; transform: translateY(-50%); background: #000; border: 1px solid var(--keyline); padding: 4px 8px; border-radius: 7px; font-size: 13px; white-space: nowrap; color: var(--porcelain); z-index: 5; }
-.gm-zoom { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 4px; padding: 5px; background: rgba(13,13,15,.9); border: 1px solid var(--keyline); border-radius: 14px; z-index: 3; }
-.gm-hint { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); background: rgba(0,0,0,.82); border: 1px solid var(--keyline); border-radius: 999px; padding: 6px 14px; font-size: 14px; z-index: 3; white-space: nowrap; pointer-events: none; }
-.gm-hint:empty { display: none; }
+.gm-bar { position: absolute; top: 10px; display: flex; gap: 4px; align-items: center; padding: 4px; background: rgba(0,0,0,.78); border: 1px solid var(--keyline); border-radius: 11px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); z-index: 3; }
+.gm-bar.l { left: 10px; } .gm-bar.r { right: 10px; }
+.gm-bar .gm-tb { width: 36px; height: 34px; }
+.gm-bar b { font-weight: 700; font-variant-numeric: tabular-nums; padding: 0 8px; }
+.gm-bar span { color: var(--ash); padding: 0 8px 0 2px; white-space: nowrap; }
+.gm-glass { background: linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.06)); border: 1px solid rgba(255,255,255,.28); border-radius: 8px; padding: 7px 12px; font-weight: 600; cursor: pointer; white-space: nowrap; color: var(--porcelain); }
+.gm-tip { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); background: rgba(0,0,0,.8); border: 1px solid var(--keyline); border-radius: 8px; padding: 5px 11px; font-size: 14px; pointer-events: none; white-space: nowrap; z-index: 3; }
+.gm-tip:empty { display: none; }
 .gm-msg { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; z-index: 2; color: var(--ash); }
-.gm-selbar { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; background: rgba(13,13,15,.95); border: 1px solid var(--keyline); border-radius: 999px; padding: 6px 10px; z-index: 4; flex-wrap: wrap; justify-content: center; max-width: calc(100% - 24px); }
-.gm-panel { border-left: 1px solid var(--keyline); overflow-y: auto; padding: 4px 16px 20px; }
-.gm-sec { padding: 14px 0; border-bottom: 1px solid var(--keyline); }
-.gm-sec:last-child { border-bottom: 0; }
-.gm-sec h2 { font-size: 17px; margin: 0 0 10px; font-weight: 700; }
-.gm-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 5px 0; font-size: 15px; }
-.gm-row input[type=range] { max-width: 150px; accent-color: #fff; }
-.gm-sw { appearance: none; -webkit-appearance: none; width: 44px; height: 26px; border-radius: 99px; background: var(--steel); position: relative; cursor: pointer; flex: none; margin: 0; transition: background .2s; }
-.gm-sw::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: left .2s; }
-.gm-sw:checked { background: var(--green); }
-.gm-sw:checked::after { left: 21px; }
-.gm-cols { display: flex; gap: 8px; flex-wrap: wrap; }
-.gm-col { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--steel); cursor: pointer; padding: 0; flex: none; }
+.gm-note { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.gm-card { background: var(--graphite); border: 1px solid var(--keyline); border-radius: 14px; padding: 14px; }
+.gm-card h2 { margin: 0; font-size: 17px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.gm-card h2 kbd { font: 600 12px var(--text); color: var(--ash); border: 1px solid var(--keyline); border-radius: 5px; padding: 1px 6px; }
+.gm-sub { color: var(--ash); font-size: 14px; margin: 4px 0 0; }
+.gm-tool { flex: none; }
+.gm-rows { display: grid; gap: 10px; margin-top: 12px; }
+.gm-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.gm-row > span { color: var(--ash); }
+.gm-cols { display: flex; gap: 7px; }
+.gm-col { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--steel); cursor: pointer; padding: 0; flex: none; }
 .gm-col.on { outline: 2px solid #fff; outline-offset: 2px; }
-.gm-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-.gm-btn { border: 1px solid var(--keyline); background: var(--carbon); border-radius: 10px; padding: 7px 12px; cursor: pointer; font-size: 14px; font-weight: 500; color: var(--porcelain); }
+.gm-card input[type=range] { accent-color: #fff; width: 130px; }
+.gm-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--carbon); border-radius: 9px; padding: 3px; gap: 2px; }
+.gm-seg button { border: 0; background: none; border-radius: 7px; padding: 6px 10px; cursor: pointer; font-weight: 600; white-space: nowrap; color: var(--porcelain); }
+.gm-seg button.on { background: var(--porcelain); color: #000; }
+.gm-sw { appearance: none; -webkit-appearance: none; width: 40px; height: 24px; border-radius: 99px; background: var(--steel); position: relative; cursor: pointer; margin: 0; flex: none; }
+.gm-sw::after { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left .15s; }
+.gm-sw:checked { background: var(--green); }
+.gm-sw:checked::after { left: 19px; }
+.gm-in { width: 100%; background: #000; border: 1px solid var(--steel); border-radius: 8px; padding: 8px 10px; font-size: 16px; color: var(--porcelain); }
+.gm-in:focus { outline: none; border-color: var(--porcelain); }
+select.gm-in { width: auto; max-width: 160px; padding: 6px 8px; }
+.gm-big { font-size: 40px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.gm-big small { font-size: 18px; color: var(--ash); font-weight: 600; }
+.gm-meter { height: 6px; border-radius: 3px; background: var(--steel); overflow: hidden; }
+.gm-meter i { display: block; height: 100%; background: var(--red, #ff453a); }
+.gm-btn { border: 1px solid var(--keyline); background: var(--carbon); border-radius: 8px; padding: 7px 11px; cursor: pointer; font-weight: 600; color: var(--porcelain); font-size: 14px; }
 .gm-btn:hover { background: var(--steel); }
-.gm-btn.on { background: var(--porcelain); color: #000; }
-.gm-out { background: var(--carbon); border: 1px solid var(--keyline); border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: 15px; }
-.gm-out b { display: block; font-size: 26px; font-weight: 700; line-height: 1.1; }
-.gm-layers { display: flex; flex-direction: column; gap: 4px; }
-.gm-ly { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 6px; padding: 4px 8px 4px 4px; border: 1px solid var(--keyline); border-radius: 11px; background: var(--carbon); cursor: pointer; }
-.gm-ly.on { border-color: var(--porcelain); background: var(--steel); }
-.gm-ly.off .gm-nm { opacity: .45; }
-.gm-eye { width: 30px; height: 30px; border: 0; background: none; border-radius: 8px; display: grid; place-items: center; cursor: pointer; color: var(--porcelain); padding: 0; }
-.gm-eye svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-.gm-nm { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 15px; }
-.gm-nm input { width: 100%; background: #000; border: 1px solid var(--porcelain); border-radius: 6px; padding: 2px 6px; font-size: 16px; }
-.gm-cnt { color: var(--ash); font-size: 13px; }
+.gm-btn.warn { color: #ff453a; }
+.gm-board { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.gm-add { border: 0; background: none; color: var(--porcelain); font-weight: 600; cursor: pointer; padding: 0; font-size: 15px; }
+.gm-list { overflow-y: auto; margin-top: 10px; display: flex; flex-direction: column; gap: 2px; min-height: 0; }
+.gm-empty { color: var(--ash); font-size: 14px; padding: 6px 0; }
+.gm-gr { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 6px; padding: 4px 8px 4px 2px; border-radius: 9px; cursor: pointer; }
+.gm-gr:hover { background: var(--carbon); }
+.gm-gr.on { background: var(--steel); }
+.gm-gr.off .gm-nm { opacity: .4; }
+.gm-eye { width: 28px; height: 28px; border: 0; background: none; border-radius: 7px; display: grid; place-items: center; cursor: pointer; padding: 0; color: var(--ash); }
+.gm-eye svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.gm-nm { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gm-nm input { width: 100%; background: #000; border: 1px solid var(--porcelain); border-radius: 5px; padding: 1px 5px; font-size: 16px; }
+.gm-cnt { color: var(--ash); font-size: 13px; font-variant-numeric: tabular-nums; }
+.gm-it { display: flex; align-items: center; gap: 8px; border: 0; background: none; text-align: left; padding: 5px 8px; border-radius: 7px; cursor: pointer; color: var(--ash); font-size: 14px; width: 100%; }
+.gm-it.in { padding-left: 36px; }
+.gm-it svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.gm-it span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gm-it:hover { color: var(--porcelain); background: var(--carbon); }
+.gm-it.on { color: var(--porcelain); background: var(--carbon); box-shadow: inset 2px 0 0 var(--porcelain); }
+.gm-foot { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+.gm-view { flex: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 8px; }
+.gm-vt { border: 1px solid transparent; background: none; border-radius: 9px; padding: 8px 2px 6px; display: grid; justify-items: center; gap: 4px; cursor: pointer; color: var(--ash); font-size: 12px; font-weight: 600; }
+.gm-vt svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.gm-vt.on { color: var(--porcelain); background: var(--carbon); border-color: var(--keyline); }
+.gm-view .gm-row { grid-column: 1 / -1; padding: 4px 6px 2px; }
 .gm-txt { position: absolute; z-index: 4; background: #000; color: #fff; border: 1px solid #fff; border-radius: 8px; padding: 6px 8px; font-size: 16px; width: 180px; }
 .gm-qr { width: 168px; height: 168px; background: #fff; border-radius: 14px; padding: 8px; margin: 10px 0; }
 .gm-qr svg { width: 100%; height: 100%; display: block; }
-@media (max-width: 1000px) { .gm-app { grid-template-columns: minmax(0, 1fr) 270px; } }
+@media (max-width: 1000px) { .gm-app { grid-template-columns: 56px minmax(0, 1fr) 260px; } }
 @media (max-width: 760px) {
-  .mapv { padding-top: 10px; }
-  .gm-glass { display: none; }
-  .gm-app { grid-template-columns: minmax(0, 1fr); height: auto; overflow: visible; }
-  .gm-stage { height: 66svh; border-radius: 20px 20px 0 0; }
-  .gm-tools { flex-direction: row; left: 8px; right: 8px; top: auto; bottom: 8px; overflow-x: auto; border-radius: 14px; }
-  .gm-tools hr { border-top: 0; border-left: 1px solid var(--keyline); margin: 4px 3px; }
-  .gm-tb { flex: none; }
-  .gm-tb[data-tip]:hover::after { display: none; }
-  .gm-zoom { bottom: 68px; right: 8px; }
-  .gm-panel { border-left: 0; border-top: 1px solid var(--keyline); }
+  .mapv { padding: 8px var(--gut-r) 16px var(--gut-l); }
+  .gm-app { display: flex; flex-direction: column; height: auto; }
+  .gm-stage { height: 62svh; flex: none; }
+  .gm-rail { flex-direction: row; overflow-x: auto; order: 2; }
+  .gm-rail i { width: 1px; height: auto; margin: 4px 3px; }
+  .gm-note { order: 3; }
+  .gm-list { max-height: 260px; }
+  .gm-bar.l span, #gm-zin, #gm-zout, #gm-zfit, #gm-phone { display: none; }
 }
 </style>
 <script>
@@ -7988,94 +8016,74 @@ const API = "https://fortnite-api.com/v1/map";
 /* World (cm) to pixels on fortnite-api's 2048 px image, fitted on 6 Dec 2026 from their labelled map (14 named POIs, error ~3 px).
    On a new chapter: check that the names still sit on their places; if not, re-fit (diff map.png against map_en.png). */
 const CAL = { ax: 0.0066016, bx: 978.18, ay: 0.0066036, by: 1017.09 };
-const MPP = 1 / 0.6603, SIGHT = 280 / MPP; // metres per map pixel, 280 m in pixels
+const MPP = 1 / 0.6603, SIGHT = 280 / MPP, TILE = 5.12 / MPP; // metres per map pixel, 280 m and one build tile in pixels
 const COLS = ["#f5f5f7", "#ff453a", "#30d158", "#ffd60a", "#8e8e93", "#000000"];
-const TOOLS = [
-  ["move", "Move (V)", "M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"],
-  ["select", "Select (A)", "M5 3l14 8-6 1.5L10 19z"],
-  ["sep"],
-  ["pen", "Pen (P)", "M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"],
-  ["arrow", "Arrow (W)", "M5 19L19 5M10 5h9v9"],
-  ["circle", "Circle (C)", "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18"],
-  ["rect", "Rectangle, Shift for a square (R)", "M4 6h16v12H4z"],
-  ["text", "Text (T)", "M5 6V4h14v2M12 4v16M9 20h6"],
-  ["pin", "Pin (M)", "M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11zM12 8.5v3"],
-  ["sep"],
-  ["ruler", "Ruler (L)", "M3 17L17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2"],
-  ["sight", "280 m sight range (S)", "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6"],
-  ["sep"],
-  ["erase", "Eraser (E)", "M8 20h12M5 15l9-9 5 5-8 8H8z"]
-];
-const HINTS = { move: "", select: "Tap a drawing", pen: "Draw on the map", arrow: "Drag for an arrow", circle: "Drag from the centre", rect: "Drag, hold Shift for a square", text: "Tap where the text goes", pin: "Tap to drop a pin", ruler: "Drag to measure", sight: "Tap an enemy", erase: "Tap a drawing to remove it" };
+const IC = {
+  move: "M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20", select: "M5 3l14 8-6 1.5L10 19z",
+  pen: "M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3", arrow: "M5 19L19 5M10 5h9v9", circle: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18", rect: "M4 6h16v12H4z",
+  text: "M5 6V4h14v2M12 4v16M9 20h6", pin: "M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11zM12 8.5v3",
+  buddy: "M12 3a3 3 0 1 0 0 6a3 3 0 1 0 0-6M7 21v-6l-2-1v-2c0-1.5 1.5-2.5 3-2.5h8c1.5 0 3 1 3 2.5v2l-2 1v6", base: "M4 4h16v16H4zM8 8h8v8H8zM10 13l2-2 2 2",
+  ruler: "M3 17L17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2", sight: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6",
+  erase: "M8 20h12M5 15l9-9 5 5-8 8H8z", group: "M3 7h7l2 2h9v10H3z"
+};
+const TOOLS = [["move", "Move", "V"], ["select", "Select", "A"], 0, ["pen", "Pen", "P"], ["arrow", "Arrow", "W"], ["circle", "Circle", "C"], ["rect", "Rectangle", "R"], ["text", "Text", "T"], ["pin", "Pin", "M"], 0, ["buddy", "Buddy", "B"], ["base", "Base", "H"], 0, ["ruler", "Ruler", "L"], ["sight", "280 m sight range", "S"], 0, ["erase", "Eraser", "E"]];
+const NAMES = { move: "Move", select: "Select", pen: "Pen", arrow: "Arrow", circle: "Circle", rect: "Rectangle", text: "Text", pin: "Pin", buddy: "Buddy", base: "Base", ruler: "Ruler", sight: "280 m sight range", erase: "Eraser" };
+const HINT = { move: "Drag the map. Drag a buddy or base to move it", select: "Tap anything you placed", pen: "Draw on the map", arrow: "Drag for an arrow", circle: "Drag from the centre", rect: "Drag, Shift for a square", text: "Tap where the text goes", pin: "Tap to drop a pin", buddy: "Tap to place a buddy, drag one to move it", base: "Tap to place a base", ruler: "Drag to measure", sight: "Tap where an enemy stands", erase: "Tap something to remove it" };
+const BSIZE = [["Small", 1], ["Medium", 2], ["Large", 3]];
 const EYE = '<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const EYEOFF = '<svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3.2 3.9M6.6 6.6C3.8 8.4 2 12 2 12s4 7 10 7a9.6 9.6 0 0 0 4.4-1.1"/></svg>';
 const NS = "http://www.w3.org/2000/svg";
-const ui = Object.assign({ names: true, small: true, grid: false, outline: 1, dim: 0, sight: true, w: 4, fill: false, col: COLS[0] }, store.get("rl.map.ui", {}));
-const blank = () => ({ active: 1, savedAt: 0, layers: [{ id: 1, name: "Zone 1", vis: true, items: [] }, { id: 2, name: "Rotation", vis: true, items: [] }] });
-let doc = store.get("rl.map", null); if (!doc || !Array.isArray(doc.layers) || !doc.layers.length) doc = blank();
-let built = false, isOpen = false, tool = "move", sel = null, hist = [], fut = [], view = { x: 0, y: 0, k: .4 }, pois = [], sc = 1, act = null, pinch = null, pollT = 0, saveT = 0, ro = null;
+const ui = Object.assign({ names: true, small: true, grid: false, outline: 1, dim: 0, sight: true, w: 4, fill: false, col: COLS[0], bcol: COLS[2], bn: 2, brot: 0 }, store.get("rl.map.ui", {}));
+let bname = "";
+/* Board: loose items (doc.items) plus groups the player made (doc.groups). Group id 0 = no group.
+   Older boards (1.38) had layers; a layer with something on it becomes a group, empty default layers are dropped. */
+function norm(d) {
+  if (!d || typeof d !== "object") return { items: [], groups: [], active: 0, savedAt: 0 };
+  if (Array.isArray(d.layers)) return { items: [], groups: d.layers.filter((l) => l && Array.isArray(l.items) && l.items.length).map((l) => ({ id: +l.id || 1, name: String(l.name || "Group").slice(0, 24), vis: l.vis !== false, items: l.items })), active: 0, savedAt: +d.savedAt || 0 };
+  return { items: Array.isArray(d.items) ? d.items : [], groups: Array.isArray(d.groups) ? d.groups.filter((g) => g && Array.isArray(g.items)) : [], active: +d.active || 0, savedAt: +d.savedAt || 0 };
+}
+let doc = norm(store.get("rl.map", null));
+let built = false, isOpen = false, tool = "move", sel = null, hist = [], fut = [], view = { x: 0, y: 0, k: .4 }, fitK = .4, pois = [], act = null, pollT = 0, saveT = 0;
 const ptrs = new Map();
-const uid = () => Math.max(0, ...doc.layers.map((l) => l.id)) + 1;
-const L = () => doc.layers.find((l) => l.id === doc.active) || doc.layers[doc.layers.length - 1];
+const LOOSE = () => ({ id: 0, name: "", vis: true, items: doc.items });
+const groupOf = (id) => id ? doc.groups.find((g) => g.id === id) : LOOSE();
+const all = () => [LOOSE()].concat(doc.groups); // draw order: loose first, then groups
+const activeGroup = () => (doc.active && groupOf(doc.active)) || null;
+const target = () => activeGroup() || LOOSE();
 
 function build() {
   built = true;
-  $("gm-app").innerHTML = `<div class="gm-stage" id="gm-stage">
+  $("gm-app").innerHTML = `<nav class="gm-rail" id="gm-rail" aria-label="Map tools">${TOOLS.map((t) => t ? `<button class="gm-tb" type="button" data-t="${t[0]}" title="${t[1]} (${t[2]})" aria-label="${t[1]}"><svg viewBox="0 0 24 24"><path d="${IC[t[0]]}"/></svg><kbd>${t[2]}</kbd></button>` : "<i></i>").join("")}</nav>
+  <div class="gm-stage" id="gm-stage">
     <div class="gm-world" id="gm-world"><img id="gm-img" alt="Current Fortnite map" draggable="false" hidden><svg viewBox="0 0 2048 2048"><g id="gm-grid"></g><g id="gm-lbls"></g><g id="gm-draw"></g><g id="gm-sel"></g><g id="gm-live"></g></svg></div>
     <div class="gm-msg" id="gm-msg">Loading the current map…</div>
-    <div class="gm-tools" id="gm-tools">${TOOLS.map((t) => t[0] === "sep" ? "<hr>" : `<button class="gm-tb" type="button" data-t="${t[0]}" data-tip="${t[1]}" aria-label="${t[1]}"><svg viewBox="0 0 24 24"><path d="${t[2]}"/></svg></button>`).join("")}</div>
-    <div class="gm-zoom"><button class="gm-tb" type="button" id="gm-zin" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="gm-tb" type="button" id="gm-zout" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="gm-tb" type="button" id="gm-zfit" aria-label="Whole map"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
-    <div class="gm-hint" id="gm-hint"></div>
-    <div class="gm-selbar" id="gm-selbar" hidden><div class="gm-cols" id="gm-selcols"></div><button class="gm-btn" type="button" id="gm-selfill">Fill</button><button class="gm-btn" type="button" id="gm-seldel">Delete</button><button class="gm-btn" type="button" id="gm-seldone">Done</button></div>
+    <div class="gm-bar l"><b id="gm-pct">100%</b><span id="gm-places"></span></div>
+    <div class="gm-bar r">
+      <button class="gm-tb" type="button" id="gm-undo" aria-label="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+      <button class="gm-tb" type="button" id="gm-redo" aria-label="Redo (Ctrl+Shift+Z)"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
+      <button class="gm-tb" type="button" id="gm-zout" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button class="gm-tb" type="button" id="gm-zin" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button class="gm-tb" type="button" id="gm-zfit" aria-label="Whole island"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button class="gm-glass" type="button" id="gm-phone">On your phone</button>
+    </div>
+    <div class="gm-tip" id="gm-tip"></div>
   </div>
-  <aside class="gm-panel">
-    <section class="gm-sec"><h2>Layers</h2><div class="gm-layers" id="gm-layers"></div>
-      <div class="gm-btns"><button class="gm-btn" type="button" id="gm-lyadd">+ New layer</button><button class="gm-btn" type="button" id="gm-lyup" aria-label="Move layer up">↑</button><button class="gm-btn" type="button" id="gm-lydown" aria-label="Move layer down">↓</button><button class="gm-btn" type="button" id="gm-lydel">Delete</button></div>
-      <p class="tiny" style="margin:8px 0 0">New drawings go on the selected layer. Double-tap a layer to rename it, tap the eye to hide it.</p></section>
-    <section class="gm-sec"><h2>Colour and shape</h2><div class="gm-cols" id="gm-cols"></div>
-      <div class="gm-row"><span>Line width</span><input type="range" id="gm-w" min="2" max="12" value="${ui.w}"></div>
-      <label class="gm-row"><span>Fill circles and rectangles</span><input type="checkbox" class="gm-sw" id="gm-fill"${ui.fill ? " checked" : ""}></label>
-      <p class="tiny" style="margin:4px 0 0">Use Select to tap a drawing, then change its colour or fill, drag it or delete it.</p>
-      <div class="gm-btns"><button class="gm-btn" type="button" id="gm-undo">Undo</button><button class="gm-btn" type="button" id="gm-redo">Redo</button><button class="gm-btn" type="button" id="gm-clear">Clear layer</button></div></section>
-    <section class="gm-sec"><h2>Show</h2>
-      <label class="gm-row"><span>Place names</span><input type="checkbox" class="gm-sw" id="gm-names"${ui.names ? " checked" : ""}></label>
-      <label class="gm-row"><span>Small places (vaults, ruins)</span><input type="checkbox" class="gm-sw" id="gm-small"${ui.small ? " checked" : ""}></label>
-      <label class="gm-row"><span>Grid A–J / 1–10</span><input type="checkbox" class="gm-sw" id="gm-gridsw"${ui.grid ? " checked" : ""}></label>
-      <div class="gm-row"><span>Black outline</span><input type="range" id="gm-outline" min="0" max="2" step=".1" value="${ui.outline}"></div>
-      <div class="gm-row"><span>Dim the map</span><input type="range" id="gm-dim" min="0" max=".6" step=".05" value="${ui.dim}"></div></section>
-    <section class="gm-sec"><h2>Ruler</h2>
-      <label class="gm-row"><span>280 m sight range at the start</span><input type="checkbox" class="gm-sw" id="gm-sightsw"${ui.sight ? " checked" : ""}></label>
-      <p class="tiny" style="margin:4px 0 0">Anything within 280 m of an enemy turns red, so you see if your path stays out of their sight.</p>
-      <div class="gm-out" id="gm-ruler">Pick the ruler and drag on the map.</div></section>
-    <p class="tiny" id="gm-src" style="margin:10px 0 0">Map: fortnite-api.com</p>
+  <aside class="gm-note">
+    <section class="gm-card gm-tool" id="gm-tool"></section>
+    <section class="gm-card gm-board"><h2>On the map <button class="gm-add" type="button" id="gm-gadd">+ Group</button></h2><div class="gm-list" id="gm-list"></div>
+      <div class="gm-foot" id="gm-foot"></div></section>
+    <section class="gm-card gm-view" id="gm-view"></section>
   </aside>`;
-  const colHTML = () => COLS.map((c) => `<button class="gm-col" type="button" data-c="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join("");
-  $("gm-cols").innerHTML = colHTML(); $("gm-selcols").innerHTML = colHTML(); markCols($("gm-cols"), ui.col);
-  $("gm-tools").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (b) setTool(b.dataset.t); });
-  $("gm-cols").addEventListener("click", (e) => { const b = e.target.closest("[data-c]"); if (!b) return; ui.col = b.dataset.c; saveUi(); markCols($("gm-cols"), ui.col); if (sel) recolor(ui.col); });
-  $("gm-selcols").addEventListener("click", (e) => { const b = e.target.closest("[data-c]"); if (b) recolor(b.dataset.c); });
-  $("gm-w").addEventListener("input", (e) => { ui.w = +e.target.value; saveUi(); });
-  $("gm-fill").addEventListener("change", (e) => { ui.fill = e.target.checked; saveUi(); });
-  $("gm-names").addEventListener("change", (e) => { ui.names = e.target.checked; saveUi(); drawLabels(); });
-  $("gm-small").addEventListener("change", (e) => { ui.small = e.target.checked; saveUi(); drawLabels(); });
-  $("gm-gridsw").addEventListener("change", (e) => { ui.grid = e.target.checked; saveUi(); drawGrid(); });
-  $("gm-outline").addEventListener("input", (e) => { ui.outline = +e.target.value; saveUi(); drawLabels(); });
-  $("gm-dim").addEventListener("input", (e) => { ui.dim = +e.target.value; saveUi(); dim(); });
-  $("gm-sightsw").addEventListener("change", (e) => { ui.sight = e.target.checked; saveUi(); drawItems(); });
-  $("gm-undo").addEventListener("click", undo); $("gm-redo").addEventListener("click", redo);
-  $("gm-clear").addEventListener("click", () => { if (!L().items.length) return; snap(); L().items = []; setSel(null); changed(); });
-  $("gm-selfill").addEventListener("click", () => { const it = selItem(); if (!it) return; snap(); it.f = !it.f; $("gm-selfill").classList.toggle("on", it.f); changed(); });
-  $("gm-seldel").addEventListener("click", () => { const it = selItem(); if (!it) return; snap(); layerOf(sel.l).items.splice(sel.i, 1); setSel(null); changed(); });
-  $("gm-seldone").addEventListener("click", () => setSel(null));
+  $("gm-rail").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (b) setTool(b.dataset.t); });
   $("gm-zin").addEventListener("click", () => zc(1.4)); $("gm-zout").addEventListener("click", () => zc(1 / 1.4)); $("gm-zfit").addEventListener("click", fit);
-  layerEvents(); stageEvents();
+  $("gm-undo").addEventListener("click", undo); $("gm-redo").addEventListener("click", redo);
   $("gm-phone").addEventListener("click", phoneSheet);
-  ro = new ResizeObserver(() => { if (isOpen) fit(); }); ro.observe($("gm-stage"));
-  setTool("move"); dim(); renderLayers(); load();
+  toolEvents(); boardEvents(); viewEvents(); stageEvents();
+  new ResizeObserver(() => { if (isOpen) fit(); }).observe($("gm-stage"));
+  renderView(); renderBoard(); setTool("move"); dim(); load();
 }
 const saveUi = () => store.set("rl.map.ui", ui);
-const markCols = (box, c) => box.querySelectorAll(".gm-col").forEach((x) => x.classList.toggle("on", x.dataset.c === c));
-const dim = () => { const i = $("gm-img"); if (i) i.style.filter = ui.dim ? `brightness(${1 - ui.dim})` : ""; };
+const dim = () => { const i = $("gm-img"); if (i) i.style.filter = ui.dim ? "brightness(.65)" : ""; };
 
 /* Map data: live from fortnite-api.com, cached for 6 hours on the device */
 async function load() {
@@ -8093,9 +8101,10 @@ async function load() {
 }
 function use(v) {
   pois = v.pois; const img = $("gm-img");
+  $("gm-places").textContent = pois.length + " places · " + new Date(v.at).toLocaleDateString(undefined, { day: "numeric", month: "short" });
   if (img.dataset.src !== v.img) {
     img.dataset.src = v.img;
-    img.onload = () => { sc = (img.naturalWidth || 2048) / 2048; $("gm-msg").hidden = true; img.hidden = false; fit(); };
+    img.onload = () => { $("gm-msg").hidden = true; img.hidden = false; fit(); };
     img.onerror = () => { $("gm-msg").textContent = "Could not load the map picture. Try again later."; };
     img.src = v.img;
   } else redraw();
@@ -8103,147 +8112,276 @@ function use(v) {
 
 /* Board: device first, cloud when signed in (the phone reads it live) */
 const cloud = () => { try { return window.replineCloud ? window.replineCloud() : null; } catch (e) { return null; } };
-function save() {
-  doc.savedAt = Date.now(); store.set("rl.map", doc);
-  clearTimeout(saveT); saveT = setTimeout(push, 1500);
-}
-async function push() {
-  const c = cloud(); if (!c) return;
-  try { await c.sb.from("map_boards").upsert({ user_id: c.uid, doc, updated_at: new Date().toISOString() }); } catch (e) {}
-}
+function save() { doc.savedAt = Date.now(); store.set("rl.map", doc); clearTimeout(saveT); saveT = setTimeout(push, 1500); }
+async function push() { const c = cloud(); if (!c) return; try { await c.sb.from("map_boards").upsert({ user_id: c.uid, doc, updated_at: new Date().toISOString() }); } catch (e) {} }
 async function pull() {
   const c = cloud(); if (!c || act || document.hidden) return;
   try {
     const { data } = await c.sb.from("map_boards").select("doc").eq("user_id", c.uid).maybeSingle();
     const d = data && data.doc;
-    if (d && Array.isArray(d.layers) && d.layers.length && (+d.savedAt || 0) > (+doc.savedAt || 0) && !act) {
-      doc = d; store.set("rl.map", doc); if (sel && !selItem()) setSel(null); renderLayers(); drawItems();
-    } else if (!d && doc.savedAt) push();
+    if (d && (+d.savedAt || 0) > (+doc.savedAt || 0) && !act) { doc = norm(d); store.set("rl.map", doc); if (sel && !selItem()) sel = null; refresh(); }
+    else if (!d && doc.savedAt) push();
   } catch (e) {}
 }
 function snap() { hist.push(JSON.stringify(doc)); if (hist.length > 80) hist.shift(); fut = []; }
-function changed() { save(); renderLayers(); drawItems(); }
-function undo() { if (!hist.length) return; fut.push(JSON.stringify(doc)); doc = JSON.parse(hist.pop()); setSel(null); changed(); }
-function redo() { if (!fut.length) return; hist.push(JSON.stringify(doc)); doc = JSON.parse(fut.pop()); setSel(null); changed(); }
-const layerOf = (id) => doc.layers.find((x) => x.id === id);
+function refresh() { renderBoard(); drawItems(); renderTool(); }
+function changed() { save(); refresh(); }
+function undo() { if (!hist.length) return; fut.push(JSON.stringify(doc)); doc = JSON.parse(hist.pop()); sel = null; changed(); }
+function redo() { if (!fut.length) return; hist.push(JSON.stringify(doc)); doc = JSON.parse(fut.pop()); sel = null; changed(); }
+const selItem = () => { if (!sel) return null; const g = groupOf(sel.g); return g && g.vis ? g.items[sel.i] || null : null; };
+const count = () => all().reduce((s, g) => s + g.items.length, 0);
 
-/* Layers */
-function renderLayers() {
+/* brick bases, drawn once per size: walls on the outline, floor inside, a ramp in the middle tile */
+const brickImg = new Image();
+(function () { const cv = document.createElement("canvas"); cv.width = cv.height = 96; const g = cv.getContext("2d"); let s = 7; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  g.fillStyle = "#5c3024"; g.fillRect(0, 0, 96, 96); const tones = ["#b04a34", "#a2422e", "#bc563c", "#963c2c", "#aa503a"];
+  for (let r = 0; r < 8; r++) for (let c = -1; c < 5; c++) { const x = c * 24 + (r % 2 ? 12 : 0), y = r * 12; g.fillStyle = tones[Math.floor(rnd() * 5)]; g.fillRect(x + 1, y + 1, 22, 10); g.fillStyle = "rgba(255,255,255,.14)"; g.fillRect(x + 2, y + 2, 20, 1); }
+  brickImg.src = cv.toDataURL(); })();
+const baseCache = {};
+function baseURL(n) {
+  if (baseCache[n]) return baseCache[n];
+  const T = 64, S0 = T * n, k = 13, cv = document.createElement("canvas"); cv.width = cv.height = S0; const g = cv.getContext("2d");
+  if (!brickImg.complete || !brickImg.naturalWidth) return brickImg.src;
+  const pat = g.createPattern(brickImg, "repeat");
+  g.fillStyle = pat; g.fillRect(0, 0, S0, S0); g.fillStyle = "rgba(15,6,3,.58)"; g.fillRect(0, 0, S0, S0);
+  g.strokeStyle = "rgba(0,0,0,.6)"; g.lineWidth = 2; for (let i = 1; i < n; i++) { g.beginPath(); g.moveTo(i * T, k); g.lineTo(i * T, S0 - k); g.moveTo(k, i * T); g.lineTo(S0 - k, i * T); g.stroke(); }
+  const rx = Math.floor((n - 1) / 2) * T; g.strokeStyle = "rgba(255,255,255,.9)"; g.lineWidth = 4; g.lineCap = "round"; g.lineJoin = "round";
+  for (let q = 0; q < 3; q++) { const y = rx + T * .34 + q * T * .17; g.beginPath(); g.moveTo(rx + T * .3, y + T * .1); g.lineTo(rx + T / 2, y); g.lineTo(rx + T * .7, y + T * .1); g.stroke(); }
+  g.fillStyle = pat; [[0, 0, S0, k], [0, S0 - k, S0, k], [0, 0, k, S0], [S0 - k, 0, k, S0]].forEach((r) => g.fillRect(r[0], r[1], r[2], r[3]));
+  g.strokeStyle = "rgba(255,190,150,.55)"; g.lineWidth = 1.5; g.strokeRect(k + .75, k + .75, S0 - 2 * k - 1.5, S0 - 2 * k - 1.5);
+  g.strokeStyle = "#000"; g.lineWidth = 3; g.strokeRect(1.5, 1.5, S0 - 3, S0 - 3);
+  return (baseCache[n] = cv.toDataURL());
+}
+brickImg.onload = () => { if (built) drawItems(); };
+
+/* tool card: only what the current tool or the selected thing needs */
+const colRow = (cur) => `<div class="gm-row"><span>Colour</span><div class="gm-cols">${COLS.map((c) => `<button class="gm-col${c === cur ? " on" : ""}" type="button" data-c="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join("")}</div></div>`;
+function lastRuler() { let r = null; all().forEach((g) => g.vis && g.items.forEach((i) => { if (i.t === "ruler") r = i; })); return r; }
+function renderTool() {
   if (!built) return;
-  $("gm-layers").innerHTML = doc.layers.slice().reverse().map((l) => `<div class="gm-ly${l.id === doc.active ? " on" : ""}${l.vis ? "" : " off"}" data-id="${l.id}"><button class="gm-eye" type="button" data-eye="${l.id}" aria-label="Show or hide ${esc(l.name)}">${l.vis ? EYE : EYEOFF}</button><span class="gm-nm">${esc(l.name)}</span><span class="gm-cnt">${l.items.length}</span></div>`).join("");
+  const it = selItem(), t = it ? it.t : tool, key = (TOOLS.find((x) => x && x[0] === tool) || [])[2];
+  let h = `<h2>${it ? NAMES[t] + " selected" : NAMES[tool]} <kbd>${it ? "Esc" : key}</kbd></h2>`, rows = "";
+  if (!it && (tool === "move" || tool === "select")) {
+    h += `<p class="gm-sub">${tool === "move" ? "Drag the map, scroll or pinch to zoom. Buddies and bases move with a drag." : "Tap something on the map to recolour, rename, group, drag or delete it."}</p>`;
+    const n = count(), b = all().reduce((s, g) => s + g.items.filter((i) => i.t === "buddy").length, 0);
+    rows = `<div class="gm-row"><span>On the map</span><b>${n} ${n === 1 ? "thing" : "things"}${b ? " · " + b + (b === 1 ? " buddy" : " buddies") : ""}</b></div>`;
+  }
+  if (["pen", "arrow", "circle", "rect", "text", "pin"].includes(t)) {
+    rows += colRow(it ? it.c : ui.col);
+    if (["pen", "arrow", "circle", "rect"].includes(t)) rows += `<div class="gm-row"><span>Line</span><input type="range" id="gm-w" min="2" max="12" value="${it ? it.w : ui.w}"></div>`;
+    if (t === "circle" || t === "rect") rows += `<label class="gm-row"><span>Fill</span><input type="checkbox" class="gm-sw" id="gm-fill"${(it ? it.f : ui.fill) ? " checked" : ""}></label>`;
+  }
+  if (t === "buddy") rows += colRow(it ? it.c : ui.bcol) + `<input class="gm-in" id="gm-bname" maxlength="16" placeholder="${it ? "Name (optional)" : "Name for the next buddy (optional)"}" value="${esc(it ? it.s || "" : bname)}">`;
+  if (t === "base") {
+    const n = it ? it.n : ui.bn, r = it ? it.r || 0 : ui.brot;
+    rows += `<div class="gm-row"><span>Size</span><div class="gm-seg" id="gm-bsize">${BSIZE.map(([l, k]) => `<button type="button" data-n="${k}" class="${k === n ? "on" : ""}">${l}</button>`).join("")}</div></div>
+      <div class="gm-row"><span>Turn</span><div class="gm-seg">${[0, 45].map((k) => `<button type="button" data-r="${k}" class="${k === r ? "on" : ""}">${k}°</button>`).join("")}</div></div>
+      <p class="gm-sub" style="margin:0">Brick, true size ${(n * 5.12).toFixed(1)} m. Zoomed out it stays big enough to see.</p>`;
+  }
+  if (t === "ruler" || (!it && tool === "sight")) {
+    const r = it || lastRuler();
+    if (r) { const d = Math.round(dist(r.a, r.b) * MPP), red = Math.round(redShare(r) * d); rows += `<div class="gm-big">${d}<small> m</small></div><div class="gm-meter"><i style="width:${d ? Math.round(red / d * 100) : 0}%"></i></div><div class="gm-row"><span>Within 280 m of an enemy</span><b>${red} m</b></div>`; }
+    else rows += `<p class="gm-sub" style="margin:0">Drag on the map to measure.</p>`;
+    rows += `<label class="gm-row"><span>Sight range at the start</span><input type="checkbox" class="gm-sw" id="gm-sightsw"${ui.sight ? " checked" : ""}></label>`;
+  }
+  if (!it && tool === "sight") rows += `<p class="gm-sub" style="margin:0">Everything within 280 m of an enemy turns red on the ruler.</p>`;
+  if (!it && tool === "erase") rows += `<p class="gm-sub" style="margin:0">Tap something to remove it. Ctrl+Z brings it back.</p>`;
+  if (!it && activeGroup() && tool !== "move" && tool !== "select" && tool !== "erase") rows += `<p class="gm-sub" style="margin:0">Goes into the group ${esc(activeGroup().name)}.</p>`;
+  if (it) rows += `<div class="gm-row"><span>Group</span><select class="gm-in" id="gm-grp"><option value="0">None</option>${doc.groups.map((g) => `<option value="${g.id}"${g.id === sel.g ? " selected" : ""}>${esc(g.name)}</option>`).join("")}<option value="new">New group…</option></select></div>
+    <div class="gm-row" style="justify-content:flex-start;gap:6px"><button class="gm-btn" type="button" id="gm-seldone">Done</button><button class="gm-btn warn" type="button" id="gm-seldel">Delete</button></div>`;
+  $("gm-tool").innerHTML = h + `<div class="gm-rows">${rows}</div>`;
 }
-function layerEvents() {
-  $("gm-layers").addEventListener("click", (e) => {
-    const eye = e.target.closest("[data-eye]");
-    if (eye) { const l = layerOf(+eye.dataset.eye); snap(); l.vis = !l.vis; if (sel && sel.l === l.id) setSel(null); changed(); return; }
-    const r = e.target.closest(".gm-ly"); if (!r || e.target.tagName === "INPUT") return; doc.active = +r.dataset.id; save(); renderLayers();
+function toolEvents() {
+  const box = $("gm-tool");
+  box.addEventListener("click", (e) => {
+    const it = selItem(), c = e.target.closest("[data-c]"), n = e.target.closest("[data-n]"), r = e.target.closest("[data-r]");
+    if (c) { if (it && it.c) { snap(); it.c = c.dataset.c; changed(); } else { if (tool === "buddy") ui.bcol = c.dataset.c; else ui.col = c.dataset.c; saveUi(); renderTool(); } }
+    if (n) { if (it) { snap(); it.n = +n.dataset.n; changed(); } else { ui.bn = +n.dataset.n; saveUi(); renderTool(); } }
+    if (r) { if (it) { snap(); it.r = +r.dataset.r; changed(); } else { ui.brot = +r.dataset.r; saveUi(); renderTool(); } }
+    if (e.target.id === "gm-seldone") setSel(null);
+    if (e.target.id === "gm-seldel") delSel();
   });
-  $("gm-layers").addEventListener("dblclick", (e) => {
-    const r = e.target.closest(".gm-ly"); if (!r) return; const l = layerOf(+r.dataset.id), nm = r.querySelector(".gm-nm");
-    nm.innerHTML = `<input id="gm-lyname" maxlength="24" value="${esc(l.name)}">`; const i = nm.firstChild; i.focus(); i.select();
-    let done = false; const fin = () => { if (done) return; done = true; const v = i.value.trim().slice(0, 24); if (v && v !== l.name) { snap(); l.name = v; } changed(); };
-    i.addEventListener("keydown", (k) => { if (k.key === "Enter") fin(); if (k.key === "Escape") { done = true; renderLayers(); } }); i.addEventListener("blur", fin);
+  box.addEventListener("input", (e) => {
+    const it = selItem();
+    if (e.target.id === "gm-w") { if (it) { it.w = +e.target.value; save(); drawItems(); } else { ui.w = +e.target.value; saveUi(); } }
+    if (e.target.id === "gm-bname") { const v = e.target.value.slice(0, 16); if (it) { it.s = v; save(); drawItems(); renderBoard(); } else bname = v; }
   });
-  $("gm-lyadd").addEventListener("click", () => { if (doc.layers.length >= 20) return; snap(); const n = doc.layers.filter((l) => /^Zone \d+$/.test(l.name)).length + 1; const l = { id: uid(), name: "Zone " + n, vis: true, items: [] }; doc.layers.splice(doc.layers.indexOf(L()) + 1, 0, l); doc.active = l.id; changed(); });
-  $("gm-lydel").addEventListener("click", () => { if (doc.layers.length < 2) return; snap(); const i = doc.layers.indexOf(L()); doc.layers.splice(i, 1); doc.active = doc.layers[Math.max(0, i - 1)].id; setSel(null); changed(); });
-  const mv = (d) => { const i = doc.layers.indexOf(L()), j = i + d; if (j < 0 || j >= doc.layers.length) return; snap(); [doc.layers[i], doc.layers[j]] = [doc.layers[j], doc.layers[i]]; changed(); };
-  $("gm-lyup").addEventListener("click", () => mv(1)); $("gm-lydown").addEventListener("click", () => mv(-1));
+  box.addEventListener("change", (e) => {
+    const it = selItem();
+    if (e.target.id === "gm-fill") { if (it) { snap(); it.f = e.target.checked; changed(); } else { ui.fill = e.target.checked; saveUi(); } }
+    if (e.target.id === "gm-sightsw") { ui.sight = e.target.checked; saveUi(); drawItems(); renderTool(); }
+    if (e.target.id === "gm-grp" && it) {
+      let to = e.target.value;
+      snap();
+      if (to === "new") { if (doc.groups.length >= 20) { renderTool(); return; } const g = newGroup(); to = g.id; }
+      to = +to; if (to === sel.g) return;
+      const from = groupOf(sel.g), dest = groupOf(to); if (!dest || dest.items.length >= 400) return;
+      from.items.splice(sel.i, 1); dest.items.push(it); dest.vis = true; sel = { g: to, i: dest.items.length - 1 }; changed();
+    }
+  });
 }
 
-/* View */
-function setTool(t) { tool = t; if (t !== "select") setSel(null); document.querySelectorAll("#gm-tools [data-t]").forEach((b) => b.classList.toggle("on", b.dataset.t === t)); $("gm-stage").classList.toggle("draw", t !== "move"); $("gm-hint").textContent = sel ? "" : HINTS[t]; }
-function apply() { $("gm-world").style.transform = `translate(${view.x}px,${view.y}px) scale(${view.k})`; }
+/* the board list: loose things first, then groups (only the ones the player made) */
+function itemName(it) {
+  if (it.t === "buddy") return it.s ? "Buddy · " + it.s : "Buddy";
+  if (it.t === "base") return "Base · " + (BSIZE.find((b) => b[1] === it.n) || BSIZE[1])[0];
+  if (it.t === "circle") return "Circle · " + Math.round(it.r * 2 * MPP) + " m";
+  if (it.t === "ruler") return "Ruler · " + Math.round(dist(it.a, it.b) * MPP) + " m";
+  if (it.t === "sight") return "Enemy · 280 m";
+  if (it.t === "text") return "Text · " + String(it.s || "");
+  return NAMES[it.t] || "Drawing";
+}
+const itemRow = (it, g, i, inner) => `<button class="gm-it${inner ? " in" : ""}${sel && sel.g === g && sel.i === i ? " on" : ""}" type="button" data-g="${g}" data-i="${i}"><svg viewBox="0 0 24 24"><path d="${IC[it.t] || IC.pen}"/></svg><span>${esc(itemName(it))}</span></button>`;
+function renderBoard() {
+  if (!built) return;
+  const loose = doc.items.map((it, i) => itemRow(it, 0, i, false)).join("");
+  const groups = doc.groups.map((g) => `<div class="gm-gr${g.id === doc.active ? " on" : ""}${g.vis ? "" : " off"}" data-gid="${g.id}" title="Tap to draw into it, double-tap to rename"><button class="gm-eye" type="button" data-eye="${g.id}" aria-label="Show or hide ${esc(g.name)}">${g.vis ? EYE : EYEOFF}</button><span class="gm-nm">${esc(g.name)}</span><span class="gm-cnt">${g.items.length}</span></div>` + (g.vis ? g.items.map((it, i) => itemRow(it, g.id, i, true)).join("") : "")).join("");
+  $("gm-list").innerHTML = loose + groups || `<p class="gm-empty">Nothing on the map yet. Pick a tool on the left.</p>`;
+  const ag = activeGroup();
+  $("gm-foot").innerHTML = ag ? `<button class="gm-btn" type="button" id="gm-gup" aria-label="Move group up">↑</button><button class="gm-btn" type="button" id="gm-gdown" aria-label="Move group down">↓</button><button class="gm-btn" type="button" id="gm-gun">Ungroup</button><button class="gm-btn warn" type="button" id="gm-gdel">Delete group</button>`
+    : count() ? `<button class="gm-btn warn" type="button" id="gm-clear">Clear the map</button>` : "";
+}
+function newGroup() { const id = Math.max(0, ...doc.groups.map((g) => g.id)) + 1, g = { id, name: "Group " + (doc.groups.length + 1), vis: true, items: [] }; doc.groups.push(g); return g; }
+function boardEvents() {
+  $("gm-list").addEventListener("click", (e) => {
+    const itb = e.target.closest(".gm-it"); if (itb) { setSel({ g: +itb.dataset.g, i: +itb.dataset.i }); return; }
+    const eye = e.target.closest("[data-eye]"); if (eye) { const g = groupOf(+eye.dataset.eye); snap(); g.vis = !g.vis; if (sel && sel.g === g.id) sel = null; changed(); return; }
+    const r = e.target.closest(".gm-gr"); if (r && e.target.tagName !== "INPUT") { const id = +r.dataset.gid; doc.active = doc.active === id ? 0 : id; save(); renderBoard(); renderTool(); }
+  });
+  $("gm-list").addEventListener("dblclick", (e) => {
+    const r = e.target.closest(".gm-gr"); if (!r) return; const g = groupOf(+r.dataset.gid), nm = r.querySelector(".gm-nm");
+    nm.innerHTML = `<input maxlength="24" value="${esc(g.name)}" aria-label="Group name">`; const i = nm.firstChild; i.focus(); i.select();
+    let done = false; const fin = () => { if (done) return; done = true; const v = i.value.trim().slice(0, 24); if (v && v !== g.name) { snap(); g.name = v; } changed(); };
+    i.addEventListener("keydown", (k) => { if (k.key === "Enter") fin(); if (k.key === "Escape") { done = true; renderBoard(); } }); i.addEventListener("blur", fin);
+  });
+  $("gm-gadd").addEventListener("click", () => {
+    if (doc.groups.length >= 20) return; snap(); const g = newGroup();
+    const it = selItem(); if (it) { groupOf(sel.g).items.splice(sel.i, 1); g.items.push(it); sel = { g: g.id, i: 0 }; }
+    doc.active = g.id; changed();
+    setTimeout(() => { const r = document.querySelector(`.gm-gr[data-gid="${g.id}"]`); if (r) r.dispatchEvent(new MouseEvent("dblclick", { bubbles: true })); }, 0);
+  });
+  $("gm-foot").addEventListener("click", (e) => {
+    const ag = activeGroup(), id = e.target.id;
+    if (id === "gm-clear") { if (!count()) return; snap(); doc.items = []; doc.groups.forEach((g) => (g.items = [])); doc.groups = doc.groups.filter((g) => g.items.length); sel = null; changed(); }
+    if (!ag) return;
+    const i = doc.groups.indexOf(ag);
+    if (id === "gm-gup" || id === "gm-gdown") { const j = i + (id === "gm-gup" ? -1 : 1); if (j < 0 || j >= doc.groups.length) return; snap(); [doc.groups[i], doc.groups[j]] = [doc.groups[j], doc.groups[i]]; changed(); }
+    if (id === "gm-gun") { snap(); doc.items = doc.items.concat(ag.items); doc.groups.splice(i, 1); doc.active = 0; sel = null; changed(); }
+    if (id === "gm-gdel") { snap(); doc.groups.splice(i, 1); doc.active = 0; sel = null; changed(); }
+  });
+}
+
+/* view switches */
+const VIEW = [["names", "Names", "M5 6V4h14v2M12 4v16M9 20h6"], ["small", "Small places", "M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"], ["grid", "Grid", "M4 4h16v16H4zM4 12h16M12 4v16"], ["dim", "Dim map", "M12 3a9 9 0 1 0 0 18V3z"]];
+function renderView() { $("gm-view").innerHTML = VIEW.map((v) => `<button class="gm-vt${ui[v[0]] ? " on" : ""}" type="button" data-v="${v[0]}" aria-pressed="${!!ui[v[0]]}"><svg viewBox="0 0 24 24"><path d="${v[2]}"/></svg>${v[1]}</button>`).join("") + `<div class="gm-row"><span>Name outline</span><input type="range" id="gm-outline" min="0" max="2" step=".1" value="${ui.outline}"></div>`; }
+function viewEvents() {
+  $("gm-view").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (!b) return; const k = b.dataset.v; ui[k] = k === "dim" ? (ui.dim ? 0 : .35) : !ui[k]; saveUi(); renderView(); dim(); drawLabels(); drawGrid(); });
+  $("gm-view").addEventListener("input", (e) => { if (e.target.id === "gm-outline") { ui.outline = +e.target.value; saveUi(); drawLabels(); } });
+}
+
+/* view */
+function setTool(t) { tool = t; sel = null; document.querySelectorAll("#gm-rail [data-t]").forEach((b) => b.classList.toggle("on", b.dataset.t === t)); $("gm-stage").classList.toggle("draw", t !== "move"); $("gm-tip").textContent = HINT[t]; renderTool(); renderBoard(); drawItems(); }
+function apply() { $("gm-world").style.transform = `translate(${view.x}px,${view.y}px) scale(${view.k})`; $("gm-pct").textContent = Math.round(view.k / fitK * 100) + "%"; }
 let rq = 0; function redraw() { if (rq) return; rq = requestAnimationFrame(() => { rq = 0; drawLabels(); drawGrid(); drawItems(); }); }
-function fit() { const r = $("gm-stage").getBoundingClientRect(); if (!r.width) return; view.k = Math.min(r.width / 1500, r.height / 1450); view.x = r.width / 2 - 900 * view.k; view.y = r.height / 2 - 1010 * view.k; apply(); redraw(); }
-function zoomAt(cx, cy, f) { const k = Math.max(.15, Math.min(6, view.k * f)), r = $("gm-stage").getBoundingClientRect(), px = cx - r.left, py = cy - r.top; view.x = px - (px - view.x) * k / view.k; view.y = py - (py - view.y) * k / view.k; view.k = k; apply(); redraw(); }
+function fit() { const r = $("gm-stage").getBoundingClientRect(); if (!r.width) return; fitK = view.k = Math.min(r.width / 1500, r.height / 1450); view.x = r.width / 2 - 900 * view.k; view.y = r.height / 2 - 1010 * view.k; apply(); redraw(); }
+function zoomAt(cx, cy, f) { const k = Math.max(.15, Math.min(8, view.k * f)), r = $("gm-stage").getBoundingClientRect(), px = cx - r.left, py = cy - r.top; view.x = px - (px - view.x) * k / view.k; view.y = py - (py - view.y) * k / view.k; view.k = k; apply(); redraw(); }
 const zc = (f) => { const r = $("gm-stage").getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, f); };
 const toMap = (cx, cy) => { const r = $("gm-stage").getBoundingClientRect(); return [(cx - r.left - view.x) / view.k, (cy - r.top - view.y) / view.k]; };
 
-/* Drawing */
+/* drawing (stroke widths divided by the zoom so lines keep their size on screen) */
 const el = (tag, a, txt) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); if (txt != null) n.textContent = txt; return n; };
 const S = (v) => v / view.k;
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
-const meters = (px) => Math.round(px * MPP);
-const ns = { "vector-effect": "non-scaling-stroke" };
+const ln = (a, b, c, w) => el("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: c, "stroke-width": S(w), "stroke-linecap": "round" });
+const okCol = (c) => COLS.indexOf(c) >= 0 ? c : COLS[0];
 function drawLabels() {
-  const g = $("gm-lbls"); if (!g) return; g.innerHTML = ""; if (!ui.names) return;
-  const grow = Math.pow(view.k, .35);
-  pois.forEach(([n, x0, y0, main]) => {
-    if (!main && !ui.small) return;
-    const x = x0, y = y0, fs = S((main ? 17 : 12) * grow);
+  const g = $("gm-lbls"); if (!g) return; g.innerHTML = ""; if (!ui.names) return; const grow = Math.pow(view.k, .35);
+  pois.forEach(([n, x, y, main]) => { if (!main && !ui.small) return; const fs = S((main ? 17 : 12) * grow);
     if (!main) g.append(el("circle", { cx: x, cy: y, r: S(2.6), fill: "#fff", stroke: "#000", "stroke-width": S(1.2) }));
-    g.append(el("text", { class: "gm-lbl", x, y: main ? y : y - S(10), "font-size": fs, "font-weight": main ? 800 : 600, "letter-spacing": main ? ".03em" : "0", "stroke-width": fs * (main ? .26 : .22) * ui.outline, "stroke-opacity": ui.outline ? 1 : 0 }, main ? n.toUpperCase() : n));
-  });
+    g.append(el("text", { class: "gm-lbl", x, y: main ? y : y - S(10), "font-size": fs, "font-weight": main ? 800 : 600, "letter-spacing": main ? ".03em" : "0", "stroke-width": fs * (main ? .26 : .22) * ui.outline, "stroke-opacity": ui.outline ? 1 : 0 }, main ? n.toUpperCase() : n)); });
 }
 function drawGrid() {
-  const g = $("gm-grid"); if (!g) return; g.innerHTML = ""; if (!ui.grid) return; const c = 2048 / 10, fs = S(14);
-  for (let i = 1; i < 10; i++) { g.append(el("line", Object.assign({ x1: i * c, y1: 0, x2: i * c, y2: 2048, stroke: "rgba(255,255,255,.35)", "stroke-width": 1 }, ns))); g.append(el("line", Object.assign({ x1: 0, y1: i * c, x2: 2048, y2: i * c, stroke: "rgba(255,255,255,.35)", "stroke-width": 1 }, ns))); }
+  const g = $("gm-grid"); if (!g) return; g.innerHTML = ""; if (!ui.grid) return; const c = 204.8, fs = S(14);
+  for (let i = 1; i < 10; i++) { g.append(ln([i * c, 0], [i * c, 2048], "rgba(255,255,255,.35)", 1)); g.append(ln([0, i * c], [2048, i * c], "rgba(255,255,255,.35)", 1)); }
   for (let i = 0; i < 10; i++) { g.append(el("text", { class: "gm-lbl", x: i * c + c / 2, y: S(14), "font-size": fs, "font-weight": 700, "stroke-width": fs * .3 }, "ABCDEFGHIJ"[i])); g.append(el("text", { class: "gm-lbl", x: S(14), y: i * c + c / 2, "font-size": fs, "font-weight": 700, "stroke-width": fs * .3 }, String(i + 1))); }
 }
-const ln = (a, b, c, w, x) => el("line", Object.assign({ x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: c, "stroke-width": w, "stroke-linecap": "round" }, ns, x || {}));
-function arrowHead(g, a, b, c, w) { const an = Math.atan2(b[1] - a[1], b[0] - a[0]), Ln = S(10 + w * 2); [.5, -.5].forEach((d) => g.append(ln(b, [b[0] - Ln * Math.cos(an + d), b[1] - Ln * Math.sin(an + d)], c, w))); }
-const okCol = (c) => COLS.indexOf(c) >= 0 ? c : COLS[0];
-const fillOf = (it) => it.f ? okCol(it.c) + "40" : "none";
-function sightCircle(g, p, dashed) { g.append(el("circle", Object.assign({ cx: p[0], cy: p[1], r: SIGHT, fill: "rgba(255,69,58,.10)", stroke: "rgba(255,255,255,.9)", "stroke-width": 1.5, "stroke-dasharray": dashed ? "6 5" : "" }, ns))); const fs = S(13); g.append(el("text", { class: "gm-lbl", x: p[0], y: p[1] - SIGHT + S(11), "font-size": fs, "font-weight": 700, "stroke-width": fs * .3 }, "280 m")); g.append(el("circle", { cx: p[0], cy: p[1], r: S(5), fill: "#ff453a", stroke: "#000", "stroke-width": S(1.5) })); }
-function inside(a, b, c) { const dx = b[0] - a[0], dy = b[1] - a[1], fx = a[0] - c[0], fy = a[1] - c[1], A = dx * dx + dy * dy, B = 2 * (fx * dx + fy * dy), C = fx * fx + fy * fy - SIGHT * SIGHT, D = B * B - 4 * A * C; if (D < 0 || A === 0) return null; const s = Math.sqrt(D), t0 = Math.max(0, (-B - s) / (2 * A)), t1 = Math.min(1, (-B + s) / (2 * A)); return t1 > t0 ? [t0, t1] : null; }
-function ruler(g, a, b, sights) {
-  const d = dist(a, b), an = Math.atan2(b[1] - a[1], b[0] - a[0]), nx = -Math.sin(an), ny = Math.cos(an);
-  if (ui.sight) sightCircle(g, a, true);
-  g.append(ln(a, b, "#000", 4)); g.append(ln(a, b, "#fff", 2));
-  const raw = sights.concat(ui.sight ? [a] : []).map((c) => inside(a, b, c)).filter(Boolean).sort((x, y) => x[0] - y[0]), zones = [];
-  raw.forEach((z) => { const l = zones[zones.length - 1]; if (l && z[0] <= l[1]) l[1] = Math.max(l[1], z[1]); else zones.push(z.slice()); });
-  zones.forEach(([t0, t1]) => g.append(ln([a[0] + (b[0] - a[0]) * t0, a[1] + (b[1] - a[1]) * t0], [a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1], "#ff453a", 3)));
-  const step = 50 / MPP; for (let s = step, i = 1; s < d; s += step, i++) { const Ln = S(i % 2 ? 3 : 6), p = [a[0] + Math.cos(an) * s, a[1] + Math.sin(an) * s]; g.append(ln([p[0] - nx * Ln, p[1] - ny * Ln], [p[0] + nx * Ln, p[1] + ny * Ln], "#fff", 1.2)); }
-  [a, b].forEach((p) => g.append(el("circle", { cx: p[0], cy: p[1], r: S(6), fill: "#fff", stroke: "#000", "stroke-width": S(2) })));
-  const fs = S(15); g.append(el("text", { class: "gm-lbl", x: (a[0] + b[0]) / 2 + nx * S(16), y: (a[1] + b[1]) / 2 + ny * S(16), "font-size": fs, "font-weight": 700, "stroke-width": fs * .32 }, meters(d) + " m"));
-  return zones;
-}
-function draw1(g, it, sights) {
+const sights = () => all().filter((g) => g.vis).flatMap((g) => g.items.filter((i) => i.t === "sight").map((i) => i.p));
+function inside(a, b, c) { const dx = b[0] - a[0], dy = b[1] - a[1], fx = a[0] - c[0], fy = a[1] - c[1], A = dx * dx + dy * dy, B = 2 * (fx * dx + fy * dy), C = fx * fx + fy * fy - SIGHT * SIGHT, D = B * B - 4 * A * C; if (D < 0 || !A) return null; const s = Math.sqrt(D), t0 = Math.max(0, (-B - s) / (2 * A)), t1 = Math.min(1, (-B + s) / (2 * A)); return t1 > t0 ? [t0, t1] : null; }
+function zonesOf(r) { const raw = sights().concat(ui.sight ? [r.a] : []).map((c) => inside(r.a, r.b, c)).filter(Boolean).sort((x, y) => x[0] - y[0]), z = []; raw.forEach((q) => { const l = z[z.length - 1]; if (l && q[0] <= l[1]) l[1] = Math.max(l[1], q[1]); else z.push(q.slice()); }); return z; }
+const redShare = (r) => zonesOf(r).reduce((s, [a, b]) => s + b - a, 0);
+function sightCircle(g, p, dashed) { g.append(el("circle", { cx: p[0], cy: p[1], r: SIGHT, fill: "rgba(255,69,58,.10)", stroke: "rgba(255,255,255,.9)", "stroke-width": S(1.5), "stroke-dasharray": dashed ? `${S(6)} ${S(5)}` : "" })); const fs = S(13); g.append(el("text", { class: "gm-lbl", x: p[0], y: p[1] - SIGHT + S(11), "font-size": fs, "font-weight": 700, "stroke-width": fs * .3 }, "280 m")); g.append(el("circle", { cx: p[0], cy: p[1], r: S(5), fill: "#ff453a", stroke: "#000", "stroke-width": S(1.5) })); }
+const baseSize = (it) => Math.max(it.n * TILE, S(30 + it.n * 10));
+/* a person shape, 24 units tall, feet at the bottom */
+const PERSON = "M0 -21a4.6 4.6 0 1 0 0.01 0zM-7.5 -9.5c0-2.2 1.8-3.6 4-3.6h7c2.2 0 4 1.4 4 3.6v7.6c0 1.3-1 2-2.1 2h-0.7v8.6c0 1.2-.9 2.3-2.2 2.3h-1.2l-1.3-.1v-6.6h-.1v6.6l-1.3.1h-1.2c-1.3 0-2.2-1.1-2.2-2.3v-8.6h-.7c-1.1 0-2.1-.7-2.1-2z";
+function draw1(g, it, sg) {
   const w = Math.max(1, Math.min(12, +it.w || 4)), c = okCol(it.c);
-  if (it.t === "pen" && Array.isArray(it.p)) g.append(el("polyline", Object.assign({ points: it.p.map((p) => (+p[0]) + "," + (+p[1])).join(" "), fill: "none", stroke: c, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, ns)));
-  if (it.t === "arrow") { g.append(ln(it.a, it.b, c, w)); arrowHead(g, it.a, it.b, c, w); }
-  if (it.t === "circle") g.append(el("circle", Object.assign({ cx: it.a[0], cy: it.a[1], r: Math.abs(+it.r || 0), fill: fillOf(it), stroke: c, "stroke-width": w }, ns)));
-  if (it.t === "rect") { const x = Math.min(it.a[0], it.b[0]), y = Math.min(it.a[1], it.b[1]); g.append(el("rect", Object.assign({ x, y, width: Math.abs(it.b[0] - it.a[0]), height: Math.abs(it.b[1] - it.a[1]), fill: fillOf(it), stroke: c, "stroke-width": w, "stroke-linejoin": "round" }, ns))); }
-  if (it.t === "text") { const fs = S(19); g.append(el("text", { class: "gm-lbl", x: it.p[0], y: it.p[1], "font-size": fs, "font-weight": 700, fill: c, style: "fill:" + c, stroke: c === "#000000" ? "#fff" : "#000", "stroke-width": fs * .22 }, String(it.s || "").slice(0, 40))); }
-  if (it.t === "pin") { const p = it.p, r = S(13); g.append(el("path", { d: `M${p[0]} ${p[1]}c${-r * .8} ${-r * 1.1} ${-r} ${-r * 1.4} ${-r} ${-r * 2}a${r} ${r} 0 1 1 ${2 * r} 0c0 ${r * .6} ${-r * .2} ${r * .9} ${-r} ${r * 2}z`, fill: c, stroke: "#000", "stroke-width": S(1.5) })); g.append(el("text", { x: p[0], y: p[1] - r * 2, "font-size": S(13), "font-family": "Barlow, sans-serif", "font-weight": 800, "text-anchor": "middle", "dominant-baseline": "middle", fill: ["#f5f5f7", "#ffd60a", "#30d158"].indexOf(c) >= 0 ? "#000" : "#fff" }, String(+it.n || 1))); }
+  if (it.t === "pen" && Array.isArray(it.p)) g.append(el("polyline", { points: it.p.map((p) => (+p[0]) + "," + (+p[1])).join(" "), fill: "none", stroke: c, "stroke-width": S(w), "stroke-linecap": "round", "stroke-linejoin": "round" }));
+  if (it.t === "arrow") { g.append(ln(it.a, it.b, c, w)); const an = Math.atan2(it.b[1] - it.a[1], it.b[0] - it.a[0]), Ln = S(10 + w * 2); [.5, -.5].forEach((d) => g.append(ln(it.b, [it.b[0] - Ln * Math.cos(an + d), it.b[1] - Ln * Math.sin(an + d)], c, w))); }
+  if (it.t === "circle") g.append(el("circle", { cx: it.a[0], cy: it.a[1], r: Math.abs(+it.r || 0), fill: it.f ? c + "40" : "none", stroke: c, "stroke-width": S(w) }));
+  if (it.t === "rect") g.append(el("rect", { x: Math.min(it.a[0], it.b[0]), y: Math.min(it.a[1], it.b[1]), width: Math.abs(it.b[0] - it.a[0]), height: Math.abs(it.b[1] - it.a[1]), fill: it.f ? c + "40" : "none", stroke: c, "stroke-width": S(w), "stroke-linejoin": "round" }));
+  if (it.t === "text") { const fs = S(19); g.append(el("text", { class: "gm-lbl", x: it.p[0], y: it.p[1], "font-size": fs, "font-weight": 700, style: "fill:" + c, stroke: c === "#000000" ? "#fff" : "#000", "stroke-width": fs * .22 }, String(it.s || "").slice(0, 40))); }
+  if (it.t === "pin") { const p = it.p, r = S(13); g.append(el("path", { d: `M${p[0]} ${p[1]}c${-r * .8} ${-r * 1.1} ${-r} ${-r * 1.4} ${-r} ${-r * 2}a${r} ${r} 0 1 1 ${2 * r} 0c0 ${r * .6} ${-r * .2} ${r * .9} ${-r} ${r * 2}z`, fill: c, stroke: "#000", "stroke-width": S(1.5) })); }
   if (it.t === "sight") sightCircle(g, it.p, false);
-  if (it.t === "ruler") return ruler(g, it.a, it.b, sights);
+  if (it.t === "ruler") {
+    const a = it.a, b = it.b, d = dist(a, b), an = Math.atan2(b[1] - a[1], b[0] - a[0]), nx = -Math.sin(an), ny = Math.cos(an);
+    if (ui.sight) sightCircle(g, a, true);
+    g.append(ln(a, b, "#000", 4)); g.append(ln(a, b, "#fff", 2));
+    zonesOf(it).forEach(([t0, t1]) => g.append(ln([a[0] + (b[0] - a[0]) * t0, a[1] + (b[1] - a[1]) * t0], [a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1], "#ff453a", 3)));
+    const st = 50 / MPP; for (let s = st, i = 1; s < d; s += st, i++) { const Ln = S(i % 2 ? 3 : 6), p = [a[0] + Math.cos(an) * s, a[1] + Math.sin(an) * s]; g.append(ln([p[0] - nx * Ln, p[1] - ny * Ln], [p[0] + nx * Ln, p[1] + ny * Ln], "#fff", 1.2)); }
+    [a, b].forEach((p) => g.append(el("circle", { cx: p[0], cy: p[1], r: S(6), fill: "#fff", stroke: "#000", "stroke-width": S(2) })));
+    const fs = S(15); g.append(el("text", { class: "gm-lbl", x: (a[0] + b[0]) / 2 + nx * S(16), y: (a[1] + b[1]) / 2 + ny * S(16), "font-size": fs, "font-weight": 700, "stroke-width": fs * .32 }, Math.round(d * MPP) + " m"));
+  }
+  if (it.t === "base") { const n = Math.max(1, Math.min(3, +it.n || 2)), s = baseSize({ n }), gg = el("g", { transform: `translate(${it.p[0]} ${it.p[1]}) rotate(${+it.r || 0})` }); gg.append(el("rect", { x: -s / 2 + S(2), y: -s / 2 + S(3), width: s, height: s, fill: "rgba(0,0,0,.45)" })); gg.append(el("image", { href: baseURL(n), x: -s / 2, y: -s / 2, width: s, height: s })); g.append(gg); }
+  if (it.t === "buddy") {
+    const p = it.p, k = S(1.5), dark = c === "#000000";
+    g.append(el("path", { d: PERSON, transform: `translate(${p[0] + S(1.5)} ${p[1] + S(2)}) scale(${k})`, fill: "rgba(0,0,0,.5)" }));
+    g.append(el("path", { d: PERSON, transform: `translate(${p[0]} ${p[1]}) scale(${k})`, fill: c, stroke: dark ? "#fff" : "#000", "stroke-width": 1.6, "stroke-linejoin": "round" }));
+    if (it.s) { const fs = S(14); g.append(el("text", { class: "gm-lbl", x: p[0], y: p[1] - S(42), "font-size": fs, "font-weight": 700, "stroke-width": fs * .3 }, String(it.s).slice(0, 16))); }
+  }
 }
 function bbox(it) {
-  const pts = it.t === "pen" ? it.p : it.t === "circle" ? [[it.a[0] - it.r, it.a[1] - it.r], [it.a[0] + it.r, it.a[1] + it.r]] : it.t === "sight" ? [[it.p[0] - SIGHT, it.p[1] - SIGHT], [it.p[0] + SIGHT, it.p[1] + SIGHT]] : (it.t === "text" || it.t === "pin") ? [[it.p[0] - S(24), it.p[1] - S(30)], [it.p[0] + S(24), it.p[1] + S(10)]] : [it.a, it.b];
+  let pts;
+  if (it.t === "pen") pts = it.p;
+  else if (it.t === "circle") pts = [[it.a[0] - it.r, it.a[1] - it.r], [it.a[0] + it.r, it.a[1] + it.r]];
+  else if (it.t === "sight") pts = [[it.p[0] - SIGHT, it.p[1] - SIGHT], [it.p[0] + SIGHT, it.p[1] + SIGHT]];
+  else if (it.t === "base") { const s = baseSize({ n: +it.n || 2 }) / 2; pts = [[it.p[0] - s, it.p[1] - s], [it.p[0] + s, it.p[1] + s]]; }
+  else if (it.t === "buddy") pts = [[it.p[0] - S(12), it.p[1] - S(it.s ? 50 : 33)], [it.p[0] + S(12), it.p[1] + S(2)]];
+  else if (it.t === "text" || it.t === "pin") pts = [[it.p[0] - S(24), it.p[1] - S(30)], [it.p[0] + S(24), it.p[1] + S(10)]];
+  else pts = [it.a, it.b];
   const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
 }
 function drawItems(live) {
   const g = $("gm-draw"); if (!g) return; g.innerHTML = "";
-  const vis = doc.layers.filter((l) => l.vis), sights = vis.flatMap((l) => l.items.filter((i) => i.t === "sight").map((i) => i.p));
-  let last = null;
-  vis.forEach((l) => { const lg = el("g", {}); l.items.forEach((it) => { try { const z = draw1(lg, it, sights); if (it.t === "ruler") last = [it, z]; } catch (e) {} }); g.append(lg); });
-  const lv = $("gm-live"); lv.innerHTML = ""; if (live) { const z = draw1(lv, live, sights); if (live.t === "ruler") last = [live, z]; }
-  const gs = $("gm-sel"); gs.innerHTML = "";
-  const it = selItem(); if (it) { const [x0, y0, x1, y1] = bbox(it), p = S(8); gs.append(el("rect", Object.assign({ x: x0 - p, y: y0 - p, width: x1 - x0 + 2 * p, height: y1 - y0 + 2 * p, fill: "none", stroke: "#fff", "stroke-width": 1.5, "stroke-dasharray": "5 4" }, ns))); }
-  const out = $("gm-ruler");
-  if (last) { const [r, z] = last, d = meters(dist(r.a, r.b)), red = Math.round(z.reduce((s, [t0, t1]) => s + (t1 - t0), 0) * d); out.innerHTML = `<b>${d} m</b>` + (z.length ? `${red} m of it within 280 m (red).` : "The whole path stays outside 280 m."); }
-  else out.textContent = "Pick the ruler and drag on the map.";
+  const groups = all().filter((x) => x.vis), sg = sights(), top = [];
+  groups.forEach((gr) => { const lg = el("g", {}); gr.items.forEach((it) => { if (it.t === "buddy") top.push(it); else try { draw1(lg, it, sg); } catch (e) {} }); g.append(lg); });
+  const bg = el("g", {}); top.forEach((it) => { try { draw1(bg, it, sg); } catch (e) {} }); g.append(bg); // buddies always on top
+  const lv = $("gm-live"); lv.innerHTML = ""; if (live) draw1(lv, live, sg);
+  const gs = $("gm-sel"); gs.innerHTML = ""; const it = selItem();
+  if (it) { const [x0, y0, x1, y1] = bbox(it), p = S(7); gs.append(el("rect", { x: x0 - p, y: y0 - p, width: x1 - x0 + 2 * p, height: y1 - y0 + 2 * p, fill: "none", stroke: "#fff", "stroke-width": S(1.5), "stroke-dasharray": `${S(5)} ${S(4)}` })); }
+  if ((tool === "ruler" || tool === "sight") && !it) renderTool();
 }
 
-/* Select */
-const selItem = () => { if (!sel) return null; const l = layerOf(sel.l); return l && l.vis ? l.items[sel.i] || null : null; };
-function setSel(s) { sel = s; const it = selItem(); $("gm-selbar").hidden = !it; $("gm-hint").textContent = it ? "" : HINTS[tool] || ""; if (it) { markCols($("gm-selcols"), it.c); $("gm-selfill").hidden = !(it.t === "circle" || it.t === "rect"); $("gm-selfill").classList.toggle("on", !!it.f); $("gm-selcols").hidden = !it.c; } drawItems(); }
-function recolor(c) { const it = selItem(); if (!it || !it.c) return; snap(); it.c = c; changed(); markCols($("gm-selcols"), c); }
+/* select */
+function setSel(s) { sel = s; $("gm-tip").textContent = s ? "" : HINT[tool]; renderTool(); renderBoard(); drawItems(); }
+function delSel() { const it = selItem(); if (!it) return; snap(); groupOf(sel.g).items.splice(sel.i, 1); sel = null; changed(); }
 function segD(p, a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], Q = dx * dx + dy * dy; let t = Q ? ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / Q : 0; t = Math.max(0, Math.min(1, t)); return dist(p, [a[0] + t * dx, a[1] + t * dy]); }
 function hitD(m, it) {
   if (it.t === "pen") { let d = 1e9; for (let j = 1; j < it.p.length; j++) d = Math.min(d, segD(m, it.p[j - 1], it.p[j])); return d; }
   if (it.t === "arrow" || it.t === "ruler") return segD(m, it.a, it.b);
   if (it.t === "circle") { const d = dist(m, it.a); return it.f && d < it.r ? 0 : Math.abs(d - it.r); }
-  if (it.t === "rect") { const [x0, y0, x1, y1] = bbox(it); if (it.f && m[0] >= x0 && m[0] <= x1 && m[1] >= y0 && m[1] <= y1) return 0; return Math.min(segD(m, [x0, y0], [x1, y0]), segD(m, [x1, y0], [x1, y1]), segD(m, [x1, y1], [x0, y1]), segD(m, [x0, y1], [x0, y0])); }
+  if (it.t === "rect" || it.t === "base" || it.t === "buddy") { const [x0, y0, x1, y1] = bbox(it); if ((it.t !== "rect" || it.f) && m[0] >= x0 && m[0] <= x1 && m[1] >= y0 && m[1] <= y1) return 0; return Math.min(segD(m, [x0, y0], [x1, y0]), segD(m, [x1, y0], [x1, y1]), segD(m, [x1, y1], [x0, y1]), segD(m, [x0, y1], [x0, y0])); }
   if (it.t === "text" || it.t === "pin") return Math.max(0, dist(m, it.p) - S(16));
   if (it.t === "sight") return Math.min(Math.max(0, dist(m, it.p) - S(8)), Math.abs(dist(m, it.p) - SIGHT));
   return 1e9;
 }
-function hit(m) { const tol = S(14); for (let li = doc.layers.length - 1; li >= 0; li--) { const l = doc.layers[li]; if (!l.vis) continue; for (let i = l.items.length - 1; i >= 0; i--) if (hitD(m, l.items[i]) < tol) return { l: l.id, i }; } return null; }
+function hit(m, only) {
+  const tol = S(12), gs = all();
+  for (const pass of [["buddy"], null]) for (let gi = gs.length - 1; gi >= 0; gi--) { const g = gs[gi]; if (!g.vis) continue; for (let i = g.items.length - 1; i >= 0; i--) { const it = g.items[i]; if (only && !only.includes(it.t)) continue; if (pass && !pass.includes(it.t)) continue; if (hitD(m, it) < tol) return { g: g.id, i }; } }
+  return null;
+}
 
-/* Input */
-function add(it) { const l = L(); if (l.items.length >= 400) return; l.vis = true; snap(); l.items.push(it); changed(); }
+/* input */
+function add(it) { const g = target(); if (g.items.length >= 400) return; g.vis = true; snap(); g.items.push(it); changed(); }
 function shift(it, dx, dy) { const mv = (p) => [p[0] + dx, p[1] + dy]; if (it.p) it.p = Array.isArray(it.p[0]) ? it.p.map(mv) : mv(it.p); if (it.a) it.a = mv(it.a); if (it.b) it.b = mv(it.b); }
 const r1 = (p) => [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10];
 function stageEvents() {
@@ -8251,42 +8389,46 @@ function stageEvents() {
   st.addEventListener("wheel", (e) => { e.preventDefault(); zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * .0015)); }, { passive: false });
   st.addEventListener("contextmenu", (e) => e.preventDefault());
   st.addEventListener("pointerdown", (e) => {
-    if (e.target.closest(".gm-tools,.gm-zoom,.gm-selbar,.gm-txt,.gm-msg button")) return;
+    if (e.target.closest(".gm-bar,.gm-txt,.gm-msg button")) return;
     st.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
-    if (ptrs.size === 2) { act = null; $("gm-live").innerHTML = ""; const [p, q] = [...ptrs.values()]; pinch = { d: Math.hypot(p[0] - q[0], p[1] - q[1]), c: [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2] }; return; }
+    if (ptrs.size === 2) { $("gm-live").innerHTML = ""; const [p, q] = [...ptrs.values()]; act = { pinch: { d: Math.hypot(p[0] - q[0], p[1] - q[1]), c: [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2] } }; return; }
     const m = r1(toMap(e.clientX, e.clientY)), t = tool;
-    if (t === "move" || e.button === 1 || e.button === 2) { act = { pan: [e.clientX, e.clientY, view.x, view.y] }; return; }
-    if (t === "select") { const h = hit(m); if (h) { doc.active = h.l; renderLayers(); setSel(h); act = { drag: m, orig: JSON.stringify(selItem()), moved: false }; } else { setSel(null); act = { pan: [e.clientX, e.clientY, view.x, view.y] }; } return; }
+    const grab = (h) => { setSel(h); act = { drag: m, orig: JSON.stringify(selItem()), moved: false }; };
+    if (e.button === 1 || e.button === 2) { act = { pan: [e.clientX, e.clientY, view.x, view.y] }; return; }
+    if (t === "move" || t === "buddy" || t === "base") { const h = hit(m, t === "base" ? ["base"] : ["buddy", "base"]); if (h) { grab(h); return; } }
+    if (t === "move") { if (sel) setSel(null); act = { pan: [e.clientX, e.clientY, view.x, view.y] }; return; }
+    if (t === "select") { const h = hit(m); if (h) grab(h); else { setSel(null); act = { pan: [e.clientX, e.clientY, view.x, view.y] }; } return; }
     const base = { c: ui.col, w: ui.w };
     if (t === "pen") act = Object.assign({ t: "pen", p: [m] }, base);
     if (t === "arrow") act = Object.assign({ t: "arrow", a: m, b: m }, base);
     if (t === "circle") act = Object.assign({ t: "circle", a: m, r: 0, f: ui.fill }, base);
     if (t === "rect") act = Object.assign({ t: "rect", a: m, b: m, f: ui.fill }, base);
     if (t === "ruler") act = { t: "ruler", a: m, b: m };
-    if (t === "pin") add({ t: "pin", p: m, c: ui.col, n: L().items.filter((i) => i.t === "pin").length + 1 });
+    if (t === "pin") add({ t: "pin", p: m, c: ui.col });
     if (t === "sight") add({ t: "sight", p: m });
+    if (t === "buddy") { add({ t: "buddy", p: m, c: ui.bcol, s: bname.trim() }); bname = ""; renderTool(); }
+    if (t === "base") add({ t: "base", p: m, n: ui.bn, r: ui.brot });
     if (t === "text") textAt(e.clientX, e.clientY, m);
-    if (t === "erase") { const h = hit(m); if (h) { snap(); layerOf(h.l).items.splice(h.i, 1); changed(); } }
+    if (t === "erase") { const h = hit(m); if (h) { snap(); groupOf(h.g).items.splice(h.i, 1); sel = null; changed(); } }
   });
   st.addEventListener("pointermove", (e) => {
     if (!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId, [e.clientX, e.clientY]);
-    if (pinch && ptrs.size === 2) { const [p, q] = [...ptrs.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]), c = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; view.x += c[0] - pinch.c[0]; view.y += c[1] - pinch.c[1]; zoomAt(c[0], c[1], d / pinch.d); pinch = { d, c }; return; }
+    if (act && act.pinch && ptrs.size === 2) { const [p, q] = [...ptrs.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]), c = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; view.x += c[0] - act.pinch.c[0]; view.y += c[1] - act.pinch.c[1]; zoomAt(c[0], c[1], d / act.pinch.d); act.pinch = { d, c }; return; }
     if (!act) return; const m = r1(toMap(e.clientX, e.clientY));
     if (act.pan) { view.x = act.pan[2] + e.clientX - act.pan[0]; view.y = act.pan[3] + e.clientY - act.pan[1]; apply(); return; }
-    if (act.drag) { const it = selItem(); if (!it) return; if (!act.moved) { snap(); act.moved = true; } Object.assign(it, JSON.parse(act.orig)); shift(it, m[0] - act.drag[0], m[1] - act.drag[1]); drawItems(); return; }
-    if (act.t === "pen") { const lp = act.p[act.p.length - 1]; if (dist(lp, m) >= S(3)) act.p.push(m); }
+    if (act.drag) { const it = selItem(); if (!it) return; if (!act.moved) { if (dist(m, act.drag) < S(3)) return; snap(); act.moved = true; } Object.assign(it, JSON.parse(act.orig)); shift(it, m[0] - act.drag[0], m[1] - act.drag[1]); drawItems(); return; }
+    if (act.t === "pen") { if (dist(act.p[act.p.length - 1], m) >= S(3)) act.p.push(m); }
     if (act.t === "arrow" || act.t === "ruler") act.b = m;
     if (act.t === "rect") { act.b = m; if (e.shiftKey) { const s = Math.max(Math.abs(m[0] - act.a[0]), Math.abs(m[1] - act.a[1])); act.b = [act.a[0] + Math.sign(m[0] - act.a[0] || 1) * s, act.a[1] + Math.sign(m[1] - act.a[1] || 1) * s]; } }
     if (act.t === "circle") act.r = Math.round(dist(act.a, m) * 10) / 10;
     drawItems(act);
   });
   const up = (e) => {
-    ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null;
-    if (!act || act.pan) { act = null; return; }
-    if (act.drag) { const mv = act.moved; act = null; if (mv) changed(); return; }
+    ptrs.delete(e.pointerId);
+    if (!act || act.pan || act.pinch) { if (!ptrs.size) act = null; return; }
+    if (act.drag) { const mv = act.moved; act = null; if (mv) changed(); else if (tool === "move") setSel(null); return; }
     const a = act; act = null; $("gm-live").innerHTML = "";
-    const tiny = (a.t === "pen" && a.p.length < 2) || ((a.t === "arrow" || a.t === "ruler" || a.t === "rect") && dist(a.a, a.b) < S(6)) || (a.t === "circle" && a.r < S(4));
-    if (tiny) { drawItems(); return; }
+    if ((a.t === "pen" && a.p.length < 2) || ((a.t === "arrow" || a.t === "ruler" || a.t === "rect") && dist(a.a, a.b) < S(6)) || (a.t === "circle" && a.r < S(4))) { drawItems(); return; }
     if (a.t === "pen" && a.p.length > 600) a.p = a.p.filter((p, i) => i % 2 === 0 || i === a.p.length - 1);
     add(a);
   };
@@ -8294,7 +8436,7 @@ function stageEvents() {
 }
 function textAt(cx, cy, m) {
   const st = $("gm-stage"), r = st.getBoundingClientRect(), inp = document.createElement("input");
-  inp.className = "gm-txt"; inp.id = "gm-txtin"; inp.maxLength = 40; inp.placeholder = "Text, then Enter"; inp.style.left = Math.min(cx - r.left, r.width - 190) + "px"; inp.style.top = (cy - r.top - 18) + "px";
+  inp.className = "gm-txt"; inp.maxLength = 40; inp.placeholder = "Text, then Enter"; inp.setAttribute("aria-label", "Text on the map"); inp.style.left = Math.min(cx - r.left, r.width - 190) + "px"; inp.style.top = (cy - r.top - 18) + "px";
   st.append(inp); setTimeout(() => inp.focus(), 0);
   let done = false; const fin = (ok) => { if (done) return; done = true; const v = inp.value.trim().slice(0, 40); inp.remove(); if (ok && v) add({ t: "text", p: m, s: v, c: ui.col }); };
   inp.addEventListener("keydown", (e) => { e.stopPropagation(); if (e.key === "Enter") fin(true); if (e.key === "Escape") fin(false); });
@@ -8303,11 +8445,10 @@ function textAt(cx, cy, m) {
 document.addEventListener("keydown", (e) => {
   if (!isOpen || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.target.isContentEditable) return;
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
-  if ((e.key === "Delete" || e.key === "Backspace") && selItem()) { e.preventDefault(); $("gm-seldel").click(); return; }
+  if ((e.key === "Delete" || e.key === "Backspace") && selItem()) { e.preventDefault(); delSel(); return; }
   if (e.key === "Escape" && sel) { setSel(null); return; }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
-  const k = { v: "move", a: "select", p: "pen", w: "arrow", c: "circle", r: "rect", t: "text", m: "pin", l: "ruler", s: "sight", e: "erase" }[e.key.toLowerCase()];
-  if (k) setTool(k);
+  const k = TOOLS.find((t) => t && t[2].toLowerCase() === e.key.toLowerCase()); if (k) setTool(k[0]);
 });
 
 /* Second screen: the same board on the phone, live while this tab is open there */
@@ -8317,22 +8458,20 @@ function phoneSheet() {
   sh.className = "sheet-back"; sh.style.cssText = "position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:16px";
   sh.innerHTML = `<div role="dialog" aria-modal="true" aria-label="Map on your phone" style="background:var(--graphite);border:1px solid var(--keyline);border-radius:22px;padding:22px;max-width:440px;width:100%">
     <h3 class="h3" style="margin:0 0 6px">Map on your phone</h3>
-    <p class="small">Scan the code or open repline.pages.dev/#map on your phone. Sign in there with the same Discord account and your layers show up live.</p>
+    <p class="small">Scan the code or open repline.pages.dev/#map on your phone. Sign in there with the same Discord account and your board shows up live.</p>
     <div class="gm-qr" id="gm-qr"></div>
     ${c ? "" : '<p class="small" style="color:var(--porcelain)">Sign in on this device first, so your board is saved to your account.</p>'}
-    <div class="gm-btns"><button class="gm-btn" type="button" data-x>Close</button></div></div>`;
+    <div class="gm-foot"><button class="gm-btn" type="button" data-x>Close</button></div></div>`;
   document.body.appendChild(sh);
   try { const q = qrcode(0, "M"); q.addData(url); q.make(); sh.querySelector("#gm-qr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch (e) { sh.querySelector("#gm-qr").hidden = true; }
-  const close = () => sh.remove();
-  sh.addEventListener("click", (e) => { if (e.target === sh || e.target.closest("[data-x]")) close(); });
+  sh.addEventListener("click", (e) => { if (e.target === sh || e.target.closest("[data-x]")) sh.remove(); });
   sh.querySelector("[data-x]").focus();
 }
 
-function open() {
-  if (!built) build();
-  isOpen = true; requestAnimationFrame(fit);
-  pull(); clearInterval(pollT); pollT = setInterval(pull, 4000);
-}
+/* the app fills the screen below whatever sits above it (launch bar, phone header) */
+function sizeApp() { const a = $("gm-app"); if (!a) return; if (innerWidth <= 760) { a.style.height = ""; return; } const top = a.getBoundingClientRect().top + scrollY; a.style.height = Math.max(480, innerHeight - top - 14) + "px"; }
+addEventListener("resize", () => { if (isOpen) sizeApp(); });
+function open() { if (!built) build(); isOpen = true; requestAnimationFrame(() => { sizeApp(); fit(); }); pull(); clearInterval(pollT); pollT = setInterval(pull, 4000); }
 function close() { if (!isOpen) return; isOpen = false; clearInterval(pollT); pollT = 0; if (saveT) { clearTimeout(saveT); push(); } }
 if (location.hash === "#map") setTimeout(() => { if (!isOpen && !$("v-map").hidden) open(); }, 0);
 return { open, close };
