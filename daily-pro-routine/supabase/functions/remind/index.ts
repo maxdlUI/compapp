@@ -41,7 +41,7 @@ function localNow(tz: string) {
 }
 const toMins = (t: string) => { const [h, m] = String(t).split(":").map(Number); return h * 60 + (m || 0); };
 
-async function discordDM(discordId: string, content: string, embed?: Record<string, unknown>) {
+async function discordDM(discordId: string, content: string, embed?: Record<string, unknown>, components?: unknown[]) {
   if (!BOT || !discordId) return false;
   const h = { Authorization: `Bot ${BOT}`, "Content-Type": "application/json" };
   const ch = await fetch("https://discord.com/api/v10/users/@me/channels", { method: "POST", headers: h, body: JSON.stringify({ recipient_id: discordId }) });
@@ -49,6 +49,7 @@ async function discordDM(discordId: string, content: string, embed?: Record<stri
   const { id } = await ch.json();
   const msg: Record<string, unknown> = { content, allowed_mentions: { parse: [] } };
   if (embed) msg.embeds = [embed];
+  if (components) msg.components = components;
   const r = await fetch(`https://discord.com/api/v10/channels/${id}/messages`, { method: "POST", headers: h, body: JSON.stringify(msg) });
   return r.ok;
 }
@@ -119,9 +120,27 @@ Deno.serve(async (req) => {
     const today = (days || [])[0];
     const trained = !!(today && (today.routines > 0 || today.minutes > 0));
 
+    // "Your next session" (044_next_plan.sql): a plan for today waiting → the reminder carries it and links to #next.
+    // When the one-time plan DM (edge function `cups`) goes out within 3 hours of now, Discord skips this one (no double DMs).
+    const [{ data: np }, { data: near }] = await Promise.all([
+      db.from("next_plans").select("for_day, plan, updated_at").eq("user_id", r.user_id).maybeSingle(),
+      db.from("cup_reminders").select("starts_at").eq("user_id", r.user_id).eq("window_id", "next:plan")
+        .gte("starts_at", new Date(Date.now() - 135 * 60000).toISOString()).lte("starts_at", new Date(Date.now() + 225 * 60000).toISOString())
+    ]);
+    const plan = np && np.plan && !np.plan.done && np.for_day <= now.date && np.for_day >= now.yesterday && Array.isArray(np.plan.sets) ? np.plan : null;
+    const skipDc = !!(near && near.length);
+    const safe = (s: unknown, n: number) => String(s ?? "").replace(/[`*_~|<>@#\[\]\\]/g, "").replace(/\s+/g, " ").trim().slice(0, n);
+
     const send = async (title: string, body: string) => {
       let ok = false;
-      if (r.via_discord && prof?.discord_id) ok = (await discordDM(prof.discord_id, `**${title}**\n${body}\n${SITE}`)) || ok;
+      if (r.via_discord && prof?.discord_id && !skipDc) {
+        if (plan) {
+          const sets: any[] = plan.sets.slice(0, 12), total = (plan.sets as any[]).reduce((a, x) => a + (Number(x.min) || 0), 0);
+          const lines = sets.map((x, i) => `${i + 1}. ${safe(x.name, 40) || "Set"} · ${Math.max(0, Math.min(300, Math.round(Number(x.min) || 0)))} min`);
+          ok = (await discordDM(prof.discord_id, `📋 **Your plan for today is ready** · ${Math.round(total)} min\n${lines.join("\n")}` + (plan.why ? `\n-# ${safe(plan.why, 160)}` : ""), undefined,
+            [{ type: 1, components: [{ type: 2, style: 5, label: "Start my plan", url: `${SITE}/#next` }] }])) || ok;
+        } else ok = (await discordDM(prof.discord_id, `**${title}**\n${body}\n${SITE}`)) || ok;
+      }
       if (r.via_push && r.push_sub) {
         const p = await push(r.push_sub, title, body);
         if (p === "gone") await db.from("reminders").update({ via_push: false, push_sub: null }).eq("user_id", r.user_id);
@@ -132,7 +151,7 @@ Deno.serve(async (req) => {
 
     if (dueReminder) {
       if (!(r.skip_if_trained && trained)) {
-        await send("Time for your routine", "One routine today. Every minute counts on the leaderboard.");
+        await send("Time for your routine", "Your routines are on Repline.");
       }
       await db.from("reminders").update({ last_sent: now.date }).eq("user_id", r.user_id);
     }
