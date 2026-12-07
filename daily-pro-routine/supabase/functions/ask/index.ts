@@ -74,7 +74,7 @@ const FAQ: Faq[] = [
   { id: "detect", keys: [[/game detect|not detected|nicht erkannt|erkennt|doesn.?t see|fortnite (isn.?t|not) (running|open)|no verified|nicht verifiziert/, 4]],
     a: "**Game detection** checks the list of running programs for Fortnite or KovaaK's during the game sets. Make sure **Profile → Training → Tracking → Game detection** is on and the game is really running (not only the launcher) during at least most of the game sets. It only works in the Windows app, the website can't see your games." },
   { id: "coach", keys: [[/personal plan|coach|ai routine|ki routine|\bai\b|\bki\b|made for (me|you)|custom routine for me/, 3]],
-    a: `**Personal Plan** (${SITE}/#ai): pick how much time you have (15 min to 90 min) and write what you want to train, like “my edits are bad, cup in 3 days”, and you get a routine made for you. Free: 1 a week, Standard: 1 a day, Pro: 3 a day (during launch month everyone signed in counts as Pro).\nThe more you say (weak spots, cup date, input), the better it fits.` },
+    a: `**Personal Plan** (${SITE}/#ai): pick how much time you have (15 min to 90 min) and write what you want to train, like “my edits are bad, cup in 3 days”, and you get a routine made for you. Free: 1 a week, Standard: 1 a day, Pro: 3 a day (during launch month everyone signed in counts as Pro).\nThe more you say (weak spots, cup date, input), the better it fits.\n**After every routine** Repline also builds your next one from two quick answers (free, does not count against the limit). Pick a time and this bot DMs you the plan.` },
   { id: "short", keys: [[/short|quick|kurz|schnell|15 ?min|little time|wenig zeit|no time|keine zeit|too long|zu lang|first routine|erste routine|where (do i|to) start|wo anfangen|start here/, 3]],
     a: `**Quick Start** is 15 minutes on one map: edits, building, piece control. Perfect for your first routine or a busy day: ${SITE}/#quick\nAnd if a longer routine runs late: just end it. Every minute you played still counts on the leaderboard.` },
   { id: "own", keys: [[/own routine|eigene routine|create (a )?routine|make (a )?routine|builder|erstell|import code|share code|teilen|share (my|a) routine/, 3]],
@@ -84,7 +84,7 @@ const FAQ: Faq[] = [
   { id: "partner", keys: [[/partner|sponsor|collab|zusammenarbeit|map creator|my map|meine map|esports team|clan/, 2]],
     a: "Map creator, esports team, creator or coach? Tell us who you are in <#" + PARTNER_CH + "> and we'll get back to you." },
   { id: "remind", keys: [[/remind|erinner|notification|benachrichtig|push/, 3]],
-    a: "**Reminders:** Profile → Training → **Reminder**. Pick a time and days, then how you want it: Discord DM (stay in this server so the bot can message you), browser push or the Windows app. You can skip it on days you already trained.\nNot in the server yet? On the Repline home page click **Join the Repline Discord**: you're added in one click." },
+    a: "**Reminders:** Profile → Training → **Reminder**. Pick a time and days, then how you want it: Discord DM (stay in this server so the bot can message you), browser push or the Windows app. You can skip it on days you already trained.\nAfter a routine you can also pick a time for **your next plan**: the bot DMs it with a Start button.\nNot in the server yet? On the Repline home page click **Join the Repline Discord**: you're added in one click." },
   { id: "cups", keys: [[/\bcups?\b|tournament|turnier|ranked cup|cash cup|fncs|when is the next|wann ist der n/, 3]],
     a: "**Cups:** the Today page on " + SITE + " shows every Fortnite cup in your region, live from Epic, with a countdown and the next 7 days. On a cup day your warm-up gets times (hands 45 min before, then the Cup warm-up). Tap **Remind me 45 min before** and this bot DMs you. Change your region with the **EU ▾** button." },
   { id: "mapcode", keys: [[/map ?code|island code|code for|wo finde ich die map|which map|welche map/, 3]],
@@ -227,7 +227,7 @@ async function welcomeDms() {
     await db.from("profiles").update({ nudge_dm_at: iso(now) }).eq("id", p.id).is("nudge_dm_at", null);
     if ((runs || 0) + (days || 0) > 0) continue;
     await dm(String(p.discord_id), {
-      content: "Your first routine is still waiting. 15 minutes on one map, that's all. 🎯",
+      content: "Your first routine: Quick Start, 15 minutes on one map, no setup.",
       components: [{ type: 1, components: [linkBtn("Quick Start · 15 min", `${SITE}/#quick`), linkBtn("Open Repline", SITE)] }],
     });
     sent++;
@@ -243,8 +243,8 @@ async function welcomeDms() {
     const { count: ever } = await db.from("routine_runs").select("id", { count: "exact", head: true }).eq("user_id", p.id).not("finished_at", "is", null);
     await dm(String(p.discord_id), {
       content: (ever || 0) > 0
-        ? "Ready for round two? 15 minutes today and you're on the leaderboard. 🔥"
-        : "Quick one? 15 minutes, one map: edits, building, piece control. 🎯",
+        ? "Quick Start takes 15 minutes on one map. After it, Repline builds your next session from two answers."
+        : "Quick Start: 15 minutes on one map (edits, building, piece control).",
       components: [{ type: 1, components: [linkBtn("Quick Start · 15 min", `${SITE}/#quick`), linkBtn("Open Repline", SITE)] }],
     });
     sent++;
@@ -257,9 +257,9 @@ async function welcomeDms() {
 // Players in the Discord who haven't trained for 3+ days get a short reminder in the evening (Berlin),
 // at most every 4 days and 3 times in a row. Training again resets the count.
 const COMEBACK = [
-  "Your aim misses you. 🎯 15 minutes today, one map, and you're back on the leaderboard.",
-  "Quick one before you queue? A 15-minute warm-up and your first fight feels way smoother. 🔥",
-  "Pros don't train for hours every day. They just don't skip. 15 minutes today? 💪",
+  "Quick Start: 15 minutes on one map (edits, building, piece control).",
+  "15-minute warm-up before you queue: Quick Start, one map.",
+  "After your next routine, Repline builds the one after from two answers and can send it to you here.",
 ];
 async function comebackDms(now: number) {
   const h = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hour12: false, timeZone: "Europe/Berlin" }).format(now));
@@ -277,7 +277,7 @@ async function comebackDms(now: number) {
     if (lastMs > now - 3 * 864e5) { if (count !== (p.comeback_count || 0)) await db.from("profiles").update({ comeback_count: count }).eq("id", p.id); continue; }
     if (count >= 3) continue;
     await db.from("profiles").update({ comeback_dm_at: iso(now), comeback_count: count + 1 }).eq("id", p.id);
-    const text = !lastMs ? "You signed up but never started a routine. 15 minutes, one map: that's all. 🎯" : COMEBACK[count % COMEBACK.length];
+    const text = !lastMs ? "You have no routine yet. Quick Start: 15 minutes on one map, no setup." : COMEBACK[count % COMEBACK.length];
     const ok = await dm(String(p.discord_id), { content: text, components: [{ type: 1, components: [linkBtn("Quick Start · 15 min", `${SITE}/#quick`), linkBtn("Open Repline", SITE)] }] });
     if (ok) sent++;
     else console.log("comeback dm failed", p.id);

@@ -717,10 +717,24 @@ html.anim .pro-row { animation: proShine 5s linear infinite; }
 .gstat.on { color: var(--porcelain); }
 .gstat.on i { background: var(--pos); box-shadow: 0 0 0 3px rgba(94,211,154,.2); }
 .len-tag { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 700; background: #f5f5f7; color: #0e0e0e; border-radius: 999px; padding: 2px 10px; }
-.tmr { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; justify-content: space-between; background: var(--carbon); border-radius: 22px; padding: 16px 20px; max-width: 520px; }
-.tmr > div { display: grid; gap: 2px; min-width: 0; flex: 1 1 220px; }
-.tmr span { color: var(--muted, #9a9aa0); font-size: 14px; }
-.tmr.done b::before { content: "✓ "; color: #1fae5b; }
+/* Your next session (7 Dec 2026): done page card + the plan on Today */
+.nx { display: grid; gap: 14px; background: var(--carbon); border-radius: 22px; padding: 18px 20px; width: 100%; max-width: 560px; box-sizing: border-box; }
+.nx-h { display: grid; gap: 3px; }
+.nx-h b { font-size: 19px; }
+.nx .row { display: grid; gap: 8px; padding: 0; margin: 0; }
+#nx-len { display: flex; flex-wrap: nowrap; width: 100%; box-sizing: border-box; }
+#nx-len button { flex: 1 1 0; min-width: 0; padding: 8px 6px; }
+.nx-sets { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.nx-sets li { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; font-size: 15px; }
+.nx-sets li span { color: var(--muted, #9a9aa0); font-size: 14px; white-space: nowrap; }
+.nx-sets li b { font-weight: 600; min-width: 0; }
+.nx-rem { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.nx-rem input[type="time"] { width: auto; height: 40px; flex: 0 0 auto; }
+.nx-acts { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.nx-ok { color: var(--muted, #9a9aa0); font-size: 14px; }
+.nx-ok b { color: var(--white, #f5f5f7); }
+.nx-ok b::before { content: "✓ "; color: #1fae5b; }
+.nx .lnk { justify-self: start; border: 0; background: none; color: var(--ash); font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 4px 0; }
 .vcheck { display: grid; gap: 8px; background: var(--carbon); border-radius: 22px; padding: 20px 22px; min-width: min(420px, 100%); max-width: 520px; justify-items: start; }
 .vcheck > b { font-size: 21px; letter-spacing: -.3px; }
 .vcheck.ver { box-shadow: inset 0 0 0 1px rgba(216,216,216,.35); }
@@ -1999,9 +2013,9 @@ select.tm-in { appearance: auto; }
       <h1 class="d-xl burst">Done.</h1>
       <p class="lead" id="done-sum"></p>
       <div id="done-check"></div>
+      <div id="done-next"></div>
       <div id="done-xp"></div>
       <div id="done-fact"></div>
-      <div id="done-tmr"></div>
       <div id="done-share"></div>
       <div id="done-coach"></div>
       <div id="done-mind"></div>
@@ -3529,7 +3543,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   let quickCache = null;
   const quickGoal = () => quickCache || (quickCache = { id: "quick", name: "Quick Start", text: "15 min on one map: edits, building, piece control.", icon: "i-mech", custom: true,
     lengths: [L("15", "15 min", [["editWall", 5], ["fast", 5, { name: "Freebuild · 110%" }], ["piece", 5]].filter(([k]) => SETS[k]))] });
-  const goal = (id) => (id === "coach" ? coachGoal() : id === "quick" ? quickGoal() : typeof id === "string" && id.indexOf("my-") === 0 ? customGoal(id.slice(3)) : GOALS.find((z) => z.id === id));
+  const goal = (id) => (id === "coach" ? coachGoal() : id === "next" ? nextGoal() : id === "quick" ? quickGoal() : typeof id === "string" && id.indexOf("my-") === 0 ? customGoal(id.slice(3)) : GOALS.find((z) => z.id === id));
   const lengthLocked = (g, l) => planId() === "free" && !g.custom && !g.dev && l.id !== "short";
   const length = (gid, lid) => { const g = goal(gid); return g && g.lengths.find((l) => l.id === lid); };
   function blocksFor(gid, lid) { const l = length(gid, lid); return l ? l.sets : []; }
@@ -3782,7 +3796,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   $("plan-start").addEventListener("click", () => {
     if (!signedIn()) S.guest = true; else delete S.guest;
     if (!S.run) S.mode = pickMode();
-    S.active = true; store.set("rl.last", { goal: S.goal, len: S.len }); save();
+    S.active = true; if (S.goal !== "next") store.set("rl.last", { goal: S.goal, len: S.len }); save();
     // the start intro (owner's pick): logo, then the sets are dealt out, then the first timer
     const bl = list(), tot = totalMin(bl);
     if (window.ReplineFX && settings.intro !== false && anim()) ReplineFX.intro({ title: `${goal(S.goal).name} · ${length(S.goal, S.len).name}`, sub: `${bl.length} set${bl.length === 1 ? "" : "s"} · every minute counts`, sets: bl.map((b) => ({ name: b.name || "Set", kind: TYPES[b.type] ? TYPES[b.type].label : "", min: b.min })), sound: !!settings.sound }, () => go("training"));
@@ -5028,23 +5042,149 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       if (innerWidth < 900) $("co-out").scrollIntoView({ behavior: anim() ? "smooth" : "auto", block: "start" });
     } finally { coachBusy = false; const b = $("co-build"); if (b) b.disabled = false; }
   }
-  // After a coach routine: two quick questions that shape the next one.
+  // After a coach routine: save it and the Repline Bot's tips. The two questions live in "Your next session" (nextCard).
   function coachDone(on) {
     const el = $("done-coach"); if (!el) return;
     if (!on) { el.innerHTML = ""; return; }
-    const fb = { level: "", died: "" };
-    el.innerHTML = `<div class="vcheck co-fb"><b>Two quick questions for your Personal Plan</b>
-      <div class="row"><span class="small">How was it?</span><div class="seg co-seg" data-fb="level"><button type="button" data-v="easy">Too easy</button><button type="button" data-v="ok">Just right</button><button type="button" data-v="hard">Too hard</button></div></div>
-      <div class="row"><span class="small">What killed you most today?</span><div class="seg co-seg" data-fb="died"><button type="button" data-v="aim">Aim</button><button type="button" data-v="edits">Edits</button><button type="button" data-v="piece">Piece control</button><button type="button" data-v="boxfights">Box fights</button><button type="button" data-v="endgame">Endgame</button><button type="button" data-v="none">Nothing</button></div></div>
-      <span class="tiny" id="co-fb-ok">Your next Personal Plan uses this.</span></div><div id="done-save">${coachSaveHTML(store.get(COACH_KEY, null), "done")}</div><div id="done-bot"></div>`;
+    el.innerHTML = `<div id="done-save">${coachSaveHTML(store.get(COACH_KEY, null), "done")}</div><div id="done-bot"></div>`;
     bindCoachSave($("done-save"), "done");
     botAfter(null);
-    el.querySelectorAll("[data-fb]").forEach((g) => g.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
-      fb[g.dataset.fb] = b.dataset.v; g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  }
+
+  /* ---------- Your next session (7 Dec 2026, 044_next_plan.sql) ----------
+     Data: players who got something made for them (Personal Plan) came back on a 2nd day 3× as often as the rest.
+     So no routine ends without the next one ready: two answers on the done page → Repline builds the next routine on the
+     device (COACH, never counted against the Personal Plan limit), the player picks a time, and the Discord bot sends the
+     plan then (next_plans + a 'next:plan' row in cup_reminders, sent by edge function `cups`; the daily reminder from
+     `remind` carries the plan too). The plan waits on Today and behind #next (goal id "next").
+     Local: rl.next (newest plan), rl.nextPlay (the plan being played), rl.nextHist (focus per day, 7 days). */
+  const NEXT_KEY = "rl.next", NEXT_PLAY = "rl.nextPlay", NEXT_HIST = "rl.nextHist";
+  const NEXT_TIMES = [15, 30, 45, 60];
+  let nextPending = false, nextFb = null;
+  const nxDay = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return today(d); };
+  const nxSetName = (x) => x.label || (SETS[x.k] ? SETS[x.k].name : "Set");
+  const nxValid = (p) => !!(p && Array.isArray(p.sets) && p.sets.some((x) => SETS[x.k]) && typeof p.for === "string");
+  // the plan to show on Today: made for today (or yesterday's that wasn't played yet), not done
+  function nextDue() {
+    const p = store.get(NEXT_KEY, null);
+    if (!nxValid(p) || p.done) return null;
+    return p.for <= today() && p.for >= nxDay(-1) ? p : null;
+  }
+  function nextGoal() {
+    const p = store.get(NEXT_PLAY, null); if (!nxValid(p)) return null;
+    const sets = p.sets.filter((x) => SETS[x.k]).map((x) => [x.k, x.min, Object.assign(x.label ? { name: x.label } : {}, { tip: (x.why || "") + (SETS[x.k].tip ? " " + SETS[x.k].tip : "") })]);
+    return { id: "next", name: "Your plan", text: p.why || "Made for you.", icon: "i-ki", custom: true, lengths: [L("today", "Today", sets)] };
+  }
+  function nextBuild(fb, min) {
+    const died = fb.died && fb.died !== "none" ? fb.died : "", N = COACH.NICE;
+    const hist = store.get(NEXT_HIST, []).filter((h) => h.day >= nxDay(-7) && h.day !== today());
+    const n = died ? hist.filter((h) => h.focus === died).length + 1 : 0;
+    // the same weakness 3 times in a week and it didn't feel too hard: harder drills and more real fights (the coach's "easy" rule)
+    const level = n >= 3 && fb.level !== "hard" ? "easy" : fb.level === "ok" ? "" : (fb.level || "");
+    const prof = Object.assign(coachProf(), { time: min, weeks: coachWeeks(), streak: String(streak()), cap: 0 });
+    COACH.setFeed({ day: today(), level, died });
+    let r; try { r = COACH.build("", prof, null); } finally { COACH.setFeed(null); }
+    const sets = r.sets.filter((x) => SETS[x.k]).map((x) => ({ k: x.k, min: x.min, label: x.label || null, why: x.why || "", name: x.label || SETS[x.k].name }));
+    const why = died ? (n >= 3 && fb.level !== "hard" ? `${n}th session on ${N[died] || died} this week: harder drills and more real fights.`.replace(/^3th/, "3rd") : `Last session ${N[died] || died} cost you the most${n === 2 ? " again" : ""}, so it leads.`)
+      : fb.level === "hard" ? "Last session felt too hard: calmer drills." : fb.level === "easy" ? "Last session felt too easy: harder drills." : "Built from your profile and your last sessions.";
+    return { for: nxDay(1), min: sets.reduce((a, x) => a + x.min, 0), title: "Your plan", why, sets, fb: { level: fb.level || "", died }, made: Date.now() };
+  }
+  async function nextSave(p, atIso) {
+    store.set(NEXT_KEY, p);
+    if (!(sb && cloudUser)) return { local: true };
+    try {
+      const { data, error } = await sb.rpc("next_plan_set", { p_for: p.for, p_at: atIso || null, p_plan: { title: p.title, why: p.why, min: p.min, made: p.made, fb: p.fb, sets: p.sets } });
+      return error || !data ? { error: true } : data;
+    } catch (e) { return { error: true }; }
+  }
+  // newest plan from the server (other device, or the link in the DM); a plan made before sign-in goes up
+  async function nextSync() {
+    if (!(sb && cloudUser)) return;
+    let sp = null;
+    try { const { data } = await sb.rpc("next_plan_get"); if (data && typeof data === "object") sp = data; } catch (e) { return; }
+    const lp = store.get(NEXT_KEY, null);
+    if (nxValid(sp) && (!nxValid(lp) || (+sp.made || 0) > (+lp.made || 0) || ((+sp.made || 0) === (+lp.made || 0) && sp.done && !lp.done))) {
+      store.set(NEXT_KEY, { for: sp.for, min: sp.min, title: sp.title || "Your plan", why: sp.why || "", sets: sp.sets, fb: sp.fb || {}, made: +sp.made || Date.now(), done: !!sp.done, at: sp.at || "" });
+    } else if (nxValid(lp) && !lp.done && (!sp || (+lp.made || 0) > (+sp.made || 0)) && lp.for >= today()) nextSave(lp, null);
+    if (nextPending) { nextPending = false; nextStart(); }
+    else if (view === "home") buildHomeMe();
+  }
+  function nextStart(p) {
+    p = p || nextDue();
+    if (!p) { toast("No plan waiting. Build one in Personal Plan."); go("ai"); return; }
+    if (S.active && S.b > 0) { toast("Finish or end your current routine first"); go("training"); return; }
+    store.set(NEXT_PLAY, p);
+    S.goal = "next"; S.len = "today"; resetRun(); save(); go("plan");
+  }
+  function nextMarkDone() {
+    const play = store.get(NEXT_PLAY, null), p = store.get(NEXT_KEY, null);
+    if (p && play && p.made === play.made && !p.done) { p.done = true; store.set(NEXT_KEY, p); }
+    if (play && sb && cloudUser) sb.rpc("next_plan_done", { p_made: +play.made || 0 }).then(() => {}, () => {});
+  }
+  // the card on the done page
+  function nextCard(o) {
+    const el = $("done-next"); if (!el) return;
+    if (!o) { el.innerHTML = ""; return; }
+    const last = store.get(NEXT_KEY, null);
+    let fb = { level: "", died: "" }, min = NEXT_TIMES.reduce((a, b) => Math.abs(b - Math.max(15, o.min)) < Math.abs(a - Math.max(15, o.min)) ? b : a, 30);
+    const seg = (k, opts) => `<div class="seg co-seg" role="group" data-nf="${k}">${opts.map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${fb[k] === v}">${t}</button>`).join("")}</div>`;
+    const ask = () => {
+      el.innerHTML = `<section class="nx" aria-label="Your next session"><div class="nx-h"><b>Your next session</b><span class="small">Two answers and Repline builds your next routine.</span></div>
+        <div class="row"><span class="small">How was it?</span>${seg("level", [["easy", "Too easy"], ["ok", "Just right"], ["hard", "Too hard"]])}</div>
+        <div class="row"><span class="small">What cost you the most today?</span>${seg("died", [["aim", "Aim"], ["edits", "Edits"], ["piece", "Piece control"], ["boxfights", "Box fights"], ["endgame", "Endgame"], ["none", "Nothing"]])}</div>
+        <button class="lnk" type="button" id="nx-skip">Skip the questions</button></section>`;
+      el.querySelectorAll("[data-nf]").forEach((g) => g.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+        fb[g.dataset.nf] = b.dataset.v; g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        if (fb.level && fb.died) answered();
+      })));
+      $("nx-skip").addEventListener("click", () => { fb = { level: "", died: "" }; show(); });
+    };
+    const answered = () => {
+      // the answers also shape the next Personal Plan, and after a coach routine the Repline Bot's match tips
       store.set(COACH_FEED, { day: today(), level: fb.level === "ok" ? "" : fb.level, died: fb.died === "none" ? "" : fb.died });
-      $("co-fb-ok").textContent = "Saved. Your next Personal Plan uses this.";
-      if (fb.level && fb.died) botAfter({ level: fb.level, died: fb.died === "none" ? "" : fb.died }, true);
-    })));
+      if (o.coach) botAfter({ level: fb.level, died: fb.died === "none" ? "" : fb.died }, true);
+      const h = store.get(NEXT_HIST, []).filter((x) => x.day >= nxDay(-7) && x.day !== today());
+      if (fb.died && fb.died !== "none") h.push({ day: today(), focus: fb.died });
+      store.set(NEXT_HIST, h);
+      show();
+    };
+    const show = () => {
+      let p;
+      try { p = nextBuild(fb, min); } catch (e) { el.innerHTML = ""; return; }
+      if (!p.sets.length) { el.innerHTML = ""; return; }
+      nextSave(p, null);
+      const d = new Date(), m = Math.round((d.getHours() * 60 + d.getMinutes()) / 15) * 15 % 1440;
+      const defT = last && last.at ? last.at : `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+      const rem = remGet(), daily = !!(rem.on && rem.dc);
+      el.innerHTML = `<section class="nx" aria-label="Your next session"><div class="nx-h"><span class="tiny">Tomorrow</span><b>Your plan · ${esc(fmtMin(p.min))}</b><span class="small">${esc(p.why)}</span></div>
+        <div class="sbar" aria-hidden="true">${p.sets.map((x) => `<i style="flex:${x.min};background:${tcol(SETS[x.k])}"></i>`).join("")}</div>
+        <ol class="nx-sets">${p.sets.map((x) => `<li><b>${esc(nxSetName(x))}</b><span>${x.min} min</span></li>`).join("")}</ol>
+        <div class="row"><span class="small">Length</span><div class="seg co-seg" role="group" id="nx-len">${NEXT_TIMES.map((t) => `<button type="button" data-min="${t}" aria-pressed="${t === min}">${t} min</button>`).join("")}</div></div>
+        ${signedIn() ? `<div class="nx-rem"><label class="small" for="nx-at">Discord message tomorrow at</label><input type="time" id="nx-at" class="tm-in" value="${esc(defT)}"></div>
+        <label class="st-check small"><input type="checkbox" id="nx-daily"${daily ? " checked disabled" : ""}> ${daily ? "Daily reminder is on: it brings this plan too" : "Also remind me every day at this time"}</label>
+        <div class="nx-acts"><button class="pill" type="button" id="nx-go">Send it to me on Discord</button><button class="lnk" type="button" id="nx-no">No message</button></div>`
+        : `<p class="small" style="margin:0">Saved on this device. Sign in and it waits for you on Today, and the Repline bot sends it to you on Discord.</p><div class="nx-acts"><button class="pill" type="button" id="nx-in">Sign in with Discord</button></div>`}
+        <span class="nx-ok" id="nx-msg" aria-live="polite"></span>
+        <button class="lnk" type="button" id="nx-edit">Change answers</button></section>`;
+      el.querySelectorAll("#nx-len [data-min]").forEach((b) => b.addEventListener("click", () => { min = +b.dataset.min; show(); }));
+      $("nx-edit").addEventListener("click", ask);
+      const msg = $("nx-msg");
+      const nin = $("nx-in"); if (nin) nin.addEventListener("click", () => askSignIn("home"));
+      const no = $("nx-no"); if (no) no.addEventListener("click", () => { nextSave(p, null); msg.innerHTML = "<b>Saved.</b> It waits for you on Today tomorrow."; });
+      const goB = $("nx-go"); if (goB) goB.addEventListener("click", async () => {
+        const t = $("nx-at").value; if (!/^\d{2}:\d{2}$/.test(t)) { $("nx-at").focus(); return; }
+        const [hh, mm] = t.split(":").map(Number), at = new Date(); at.setDate(at.getDate() + 1); at.setHours(hh, mm, 0, 0);
+        p.at = t; goB.disabled = true;
+        const res = await nextSave(p, at.toISOString());
+        goB.disabled = false;
+        if (res.error) { msg.textContent = "Couldn't save the message time. Check your internet and try again."; return; }
+        const dl = $("nx-daily"); if (dl && dl.checked && !dl.disabled) saveRem({ on: true, time: t, days: [1, 2, 3, 4, 5, 6, 7], skip: true, dc: true });
+        msg.innerHTML = res.dm === false || res.joined === false
+          ? `<b>Saved for ${esc(t)}.</b> The bot can only message you in the Repline Discord: join it from Today.`
+          : `<b>Done.</b> Tomorrow at ${esc(t)} the Repline bot sends you this plan. It also waits on Today.`;
+      });
+    };
+    ask();
   }
 
   /* ---------- Done & streak ---------- */
@@ -5059,7 +5199,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (!empty) store.set(DONE, store.get(DONE, 0) + 1);
     store.set(FIN, store.get(FIN, []).concat([{ t: Date.now(), g: S.goal }]).slice(-300));
     afterFinish();
-    const run = S.run, game = S.game, hr = new Date().getHours(), guest = !!S.guest && !signedIn();
+    const run = S.run, game = S.game, hr = new Date().getHours(), guest = !!S.guest && !signedIn(), playedGoal = S.goal;
+    if (playedGoal === "next") nextMarkDone();
     coachDone(S.goal === "coach");
     $("done-check").innerHTML = `<div class="vcheck"><span class="vc-tag wait">Checking</span><b>Checking your minutes…</b></div>`;
     if ($("done-xp")) $("done-xp").innerHTML = "";
@@ -5070,13 +5211,13 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     shareLast = { name: z.name, sets: bl0.length, done: Math.max(doneN, 1), min: realMin, counted: false };
     rmDone = { at: Date.now(), name: z.name, min: realMin, counted: false };
     if ($("done-share")) $("done-share").innerHTML = "";
-    tmrCard();
     const keep = { goal: S.goal, len: S.len, cup: S.cup };
     S = Object.assign(fresh(), keep); store.del(KEY);
     pushOverlay(true); watchGames();
     cloudPush();
     go("done");
     const ctx = { min: realMin, full: !early, sets: doneN, hr, firstToday };
+    nextCard(empty ? null : { min: realMin, coach: playedGoal === "coach" });
     if (guest) {
       $("done-check").innerHTML = `<div class="vcheck"><span class="vc-tag wait">Played as guest</span><b>${realMin >= 1 ? esc(fmtMin(realMin)) + " played" : "Nice start"}</b><span class="small">Sign in with Discord to count your next routine on the leaderboard, get your Elo and keep your stats on every device. Free.</span><button class="pill" type="button" id="guest-in" style="margin-top:12px">Sign in with Discord</button></div>`;
       const gi = $("guest-in"); if (gi) gi.addEventListener("click", () => askSignIn("home"));
@@ -5258,18 +5399,6 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   }
   // 6 Dec 2026: only 9 of 46 players ever trained on a second day and 5 had a reminder. One tap after a routine
   // sets a daily Discord reminder at this time (Profile → Training → Reminder changes it).
-  function tmrCard() {
-    const el = $("done-tmr"); if (!el) return;
-    const r = remGet();
-    if (!cloudUser || (r.on && (r.dc || r.push || (r.win && DESK)))) { el.innerHTML = ""; return; }
-    const d = new Date(), m = Math.round((d.getHours() * 60 + d.getMinutes()) / 15) * 15 % 1440;
-    const t = `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
-    el.innerHTML = `<div class="tmr"><div><b>Same time tomorrow?</b><span>The Repline bot sends you a Discord message at ${t} each day. Not on days you already trained.</span></div><button class="pill" type="button" id="tmr-on">Remind me at ${t}</button></div>`;
-    $("tmr-on").addEventListener("click", () => {
-      saveRem({ on: true, time: t, days: [1, 2, 3, 4, 5, 6, 7], skip: true, dc: true });
-      el.innerHTML = `<div class="tmr done"><div><b>Reminder set for ${t}.</b><span>Change it in Profile → Training → Reminder.</span></div></div>`;
-    });
-  }
   function shareAfterRun(counted) {
     const el = $("done-share"); if (!el || !shareLast) return;
     shareLast.counted = !!counted;
@@ -5853,6 +5982,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     applyFreezes(); checkBadges(true); syncDeskReminder();
     refreshView();
     cloudNotices();
+    nextSync();
     welcomeCheck();
     gwCheck();
   }
@@ -6304,13 +6434,17 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   ];
   function openWelcome(force) {
     if (pickerOpen || (pickerShown && !force)) return;
+    if (!force && (nextPending || (S.goal === "next" && (view === "plan" || view === "training")))) return; // came from the plan link in the DM
     if (isPhoneUA() && !DESK && !force) { pickerShown = true; toast("On PC? The link is in your Discord DMs."); }
     if (document.querySelector(".rft") || (!$("modal").hidden)) { let n = 0; const t = setInterval(() => { if (++n > 120) return clearInterval(t); if (!document.querySelector(".rft") && $("modal").hidden) { clearInterval(t); openWelcome(force); } }, 500); return; }
     if (S.active && S.b > 0) return;
     pickerOpen = true; pickerShown = true;
     const name = account && account.name ? account.name : "";
     let started = false;
-    const cards = PICKS.map((p, k) => { const l = length(p.g, p.l), m = l ? totalMin(l.sets) : null; if (!l) return ""; return `<button class="rp-c${p.top ? " rp-top" : ""}" type="button" data-k="${k}" style="--d:${k * 60}ms"><svg aria-hidden="true"><use href="#${p.i}"/></svg><b>${esc(p.n)}</b><span>${esc(p.d)}</span>${m ? `<em>${m} min</em>` : ""}</button>`; }).join("");
+    // new players see the Personal Plan first: players who used it came back on a 2nd day 3× as often (7 Dec 2026)
+    const ppFirst = !(account && account.trained) && !store.get(DONE, 0) && signedIn() && coachLimit() > 0;
+    const ppCard = ppFirst ? `<button class="rp-c rp-top" type="button" data-pp="1" style="--d:0ms"><svg aria-hidden="true"><use href="#i-ki"/></svg><b>Personal Plan</b><span>Say what you want to fix, get your routine</span><em>15–90 min</em></button>` : "";
+    const cards = ppCard + PICKS.map((p, k) => { const l = length(p.g, p.l), m = l ? totalMin(l.sets) : null; if (!l) return ""; return `<button class="rp-c${p.top && !ppFirst ? " rp-top" : ""}" type="button" data-k="${k}" style="--d:${k * 60}ms"><svg aria-hidden="true"><use href="#${p.i}"/></svg><b>${esc(p.n)}</b><span>${esc(p.d)}</span>${m ? `<em>${m} min</em>` : ""}</button>`; }).join("");
     openModal(`<h2 id="sheet-t" class="sr-only">Choose your routine</h2>
       <span class="wl-hi">${account && account.trained ? "Welcome back" : "Welcome to Repline"}${name ? ", " + esc(name) : ""}</span>
       <b class="rp-big">Choose your routine.</b>
@@ -6321,6 +6455,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       (sh, close) => {
         sh.classList.add("wl", "rp");
         sh.querySelectorAll(".rp-c").forEach((b) => b.addEventListener("click", () => {
+          if (b.dataset.pp) { started = true; close(); go("ai"); return; }
           const p = PICKS[+b.dataset.k]; started = true; close();
           S.goal = p.g; S.len = p.l; resetRun(); save(); go("plan");
           setTimeout(() => { const x = $("plan-start"); if (x && view === "plan") x.click(); }, 250);
@@ -7320,10 +7455,13 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (S.active && l) { rName = `${goal(S.goal).name} · ${l.name}`; rSub = `In progress · set ${S.b + 1} of ${list().length}`; rBtn = "Continue"; rAct = "continue"; rSets = list(); }
     else if (lastOk) { const lg = length(last.goal, last.len); rName = `${goal(last.goal).name} · ${lg.name}`; rSub = t ? "Your usual. Done today." : "Your usual. Same routine as last time."; rBtn = "Start routine"; rAct = "again"; rSets = lg.sets || []; }
     else { rName = "Pick today's routine"; rSub = "From 15 minutes. Quick Start is a good first step."; rBtn = "Choose a routine"; rAct = "pick"; }
+    // "Your next session": the plan built after the last routine waits here (not while another routine runs)
+    const nxp = !(S.active && l) ? nextDue() : null;
+    if (nxp) { rName = "Your plan for today"; rSub = nxp.why || "Built after your last session."; rBtn = "Start my plan"; rAct = "next"; rSets = nxp.sets.filter((x) => SETS[x.k]).map((x) => ({ name: nxSetName(x), min: x.min })); }
     const wm = window.ReplineWarm ? ReplineWarm.quickMinutes() : 3;
     const steps = [
       { k: "warm", c: "var(--warmc)", name: "Warm up your hands", len: wm + " min", sub: "Fingers, wrists, shoulders. Cold hands miss edits.", fin: ds.warm, skip: ds.warmSkip, btn: "Start warm-up", alt: '<button class="lnk" type="button" data-day="warmskip">Skip today</button>' },
-      { k: "routine", c: "var(--c1)", name: rName, len: rSets.length && totalMin(rSets) != null ? fmtMin(totalMin(rSets)) : "", sub: rSub, fin: t, btn: rBtn, act: rAct, sets: rSets, alt: '<button class="lnk" type="button" data-day="pick">' + (rAct === "pick" ? "Quick Start · 15 min" : "Change routine") + "</button>" },
+      { k: "routine", c: "var(--c1)", name: rName, len: rSets.length && totalMin(rSets) != null ? fmtMin(totalMin(rSets)) : "", sub: rSub, fin: t && !nxp, btn: rBtn, act: rAct, sets: rSets, alt: '<button class="lnk" type="button" data-day="pick">' + (rAct === "pick" ? "Quick Start · 15 min" : "Change routine") + "</button>" },
       { k: "cool", c: "var(--calmc)", name: "Cool down", len: "1–2 min", sub: "Cyclic sighing after you play. Brings your heart rate down.", fin: ds.cool, btn: "Start breathing" }
     ];
     if (cupToday) {
@@ -7349,6 +7487,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       else if (a === "warmskip") { if (window.ReplineWarm) ReplineWarm.skipToday(); buildHomeMe(); spineSync(); }
       else if (a === "continue") go("training");
       else if (a === "cupwarm") cupWarm();
+      else if (a === "next") nextStart();
       else if (a === "again") { if (S.goal !== last.goal || S.len !== last.len) { S.goal = last.goal; S.len = last.len; resetRun(); } save(); go("plan"); }
       else if (a === "pick") go(rAct === "pick" && b.classList.contains("lnk") ? "quick" : "goal");
       else if (a === "cool") { store.set("rl.cool", today()); try { sessionStorage.setItem("rl.mindPick", "sigh"); } catch (e) {} go("mind"); }
@@ -7958,6 +8097,13 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     const asked = name;
     if (name === "tools") name = "cue";
     if (name === "quick") { if (!(S.active && S.b > 0)) { S.goal = "quick"; S.len = "15"; resetRun(); save(); } name = "plan"; }
+    // the link in the "Your plan for today" DM: open the plan; on a new device it comes from the server after sign-in
+    if (name === "next") {
+      const np = nextDue();
+      if (np && !(S.active && S.b > 0)) { store.set(NEXT_PLAY, np); S.goal = "next"; S.len = "today"; resetRun(); save(); name = "plan"; }
+      else if (S.active && S.b > 0) name = "training";
+      else { nextPending = true; name = ""; if (cloudUser) nextSync(); }
+    }
     if (ORDER.indexOf(name) < 0) name = "";
     if (name === "length" && !S.goal) name = "goal";
     if (name === "length" && goal(S.goal) && goal(S.goal).custom) name = S.len ? "plan" : "goal";

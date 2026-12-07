@@ -2,7 +2,8 @@
 // Reads upcoming Fortnite cups from Cito API (free plan: 500 calls a month, so never call it more often),
 // writes every time window of the last 35 and next 21 days into public.cups (the past ones let the app show weekly
 // cups as "expected" before Epic lists them, Epic only lists a few days ahead) and removes older windows.
-// {"remind": true} (030_cup_reminders.sql, every 5 minutes when one is due): sends the "45 min before" Discord DMs.
+// {"remind": true} (030_cup_reminders.sql, every 5 minutes when one is due): sends the "45 min before" Discord DMs,
+// the evening PC reminder after a phone sign-in ("pc:first") and the "Your next session" plan ("next:plan", 044_next_plan.sql).
 // Secrets: CITO_API_KEY, DISCORD_BOT_TOKEN. Deploy with verify_jwt = false (the cron key is checked here).
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
@@ -44,7 +45,22 @@ async function remind() {
       if (count) continue;
       content = `🎮 Time for your first Repline routine. Open this on your **PC**: Quick Start takes 15 minutes, one map, no setup.\n<https://repline.pages.dev/#quick>`;
     }
-    const m = await dc(`/channels/${ch.id}/messages`, { content });
+    let comps: unknown[] | undefined;
+    if (r.window_id === "next:plan") {
+      // "Your next session" (044_next_plan.sql): the plan the player built after their last routine, at the time they picked.
+      // Skipped when they already started a routine since they made it, or the plan is done.
+      const { data: np } = await db.from("next_plans").select("plan, updated_at").eq("user_id", r.user_id).maybeSingle();
+      if (!np || !np.plan || np.plan.done) continue;
+      const { count } = await db.from("routine_runs").select("id", { count: "exact", head: true }).eq("user_id", r.user_id).gt("started_at", np.updated_at);
+      if (count) continue;
+      const safe = (s: unknown, n: number) => clip(String(s ?? "").replace(/[`*_~|<>@#\[\]\\]/g, "").replace(/\s+/g, " ").trim(), n);
+      const sets: any[] = Array.isArray(np.plan.sets) ? np.plan.sets.slice(0, 12) : [];
+      const total = (np.plan.sets as any[]).reduce((a, x) => a + (Number(x.min) || 0), 0);
+      const lines = sets.map((x, i) => `${i + 1}. ${safe(x.name, 40) || "Set"} · ${Math.max(0, Math.min(300, Math.round(Number(x.min) || 0)))} min`);
+      content = `📋 **Your plan for today is ready** · ${Math.round(total)} min\n${lines.join("\n")}` + (np.plan.why ? `\n-# ${safe(np.plan.why, 160)}` : "");
+      comps = [{ type: 1, components: [{ type: 2, style: 5, label: "Start my plan", url: "https://repline.pages.dev/#next" }] }];
+    }
+    const m = await dc(`/channels/${ch.id}/messages`, comps ? { content, components: comps, allowed_mentions: { parse: [] } } : { content });
     if (m?.id) sent++;
   }
   return sent;
