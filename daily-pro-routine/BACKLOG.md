@@ -103,7 +103,6 @@
   - zeigt das Overlay über einer Spielszene, gern animiert mit Countdown und Abschluss-Animation
   - zählt kurz auf, was man in der App wählen kann: 7 Töne, 7 Animationen, Position, Größe, Deckkraft, Hotkeys im Spiel
   - Knopf „Get the Windows app“ (Download, sobald es einen Download-Link gibt)
-- Die Testseite `preview-alerts.html` kann als Vorlage für die Teaser-Animation dienen.
 
 ## Nächstes Update: Download-Button und automatische App-Updates
 
