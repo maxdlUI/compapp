@@ -45,7 +45,7 @@ Während einer Routine zeigt ein kleines Overlay über dem Spiel: Ring mit Routi
 
 ### Ton und Animation wählen
 
-Konto-Panel → „Set alerts“: 7 Töne (Chime, Bell, Marimba, Arcade, Ping, Fanfare, kein Ton), jeder mit ▶ zum Anhören, und 7 Abschluss-Animationen (Wave, Flash, Shake, Glow, Confetti, Slide, Minimal). Die Mini-Vorschau zeigt die gewählte Animation sofort. „Preview“ spielt beides ab, im Windows-Programm zusätzlich im echten Overlay. Die Auswahl gilt für Overlay und App. Alles zum Durchprobieren gibt es auch auf `preview-alerts.html`.
+Konto-Panel → „Set alerts“: 7 Töne (Chime, Bell, Marimba, Arcade, Ping, Fanfare, kein Ton), jeder mit ▶ zum Anhören, und 7 Abschluss-Animationen (Wave, Flash, Shake, Glow, Confetti, Slide, Minimal). Die Mini-Vorschau zeigt die gewählte Animation sofort. „Preview“ spielt beides ab, im Windows-Programm zusätzlich im echten Overlay. Die Auswahl gilt für Overlay und App.
 
 ## Webseite online (Cloudflare Pages)
 
