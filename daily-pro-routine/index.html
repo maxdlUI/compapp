@@ -3524,7 +3524,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.41.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.41.1", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -7187,12 +7187,15 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     });
     return real.concat(exp).sort((a, b) => a.s - b.s || (a.x ? 1 : 0) - (b.x ? 1 : 0));
   }
-  // the cup to show on top: the next one, and on that day a main cup before mobile and test cups
-  const nextCup = (list) => {
-    const now = Date.now(), c = list.find((x) => x.e > now); if (!c) return null;
-    const k = dkey(new Date(c.s)), same = list.filter((x) => x.e > now && dkey(new Date(x.s)) === k);
-    return same.find((x) => !/mobile|test/i.test(x.name) && !x.x) || same.find((x) => !/mobile|test/i.test(x.name)) || c;
-  };
+  // Which cup leads (owner, 8 Dec 2026): cash cups first, then skin cups and other named cups, ranked cups and
+  // evaluations last, mobile and test cups never unless nothing else is listed. Epic gives no prize data, so it goes by name.
+  const cupTier = (x) => /mobile|test/i.test(x.name) ? 4 : /ranked|evaluation/i.test(x.name) ? 3
+    : /cash|fight night|playstation|xbox|\bmajor\b|grand royale|division|qualifier|final/i.test(x.name) ? 0 : 1;
+  const bestCup = (arr) => arr.slice().sort((a, b) => cupTier(a) - cupTier(b) || (a.x ? 1 : 0) - (b.x ? 1 : 0) || a.s - b.s)[0] || null;
+  // the cup on top: the best kind in the next 7 days (a ranked cup only when nothing better is listed)
+  const nextCup = (list) => bestCup(list.filter((x) => x.e > Date.now()));
+  // a cup running right now (Between games on Today), the best kind if several run
+  const liveCup = (list) => { const now = Date.now(); return bestCup(list.filter((x) => x.s <= now && x.e > now)); };
   function cupDay(t) {
     const k = dkey(new Date(t)), tm = new Date(); tm.setDate(tm.getDate() + 1);
     return k === dkey(new Date()) ? "Today" : k === dkey(tm) ? "Tomorrow" : new Date(t).toLocaleDateString("en-GB", { weekday: "long" });
@@ -7242,8 +7245,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (S.active && S.b > 0) { go("training"); return; }
     S.goal = "cup"; S.len = "short"; resetRun();
     // the cup on Today sets "Your cup starts at", so the start times count back from the real cup
-    const now = Date.now(), c = cupRows.map((r) => Date.parse(r.starts_at)).filter((t) => t > now && new Date(t).toDateString() === new Date(now).toDateString()).sort((a, b) => a - b)[0];
-    if (c) S.cup = hm(new Date(c));
+    const now = Date.now(), c = bestCup(cupList().filter((x) => x.s > now && dkey(new Date(x.s)) === dkey(new Date(now))));
+    if (c) S.cup = hm(new Date(c.s));
     save(); go("plan");
   }
   function openCup(x) {
@@ -7611,10 +7614,12 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     $("me-sub").textContent = t ? "Done for today." : ""; $("me-sub").hidden = !t;
     // cup calendar: the next cup on top, and on a cup day the steps get times built back from the cup
     const cups = cupList(), cup = nextCup(cups), nowMs = Date.now();
-    const cupToday = !!(cup && dkey(new Date(cup.s)) === dkey(now) && cup.s > nowMs);
-    const cupLive = !!(cup && cup.s <= nowMs && cup.e > nowMs);
+    // the day plan follows the best cup still to come today (may differ from the 7-day pick on top)
+    const tc = bestCup(cups.filter((x) => x.s > nowMs && dkey(new Date(x.s)) === dkey(now)));
+    const cupToday = !!tc;
+    const live = liveCup(cups), cupLive = !!live;
     if (cupLive) { $("me-hi").textContent = `Cup on, ${account.name || "player"}.`; $("me-sub").textContent = "After every death or game: Between games, 60 seconds."; $("me-sub").hidden = false; }
-    else if (cupToday && !t) { $("me-hi").textContent = `Cup day, ${account.name || "player"}.`; $("me-sub").textContent = `Your day is built around the ${hm(new Date(cup.s))} cup. Warm up 45 minutes before.`; }
+    else if (cupToday && !t) { $("me-hi").textContent = `Cup day, ${account.name || "player"}.`; $("me-sub").textContent = `Your day is built around the ${hm(new Date(tc.s))} cup. Warm up 45 minutes before.`; }
     $("me-cup").innerHTML = cupHero(cups);
     $("me-week").innerHTML = cupWeek(cups);
     loadCups();
@@ -7637,15 +7642,15 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       { k: "cool", c: "var(--calmc)", name: "Cool down", len: "1–2 min", sub: "Cyclic sighing after you play. Brings your heart rate down.", fin: ds.cool, btn: "Start breathing" }
     ];
     if (cupToday) {
-      const at = (min) => hm(new Date(cup.s - min * 60000)), cl = length("cup", "short");
+      const at = (min) => hm(new Date(tc.s - min * 60000)), cl = length("cup", "short");
       steps[0].time = at(45);
       if (!S.active && !t) Object.assign(steps[1], { name: "Cup warm-up", len: cl && totalMin(cl.sets) != null ? fmtMin(totalMin(cl.sets)) : "", sub: "Warm hands, calm head. Nothing new.", btn: "Start cup warm-up", act: "cupwarm", sets: cl ? cl.sets : [], alt: '<button class="lnk" type="button" data-day="pick">Other routine</button>' });
       steps[1].time = at(40);
       steps.splice(2, 0, { k: "head", c: "#f5f5f7", name: "Mental warm-up", len: "5 min", sub: "Breathing, your plan for when it goes wrong, one word, warm hands.", fin: !!(window.ReplineHead && ReplineHead.mentalDone()), btn: "Start mental warm-up", time: at(5) });
-      steps.splice(3, 0, { k: "cup", cls: "cupstep", name: cup.name, len: `${hm(new Date(cup.s))}–${hm(new Date(cup.e))}`, sub: "Good luck. Join it in Fortnite under Compete.", fin: false, time: hm(new Date(cup.s)) });
+      steps.splice(3, 0, { k: "cup", cls: "cupstep", name: tc.name, len: `${hm(new Date(tc.s))}–${hm(new Date(tc.e))}`, sub: "Good luck. Join it in Fortnite under Compete.", fin: false, time: hm(new Date(tc.s)) });
       steps[4].time = "after";
     }
-    if (cupLive) steps.splice(steps.length - 1, 0, { k: "cup", cls: "cupstep", name: cup.name, len: `${hm(new Date(cup.s))}–${hm(new Date(cup.e))}`, sub: DESK ? "After every death or game. In game: Ctrl+Shift+H." : "After every death or game. Keep this open next to you.", fin: false, time: "Live", btn: "Between games · 60 s", act: "between" });
+    if (cupLive) steps.splice(steps.length - 1, 0, { k: "cup", cls: "cupstep", name: live.name, len: `${hm(new Date(live.s))}–${hm(new Date(live.e))}`, sub: DESK ? "After every death or game. In game: Ctrl+Shift+H." : "After every death or game. Keep this open next to you.", fin: false, time: "Live", btn: "Between games · 60 s", act: "between" });
     const nowI = steps.findIndex((x) => !x.fin && x.k !== "cup");
     $("me-today").innerHTML = steps.map((x, i) => {
       const st = x.fin ? (x.skip ? "skip" : "done") : i === nowI ? "now" : "";
