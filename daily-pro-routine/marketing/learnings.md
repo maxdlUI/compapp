@@ -2,6 +2,12 @@
 
 Running log for the daily TikTok task. Read it before each new video, add what you learn after each analysis. Newest on top.
 
+## 8 Dec 2026: "Cold hands = lost first fight" (30 s hand warm-up)
+
+- After ~44 h (owner's screenshot): **1,414 views, 84 likes, 73 saves (5.2 %), 23 shares, 4 comments, 4 new followers**, avg watch 8.7 s of 18.8 s (46 %), 17.4 % to the end. One spike around hour 9 (~300/h).
+- Save rate is our best so far (box breathing 4.4 %): follow-along tools get saved. Reach was 3.5x lower than box breathing, and watch time fell: 18.8 s is too long for a tool you already understand after 5 s.
+- Next: same format, but **≤ 15 s**, a tool that is fun to watch even without doing it (motion that pulls the eye), and a reason to comment.
+
 ## 5 Dec 2026: first breakout ("1 min box breathing")
 
 - Numbers after ~17 h (owner's screenshots): **5,011 views, 314 likes, 222 saves (4.4 % of views), 55 shares, 15 comments, 31 new followers**, avg watch 10.9 s, 55 % watched on average, 20.7 % watched to the end, most drop-off at 0:01. Two view waves (peak ~1K/h, then a second rise to ~490/h at hour 16).
@@ -35,7 +41,8 @@ Running log for the daily TikTok task. Read it before each new video, add what y
 
 | Date | Video | Length | Views | Likes | Saves | Notes |
 |---|---|---|---|---|---|---|
-| 6 Dec | 30 s hand warm-up (follow-along like box breathing: dark screen, the Repline 3D hand doing 4 moves × 3.5 s, countdown, "Save this", loops; `hand-warmup/`) | 18.8 s | – | – | – | hook "Cold hands = lost first fight" in frame 1, voice Liam |
+| 8 Dec | Cup day minute by minute (6:00 PM hook, 5:15 hands, 5:20 edits + 1v1s, 5:55 same settings, 5:59 one breath, 6:00 queue, "What time is your cup?"; full-screen gameplay, big clock top left; `out/2026-12-08-cup-day.mp4`) | 15.6 s | – | – | – | new Drive clips (folder `fortnitre`, 2 + 4 Dec): c5 20.0, c7 9.0 + 1.0, c4 3.0, c3 0.3; voice Liam one take |
+| 6 Dec | 30 s hand warm-up (follow-along like box breathing: dark screen, the Repline 3D hand doing 4 moves × 3.5 s, countdown, "Save this", loops; `hand-warmup/`) | 18.8 s | 1,414 | 84 | 73 | hook "Cold hands = lost first fight" in frame 1, voice Liam |
 | 30 Nov | Rate these edits 1–10 (Edits Part 3) | 13.7 s | – | – | – | g3 28.6/30.9/9.0, g2 35.3, g1 0.6/30.0 |
 | 28 Nov | Focus Cue (fight makes you forget, Repline calls it out; cursor + camera, real in-game cue clip; `gen_cue.py`) | 17 s | – | – | – | g1 14.0 / 0.2 / 26.0 (3x replay) / 27.6 / 28.65 half speed |
 | 28 Nov | Play like the pros (app demo: Windows cursor, camera follows it; `gen_cursor.py`) | 17 s | – | – | – | hook over g3 9.0 / g1 24.0, then only app footage. Owner liked this style a lot: reuse cursor + camera app demos |
@@ -43,6 +50,8 @@ Running log for the daily TikTok task. Read it before each new video, add what y
 | 26 Nov | The right order (white style) | 40 s | ~250 | – | – | edit wall 16.3–21.3 (g3), freebuild 32.8–38 (g2), fights g1 12/20/27/15/31 |
 
 ## Clip windows already used
+
+- New Drive clips (subfolder `fortnitre`, c1–c7 = files in list order, 2 Dec 18.50 … 4 Dec 19.14): 8 Dec used c5 20.0–22.4 (build battle), c7 9.0–10.4 (edits), c7 1.0–2.3 (1v1, opponent close), c4 3.0–5.9 (piece control), c3 0.3–2.95 (realistics fight). c2 8–13 / c3 35–40 show the scoreboard with player names: never use. c5 10–11, 36–37 and c6 22–24, 35–36 are black screens.
 
 - g3 (edit wall, "Fortnite 2026.11.26 - 20.50.18.04.DVR.mp4"): 16.3–21.3
 - g2 (V5 freebuild, "…20.49.14.03…"): 32.8–38.0

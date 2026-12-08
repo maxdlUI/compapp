@@ -97,6 +97,10 @@ if os.path.isdir(os.path.join(APP, "voice")):
     shutil.rmtree(os.path.join(APP, "voice"))
 if os.path.isdir(VOICE):
     shutil.copytree(VOICE, os.path.join(APP, "voice"))
+ICONS = os.path.join(ROOT, "icons")  # app icons (source; app/ is build output)
+if os.path.isdir(os.path.join(APP, "icons")):
+    shutil.rmtree(os.path.join(APP, "icons"))
+shutil.copytree(ICONS, os.path.join(APP, "icons"))
 VENDOR = os.path.join(ROOT, "vendor")
 if os.path.isdir(os.path.join(APP, "vendor")):
     shutil.rmtree(os.path.join(APP, "vendor"))
