@@ -2,6 +2,12 @@
 
 Running log for the daily TikTok task. Read it before each new video, add what you learn after each analysis. Newest on top.
 
+## 8 Dec 2026: "Cold hands = lost first fight" (30 s hand warm-up)
+
+- After ~44 h (owner's screenshot): **1,414 views, 84 likes, 73 saves (5.2 %), 23 shares, 4 comments, 4 new followers**, avg watch 8.7 s of 18.8 s (46 %), 17.4 % to the end. One spike around hour 9 (~300/h).
+- Save rate is our best so far (box breathing 4.4 %): follow-along tools get saved. Reach was 3.5x lower than box breathing, and watch time fell: 18.8 s is too long for a tool you already understand after 5 s.
+- Next: same format, but **≤ 15 s**, a tool that is fun to watch even without doing it (motion that pulls the eye), and a reason to comment.
+
 ## 5 Dec 2026: first breakout ("1 min box breathing")
 
 - Numbers after ~17 h (owner's screenshots): **5,011 views, 314 likes, 222 saves (4.4 % of views), 55 shares, 15 comments, 31 new followers**, avg watch 10.9 s, 55 % watched on average, 20.7 % watched to the end, most drop-off at 0:01. Two view waves (peak ~1K/h, then a second rise to ~490/h at hour 16).
@@ -35,7 +41,7 @@ Running log for the daily TikTok task. Read it before each new video, add what y
 
 | Date | Video | Length | Views | Likes | Saves | Notes |
 |---|---|---|---|---|---|---|
-| 6 Dec | 30 s hand warm-up (follow-along like box breathing: dark screen, the Repline 3D hand doing 4 moves × 3.5 s, countdown, "Save this", loops; `hand-warmup/`) | 18.8 s | – | – | – | hook "Cold hands = lost first fight" in frame 1, voice Liam |
+| 6 Dec | 30 s hand warm-up (follow-along like box breathing: dark screen, the Repline 3D hand doing 4 moves × 3.5 s, countdown, "Save this", loops; `hand-warmup/`) | 18.8 s | 1,414 | 84 | 73 | hook "Cold hands = lost first fight" in frame 1, voice Liam |
 | 30 Nov | Rate these edits 1–10 (Edits Part 3) | 13.7 s | – | – | – | g3 28.6/30.9/9.0, g2 35.3, g1 0.6/30.0 |
 | 28 Nov | Focus Cue (fight makes you forget, Repline calls it out; cursor + camera, real in-game cue clip; `gen_cue.py`) | 17 s | – | – | – | g1 14.0 / 0.2 / 26.0 (3x replay) / 27.6 / 28.65 half speed |
 | 28 Nov | Play like the pros (app demo: Windows cursor, camera follows it; `gen_cursor.py`) | 17 s | – | – | – | hook over g3 9.0 / g1 24.0, then only app footage. Owner liked this style a lot: reuse cursor + camera app demos |
