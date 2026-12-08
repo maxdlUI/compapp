@@ -1,0 +1,221 @@
+<title>Cup Head Draft</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a training tool, calm and exact
+   IDEA the real Repline player screen: one step, one timer, one plain "why" line
+   PICTURE the 5-minute Mental warm-up running live (step list, timer ring, breathing circle)
+   COLOUR Repline black and white, green only for done steps
+   TYPE Barlow 800 headings, Barlow 500 text
+   LAYOUT laptop: player left, step list right; below: Today cup day, Mind & Body list, the two short ones; phone: stacked */
+:root{color-scheme:dark;--bg:#000;--card:#111113;--card2:#18181b;--line:#2a2a2e;--ink:#f5f5f7;--mut:#9a9aa0;--dim:#6e6e74;--ok:#30d158}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;margin:0}
+.band{padding-block:clamp(24px,4vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,4.6vw,48px);line-height:1.04;letter-spacing:-.02em;margin:0 0 10px}
+h2{font-weight:800;font-size:26px;letter-spacing:-.01em;margin:44px 0 6px}
+.lead{color:var(--mut);max-width:72ch;margin:0 0 26px}
+.top{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
+@media(max-width:860px){.top{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.tiny{font-size:13px;color:var(--mut)}
+/* player */
+.pl{display:grid;gap:16px;min-height:520px;grid-template-rows:auto 1fr auto}
+.pl-h{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.chip{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:3px 12px;color:var(--mut)}
+.stage{display:grid;grid-template-columns:200px 1fr;gap:26px;align-items:center}
+@media(max-width:560px){.stage{grid-template-columns:1fr;justify-items:center;text-align:left}}
+.orb{width:200px;height:200px;border-radius:50%;position:relative;display:grid;place-items:center}
+.orb svg{position:absolute;inset:0}
+.orb .c{width:70px;height:70px;border-radius:50%;background:var(--ink);opacity:.9}
+.orb.breathe .c{animation:sigh 9s ease-in-out infinite}
+@keyframes sigh{0%{transform:scale(.7)}18%{transform:scale(1.35)}28%{transform:scale(1.6)}35%{transform:scale(1.6)}100%{transform:scale(.7)}}
+.orb .t{position:absolute;bottom:-30px;left:0;right:0;text-align:center;font-weight:700;font-size:15px;color:var(--mut)}
+.st-name{font-weight:800;font-size:34px;line-height:1.05;letter-spacing:-.02em;margin:0}
+.st-do{font-size:19px;margin:10px 0 0}
+.why{margin-top:16px;border-top:1px solid var(--line);padding-top:12px;font-size:15px;color:#d1d1d6}
+.why b{color:var(--ink)}
+.why .src{display:block;font-size:12.5px;color:var(--dim);margin-top:4px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.opts button{font:600 14px Barlow,sans-serif;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer}
+.opts button[aria-pressed=true]{background:var(--ink);color:#000;border-color:var(--ink)}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.glass{font:700 16px Barlow,sans-serif;color:#000;background:linear-gradient(180deg,#fff,#d9d9de);border:0;border-radius:99px;padding:12px 24px;cursor:pointer;box-shadow:inset 0 1px 0 #fff,0 6px 20px rgba(255,255,255,.12)}
+.ghost{font:600 15px Barlow,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:99px;padding:11px 20px;cursor:pointer}
+.time{margin-left:auto;font-weight:800;font-size:28px;font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:9px;background:#222;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);width:0}
+/* step list */
+.steps{display:grid;gap:4px}
+.sx{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:start;padding:10px 10px;border-radius:14px;cursor:pointer;border:1px solid transparent;background:none;color:inherit;font:inherit;text-align:left}
+.sx:hover{background:var(--card2)}
+.sx[aria-current=true]{background:var(--card2);border-color:var(--line)}
+.sx .n{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--mut)}
+.sx.done .n{background:var(--ok);border-color:var(--ok);color:#000}
+.sx b{display:block;font-weight:700}
+.sx span{font-size:13.5px;color:var(--mut)}
+.sx .m{font-weight:700;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+/* lower */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:960px){.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid3{grid-template-columns:1fr}}
+.tl{display:grid;gap:0;margin-top:8px}
+.tl div{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tl div:last-child{border-bottom:0}
+.tl b{font-weight:800;font-variant-numeric:tabular-nums}
+.tl .new{display:inline-block;font-size:11px;font-weight:700;background:var(--ink);color:#000;border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.ex{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ex:last-child{border-bottom:0}
+.ex span{grid-column:1/-1;font-size:13.5px;color:var(--mut)}
+.ex i{font-style:normal;font-size:13px;color:var(--mut)}
+ol.sm{margin:8px 0 0;padding-left:20px;color:#d1d1d6}
+ol.sm li{margin:6px 0}
+ol.sm small{display:block;color:var(--mut);font-size:13.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+ul.plain{margin:8px 0 0;padding-left:18px;color:#d1d1d6}
+ul.plain li{margin:6px 0}
+.q{display:grid;gap:10px;margin-top:8px}
+.q div{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.q b{display:block}
+</style>
+
+<div class="band">
+<h1>Cup head</h1>
+<p class="lead">Draft for three new exercises: <b>Mental warm-up</b> (5 min, right before the cup), <b>Calm hands</b> (2 min) and <b>Between games</b> (60 s). Each step says in one line why you do it. Everything is in Mind &amp; Body for any day; on a cup day Today shows the Mental warm-up 5 min before the start. Below is the player working with the real texts: click the steps.</p>
+
+<div class="top">
+ <section class="card pl" aria-label="Mental warm-up player">
+  <div class="pl-h"><b style="font-size:18px">Mental warm-up</b><span class="chip" id="chip">1 / 6</span></div>
+  <div class="stage">
+   <div class="orb breathe" id="orb"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" fill="none" stroke="#2a2a2e" stroke-width="6"/><circle id="ring" cx="100" cy="100" r="94" fill="none" stroke="#f5f5f7" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" transform="rotate(-90 100 100)"/></svg><div class="c"></div><div class="t" id="cue">In · in · out slowly</div></div>
+   <div>
+    <h3 class="st-name" id="name"></h3>
+    <p class="st-do" id="do"></p>
+    <div class="opts" id="opts" hidden></div>
+    <div class="why" id="why"></div>
+   </div>
+  </div>
+  <div style="display:grid;gap:12px">
+   <div class="bar"><i id="bar"></i></div>
+   <div class="ctl"><button class="glass" id="go" type="button">Pause</button><button class="ghost" id="nx" type="button">Next</button><span class="time" id="tm">1:30</span></div>
+  </div>
+ </section>
+ <section class="card" aria-label="Steps">
+  <div class="tiny" style="margin-bottom:8px">5 min · do it the same way before every cup</div>
+  <div class="steps" id="steps"></div>
+ </section>
+</div>
+
+<h2>Where it shows up</h2>
+<div class="grid3">
+ <section class="card"><b>Today on a cup day</b><div class="tiny">Example: cup at 6:00 PM</div>
+  <div class="tl">
+   <div><b>5:15</b><span>Hand &amp; arm warm-up</span></div>
+   <div><b>5:20</b><span>Cup warm-up</span></div>
+   <div><b>5:55</b><span>Mental warm-up<span class="new">NEW</span><br><span class="tiny">Reminder: Discord DM / Windows app at 5:55</span></span></div>
+   <div><b>6:00</b><span>Cup<br><span class="tiny">Button "Between games" stays on Today while the cup runs</span></span></div>
+   <div><b>After</b><span>Cool down</span></div>
+  </div></section>
+ <section class="card"><b>Mind &amp; Body</b><div class="tiny">New group at the top, next to Breathing and Focus</div>
+  <div class="ex"><b>Mental warm-up</b><i>5 min</i><span>Before a cup, a ranked game or a scrim block.</span></div>
+  <div class="ex"><b>Calm hands</b><i>2 min</i><span>Cold, shaky hands. Lowers the adrenaline and warms the fingers.</span></div>
+  <div class="ex"><b>Between games</b><i>60 s</i><span>After every death or game in a cup.</span></div>
+ </section>
+ <section class="card"><b>Windows app and phone</b><div class="tiny">During the cup</div>
+  <ul class="plain">
+   <li><b>Ctrl+Shift+H</b> shows Between games in the overlay (60 s, then it hides itself).</li>
+   <li>Console: the same button on the phone, next to the TV.</li>
+   <li>Repline can't see when you die (we never read Fortnite), so you start it yourself.</li>
+  </ul></section>
+</div>
+
+<h2>The two short ones</h2>
+<div class="two">
+ <section class="card"><b>Calm hands · 2 min</b>
+  <ol class="sm">
+   <li>Long breath out, 60 s<small>Two short breaths in through the nose, one long breath out through the mouth. A long out-breath is the strongest brake on your heart rate you can use on purpose.</small></li>
+   <li>Fist pumps, 30 s<small>Squeeze hard for 3 s, open wide. Working forearm muscles pull more blood into your hands.</small></li>
+   <li>Arm swings, 30 s<small>Arms loose, swing them in big circles. The swing pushes blood into your fingertips. Then sit on your hands or hold something warm.</small></li>
+  </ol>
+  <p class="tiny" style="margin:12px 0 0">If your fingers turn white or blue, see a doctor. That is not a nerves thing.</p></section>
+ <section class="card"><b>Between games · 60 s</b>
+  <ol class="sm">
+   <li>3 long breaths out, 25 s<small>Brings your heart rate down before the next drop, instead of queuing on tilt.</small></li>
+   <li>Fist pumps, 20 s<small>Warm hands for the first fight.</small></li>
+   <li>Your word and your plan, 15 s<small>Shows the word and the if-then plan you picked in the Mental warm-up. One look, then queue.</small></li>
+  </ol></section>
+</div>
+
+<h2>Left out on purpose</h2>
+<div class="two">
+ <section class="card"><ul class="plain" style="margin:0">
+  <li><b>Power poses.</b> The big 2010 study did not hold up when others repeated it.</li>
+  <li><b>"Just calm down."</b> Telling yourself to calm down works worse than calling the nerves excitement (Brooks, 2014).</li>
+  <li><b>Promises about placement.</b> The texts never say you will place better. They say what each step does to your body and head.</li>
+ </ul></section>
+ <section class="card"><b>Sources (shown small under each "why")</b>
+  <ul class="plain">
+   <li>Balban et al., Cell Reports Medicine 2023: cyclic sighing, 5 min a day</li>
+   <li>Brooks, J. of Experimental Psychology 2014; Jamieson et al. 2010: arousal reappraisal</li>
+   <li>Driskell, Copper &amp; Moran 1994: mental practice, meta-analysis</li>
+   <li>Gollwitzer &amp; Sheeran 2006: if-then plans, 94 studies</li>
+   <li>Hatzigeorgiadis et al. 2011: self-talk in sport, 32 studies</li>
+   <li>Cotterill 2010: pre-performance routines, review</li>
+  </ul></section>
+</div>
+
+<h2>Your call</h2>
+<div class="q">
+ <div><b>Free or Pro?</b>My pick: Mental warm-up and Between games free (it's the cup story for TikTok and keeps people coming back on cup days), Calm hands free too. Nothing behind a lock that helps on a cup day.</div>
+ <div><b>Voice?</b>My pick: a calm recorded voice for the steps (ElevenLabs, one take per line, about the same cost as the Focus Cue lines). Eyes can stay closed in step 3.</div>
+ <div><b>Reminder at 5:55?</b>My pick: yes, together with the existing "Remind me 45 min before" (one switch for both).</div>
+</div>
+</div>
+
+<script>
+const S = [
+ { n: "Breathe out long", m: 90, d: "Two short breaths in through the nose, one long breath out through the mouth. Keep going.",
+   w: "Nerves speed up your heart. A long out-breath is the brake: your heart slows down a little with every slow exhale.", s: "Balban et al., Cell Reports Medicine 2023", orb: true },
+ { n: "Call it excitement", m: 30, d: "Fast heart, cold hands? Say it in your head: “I'm excited.”",
+   w: "That feeling is adrenaline getting you ready. You can't switch it off in 5 minutes. People who called it excitement instead of nerves did better under pressure.", s: "Brooks 2014; Jamieson et al. 2010" },
+ { n: "Play your first minute", m: 60, d: "Eyes closed. See your drop spot, your first fight, your first rotation. One clean edit.",
+   w: "Going through it in your head before you play works like a light practice rep, so the start of the game feels known.", s: "Driskell, Copper & Moran 1994" },
+ { n: "Pick your plan", m: 45, d: "Pick the one that happens to you most.", opts: ["If I die early, I breathe out long and queue the next one.", "If my hands get cold, I pump my fists for 20 s.", "If I lose a fight I should win, I say my word and reset."],
+   w: "A plan you make now runs on its own when it goes wrong later, so you don't decide while tilted.", s: "Gollwitzer & Sheeran 2006, 94 studies" },
+ { n: "Your word", m: 30, d: "Pick one word for this cup.", opts: ["Calm", "Patient", "Crosshair", "Smart", "Now"],
+   w: "One short word pulls your attention back when it drifts. Self-talk like this helped across 32 sport studies.", s: "Hatzigeorgiadis et al. 2011" },
+ { n: "Warm hands", m: 45, d: "Fists tight for 3 seconds, open wide. Five times. Then shake out your arms.",
+   w: "Adrenaline pulls blood away from your fingers. Squeezing and shaking pushes it back in before the first fight.", s: "" },
+];
+let i = 0, t = 0, run = true, done = new Set(), pick = {};
+const $ = (id) => document.getElementById(id);
+const fmt = (s) => Math.floor(s / 60) + ":" + String(Math.max(0, Math.ceil(s % 60)) % 60).padStart(2, "0");
+function list() {
+  $("steps").innerHTML = S.map((x, k) => `<button class="sx${done.has(k) ? " done" : ""}" type="button" data-k="${k}" aria-current="${k === i}"><span class="n">${done.has(k) ? "✓" : k + 1}</span><span><b>${x.n}</b><span>${x.d}</span></span><span class="m">${fmt(x.m)}</span></button>`).join("");
+  $("steps").querySelectorAll(".sx").forEach((b) => b.onclick = () => go(+b.dataset.k));
+}
+function show() {
+  const x = S[i];
+  $("chip").textContent = `${i + 1} / ${S.length}`;
+  $("name").textContent = x.n; $("do").textContent = x.d;
+  $("why").innerHTML = `<b>Why:</b> ${x.w}${x.s ? `<span class="src">${x.s}</span>` : ""}`;
+  $("orb").classList.toggle("breathe", !!x.orb && run);
+  $("cue").textContent = x.orb ? "In · in · out slowly" : "";
+  const o = $("opts"); o.hidden = !x.opts;
+  if (x.opts) { o.innerHTML = x.opts.map((p, k) => `<button type="button" aria-pressed="${pick[i] === k}" data-k="${k}">${p}</button>`).join(""); o.querySelectorAll("button").forEach((b) => b.onclick = () => { pick[i] = +b.dataset.k; show(); }); }
+  list();
+}
+function go(k) { i = Math.max(0, Math.min(S.length - 1, k)); t = 0; show(); }
+$("nx").onclick = () => { done.add(i); if (i < S.length - 1) go(i + 1); else { list(); } };
+$("go").onclick = () => { run = !run; $("go").textContent = run ? "Pause" : "Start"; show(); };
+let last = performance.now();
+function tick(now) {
+  const dt = (now - last) / 1000; last = now;
+  if (run) { t += dt; if (t >= S[i].m) { done.add(i); if (i < S.length - 1) go(i + 1); else { t = S[i].m; run = false; $("go").textContent = "Start"; list(); } } }
+  const p = Math.min(1, t / S[i].m);
+  $("tm").textContent = fmt(S[i].m - t); $("bar").style.width = (p * 100).toFixed(1) + "%"; $("ring").style.strokeDashoffset = String(1 - p);
+  requestAnimationFrame(tick);
+}
+show(); requestAnimationFrame(tick);
+</script>

@@ -1227,6 +1227,47 @@ textarea.st-in { resize: vertical; min-height: 64px; }
 #v-cue .fc-how ol { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: #c7c7cc; font-size: 15px; }
 #v-cue .fc-how ol b { color: var(--porcelain); }
 @media (prefers-reduced-motion: reduce) { :root:not(.anim) #v-cue .fc-flash.on i { animation: none; } }
+/* ---------- Cup head (in #v-mind, 1.41.0): Mental warm-up, Calm hands, Between games ---------- */
+#v-mind .ch { background: var(--carbon); border-radius: 28px; padding: clamp(18px, 3vw, 28px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-bottom: 28px; }
+#v-mind .ch > *, #v-mind .ch-head > * { min-width: 0; }
+#v-mind .ch-head { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; align-items: flex-end; }
+#v-mind .ch-head > div:first-child { display: grid; gap: 4px; min-width: 0; }
+#v-mind .ch-t { font-size: 24px; letter-spacing: -.4px; }
+#v-mind .ch-seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+@media (max-width: 600px) { #v-mind .ch-seg { display: flex; width: 100%; } #v-mind .ch-seg button { flex: 1 0 auto; padding: 8px 12px; } }
+#v-mind .ch-main { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 18px; }
+@media (max-width: 860px) { #v-mind .ch-main { grid-template-columns: minmax(0, 1fr); } }
+#v-mind .ch-left, #v-mind .ch-side { display: grid; gap: 12px; align-content: start; min-width: 0; }
+#v-mind .ch-stage { position: relative; background: var(--graphite); border-radius: 22px; min-height: 260px; padding: 36px 0 62px; display: grid; place-items: center; overflow: hidden; }
+#v-mind .ch-orb { width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #c7c7cc 70%); transform: scale(.45); box-shadow: 0 0 60px rgba(255,255,255,.12); }
+#v-mind .ch-ph { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; display: grid; gap: 2px; }
+#v-mind .ch-ph b { font-size: 19px; letter-spacing: -.3px; }
+#v-mind .ch-ph span { font: 600 13px var(--mono); color: var(--ash); }
+#v-mind .ch-badge { position: absolute; left: 14px; top: 12px; font: 600 12px var(--mono); color: var(--ash); }
+#v-mind .ch-bar { height: 6px; background: var(--steel); border-radius: 3px; overflow: hidden; }
+#v-mind .ch-bar i { display: block; height: 100%; width: 0; background: var(--c1); }
+#v-mind .ch-now b.ch-name { font-size: clamp(22px, 3vw, 28px); letter-spacing: -.4px; display: block; }
+#v-mind .ch-now p { margin: 4px 0 0; color: #c7c7cc; }
+#v-mind .ch-now .ch-why { color: var(--ash); font-size: 15px; margin-top: 8px; }
+#v-mind .ch-why b { color: var(--porcelain); font-weight: 600; }
+#v-mind .ch-src { display: block; font-size: 12px; color: #86868b; margin-top: 2px; }
+#v-mind .ch-picks { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+#v-mind .ch-picks.col { display: grid; }
+#v-mind .ch-picks button { font: inherit; font-size: 14px; text-align: left; color: var(--porcelain); background: var(--graphite); border: 0; border-radius: 14px; padding: 10px 14px; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+#v-mind .ch-picks button[aria-pressed="true"] { background: #f5f5f7; color: #000; }
+#v-mind .ch-mine { background: var(--graphite); border-radius: 16px; padding: 14px 16px; margin-top: 10px; display: grid; gap: 4px; }
+#v-mind .ch-mine b { font-size: 26px; letter-spacing: -.4px; }
+#v-mind .ch-ctl { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+#v-mind .ch-time { font: 700 26px var(--mono); font-variant-numeric: tabular-nums; margin-left: auto; }
+#v-mind .ch-list { display: grid; gap: 4px; }
+#v-mind .ch-step { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; align-items: center; text-align: left; font: inherit; color: var(--porcelain); background: transparent; border: 0; border-radius: 14px; padding: 9px 12px; cursor: pointer; }
+#v-mind .ch-step:hover { background: var(--graphite); }
+#v-mind .ch-step.cur { background: var(--steel); }
+#v-mind .ch-step .n, #v-mind .ch-step .d { font: 500 12px var(--mono); color: var(--ash); }
+#v-mind .ch-step.done .n { color: var(--green); }
+#v-mind .ch-step b { font-weight: 600; font-size: 15px; }
+#v-mind .ch-step:focus-visible, #v-mind .ch-picks button:focus-visible { outline: 2px solid var(--c1); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { :root:not(.anim) #v-mind .ch-orb { transition: none; } }
 /* ---------- Hand & arm warm-up (in #v-mind) ---------- */
 #v-mind .wu { background: var(--carbon); border-radius: 28px; padding: clamp(18px, 3vw, 28px); display: grid; gap: 16px; margin-bottom: 28px; }
 #v-mind .wu-head { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; align-items: flex-end; }
@@ -1512,6 +1553,8 @@ body.signed #v-home > section:not(#home-me) { display: none; }
 .dmini span { font-size: 12px; color: var(--ash); font-family: var(--mono); }
 .dacts { display: none; gap: 14px; flex-wrap: wrap; align-items: center; }
 .dstep.now .dacts { display: flex; }
+.dstep.cupstep .dacts { display: flex; margin-top: 12px; }
+.dstep.cupstep .dacts .go { background: #000; color: #f5f5f7; }
 .dacts .go { border: 0; background: var(--sc); color: #121212; font-weight: 700; padding: 12px 24px; border-radius: 99px; font-size: 16px; cursor: pointer; }
 .dacts .lnk, .dbox .lnk { border: 0; background: none; color: var(--ash); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 0; }
 .more-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-bottom: 48px; }
@@ -2080,7 +2123,25 @@ select.tm-in { appearance: auto; }
 
 <main class="view wrap flowv" data-view="mind" id="v-mind" hidden>
   <button class="back" type="button" data-go="">Home</button>
-  <div class="vhead"><div><h1 class="d-l">Mind &amp; Body.</h1><p class="lead">Warm up your hands, then breathing and focus games for your head. Before a cup, between games or after a bad one.</p></div></div>
+  <div class="vhead"><div><h1 class="d-l">Mind &amp; Body.</h1><p class="lead">Your head and hands before a cup, then breathing and focus games. Before a cup, between games or after a bad one.</p></div></div>
+  <section class="ch" id="ch" aria-labelledby="ch-h">
+    <div class="ch-head">
+      <div><b id="ch-h" class="ch-t">Cup head</b><span class="tiny" id="ch-for"></span></div>
+      <div class="seg ch-seg" id="ch-ex" role="group" aria-label="Exercise"></div>
+    </div>
+    <div class="ch-main">
+      <div class="ch-left">
+        <div class="ch-stage"><span class="ch-badge" id="ch-badge"></span><i class="ch-orb" id="ch-orb" aria-hidden="true"></i><div class="ch-ph" aria-live="polite"><b id="ch-phase"></b><span id="ch-count"></span></div></div>
+        <div class="ch-bar" aria-hidden="true"><i id="ch-bar"></i></div>
+        <div class="ch-now"><b class="ch-name" id="ch-name"></b><p id="ch-do"></p><div id="ch-pick"></div><p class="ch-why" id="ch-why"></p></div>
+        <div class="ch-ctl"><button class="pill" type="button" id="ch-go">Start</button><button class="pill out" type="button" id="ch-skip">Next</button><span class="ch-time" id="ch-time"></span></div>
+      </div>
+      <div class="ch-side">
+        <div class="ch-list" id="ch-list" aria-label="Steps"></div>
+        <span class="tiny" id="ch-note"></span>
+      </div>
+    </div>
+  </section>
   <section class="wu" id="wu" aria-labelledby="wu-h">
     <div class="wu-head">
       <div><b id="wu-h" class="wu-t">Hand &amp; arm warm-up</b><span class="tiny">Before you play: hands, wrists, forearms and shoulders. Gentle, never into pain.</span></div>
@@ -3003,6 +3064,122 @@ window.ReplineWarm = {
 })();
 </script>
 <script>
+/* ---------- Cup head (1.41.0, owner 8 Dec 2026): three exercises against cup nerves and cold hands.
+   Mental warm-up 5 min (Today shows it 5 min before a cup), Calm hands 2 min, Between games 60 s (Today while a cup runs,
+   Windows Ctrl+Shift+H in the overlay). Word and if-then plan picked here are saved in rl.head and sent to the Windows
+   overlay (replineDesktop.head). Texts are from the approved preview (marketing/preview-cup-head.html). Free for everyone. ---------- */
+(function () {
+const $ = (id) => document.getElementById(id);
+const DESK = window.replineDesktop || null;
+const esc = (x) => String(x == null ? "" : x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const KEY = "rl.head";
+let H = { plan: 0, word: "Calm", mental: "" };
+try { Object.assign(H, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+const saveH = () => { try { localStorage.setItem(KEY, JSON.stringify(H)); } catch (e) {} sendDesk(); };
+const PLANS = ["If I die early, I breathe out long and queue the next one.", "If my hands get cold, I pump my fists for 20 s.", "If I lose a fight I should win, I say my word and reset."];
+const WORDS = ["Calm", "Patient", "Crosshair", "Smart", "Now"];
+const planText = () => PLANS[H.plan] || PLANS[0];
+function sendDesk() { try { if (DESK && DESK.head) DESK.head({ word: H.word, plan: planText() }); } catch (e) {} }
+// motions: sigh = in 2 s, in again 1 s, long out 6 s; fist = 3 s tight, 1 s open; swing; still
+const EX = {
+  mental: { name: "Mental warm-up", len: "5 min", tab: "Mental warm-up · 5 min", for: "Before a cup, a ranked game or a scrim block.", steps: [
+    { name: "Breathe out long", sec: 90, mo: "sigh", do: "Two short breaths in through the nose, one long breath out through the mouth. Keep going.", why: "Nerves speed up your heart. A long out-breath is the brake: your heart slows down a little with every slow exhale.", src: "Balban et al., Cell Reports Medicine 2023" },
+    { name: "Call it excitement", sec: 30, mo: "still", do: "Fast heart, cold hands? Say it in your head: “I'm excited.”", why: "That feeling is adrenaline getting you ready. You can't switch it off in 5 minutes. People who called it excitement instead of nerves did better under pressure.", src: "Brooks 2014; Jamieson et al. 2010" },
+    { name: "Play your first minute", sec: 60, mo: "still", do: "Eyes closed. See your drop spot, your first fight, your first rotation. One clean edit.", why: "Going through it in your head before you play works like a light practice rep, so the start of the game feels known.", src: "Driskell, Copper & Moran 1994" },
+    { name: "Pick your plan", sec: 45, mo: "still", pick: "plan", do: "Pick the one that happens to you most.", why: "A plan you make now runs on its own when it goes wrong later, so you don't decide while tilted.", src: "Gollwitzer & Sheeran 2006, 94 studies" },
+    { name: "Your word", sec: 30, mo: "still", pick: "word", do: "Pick one word for this cup.", why: "One short word pulls your attention back when it drifts. Self-talk like this helped across 32 sport studies.", src: "Hatzigeorgiadis et al. 2011" },
+    { name: "Warm hands", sec: 45, mo: "fist5", do: "Fists tight for 3 seconds, open wide. Five times. Then shake out your arms.", why: "Adrenaline pulls blood away from your fingers. Squeezing and shaking pushes it back in before the first fight." }
+  ] },
+  hands: { name: "Calm hands", len: "2 min", tab: "Calm hands · 2 min", for: "Cold, shaky hands. Lowers the adrenaline and warms the fingers.", note: "If your fingers turn white or blue, see a doctor. That is not a nerves thing.", steps: [
+    { name: "Long breath out", sec: 60, mo: "sigh", do: "Two short breaths in through the nose, one long breath out through the mouth.", why: "A long out-breath is the strongest brake on your heart rate you can use on purpose." },
+    { name: "Fist pumps", sec: 30, mo: "fist", do: "Squeeze hard for 3 s, open wide.", why: "Working forearm muscles pull more blood into your hands." },
+    { name: "Arm swings", sec: 30, mo: "swing", do: "Arms loose, swing them in big circles. Then sit on your hands or hold something warm.", why: "The swing pushes blood into your fingertips." }
+  ] },
+  between: { name: "Between games", len: "60 s", tab: "Between games · 60 s", for: "After every death or game in a cup.", note: "Windows app: Ctrl+Shift+H shows this in the overlay. On console, keep it open on your phone.", steps: [
+    { name: "3 long breaths out", sec: 27, mo: "sigh", do: "Two short breaths in through the nose, one long breath out through the mouth. Three times.", why: "Brings your heart rate down before the next drop, instead of queuing on tilt." },
+    { name: "Fist pumps", sec: 18, mo: "fist", do: "Squeeze hard for 3 s, open wide.", why: "Warm hands for the first fight." },
+    { name: "Your word and your plan", sec: 15, mo: "still", mine: true, do: "Read them once. Then queue.", why: "You picked them before the cup, so you don't have to think now." }
+  ] }
+};
+let ex = "mental", i = 0, t = 0, running = false, open = false, raf = 0, last = 0;
+const cur = () => EX[ex].steps;
+const fmt = (x) => { x = Math.max(0, Math.ceil(x)); return Math.floor(x / 60) + ":" + String(x % 60).padStart(2, "0"); };
+const ez = (p) => .5 - .5 * Math.cos(Math.PI * Math.min(1, Math.max(0, p)));
+function motion(st, tt) {
+  if (st.mo === "sigh") { const r = tt % 9; if (r < 2) return ["Breathe in", .45 + .4 * ez(r / 2), Math.ceil(2 - r)]; if (r < 3) return ["In again, short", .85 + .15 * ez(r - 2), 1]; return ["Out, long and slow", 1 - .55 * ez((r - 3) / 6), Math.ceil(9 - r)]; }
+  if (st.mo === "fist" || (st.mo === "fist5" && tt < 20)) { const r = tt % 4; return r < 3 ? ["Fists tight", .5, Math.ceil(3 - r)] : ["Open wide", 1, 1]; }
+  if (st.mo === "fist5") return ["Shake out your arms", .7 + .08 * Math.sin(tt * 12), ""];
+  if (st.mo === "swing") return ["Swing your arms", .7 + .15 * Math.sin(tt * 3), ""];
+  return [st.mine ? H.word : st.name, .62 + .04 * Math.sin(tt * 1.2), ""];
+}
+function pickHtml(st) {
+  if (st.pick === "plan") return `<div class="ch-picks col" role="group" aria-label="Your plan">${PLANS.map((p, k) => `<button type="button" data-chplan="${k}" aria-pressed="${H.plan === k}">${esc(p)}</button>`).join("")}</div>`;
+  if (st.pick === "word") return `<div class="ch-picks" role="group" aria-label="Your word">${WORDS.map((w) => `<button type="button" data-chword="${esc(w)}" aria-pressed="${H.word === w}">${esc(w)}</button>`).join("")}</div>`;
+  if (st.mine) return `<div class="ch-mine"><b>${esc(H.word)}</b><span>${esc(planText())}</span></div>`;
+  return "";
+}
+function ui() {
+  const E = EX[ex], st = cur()[i];
+  $("ch-ex").innerHTML = Object.keys(EX).map((k) => `<button type="button" data-chex="${k}" aria-pressed="${k === ex}">${esc(EX[k].tab)}</button>`).join("");
+  $("ch-for").textContent = E.for;
+  $("ch-note").textContent = E.note || "Not medical advice.";
+  $("ch-name").textContent = st.name;
+  $("ch-do").textContent = st.do;
+  $("ch-pick").innerHTML = pickHtml(st);
+  $("ch-why").innerHTML = `<b>Why:</b> ${esc(st.why)}${st.src ? `<span class="ch-src">${esc(st.src)}</span>` : ""}`;
+  $("ch-badge").textContent = `${E.name} · step ${i + 1} of ${cur().length}`;
+  $("ch-go").textContent = running ? "Pause" : t > 0 ? "Continue" : i === 0 ? "Start " + E.name.toLowerCase() : "Start";
+  $("ch-list").innerHTML = cur().map((x, k) => `<button type="button" class="ch-step${k === i ? " cur" : ""}${k < i ? " done" : ""}" data-chstep="${k}"><span class="n">${k < i ? "✓" : k + 1}</span><b>${esc(x.name)}</b><span class="d">${x.sec} s</span></button>`).join("");
+}
+function done() {
+  running = false; t = cur()[i].sec;
+  if (ex === "mental") { H.mental = today(); saveH(); }
+  ui(); $("ch-name").textContent = ex === "between" ? "Queue the next one." : "Done.";
+  $("ch-do").textContent = ex === "mental" ? `Your word: ${H.word}. Your plan: ${planText()}` : ex === "hands" ? "Keep your hands warm until the first fight." : "";
+  $("ch-pick").innerHTML = ""; $("ch-why").innerHTML = ""; $("ch-go").textContent = "Again";
+}
+function frame(now) {
+  if (!open) { raf = 0; return; }
+  const dt = Math.max(0, Math.min(.1, (now - last) / 1000)); last = now;
+  const st = cur()[i];
+  if (running) { t += dt; if (t >= st.sec) { if (i < cur().length - 1) { i++; t = 0; ui(); } else { done(); } } }
+  const s2 = cur()[i], m = running || t > 0 ? motion(s2, Math.min(t, s2.sec - .001)) : [running ? "" : "Ready", .55, ""];
+  const fin = !running && t >= s2.sec && i === cur().length - 1;
+  $("ch-orb").style.transform = `scale(${(fin ? .55 : m[1]).toFixed(3)})`;
+  $("ch-phase").textContent = fin ? "Done" : m[0]; $("ch-count").textContent = fin ? "" : String(m[2]);
+  $("ch-time").textContent = fmt(s2.sec - t);
+  $("ch-bar").style.width = (t / s2.sec * 100).toFixed(1) + "%";
+  raf = requestAnimationFrame(frame);
+}
+function setEx(k) { if (!EX[k]) return; ex = k; i = 0; t = 0; running = false; ui(); }
+let bound = false;
+function bind() {
+  if (bound || !$("ch")) return; bound = true;
+  $("ch").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.chex) setEx(b.dataset.chex);
+    else if (b.dataset.chstep != null) { i = +b.dataset.chstep; t = 0; ui(); }
+    else if (b.dataset.chplan != null) { H.plan = +b.dataset.chplan; saveH(); ui(); }
+    else if (b.dataset.chword) { H.word = b.dataset.chword; saveH(); ui(); }
+    else if (b.id === "ch-go") { if (!running && i === cur().length - 1 && t >= cur()[i].sec) { i = 0; t = 0; } running = !running; ui(); }
+    else if (b.id === "ch-skip") { if (i < cur().length - 1) { i++; t = 0; ui(); } else done(); }
+  });
+}
+sendDesk();
+window.ReplineHead = {
+  open(opts) {
+    bind(); if (!$("ch")) return;
+    if (opts && opts.ex) setEx(opts.ex);
+    if (opts && opts.start) { running = true; ui(); setTimeout(() => { const el = $("ch"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80); }
+    ui(); open = true; last = performance.now(); if (!raf) raf = requestAnimationFrame(frame);
+  },
+  close() { open = false; running = false; },
+  mentalDone() { return H.mental === today(); }
+};
+})();
+</script>
+<script>
 /* ---------- In-game Tools (#cue): Focus Cue, Focus Tunnel, Look Around. Each has a switch; switched-on tools run
    while a routine runs (or in a free-play session). Runs on the device, nothing reads Fortnite.
    Windows app: overlay shows and speaks callouts (DESK.cue), the tunnel and edge lights are a click-through window
@@ -3347,7 +3524,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.40.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.41.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -5647,7 +5824,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
             <span class="small">The in-game overlay comes with Standard and Pro: set, time left, finish alerts, 8 positions, size and opacity. On Free, use your phone as a remote: the phone icon on the training page.</span>
             <button class="pill sm" type="button" id="ov-plans" style="justify-self:start">See plans</button></div>
             <div class="group" style="margin-top:12px">${sw("ov-keys", "Hotkeys in game", ov.hotkeys)}</div>
-            <p class="dr-foot">${ov.hotkeys ? "Ctrl+Shift+Space start/pause · Ctrl+Shift+N next set when done · Ctrl+Shift+R restart · Ctrl+Shift+E end routine · Ctrl+Shift+B breathing · Ctrl+Shift+1 / 2 Focus Cue did it / forgot." : "Hotkeys are off."}</p></section>`;
+            <p class="dr-foot">${ov.hotkeys ? "Ctrl+Shift+Space start/pause · Ctrl+Shift+N next set when done · Ctrl+Shift+R restart · Ctrl+Shift+E end routine · Ctrl+Shift+B breathing · Ctrl+Shift+H between games · Ctrl+Shift+1 / 2 Focus Cue did it / forgot." : "Hotkeys are off."}</p></section>`;
         } else if (ov) {
           const P = [["tl", "Top left"], ["tc", "Top center"], ["tr", "Top right"], ["ml", "Middle left"], [null, ""], ["mr", "Middle right"], ["bl", "Bottom left"], ["bc", "Bottom center"], ["br", "Bottom right"]];
           h += `<section class="dr-sec"><h3>In-game overlay</h3><div class="group">
@@ -5658,7 +5835,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
             <div class="row"><span>Size</span><span class="seg" role="group" aria-label="Overlay size">${[["s", "S"], ["m", "M"], ["l", "L"]].map(([id, t]) => `<button type="button" data-size="${id}" aria-pressed="${ov.size === id}">${t}</button>`).join("")}</span></div>
             <div class="row"><label for="ov-op">Opacity</label><input class="range" id="ov-op" type="range" min="40" max="100" step="5" value="${Math.round(ov.opacity * 100)}"></div>
             ${sw("ov-keys", "Hotkeys in game", ov.hotkeys)}
-          </div><p class="dr-foot">${ov.hotkeys ? "Ctrl+Shift+Space start/pause · Ctrl+Shift+N next set when done · Ctrl+Shift+R restart · Ctrl+Shift+E end routine · Ctrl+Shift+B breathing in the overlay · Ctrl+Shift+1 / 2 Focus Cue did it / forgot · Ctrl+Shift+O overlay on/off. " : ""}Set Fortnite to Windowed Fullscreen so the overlay can show on top.</p></section>`;
+          </div><p class="dr-foot">${ov.hotkeys ? "Ctrl+Shift+Space start/pause · Ctrl+Shift+N next set when done · Ctrl+Shift+R restart · Ctrl+Shift+E end routine · Ctrl+Shift+B breathing in the overlay · Ctrl+Shift+H between games · Ctrl+Shift+1 / 2 Focus Cue did it / forgot · Ctrl+Shift+O overlay on/off. " : ""}Set Fortnite to Windowed Fullscreen so the overlay can show on top.</p></section>`;
     }
       } else {
         h += `<section class="dr-sec"><h3>Windows app</h3><div class="teaser-card">
@@ -7435,7 +7612,9 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     // cup calendar: the next cup on top, and on a cup day the steps get times built back from the cup
     const cups = cupList(), cup = nextCup(cups), nowMs = Date.now();
     const cupToday = !!(cup && dkey(new Date(cup.s)) === dkey(now) && cup.s > nowMs);
-    if (cupToday && !t) { $("me-hi").textContent = `Cup day, ${account.name || "player"}.`; $("me-sub").textContent = `Your day is built around the ${hm(new Date(cup.s))} cup. Warm up 45 minutes before.`; }
+    const cupLive = !!(cup && cup.s <= nowMs && cup.e > nowMs);
+    if (cupLive) { $("me-hi").textContent = `Cup on, ${account.name || "player"}.`; $("me-sub").textContent = "After every death or game: Between games, 60 seconds."; $("me-sub").hidden = false; }
+    else if (cupToday && !t) { $("me-hi").textContent = `Cup day, ${account.name || "player"}.`; $("me-sub").textContent = `Your day is built around the ${hm(new Date(cup.s))} cup. Warm up 45 minutes before.`; }
     $("me-cup").innerHTML = cupHero(cups);
     $("me-week").innerHTML = cupWeek(cups);
     loadCups();
@@ -7462,9 +7641,11 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       steps[0].time = at(45);
       if (!S.active && !t) Object.assign(steps[1], { name: "Cup warm-up", len: cl && totalMin(cl.sets) != null ? fmtMin(totalMin(cl.sets)) : "", sub: "Warm hands, calm head. Nothing new.", btn: "Start cup warm-up", act: "cupwarm", sets: cl ? cl.sets : [], alt: '<button class="lnk" type="button" data-day="pick">Other routine</button>' });
       steps[1].time = at(40);
-      steps.splice(2, 0, { k: "cup", cls: "cupstep", name: cup.name, len: `${hm(new Date(cup.s))}–${hm(new Date(cup.e))}`, sub: "Good luck. Join it in Fortnite under Compete.", fin: false, time: hm(new Date(cup.s)) });
-      steps[3].time = "after";
+      steps.splice(2, 0, { k: "head", c: "#f5f5f7", name: "Mental warm-up", len: "5 min", sub: "Breathing, your plan for when it goes wrong, one word, warm hands.", fin: !!(window.ReplineHead && ReplineHead.mentalDone()), btn: "Start mental warm-up", time: at(5) });
+      steps.splice(3, 0, { k: "cup", cls: "cupstep", name: cup.name, len: `${hm(new Date(cup.s))}–${hm(new Date(cup.e))}`, sub: "Good luck. Join it in Fortnite under Compete.", fin: false, time: hm(new Date(cup.s)) });
+      steps[4].time = "after";
     }
+    if (cupLive) steps.splice(steps.length - 1, 0, { k: "cup", cls: "cupstep", name: cup.name, len: `${hm(new Date(cup.s))}–${hm(new Date(cup.e))}`, sub: DESK ? "After every death or game. In game: Ctrl+Shift+H." : "After every death or game. Keep this open next to you.", fin: false, time: "Live", btn: "Between games · 60 s", act: "between" });
     const nowI = steps.findIndex((x) => !x.fin && x.k !== "cup");
     $("me-today").innerHTML = steps.map((x, i) => {
       const st = x.fin ? (x.skip ? "skip" : "done") : i === nowI ? "now" : "";
@@ -7477,6 +7658,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     $("me-today").querySelectorAll("[data-day]").forEach((b) => b.addEventListener("click", () => {
       const a = b.dataset.day;
       if (a === "warm") { go("mind"); setTimeout(() => { if (window.ReplineWarm) ReplineWarm.open({ start: true }); }, 150); }
+      else if (a === "head" || a === "between") { go("mind"); setTimeout(() => { if (window.ReplineHead) ReplineHead.open({ ex: a === "head" ? "mental" : "between", start: true }); }, 150); }
       else if (a === "warmskip") { if (window.ReplineWarm) ReplineWarm.skipToday(); buildHomeMe(); spineSync(); }
       else if (a === "continue") go("training");
       else if (a === "cupwarm") cupWarm();
@@ -8124,6 +8306,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (id === "ai") buildCoach();
     if (window.ReplineMind) { if (id === "mind") ReplineMind.open(); else ReplineMind.close(); }
     if (window.ReplineWarm) { if (id === "mind") ReplineWarm.open(); else ReplineWarm.close(); }
+    if (window.ReplineHead) { if (id === "mind") ReplineHead.open(); else ReplineHead.close(); }
     if (window.ReplineCue && id === "cue") ReplineCue.open();
     if (id === "friends") buildFriends();
     if (id === "teams") buildTeams();
