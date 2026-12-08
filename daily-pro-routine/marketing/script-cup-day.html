@@ -1,0 +1,99 @@
+<title>Cup Day Timeline</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work storyboard for one 14 s TikTok
+   IDEA a cup-day clock: big hanging times, one task each, like a match schedule on a wall
+   PICTURE six 9:16 frames of the real video, full-screen gameplay with the time stamped on top
+   COLOUR black ground, white type, greys for footage placeholders (black and white rule)
+   TYPE Barlow 800 for times and titles, Barlow for notes
+   LAYOUT laptop: 6 frames in a row of 3 x 2 with notes; phone: 2 per row */
+:root{color-scheme:dark;--bg:#000;--ink:#f5f5f7;--mut:#9a9aa0;--line:#2a2a2e;--card:#111113}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,4.5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 28px;max-width:72ch}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+@media(max-width:1000px){.strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ph{aspect-ratio:9/16;border:1px solid var(--line);border-radius:16px;position:relative;overflow:hidden;background:#0b0b0c}
+.ph .bg{position:absolute;inset:0;background:repeating-linear-gradient(135deg,#141416 0 14px,#101012 14px 28px)}
+.ph .tag{position:absolute;left:8%;right:8%;bottom:16%;font-size:11px;color:#6e6e74;text-align:center}
+.ph .tm{position:absolute;left:8%;top:8%;font-weight:800;font-size:clamp(26px,3vw,40px);line-height:1;letter-spacing:-.02em}
+.ph .t{position:absolute;left:8%;right:8%;top:24%;font-weight:800;font-size:clamp(15px,1.6vw,21px);line-height:1.05;text-transform:uppercase}
+.ph .t span{background:var(--ink);color:#000;padding:0 4px}
+.ph .chip{position:absolute;left:8%;bottom:5%;font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:2px 9px;background:#000}
+.ph .bar{position:absolute;left:0;right:0;top:0;height:3px;background:#222}
+.ph .bar i{display:block;height:100%;background:var(--ink)}
+.n{font-size:14px;color:var(--mut);margin-top:10px}
+.n b{color:var(--ink);font-weight:700;display:block;font-size:15px}
+.n p{margin:4px 0 0}
+h2{font-size:22px;margin:40px 0 10px;letter-spacing:-.01em}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:36px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.box li{margin:4px 0;color:#d1d1d6}
+.box ul{padding-left:18px;margin:6px 0 0}
+pre{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,Menlo,monospace;color:#e5e5ea;margin:0}
+</style>
+
+<div class="band">
+<h1>Cup day, minute by minute</h1>
+<p class="sub">New TikTok, 14 s. Full-screen gameplay the whole time, a big clock time on top of every shot, one task per time. These are the real Repline cup-day times (hands 45 min before, Cup warm-up 40 min before). Repline appears only as a small chip and in the caption, because app demos got swiped (243–279 views).</p>
+
+<div class="strip">
+ <div>
+  <div class="ph"><div class="bg"></div><div class="bar"><i style="width:8%"></i></div><div class="tm">6:00 PM</div><div class="t">Cup tonight?<br><span>Your last hour</span></div><div class="tag">freebuild g2 (new window)</div><div class="chip">0:00–1:2</div></div>
+  <div class="n"><b>Hook</b><p>Title on screen in frame 1. Voice: "Cup at six? Here's your last hour."</p></div>
+ </div>
+ <div>
+  <div class="ph"><div class="bg"></div><div class="bar"><i style="width:25%"></i></div><div class="tm">5:15</div><div class="t">Warm <span>hands</span><br>60 s</div><div class="tag">Repline 3D hand, full screen</div><div class="chip">1.2–3.4</div></div>
+  <div class="n"><b>Hands</b><p>Voice: "Five fifteen. Warm your hands."</p><p>Reuses the hand loop from our best-saved video.</p></div>
+ </div>
+ <div>
+  <div class="ph"><div class="bg"></div><div class="bar"><i style="width:45%"></i></div><div class="tm">5:20</div><div class="t">Edits,<br>then <span>1v1s</span></div><div class="tag">edit wall g3 → fight g1, fast cut</div><div class="chip">3.4–7.4</div></div>
+  <div class="n"><b>Cup warm-up</b><p>Voice: "Five twenty. Edits, then build fights. Thirty minutes, no more."</p><p>2 s edits + 2 s fight, both unused windows.</p></div>
+ </div>
+ <div>
+  <div class="ph"><div class="bg"></div><div class="bar"><i style="width:62%"></i></div><div class="tm">5:55</div><div class="t">Check<br><span>settings</span></div><div class="tag">settings menu, sens + keybinds</div><div class="chip">7.4–9.2</div></div>
+  <div class="n"><b>Cup check</b><p>Voice: "Five fifty-five. Check your settings."</p><p>Nothing new before a cup.</p></div>
+ </div>
+ <div>
+  <div class="ph"><div class="bg" style="background:#000"></div><div class="bar"><i style="width:78%"></i></div><div class="tm">5:59</div><div class="t">One <span>breath</span></div><div class="tag">box-breathing square, 1 round, 4 s</div><div class="chip">9.2–11.6</div></div>
+  <div class="n"><b>Breath</b><p>Voice: "Five fifty-nine. One slow breath."</p><p>Callback to the 5K-view box-breathing video.</p></div>
+ </div>
+ <div>
+  <div class="ph"><div class="bg"></div><div class="bar"><i style="width:100%"></i></div><div class="tm">6:00</div><div class="t">Queue.<br><span>What time is yours?</span></div><div class="tag">fight g1, hard cut back to frame 1</div><div class="chip">11.6–14.0 → loop</div></div>
+  <div class="n"><b>Cup + question</b><p>Voice: "Six. Queue up." Question stays on screen, no voice.</p><p>Last frame cuts into frame 1 (6:00 PM), so it loops.</p></div>
+ </div>
+</div>
+
+<div class="grid2">
+ <div class="box"><b>Why this one</b>
+  <ul>
+   <li>A timeline is a plan to copy, so it should get saved like the hand warm-up (5.2 %).</li>
+   <li>Moving gameplay in every shot keeps it watchable without doing it, the weak spot of the hand video (46 % watched).</li>
+   <li>"What time is your cup?" is an easy comment (one number), and the 0-comment problem from 27 Nov stays fixed.</li>
+   <li>14 s instead of 18.8 s.</li>
+  </ul></div>
+ <div class="box"><b>Not repeating the 4 Dec draft</b>
+  <ul>
+   <li><code>repline-cup-hour.mp4</code> (19.9 s, never posted) was the same idea as an app tour: Today page, routine builder, Repline Bot.</li>
+   <li>This one has no app screens except the 3D hand and the breathing square, and is 6 s shorter.</li>
+  </ul></div>
+ <div class="box"><b>Build</b>
+  <ul>
+   <li>New clip windows only (list in learnings.md), never the g3 misedits.</li>
+   <li>Voice: ElevenLabs Liam, one take, five short lines; silences cut.</li>
+   <li>Music: beat.py 128 bpm, quiet, no fade. Progress bar on top fills to 6:00.</li>
+   <li>Chip bottom left: "Repline · cup day" in white.</li>
+  </ul></div>
+</div>
+
+<h2>Caption</h2>
+<pre>Your last hour before a cup ⏱️
+Hands, edits, 1v1s, settings, one breath. Nothing new.
+Save it for your next cup.
+What time is your cup?
+#fortnite #fortnitecompetitive #fortnitetips #fncs #fortnitecup</pre>
+</div>
