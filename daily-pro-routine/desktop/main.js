@@ -160,13 +160,19 @@ function applyOverlayLook() {
 function sendOverlay() { if (overlay) overlay.webContents.send("overlay:state", { ...lastState, moving }); }
 /* Breathing guide in the overlay (Ctrl+Shift+B): box breathing, 4 rounds, works between games without a routine running */
 let breathUntil = 0, breathT = null;
-function toggleBreath() {
+/* Ctrl+Shift+H "Between games" (1.41.0): 60 s, three long breaths out, fist pumps, then the player's word and if-then plan
+   from the Mental warm-up (sent by the web app with head:set). Same window and same switch-off as the breathing guide. */
+let headPick = { word: "", plan: "" }, breathKind = "";
+ipcMain.on("head:set", (_e, v) => { headPick = { word: String((v && v.word) || "").slice(0, 24), plan: String((v && v.plan) || "").slice(0, 90) }; });
+function toggleBreath(kind) {
   if (!overlay) createOverlay();
-  const on = Date.now() >= breathUntil;
-  breathUntil = on ? Date.now() + 64000 : 0;
+  kind = kind === "between" ? "between" : "box";
+  const on = Date.now() >= breathUntil || breathKind !== kind;
+  const secs = kind === "between" ? 60 : 64;
+  breathUntil = on ? Date.now() + secs * 1000 : 0; breathKind = on ? kind : "";
   clearTimeout(breathT);
-  if (on) breathT = setTimeout(() => { breathUntil = 0; if (overlay) overlay.webContents.send("overlay:breath", { on: false }); updateOverlayVisibility(); }, 64500);
-  overlay.webContents.send("overlay:breath", { on, at: Date.now(), seconds: 64 });
+  if (on) breathT = setTimeout(() => { breathUntil = 0; breathKind = ""; if (overlay) overlay.webContents.send("overlay:breath", { on: false }); updateOverlayVisibility(); }, secs * 1000 + 500);
+  overlay.webContents.send("overlay:breath", { on, at: Date.now(), seconds: secs, kind, word: headPick.word, plan: headPick.plan });
   updateOverlayVisibility();
 }
 /* Focus Tunnel + Look Around edge light: a full-screen, click-through window over the game. It only draws, it reads nothing. */
@@ -302,7 +308,7 @@ function setMoving(on) {
 }
 
 /* ---------- Hotkeys that work while the game is in front ---------- */
-const HOTKEYS = { "CommandOrControl+Shift+B": "breath", "CommandOrControl+Shift+Space": "toggle", "CommandOrControl+Shift+N": "next", "CommandOrControl+Shift+R": "restart", "CommandOrControl+Shift+O": "overlay", "CommandOrControl+Shift+E": "end", "CommandOrControl+Shift+1": "cueYes", "CommandOrControl+Shift+2": "cueNo" };
+const HOTKEYS = { "CommandOrControl+Shift+B": "breath", "CommandOrControl+Shift+H": "head", "CommandOrControl+Shift+Space": "toggle", "CommandOrControl+Shift+N": "next", "CommandOrControl+Shift+R": "restart", "CommandOrControl+Shift+O": "overlay", "CommandOrControl+Shift+E": "end", "CommandOrControl+Shift+1": "cueYes", "CommandOrControl+Shift+2": "cueNo" };
 function registerHotkeys() {
   globalShortcut.unregisterAll();
   if (!overlaySettings.hotkeys) return;
@@ -310,6 +316,7 @@ function registerHotkeys() {
     try {
       globalShortcut.register(accel, () => {
         if (name === "breath") { toggleBreath(); return; }
+        if (name === "head") { toggleBreath("between"); return; }
         if (name === "overlay") { overlaySettings.enabled = !overlaySettings.enabled; saveSettings(); updateOverlayVisibility(); if (win) win.webContents.send("overlay:settings", overlaySettings); return; }
         if (name === "end" && win) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); }
         if (win) win.webContents.send("hotkey", name);

@@ -14,6 +14,7 @@ contextBridge.exposeInMainWorld("replineDesktop", {
   },
   onHotkey: (cb) => ipcRenderer.on("hotkey", (_e, name) => cb(name)),
   cue: (c) => ipcRenderer.send("cue:show", JSON.parse(JSON.stringify(c || {}))),
+  head: (v) => ipcRenderer.send("head:set", { word: String((v && v.word) || ""), plan: String((v && v.plan) || "") }),
   tunnel: (c) => ipcRenderer.send("tunnel:set", JSON.parse(JSON.stringify(c || {}))),
   pump: {
     set: (c) => ipcRenderer.send("pump:set", JSON.parse(JSON.stringify(c || {}))),
