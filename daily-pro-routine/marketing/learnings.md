@@ -47,6 +47,7 @@ Running log for the daily TikTok task. Read it before each new video, add what y
 
 | Date | Video | Length | Views | Likes | Saves | Notes |
 |---|---|---|---|---|---|---|
+| 9 Dec | Your plan in 10 seconds (pure motion graphics of the Personal Plan: hook + stopwatch, request types itself, 5 sets fly in with colored map pictures, stopwatch stops at 7.1 s, then Repline Bot tips and a question with a real answer; HTML rendered frame by frame at 60 fps, `plan10/`, `out/2026-12-09-plan-10s.mp4`) | 19 s | – | – | – | first motion-graphics video (owner's wish); voice Liam one take (only the headlines), own 128 bpm beat + kit SFX |
 | 8 Dec | Cup day minute by minute (6:00 PM hook, 5:15 hands, 5:20 edits + 1v1s, 5:55 same settings, 5:59 one breath, 6:00 queue, "What time is your cup?"; full-screen gameplay, big clock top left; `out/2026-12-08-cup-day.mp4`) | 15.6 s | 5,806 | 218 | 95 | new Drive clips (folder `fortnitre`, 2 + 4 Dec): c5 20.0, c7 9.0 + 1.0, c4 3.0, c3 0.3; voice Liam one take |
 | 6 Dec | 30 s hand warm-up (follow-along like box breathing: dark screen, the Repline 3D hand doing 4 moves × 3.5 s, countdown, "Save this", loops; `hand-warmup/`) | 18.8 s | 1,414 | 84 | 73 | hook "Cold hands = lost first fight" in frame 1, voice Liam |
 | 30 Nov | Rate these edits 1–10 (Edits Part 3) | 13.7 s | – | – | – | g3 28.6/30.9/9.0, g2 35.3, g1 0.6/30.0 |

@@ -212,7 +212,7 @@ function render(t){
   cB.style.opacity=a2;cB.style.transform=`translateY(${(1-a2)*50}px)`;cB.style.filter=`blur(${(1-a2)*12}px)`;
   $("panel").style.transform=`translateY(${(1-pin)*700-ph*250}px)`;
   const bot=$("bot"),m3=$("m3");
-  if(!window._bo&&t>4.7){window._bo=bot.offsetTop;}bot.style.opacity=eo(p(t,9.2,0.5));
+  window._bo=bot.offsetTop;bot.style.opacity=eo(p(t,9.2,0.5));
   // log items
   const vis=(id,a,b)=>{const e=$(id),w=$("w_"+id);const h=e.offsetHeight+20;const x=eio(p(t,a,0.45))*(b==null?1:1-eio(p(t,b,0.3)));w.style.height=(h*x)+"px";return e;};
   const d1=vis("d1",9.9,10.7),m1=vis("m1",10.7),m2=vis("m2",14.25),d2=vis("d2",14.5,15.4),mm3=vis("m3",15.4);
