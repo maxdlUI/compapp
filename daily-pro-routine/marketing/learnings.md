@@ -2,6 +2,12 @@
 
 Running log for the daily TikTok task. Read it before each new video, add what you learn after each analysis. Newest on top.
 
+## 9 Dec 2026: "Cup tonight? Your last hour" (cup day minute by minute)
+
+- After ~31 h (owner's screenshot): **5,806 views, 218 likes, 95 saves (1.6 %), 73 shares (1.3 %), 7 comments, 11 new followers**, avg watch 10.9 s of 15.6 s (70 %), **36.6 % to the end** (best so far; box breathing 20.7 %). One spike of ~2.6K/h early.
+- Why it worked: a timeline with a big clock gives a reason to keep watching ("what happens at 6:00?"), full-screen gameplay the whole time, 15.6 s. Shares are our highest: people send it to their cup duo.
+- Saves are lower than the follow-along tools (4-5 %). Next: keep the clock/timeline format and add a part people want to come back to (a list or a tool), keep ≤ 16 s, and a question that is easy to answer ("What time is your cup?" got 7 comments).
+
 ## 8 Dec 2026: "Cold hands = lost first fight" (30 s hand warm-up)
 
 - After ~44 h (owner's screenshot): **1,414 views, 84 likes, 73 saves (5.2 %), 23 shares, 4 comments, 4 new followers**, avg watch 8.7 s of 18.8 s (46 %), 17.4 % to the end. One spike around hour 9 (~300/h).
@@ -41,7 +47,7 @@ Running log for the daily TikTok task. Read it before each new video, add what y
 
 | Date | Video | Length | Views | Likes | Saves | Notes |
 |---|---|---|---|---|---|---|
-| 8 Dec | Cup day minute by minute (6:00 PM hook, 5:15 hands, 5:20 edits + 1v1s, 5:55 same settings, 5:59 one breath, 6:00 queue, "What time is your cup?"; full-screen gameplay, big clock top left; `out/2026-12-08-cup-day.mp4`) | 15.6 s | – | – | – | new Drive clips (folder `fortnitre`, 2 + 4 Dec): c5 20.0, c7 9.0 + 1.0, c4 3.0, c3 0.3; voice Liam one take |
+| 8 Dec | Cup day minute by minute (6:00 PM hook, 5:15 hands, 5:20 edits + 1v1s, 5:55 same settings, 5:59 one breath, 6:00 queue, "What time is your cup?"; full-screen gameplay, big clock top left; `out/2026-12-08-cup-day.mp4`) | 15.6 s | 5,806 | 218 | 95 | new Drive clips (folder `fortnitre`, 2 + 4 Dec): c5 20.0, c7 9.0 + 1.0, c4 3.0, c3 0.3; voice Liam one take |
 | 6 Dec | 30 s hand warm-up (follow-along like box breathing: dark screen, the Repline 3D hand doing 4 moves × 3.5 s, countdown, "Save this", loops; `hand-warmup/`) | 18.8 s | 1,414 | 84 | 73 | hook "Cold hands = lost first fight" in frame 1, voice Liam |
 | 30 Nov | Rate these edits 1–10 (Edits Part 3) | 13.7 s | – | – | – | g3 28.6/30.9/9.0, g2 35.3, g1 0.6/30.0 |
 | 28 Nov | Focus Cue (fight makes you forget, Repline calls it out; cursor + camera, real in-game cue clip; `gen_cue.py`) | 17 s | – | – | – | g1 14.0 / 0.2 / 26.0 (3x replay) / 27.6 / 28.65 half speed |
