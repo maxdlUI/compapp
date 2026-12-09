@@ -267,6 +267,33 @@ html.anim .stage[data-status="wechsel"] .state i { animation: blink 1s ease-in-o
 .unlock-list li { display: flex; gap: 10px; align-items: center; color: var(--porcelain); font-size: 15px; }
 .unlock-list li::before { content: ""; width: 16px; height: 16px; flex: none; border-radius: 50%; background: #c1c1c1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
 .dl-meta { display: block; margin-top: 10px; }
+/* ---------- Get the Windows app (#get, 1.42.0) ---------- */
+.get-box { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: start; padding-bottom: 40px; }
+@media (max-width: 860px) { .get-box { grid-template-columns: minmax(0, 1fr); } }
+.get-box > * { min-width: 0; }
+.get-main { display: grid; gap: 18px; align-content: start; }
+.get-main .get-dl { display: grid; gap: 6px; justify-items: start; }
+.get-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.get-list li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; color: #c7c7cc; font-size: 15px; }
+.get-list li::before { content: "✓"; color: var(--porcelain); font-weight: 700; }
+.get-list b { color: var(--porcelain); font-weight: 600; }
+.get-safe { background: var(--carbon); border-radius: 18px; padding: 16px 18px; display: grid; gap: 4px; }
+.dlsteps { display: grid; gap: 12px; counter-reset: dls; }
+.dlstep { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 14px; background: var(--carbon); border-radius: 20px; padding: 16px 18px; }
+.dlstep::before { counter-increment: dls; content: counter(dls); width: 36px; height: 36px; border-radius: 50%; background: #f5f5f7; color: #000; font-weight: 700; display: grid; place-items: center; }
+.dlstep > div { display: grid; gap: 6px; min-width: 0; }
+.dlstep > div > b { font-size: 17px; letter-spacing: -.2px; }
+.dlstep span b { color: var(--porcelain); font-size: inherit; }
+.dlstep span { color: #c7c7cc; font-size: 14px; }
+.ss { margin-top: 6px; border-radius: 12px; background: #1f1f22; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); padding: 14px 16px; display: grid; gap: 8px; font-size: 13px; color: #c7c7cc; }
+.ss b { font-size: 16px; color: #f5f5f7; }
+.ss u { color: #f5f5f7; text-underline-offset: 3px; outline: 2px solid #f5f5f7; outline-offset: 3px; border-radius: 3px; justify-self: start; }
+.ss .ss-row { display: flex; gap: 8px; justify-content: flex-end; }
+.ss .ss-row i { font-style: normal; padding: 6px 14px; border-radius: 6px; background: #3a3a3c; color: #f5f5f7; }
+.ss .ss-row i.hl { background: #f5f5f7; color: #000; font-weight: 600; outline: 2px solid #f5f5f7; outline-offset: 3px; }
+.get-phone { display: grid; gap: 14px; max-width: 520px; }
+.dl-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; }
+@media (max-width: 600px) { .dl-card { grid-template-columns: minmax(0, 1fr); } }
 .row.stack { flex-direction: column; align-items: stretch; gap: 10px; }
 .upd-gate { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px; background: rgba(0, 0, 0, .78); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); }
 .upd-gate[hidden] { display: none; }
@@ -1848,7 +1875,7 @@ select.tm-in { appearance: auto; }
       <span class="vh-eye">Fortnite training, every day</span>
       <h1 class="vh-h">Train like the pros. 15 minutes is enough to start.</h1>
       <p class="lead">Daily routines set by set, with timers, map codes and one focus per set. Free.</p>
-      <div class="hero-cta"><button class="discord vh-dc" type="button" id="hero-signin"><svg aria-hidden="true"><use href="#i-discord"/></svg>Sign in with Discord</button><a class="pill big out" href="#quick">Try 15 min, no account</a><a class="pill big out" href="#goal">Look at the routines</a><a class="pill big out" href="#training" id="resume" hidden>Continue</a></div>
+      <div class="hero-cta"><button class="discord vh-dc" type="button" id="hero-signin"><svg aria-hidden="true"><use href="#i-discord"/></svg>Sign in with Discord</button><a class="pill big out" href="#quick">Try 15 min, no account</a><span data-download="hero" style="display:contents"></span><a class="pill big out" href="#training" id="resume" hidden>Continue</a></div>
       <div class="vh-chips"><span>Personal Plan</span><span>Windows overlay</span><span>Monthly prizes</span><span>Hand warm-up</span></div>
     </div>
     <div class="vh-demo">
@@ -1890,7 +1917,7 @@ select.tm-in { appearance: auto; }
         <span class="new rv">Windows app</span>
         <h2 id="h-ov" class="d-l rv d1">Your routine.<br>Over your game.</h2>
         <p class="lead rv d2">An in-game overlay shows your set, time left and a finish alert. Hotkeys start and pause without leaving the game.</p>
-        <ul class="ovt-list rv d3"><li><b>7</b> sounds</li><li><b>7</b> finish animations</li><li><b>8</b> positions, or drag it anywhere</li><li>Size, opacity and hotkeys</li><li>Your own sound <span class="pro">✦ Pro</span></li><li>KovaaK's progress tracking</li><li>Verified routines: a mark on the leaderboard</li><li>Overlay with <b>Standard</b> or <b>Pro</b></li></ul>
+        <ul class="ovt-list rv d3"><li><b>7</b> sounds <span class="pro">Standard</span></li><li><b>7</b> finish animations <span class="pro">Standard</span></li><li><b>8</b> positions, or drag it anywhere</li><li>Size, opacity and hotkeys</li><li>Your own sound <span class="pro">✦ Pro</span></li><li>KovaaK's progress tracking</li><li>Verified routines: a mark on the leaderboard</li><li>Overlay <b>free</b> with Discord sign-in</li></ul>
         <span class="rv d4" data-download="lg"></span>
       </div>
       <figure class="ovt-stage rv d1"><div class="slot"><div class="ov" id="tz"><div class="ovc"><div class="ring"><svg viewBox="0 0 64 64" id="tz-ring" aria-hidden="true"></svg><b id="tz-pos">2<small>/4</small></b></div><div class="meta"><span class="chip" id="tz-chip"><i></i>Mechanics</span><span class="name" id="tz-name">Freebuild · 110–120%</span><span class="next" id="tz-next">Next · Freebuild · 90%</span></div><div class="time"><b id="tz-clock">0:03</b><span id="tz-sub">left</span></div><div class="bar" id="tz-bar"></div></div><div class="fx" id="tz-fx"></div></div></div><figcaption class="tiny" id="tz-cap">Finish animation: Wave</figcaption></figure>
@@ -1987,6 +2014,7 @@ select.tm-in { appearance: auto; }
       <div class="pmodes" id="plan-mode" role="radiogroup" aria-label="How do you want to play it?"></div>
       <p class="note" id="plan-mode-note"></p>
       <button class="pill big" type="button" id="plan-start">Start training</button>
+      <p class="small" id="plan-app" hidden style="margin:10px 0 0">No alt-tab: the <a href="#get">Windows app</a> shows this timer over your game. Free.</p>
       <p class="small" id="plan-guest" hidden style="margin:10px 0 0">No account needed. <a href="#" id="plan-guest-in">Sign in with Discord</a> to count it on the leaderboard.</p>
       <button class="rm-link" type="button" data-phone-remote><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Use your phone as a remote: timer, map code, pause and next set</button>
     </div>
@@ -2040,6 +2068,12 @@ select.tm-in { appearance: auto; }
 <!-- Phone remote -->
 <main class="view wrap flowv" data-view="remote" id="v-remote" hidden>
   <div class="rm-box" id="rm-box" aria-live="polite"></div>
+</main>
+
+<!-- Get the Windows app (1.42.0) -->
+<main class="view wrap flowv" data-view="get" id="v-get" hidden>
+  <div class="vhead"><div><h1 class="d-l">Repline for Windows.</h1><p class="lead">Your routine over your game. Free.</p></div></div>
+  <div id="get-box"></div>
 </main>
 
 <!-- News -->
@@ -3524,7 +3558,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.41.1", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.42.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -3580,15 +3614,16 @@ const setKey = (k) => (SETS[k] ? k : SET_ALIAS[k] || k);
 const L = (id, name, list, extra) => Object.assign({ id, name, sets: list.map(([k, min, over]) => Object.assign({ key: k, min }, SETS[k], over || {})) }, extra || {});
 const GOALS = [
   { id: "better", name: "Daily Pro Routine", text: "Aim, mechanics, fights, ranked, review.", icon: "i-up", lengths: [
-    L("short", "Short", [["kovaaks", 8], ["editWall", 5], ["slow", 5], ["fast", 5], ["piece", 7], ["ranked", 20], ["vod", 5], ["fixDrill", 5]]),
-    L("normal", "Normal", [["kovaaks", 10], ["tjUpd", 10], ["v5Flick", 5], ["v5Bounce", 5], ["editWall", 10], ["slow", 8], ["fast", 8], ["piece", 12], ["box", 15], ["turtle", 10], ["clutch", 10], ["brk", 5], ["ranked", 25], ["vod", 10], ["fixDrill", 7]]),
-    L("long", "Long", [["kovaaks", 15], ["tjUpd", 15], ["v5Flick", 8], ["v5Bounce", 8], ["editWall", 10], ["slow", 10], ["fast", 10], ["piece", 15], ["brk", 10], ["box", 25], ["turtle", 20], ["real", 20], ["clutch", 20], ["brk", 10], ["ranked", 45], ["vod", 15], ["fixDrill", 10]]),
+    L("short", "Short", [["kovaaks", 5], ["editWall", 5], ["fast", 5], ["piece", 5], ["real", 10]]),
+    L("normal", "Normal", [["kovaaks", 8], ["editWall", 5], ["slow", 5], ["fast", 5], ["piece", 7], ["ranked", 20], ["vod", 5], ["fixDrill", 5]]),
+    L("long", "Long", [["kovaaks", 10], ["tjUpd", 5], ["v5Flick", 5], ["editWall", 10], ["slow", 8], ["fast", 8], ["piece", 12], ["box", 10], ["ranked", 20], ["vod", 2]]),
+    L("pro", "Pro day", [["kovaaks", 10], ["tjUpd", 10], ["v5Flick", 5], ["v5Bounce", 5], ["editWall", 10], ["slow", 8], ["fast", 8], ["piece", 12], ["box", 15], ["turtle", 10], ["clutch", 10], ["brk", 5], ["ranked", 25], ["vod", 10], ["fixDrill", 7]]),
     L("full", "Full day", [["kovaaks", 20], ["tjUpd", 20], ["v5Flick", 10], ["v5Bounce", 10], ["editWall", 15], ["slow", 15], ["fast", 15], ["piece", 20], ["brk", 15], ["box", 40], ["turtle", 30], ["real", 40], ["clutch", 30], ["brk", 30], ["ranked", 120], ["brk", 10], ["vod", 30], ["fixDrill", 20]])
   ] },
   { id: "cup", name: "Cup warm-up", text: "Warm hands, calm head. Nothing new.", icon: "i-cup", cupTime: true, lengths: [
-    L("short", "Short", [["kovaaks", 6], ["v5Flick", 4], ["editWall", 5], ["fast", 5], ["piece", 5], ["prep", 5]]),
-    L("normal", "Normal", [["kovaaks", 8], ["v5Flick", 4], ["v5Bounce", 3], ["editWall", 5], ["slow", 4], ["fast", 5], ["piece", 6], ["box", 5], ["turtle", 5], ["prep", 5]]),
-    L("long", "Long", [["kovaaks", 8], ["v5Flick", 5], ["v5Bounce", 4], ["editWall", 6], ["slow", 5], ["fast", 6], ["piece", 8], ["box", 13], ["turtle", 7], ["prep", 5]])
+    L("short", "Short", [["kovaaks", 3], ["editWall", 3], ["fast", 3], ["piece", 3], ["prep", 3]]),
+    L("normal", "Normal", [["kovaaks", 6], ["v5Flick", 4], ["editWall", 5], ["fast", 5], ["piece", 5], ["prep", 5]]),
+    L("long", "Long", [["kovaaks", 8], ["v5Flick", 4], ["v5Bounce", 3], ["editWall", 5], ["slow", 4], ["fast", 5], ["piece", 6], ["box", 5], ["turtle", 5], ["prep", 5]])
   ] },
   { id: "aim", name: "Quick: Aim", text: "Tjino playlists, V5 aim, real fights.", icon: "i-aim", lengths: [
     L("short", "Short", [["kovaaks", 10], ["tjUpd", 10], ["v5Flick", 5], ["v5Bounce", 5]]),
@@ -3607,8 +3642,8 @@ const ALERT_SOUNDS = [["chime", "Chime"], ["bell", "Bell"], ["marimba", "Marimba
 const ALERT_ANIMS = [["wave", "Wave"], ["flash", "Flash"], ["shake", "Shake"], ["glow", "Glow"], ["confetti", "Confetti"], ["slide", "Slide"], ["minimal", "Minimal"]];
 /* Plans: what each one unlocks. Payments open later (Stripe); the plan is stored on the profile. */
 const PLANS = [
-  { id: "free", name: "Free", price: 0, perks: ["Short version of every routine", "1 own routine", "Personal Plan: 1 routine a week", "Focus and replay review", "Phone remote: timer, map code, Pause and Next on your phone"] },
-  { id: "standard", name: "Standard", price: 3.99, year: 29.99, perks: ["Every routine in every length", "2 own routines", "Personal Plan: 1 routine a day, made for you", "In-game overlay (Windows app)", "Everything in Free"] },
+  { id: "free", name: "Free", price: 0, perks: ["Short version of every routine", "1 own routine", "Personal Plan: 1 routine a week", "Focus and replay review", "In-game overlay (Windows app)", "Phone remote: timer, map code, Pause and Next on your phone"] },
+  { id: "standard", name: "Standard", price: 3.99, year: 29.99, perks: ["Every routine in every length", "2 own routines", "Personal Plan: 1 routine a day, made for you", "Every overlay sound and animation", "Everything in Free"] },
   { id: "pro", name: "Pro", price: 6.99, year: 49.99, perks: ["Unlimited own routines", "More customization, e.g. custom sound (Windows app)", "Pro routines", "Personal Plan: 3 routines a day", "Everything in Standard"], soon: ["Pro routines"] }
 ];
 const DEFAULT_MIN = { aim: 10, mech: 10, fight: 15, live: 30, review: 10, prep: 5, rest: 5 };
@@ -3934,6 +3969,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     const swt = switchTotalSec(bl.length);
     $("plan-sum").innerHTML = `${z.fromCoach ? `<span class="pp-chip" style="display:inline-block;margin-bottom:8px">✦ Saved from your Personal Plan</span><br>` : ""}${esc(z.name)}${z.fromCoach ? "" : " · " + esc(l.name)}${l.name === fmtMin(t) ? "" : " · " + fmtMin(t)} · ${bl.length} sets${swt ? `<br><span class="small">+ ${fmtSwitch(swt)} to switch between sets</span>` : ""}`;
     $("plan-start").textContent = "Start training";
+    { const pa = $("plan-app"); if (pa) pa.hidden = !!DESK || phoneDev() || !SITE.download; }
     if ($("plan-guest")) $("plan-guest").hidden = signedIn();
     renderModes();
     $("plan-bar").innerHTML = bl.map((b) => `<i style="flex:${b.min || 1};background:${tcol(b)}" title="${esc(b.name)}"></i>`).join("");
@@ -3986,8 +4022,13 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   function setSound(v) { settings.sound = v; saveSettings(); $("snd").setAttribute("aria-pressed", v ? "true" : "false"); }
   setSound(settings.sound);
   $("snd").addEventListener("click", () => setSound(!settings.sound));
-  // The in-game overlay (Windows app) comes with Standard and Pro.
-  const overlayAllowed = () => planId() !== "free";
+  // The in-game overlay (Windows app): free for everyone signed in (since 1.42.0).
+  const overlayAllowed = () => planId() !== "free" || !!(account && account.real);
+  /* Free (signed in): overlay with Chime and Wave/Minimal. Other sounds and animations: Standard. Own sound: Pro. */
+  const FREE_FX = { s: ["chime", "off"], a: ["wave", "minimal"] };
+  const fxOk = (k, id) => planId() !== "free" || FREE_FX[k].indexOf(id) >= 0;
+  const aSnd = () => fxOk("s", settings.alertSound) ? settings.alertSound : "chime";
+  const aAnim = () => fxOk("a", settings.alertAnim) ? settings.alertAnim : "wave";
   const overlayHandlesSound = () => !!(window.replineDesktop && typeof ov !== "undefined" && ov && ov.enabled && overlayAllowed());
   function tickSound() {
     if (!settings.sound || overlayHandlesSound()) return;
@@ -4027,7 +4068,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   };
   const playAlert = (id) => { try { (SOUND_FX[id] || SOUND_FX.chime)(); } catch (e) {} };
   function beep() {
-    if (settings.sound && !overlayHandlesSound()) playAlert(settings.alertSound);
+    if (settings.sound && !overlayHandlesSound()) playAlert(aSnd());
     try { navigator.vibrate && navigator.vibrate([120, 80, 120]); } catch (e) {}
   }
   async function keepAwake(on) {
@@ -4203,7 +4244,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   function mainAction() { if (S.status === "wechsel") startNow(false); else if (S.status === "fertig") nextBlock(); else if (S.status === "laeuft") pause(); else play(); }
   let finT = 0;
   function flash() {
-    const st = $("stage"), a = settings.alertAnim;
+    const st = $("stage"), a = aAnim();
     ALERT_ANIMS.forEach(([id]) => st.classList.remove("fin-" + id)); st.classList.remove("flash"); st.querySelectorAll(".sdot").forEach((d) => d.remove());
     void st.offsetWidth; st.classList.add("flash", "fin-" + a);
     if (a === "confetti" && anim()) {
@@ -4239,7 +4280,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       segs: bl.map((x) => ({ w: x.min || 1, color: tcol(x) })), done: bl.map((_, i) => !!S.done[i]),
       status: S.status, kind: kill ? "kills" : (b.min != null ? "timer" : "watch"),
       kills: kill ? [killsDone(S.b), b.kills.length] : null, total: b.min != null ? b.min * 60000 : null,
-      elapsed: elapsed(), at: Date.now(), switchEnd: S.status === "wechsel" ? S.swEnd : null, sound: !!settings.sound, auto: !!l.auto, alertSound: settings.alertSound, alertAnim: settings.alertAnim, skin: "", ring: ""
+      elapsed: elapsed(), at: Date.now(), switchEnd: S.status === "wechsel" ? S.swEnd : null, sound: !!settings.sound, auto: !!l.auto, alertSound: aSnd(), alertAnim: aAnim(), skin: "", ring: ""
     };
   }
   function pushOverlay(force) {
@@ -5812,17 +5853,17 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
               ${unlocked ? `${cs ? `<button class="play-s" type="button" data-al-play="custom" aria-label="Play custom sound"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>` : ""}<button class="pill sm out" type="button" id="cs-up">${cs ? "Replace" : "Upload"}</button>` : `<button class="pill sm out" type="button" id="cs-info">Unlock</button>`}</div>
             ${unlocked ? `<div class="row"><span class="tiny">${cs ? esc(cs.name) : "MP3, WAV or OGG · up to 5 seconds · max 1 MB"}</span>${devMode() && (account.items || []).indexOf("custom_sound") < 0 ? '<span class="tiny">Unlocked for devs</span>' : ""}</div>` : ""}
             ${!unlocked && csInfo ? `<div class="confirm"><span class="small"><b style="color:var(--porcelain)">Custom sound · included in Pro.</b> Play your own sound when a set is done.</span><div><button class="pill sm" type="button" id="cs-plans">See plans</button></div></div>` : ""}
-            ${ALERT_SOUNDS.slice(0, -1).concat([], ALERT_SOUNDS.slice(-1)).map(([id, nm]) => `<div class="row"><label class="snd" for="al-${id}"><input type="radio" name="al-s" id="al-${id}" value="${id}" ${settings.alertSound === id ? "checked" : ""}>${nm}</label>${id === "off" ? "" : `<button class="play-s" type="button" data-al-play="${id}" aria-label="Play ${nm}"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>`}</div>`).join("")}
+            ${ALERT_SOUNDS.slice(0, -1).concat([], ALERT_SOUNDS.slice(-1)).map(([id, nm]) => `<div class="row"><label class="snd" for="al-${id}"><input type="radio" name="al-s" id="al-${id}" value="${id}" ${aSnd() === id ? "checked" : ""}>${nm}${fxOk("s", id) ? "" : '<span class="pro">Standard</span>'}</label>${id === "off" ? "" : `<button class="play-s" type="button" data-al-play="${id}" aria-label="Play ${nm}"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>`}</div>`).join("")}
           </div>
           <input type="file" id="cs-file" accept="audio/*" hidden>
-          <div class="anim-grid" role="group" aria-label="Finish animation">${ALERT_ANIMS.map(([id, nm]) => `<button type="button" data-al-anim="${id}" aria-pressed="${settings.alertAnim === id}">${nm}</button>`).join("")}</div>
+          <div class="anim-grid" role="group" aria-label="Finish animation">${ALERT_ANIMS.map(([id, nm]) => `<button type="button" data-al-anim="${id}" aria-pressed="${aAnim() === id}">${nm}${fxOk("a", id) ? "" : " ✦"}</button>`).join("")}</div>
           <button class="pill sm" type="button" id="al-prev" style="justify-self:start">${overlayAllowed() ? "▶ Preview here and in overlay" : "▶ Preview"}</button>
-          <p class="dr-foot">Sound plays when “Sound at the end of a set” is on (Settings).</p></section>`;
+          <p class="dr-foot">Sound plays when “Sound at the end of a set” is on (Settings).${planId() === "free" ? " Free: Chime, Wave and Minimal. ✦ = Standard." : ""}</p></section>`;
         if (ov && !overlayAllowed()) {
           h += `<section class="dr-sec"><h3>In-game overlay</h3><div class="teaser-card">
-            <b>Your set and time left, over your game. <span class="pro">Standard</span></b>
-            <span class="small">The in-game overlay comes with Standard and Pro: set, time left, finish alerts, 8 positions, size and opacity. On Free, use your phone as a remote: the phone icon on the training page.</span>
-            <button class="pill sm" type="button" id="ov-plans" style="justify-self:start">See plans</button></div>
+            <b>Your set and time left, over your game. Free.</b>
+            <span class="small">Sign in with Discord to turn on the in-game overlay: set, time left, finish alerts, 8 positions, size and opacity.</span>
+            <button class="pill sm" type="button" id="ov-plans" style="justify-self:start">Sign in</button></div>
             <div class="group" style="margin-top:12px">${sw("ov-keys", "Hotkeys in game", ov.hotkeys)}</div>
             <p class="dr-foot">${ov.hotkeys ? "Ctrl+Shift+Space start/pause · Ctrl+Shift+N next set when done · Ctrl+Shift+R restart · Ctrl+Shift+E end routine · Ctrl+Shift+B breathing · Ctrl+Shift+H between games · Ctrl+Shift+1 / 2 Focus Cue did it / forgot." : "Hotkeys are off."}</p></section>`;
         } else if (ov) {
@@ -5840,7 +5881,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       } else {
         h += `<section class="dr-sec"><h3>Windows app</h3><div class="teaser-card">
           <b>Your routine. Over your game.</b>
-          <span class="small">The Windows app shows an in-game overlay with your set, time left and a finish alert. Pick from 7 sounds and 7 animations, or upload your own sound <span class="pro">✦ Pro</span>.</span>
+          <span class="small">The Windows app shows an in-game overlay with your set, time left and a finish alert. Free with your Discord sign-in. Standard adds every sound and animation, Pro your own sound.</span>
           <span style="display:flex;gap:8px;flex-wrap:wrap"><span data-download="sm"></span><button class="pill sm out" type="button" id="see-app">See what's inside</button></span>
         </div></section>`;
       }
@@ -5936,14 +5977,16 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       rd.readAsDataURL(f);
     });
     drawMini();
-    document.querySelectorAll('input[name="al-s"]').forEach((r) => r.addEventListener("change", () => { settings.alertSound = r.value; saveSettings(); pushOverlay(true); playAlert(r.value); }));
+    const fxLock = () => { toast("Standard unlocks every sound and animation."); };
+    document.querySelectorAll('input[name="al-s"]').forEach((r) => r.addEventListener("change", () => { if (!fxOk("s", r.value) && r.value !== "custom") { playAlert(r.value); fxLock(); renderDrawer(); return; } settings.alertSound = r.value; saveSettings(); pushOverlay(true); playAlert(r.value); }));
     document.querySelectorAll("[data-al-play]").forEach((b) => b.addEventListener("click", () => playAlert(b.dataset.alPlay)));
     document.querySelectorAll("[data-al-anim]").forEach((b) => b.addEventListener("click", () => {
+      if (!fxOk("a", b.dataset.alAnim)) { fxLock(); return; }
       settings.alertAnim = b.dataset.alAnim; saveSettings(); pushOverlay(true);
       document.querySelectorAll("[data-al-anim]").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
       playMini(false);
     }));
-    on("al-prev", "click", () => { playMini(true); if (DESK && DESK.overlay.preview && overlayAllowed()) DESK.overlay.preview({ sound: settings.sound ? settings.alertSound : "off", anim: settings.alertAnim }); });
+    on("al-prev", "click", () => { playMini(true); if (DESK && DESK.overlay.preview && overlayAllowed()) DESK.overlay.preview({ sound: settings.sound ? aSnd() : "off", anim: aAnim() }); });
     if (DESK && ov) {
       const setOv = (patch, msg) => DESK.overlay.set(patch).then((n) => { ov = n; renderDrawer(); if (msg) toast(msg); });
       on("ov-on", "change", (e) => setOv({ enabled: e.target.checked }, e.target.checked ? "Overlay on" : "Overlay off"));
@@ -5965,7 +6008,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     on("reset-today", "click", () => { confirmReset = confirmReset === "today" ? null : "today"; renderDrawer(); });
     on("rs-no", "click", () => { confirmReset = null; renderDrawer(); });
     on("to-plans", "click", () => { closeDrawer(); go("plans"); });
-    on("ov-plans", "click", () => { closeDrawer(); go("plans"); });
+    on("ov-plans", "click", () => { closeDrawer(); startSignIn(); });
     on("rs-today-yes", "click", () => { confirmReset = null; clearInterval(raf); S = fresh(); store.del(KEY); cloudPush(); toast("Today's progress was reset"); if (view !== "home") go(""); else buildHome(); renderDrawer(); });
     on("reset-streak", "click", () => { confirmReset = confirmReset === "streak" ? null : "streak"; renderDrawer(); });
     on("rs-streak-yes", "click", () => { confirmReset = null; store.del(DAYS); store.del(DONE); if (sb && cloudUser) sb.from("training_days").delete().eq("user_id", cloudUser.id).then(() => {}); toast("Streak was reset"); if (view === "home") streakUI("home"); renderDrawer(); });
@@ -6000,14 +6043,14 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   }
   function playMini(withSound) {
     const el = $("ap"); if (!el) return;
-    const a = settings.alertAnim;
+    const a = aAnim();
     ALERT_ANIMS.forEach(([id]) => el.classList.remove("a-" + id)); $("ap-fx").innerHTML = "";
     void el.offsetWidth; el.classList.add("a-" + a);
     if (a === "confetti") {
       const cols = ["#30d158", "#d8d8d8", "#c1c1c1", "#bcbcbc", "#ffd60a", "#f5f5f7"];
       for (let i = 0; i < 22; i++) { const d = document.createElement("i"), g = Math.random() * Math.PI * 2, r = 14 + Math.random() * 30; d.className = "dot"; d.style.background = cols[i % cols.length]; d.style.setProperty("--dx", `${Math.cos(g) * r}cqw`); d.style.setProperty("--dy", `${Math.sin(g) * r * .5}cqw`); $("ap-fx").appendChild(d); }
     }
-    if (withSound && settings.sound) playAlert(settings.alertSound);
+    if (withSound && settings.sound) playAlert(aSnd());
   }
   function openDrawer() {
     if (drawerOpen) return;
@@ -6389,14 +6432,72 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       : `<button class="pill big out" type="button" disabled><svg aria-hidden="true" style="width:20px;height:20px"><use href="#i-discord"/></svg>Join Discord · soon</button>`;
   }
   document.querySelectorAll("[data-discord]").forEach((el) => { el.innerHTML = discordHTML(el.dataset.discord); });
+  const phoneDev = () => /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || "") || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent || ""));
   function downloadHTML(kind) {
+    // a phone can't install a Windows app: the button sends the link to the player's PC instead (Discord DM)
+    if (phoneDev() && kind === "hero") return "";
+    if (phoneDev() && kind !== "text" && SITE.download) return `<button class="${kind === "sm" ? "pill sm" : "pill"}" type="button" data-sendpc>Send it to my PC</button>${kind === "lg" ? `<span class="tiny dl-meta">Windows 10 and 11 · We DM you the link in Discord</span>` : ""}`;
     const d = SITE.download, ico = `<svg aria-hidden="true" style="width:18px;height:18px;margin-right:8px;vertical-align:-3px"><use href="#i-windows"/></svg>`;
     const dc = SITE.discordUrl;
     if (kind === "text") return d ? `<a href="${esc(d.url)}">Windows app</a>` : dc ? `<a href="${esc(dc)}" target="_blank" rel="noopener">Windows app</a>` : "Windows app (soon)";
-    const cls = kind === "sm" ? "pill sm" : "pill";
+    const cls = kind === "sm" ? "pill sm" : kind === "hero" ? "pill big out" : "pill";
     if (!d && dc) return `<a class="${cls}" href="${esc(dc)}" target="_blank" rel="noopener">${ico}Download for Windows</a>${kind === "lg" ? `<span class="tiny dl-meta">Free on our Discord, in #download · Windows 10 and 11</span>` : ""}`;
-    return d ? `<a class="${cls}" href="${esc(d.url)}" download>${ico}Download for Windows</a>${kind === "lg" ? `<span class="tiny dl-meta">Version ${esc(d.version || "")}${d.size ? " · " + esc(d.size) : ""} · Windows 10 and 11</span>` : ""}`
+    return d ? `<a class="${cls}" href="${esc(d.url)}" download data-dl>${ico}Download for Windows</a>${kind === "lg" ? `<span class="tiny dl-meta">Version ${esc(d.version || "")}${d.size ? " · " + esc(d.size) : ""} · Windows 10 and 11</span>` : ""}`
       : `<button class="${cls} out" type="button" disabled>${ico}Windows app · coming soon</button>`;
+  }
+  /* Get the Windows app (1.42.0): after every download click the install steps show (Windows warns about new, unsigned
+     apps: More info, Run anyway). On a phone "Send it to my PC" DMs the link (send_app_link, 045_get_app.sql). Page #get. */
+  const DL_STEPS = () => `<div class="dlsteps">
+      <div class="dlstep"><div><b>Open the file</b><span>Repline-Setup.exe is in your Downloads. Open it.</span></div></div>
+      <div class="dlstep"><div><b>Windows may warn you</b><span>Click <b>More info</b>, then <b>Run anyway</b>. Repline is new and not signed yet, so Windows doesn't know it.</span>
+        <div class="ss" aria-hidden="true"><b>Windows protected your PC</b><span>Microsoft Defender SmartScreen prevented an unrecognized app from starting.</span><u>More info</u><div class="ss-row"><i class="hl">Run anyway</i><i>Don't run</i></div></div></div></div>
+      <div class="dlstep"><div><b>Sign in with Discord</b><span>Your routines, Elo and plans are already there. Repline updates itself from now on.</span></div></div>
+    </div>`;
+  function showInstallSteps() {
+    openModal(`<h2 id="sheet-t">Your download started</h2><p class="small">Three steps, about a minute.</p>${DL_STEPS()}<div class="acts"><button class="pill" type="button" data-close>Got it</button></div>`);
+  }
+  let sendBusy = false;
+  async function sendToPc() {
+    if (sendBusy) return;
+    if (!(sb && cloudUser)) { toast("Sign in with Discord. We DM you the link for your PC."); signingIn = false; startSignIn(); return; }
+    sendBusy = true;
+    try {
+      const { data, error } = await sb.rpc("send_app_link");
+      const e = error ? "fail" : data && data.error;
+      if (e) toast(e === "no_discord" ? "Your account has no Discord link" : e === "soon" ? "Sent a minute ago. Check your Discord DMs." : "Couldn't send it. Copy the link: repline.pages.dev/#get");
+      else toast(data && data.joined === false ? "Sent. Join the Repline Discord so the bot can DM you." : "Sent. Open your Discord DMs on your PC.");
+    } finally { sendBusy = false; }
+  }
+  document.addEventListener("click", (e) => {
+    const sp = e.target.closest("[data-sendpc]"); if (sp) { e.preventDefault(); sendToPc(); return; }
+    const dl = e.target.closest("a[data-dl]"); if (dl && view !== "get") setTimeout(showInstallSteps, 350);
+  });
+  function buildGet() {
+    const box = $("get-box"); if (!box) return;
+    if (DESK) { box.innerHTML = `<div class="get-phone"><p class="lead" style="margin:0">You're in the app already. It updates itself.</p><a class="pill" href="#home">Back to Today</a></div>`; return; }
+    if (phoneDev()) {
+      box.innerHTML = `<div class="get-phone">
+        <p class="small" style="margin:0">Repline for Windows runs on your PC, where Fortnite runs. Send the link there.</p>
+        <button class="pill big" type="button" data-sendpc>Send it to my PC</button>
+        <span class="tiny">The Repline bot DMs you the link in Discord. Open the DM on your PC.</span>
+        <button class="pill out" type="button" id="get-copy">Copy the link</button>
+        <div class="get-safe"><b>Playing on console?</b><span class="small">You don't need the app. Keep Repline open on your phone next to the TV.</span></div></div>`;
+      const c = $("get-copy"); if (c) c.addEventListener("click", () => copyText("https://repline.pages.dev/#get", null, "Link copied. Open it on your PC"));
+      return;
+    }
+    box.innerHTML = `<div class="get-box">
+      <div class="get-main">
+        <div class="get-dl">${downloadHTML("lg")}</div>
+        <ul class="get-list">
+          <li><span><b>Overlay over your game:</b> set, time left and a finish alert. No alt-tab.</span></li>
+          <li><span><b>Hotkeys in game:</b> start, pause, next set, breathing, between games.</span></li>
+          <li><span><b>Verified runs:</b> a mark next to your name on the leaderboard.</span></li>
+          <li><span><b>KovaaK's progress:</b> a curve for every scenario, from your first run.</span></li>
+          <li><span><b>Reminders</b> on your PC and it starts with Windows.</span></li>
+        </ul>
+        <div class="get-safe"><b>Can it get me banned? No.</b><span class="small">Repline never touches Fortnite: no memory, no game files, no network. It only checks the list of running programs, like Task Manager.</span></div>
+      </div>
+      <div>${DL_STEPS()}</div></div>`;
   }
   function fillDownloads(rootEl) { (rootEl || document).querySelectorAll("[data-download]").forEach((el) => { el.innerHTML = downloadHTML(el.dataset.download); }); }
   if (!DESK) fillDownloads(); else document.querySelectorAll("[data-download]").forEach((el) => { el.hidden = true; });
@@ -6613,8 +6714,10 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     let started = false;
     // new players see the Personal Plan first: players who used it came back on a 2nd day 3× as often (7 Dec 2026)
     const ppFirst = !(account && account.trained) && !store.get(DONE, 0) && signedIn() && coachLimit() > 0;
-    const ppCard = ppFirst ? `<button class="rp-c rp-top" type="button" data-pp="1" style="--d:0ms"><svg aria-hidden="true"><use href="#i-ki"/></svg><b>Personal Plan</b><span>Say what you want to fix, get your routine</span><em>15–90 min</em></button>` : "";
-    const cards = ppCard + PICKS.map((p, k) => { const l = length(p.g, p.l), m = l ? totalMin(l.sets) : null; if (!l) return ""; return `<button class="rp-c${p.top && !ppFirst ? " rp-top" : ""}" type="button" data-k="${k}" style="--d:${k * 60}ms"><svg aria-hidden="true"><use href="#${p.i}"/></svg><b>${esc(p.n)}</b><span>${esc(p.d)}</span>${m ? `<em>${m} min</em>` : ""}</button>`; }).join("");
+    // 1.42.0: Quick Start is always the big first card (52% of new players never started a routine); the Personal Plan comes second
+    const ppCard = ppFirst ? `<button class="rp-c" type="button" data-pp="1" style="--d:60ms"><svg aria-hidden="true"><use href="#i-ki"/></svg><b>Personal Plan</b><span>Say what you want to fix, get your routine</span><em>15–90 min</em></button>` : "";
+    const cardsAll = PICKS.map((p, k) => { const l = length(p.g, p.l), m = l ? totalMin(l.sets) : null; if (!l) return ""; return `<button class="rp-c${p.top ? " rp-top" : ""}" type="button" data-k="${k}" style="--d:${k * 60}ms"><svg aria-hidden="true"><use href="#${p.i}"/></svg><b>${esc(p.n)}</b><span>${esc(p.d)}</span>${m ? `<em>${m} min</em>` : ""}</button>`; });
+    const cards = cardsAll[0] + ppCard + cardsAll.slice(1).join("");
     openModal(`<h2 id="sheet-t" class="sr-only">Choose your routine</h2>
       <span class="wl-hi">${account && account.trained ? "Welcome back" : "Welcome to Repline"}${name ? ", " + esc(name) : ""}</span>
       <b class="rp-big">Choose your routine.</b>
@@ -6770,6 +6873,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     else if (x.kind === "idea") { ic = x.status === "fixed" ? "star" : "check"; t = x.status === "fixed" ? "Your idea is live" : x.status === "working" ? "Your idea is planned" : "Thanks for your idea"; b = x.status === "fixed" ? `Idea #${esc(String(x.id))} (“${esc(x.what || "")}”) is now in Repline. <b>Thank you</b> for suggesting it!` : x.status === "working" ? `Idea #${esc(String(x.id))} (“${esc(x.what || "")}”) is planned. We'll let you know when it's live.` : `Idea #${esc(String(x.id))} (“${esc(x.what || "")}”) isn't planned right now, but we keep every idea in mind. Thanks!`; }
     else if (x.kind === "bug") { ic = "check"; t = x.status === "fixed" ? "Your bug is fixed" : "Thanks for your report"; b = x.status === "fixed" ? `Bug #${esc(String(x.id))} (“${esc(x.what || "")}”) is fixed. <b>Thank you</b> for reporting it, you helped make Repline better!` : `We checked bug #${esc(String(x.id))} (“${esc(x.what || "")}”): it works as intended. Thanks for taking the time to report it!`; }
     else if (x.kind === "rank") { ic = "star"; t = `New rank: ${x.rank_name || ""}`; b = `You reached <b>${esc(x.rank_name || "")}</b>. <b>${x.days} days ${planWord(x.plan)}</b> are yours${launchActive() ? ", starting when the launch month ends" : ""}.`; }
+    else if (x.kind === "invite_friend") { t = "Invite reward"; b = `${x.name ? esc(x.name) : "Your friend"} finished their first routine. <b>7 days Standard</b> for both of you${launchActive() ? ", starting when the launch month ends" : ""}.`; ic = "share"; }
+    else if (x.kind === "invited") { t = "Welcome gift"; b = `You joined with ${x.name ? esc(x.name) + "'s" : "a friend's"} link and finished your first routine. <b>7 days Standard</b> for both of you${launchActive() ? ", starting when the launch month ends" : ""}.`; ic = "gift"; }
     else if (x.kind === "invite") { t = "Invite reward"; b = "3 friends trained with Repline. <b>1 month Standard</b> is yours. Thanks for spreading the word."; ic = "share"; }
     else if (x.kind === "monthly") { ic = x.rank === 1 ? "star" : x.rank <= 10 ? "crown" : "medal"; t = `#${x.rank} last month`; b = x.rank === 1 ? "You won the month. <b>3 months Pro</b> are yours." : x.rank <= 3 ? "You made the podium. <b>1 month Pro</b> is yours." : "Top 10. <b>1 month Standard</b> is yours."; }
     else if (x.kind === "weekly_top3") { ic = "medal"; t = `#${x.rank} last week`; b = "You finished in the Top 3. Look out for your shout-out on our Discord."; }
@@ -6896,11 +7001,11 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
         </div>
         <div class="c-card" style="background:linear-gradient(135deg,#12361f 0%,var(--carbon) 65%)">
           <span class="tiny" style="color:var(--pos);text-transform:uppercase;letter-spacing:1.4px">Invite reward</span>
-          <b style="font-size:24px;letter-spacing:-.4px">Bring 3 friends. Get 1 month Standard.</b>
-          <span class="small">A friend counts once they sign up with your link and play a whole routine on 3 days.</span>
-          <div class="inv-slots">${slots.map((x) => `<div class="${x.ok ? "ok" : ""}">${x.u ? avHTML(x.u) : `<span class="av" style="background:var(--steel);color:var(--ash)">${x.ok ? "✓" : "+"}</span>`}<span>${esc(x.name)}</span></div>`).join("")}</div>
+          <b style="font-size:24px;letter-spacing:-.4px">Invite a friend. You both get 7 days Standard.</b>
+          <span class="small">Once they sign up with your link and finish their first routine. Every friend counts.</span>
+          <span class="tiny">Bonus: 3 friends who train on 3 days add 1 month Standard.</span><div class="inv-slots">${slots.map((x) => `<div class="${x.ok ? "ok" : ""}">${x.u ? avHTML(x.u) : `<span class="av" style="background:var(--steel);color:var(--ash)">${x.ok ? "✓" : "+"}</span>`}<span>${esc(x.name)}</span></div>`).join("")}</div>
           <div class="inline-in"><code style="flex:1;min-width:0;font-size:14px;background:#000;padding:12px 14px;border-radius:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(refLink().replace(/^https?:\/\//, ""))}</code><button class="pill" type="button" id="inv-copy">Copy link</button></div>
-          <span class="tiny">${earned ? `${monthsWord(earned)} earned so far. ` : ""}Every 3 friends = another month. Already on Standard or Pro? The month is added on top.</span>
+          <span class="tiny">${earned ? `${monthsWord(earned)} earned so far. ` : ""}Rewards start after the launch month and add on top of your plan.</span>
         </div>
       </div>
       <div style="display:grid;gap:24px;align-content:start">
@@ -6996,7 +7101,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     progress: [["stats", "Stats"], ["aim", "Aim"], ["board", "Leaderboard"], ["friends", "Friends"]],
     more: [["more", "Overview"], ["news", "News"], ["mind", "Mind & Body"], ["cue", "In-game Tools"], ["plans", "Plans"]]
   };
-  const SEC_OF = { home: "home", goal: "train", length: "train", plan: "train", training: "train", done: "train", builder: "train", ai: "train", studio: "train", insights: "more", stats: "progress", aim: "progress", badges: "progress", board: "progress", friends: "progress", teams: "teams", more: "more", mind: "more", cue: "more", plans: "more", partners: "more", news: "more", remote: "home" };
+  const SEC_OF = { home: "home", goal: "train", length: "train", plan: "train", training: "train", done: "train", builder: "train", ai: "train", studio: "train", insights: "more", stats: "progress", aim: "progress", badges: "progress", board: "progress", friends: "progress", teams: "teams", more: "more", mind: "more", cue: "more", plans: "more", partners: "more", news: "more", remote: "home", get: "more" };
   const SEC_TITLE = { home: "Today", train: "Train", progress: "Progress", community: "Community", teams: "Teams", news: "News", more: "More" };
   /* News tab (1.29.0): one post per release with a screenshot (table news_posts, 027_news.sql).
      settings.newsSeen = highest post id the player has seen (synced), settings.newsToast = last post shown as the small card. */
@@ -7684,6 +7789,11 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       <a class="c-card" href="#board"><span class="tiny">Played this week</span><span class="big-n">${fmtPlay(wmin)}</span><span class="tiny">Since Monday</span></a>
       <a class="c-card" href="#board" id="me-rank"><span class="tiny">Weekly leaderboard</span><span class="big-n">${rank && rank.rank ? "#" + rank.rank + `<small> of ${rank.total}</small>` : "–"}</span><span class="tiny">${rank && rank.note ? esc(rank.note) : "Train to climb"}</span></a>
       <div class="c-card"><span class="tiny">Reminder</span>${rm ? `<b style="font-size:19px">${esc(rm.time)} · ${esc(rm.days)}</b><span class="tiny">${esc(rm.via || "Turn on a way to get it")}</span>` : `<b style="font-size:19px">No reminder yet</b><span class="tiny">Get a nudge on Windows or Discord.</span>`}<button class="pill sm out" type="button" id="me-rem" style="justify-self:start">${rm ? "Change" : "Set a reminder"}</button></div>`;
+    // Windows app card (1.42.0): PC browser only, hidden for 14 days after "Not now"
+    if (!DESK && !phoneDev() && SITE.download && !(store.get("rl.getHide", 0) > Date.now())) {
+      $("me-cards").insertAdjacentHTML("afterbegin", `<div class="c-card"><span class="tiny">Windows app · free</span><b style="font-size:19px">Your timer over your game</b><span class="small">No alt-tab. Hotkeys, Verified runs, KovaaK's progress.</span><span style="display:flex;gap:8px;flex-wrap:wrap"><a class="pill sm" href="#get">Get the app</a><button class="pill sm out" type="button" id="me-gethide">Not now</button></span></div>`);
+      const gh = $("me-gethide"); if (gh) gh.addEventListener("click", () => { store.set("rl.getHide", Date.now() + 14 * 864e5); buildHomeMe(); });
+    }
     { const jc = joinCard(); if (jc) { $("me-cards").insertAdjacentHTML("afterbegin", jc); const jb = $("me-cards").querySelector("[data-join]"); if (jb) jb.addEventListener("click", () => { signingIn = false; startSignIn(); }); } }
     $("me-rem").addEventListener("click", () => { drawerTab = "training"; openDrawer(); setTimeout(() => { const r = $("rem-sec"); if (r) r.scrollIntoView({ block: "start" }); }, 60); });
     if (cup) $("me-cards").insertAdjacentHTML("afterbegin", `<button class="c-card" type="button" data-cupcard style="text-align:left;border:0;font:inherit;color:inherit;cursor:pointer"><span class="tiny">Next cup${cup.x ? " · expected" : ""}</span><span class="big-n">${cupDay(cup.s) === "Today" ? hm(new Date(cup.s)) : esc(new Date(cup.s).toLocaleDateString("en-GB", { weekday: "short" })) + " " + hm(new Date(cup.s))}</span><span class="tiny">${esc(cup.name)}</span></button>`);
@@ -8113,7 +8223,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   }, { passive: true });
 
   /* ---------- Routing ---------- */
-  const ORDER = ["", "goal", "length", "plan", "training", "done", "ai", "plans", "partners", "builder", "board", "stats", "aim", "friends", "studio", "mind", "cue", "more", "news", "teams", "remote", "insights"];
+  const ORDER = ["", "goal", "length", "plan", "training", "done", "ai", "plans", "partners", "builder", "board", "stats", "aim", "friends", "studio", "mind", "cue", "more", "news", "teams", "remote", "insights", "get"];
   let view = null;
   document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => go(b.dataset.go)));
   document.querySelectorAll("[data-scroll]").forEach((a) => a.addEventListener("click", (e) => {
@@ -8134,7 +8244,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   function inVerdict(level, text) { const tag = { good: "Good", ok: "OK", bad: "Needs work", wait: "Not enough data" }[level]; return `<div class="in-v ${level}"><b class="tg">${tag}</b><span>${esc(text)}</span></div>`; }
   const inRate = (v, good, ok) => v == null ? "wait" : v >= good ? "good" : v >= ok ? "ok" : "bad";
   function inList(rows, red) { const m = Math.max(1, ...rows.map((r) => r.v)); return `<div class="in-list">${rows.map((r, i) => `<div class="in-li"><span class="t">${esc(r.t)}${r.s ? ` <small>${esc(r.s)}</small>` : ""}</span><span class="n">${esc(r.n != null ? r.n : inNum(r.v))}</span><span class="b"><i class="${red === i ? "red" : ""}" style="width:${(r.v / m * 100).toFixed(1)}%"></i></span></div>`).join("")}</div>`; }
-  const PAGE_NAMES = { home: "Today", goal: "Pick a routine", length: "Length", plan: "Plan", training: "Training", done: "Done", ai: "Personal Plan", plans: "Plans", partners: "Partners", builder: "Builder", board: "Leaderboard", stats: "Your stats", aim: "Aim", friends: "Friends", studio: "Studio", mind: "Mind & Body", cue: "In-game Tools", more: "More", news: "News", teams: "Teams", remote: "Phone remote", insights: "Insights" };
+  const PAGE_NAMES = { get: "Windows app", home: "Today", goal: "Pick a routine", length: "Length", plan: "Plan", training: "Training", done: "Done", ai: "Personal Plan", plans: "Plans", partners: "Partners", builder: "Builder", board: "Leaderboard", stats: "Your stats", aim: "Aim", friends: "Friends", studio: "Studio", mind: "Mind & Body", cue: "In-game Tools", more: "More", news: "News", teams: "Teams", remote: "Phone remote", insights: "Insights" };
   async function buildInsights() {
     const body = $("in-body"); if (!body || inBusy) return;
     document.querySelectorAll("#in-seg button").forEach((b) => { b.classList.toggle("on", +b.dataset.d === inDays); b.onclick = () => { inDays = +b.dataset.d; buildInsights(); }; });
@@ -8318,6 +8428,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (id === "studio") buildStudio();
     if (id === "insights") buildInsights();
     if (id === "news") buildNews();
+    if (id === "get") buildGet();
     if (id === "remote") buildRemote(); else stopRemote();
     newsToast();
     if (importCode) setTimeout(() => openImport(importCode), 300);

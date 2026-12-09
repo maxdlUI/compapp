@@ -24,7 +24,7 @@ This repository is **Repline**; everything lives in `daily-pro-routine/`. Replin
 - Supabase project `wjwjvwjwlipjxsgufffj`, Discord sign-in. Migrations `daily-pro-routine/supabase/0NN_*.sql` in order (apply with MCP `apply_migration`, keep the file). Edge functions in `supabase/functions/*` (deploy with MCP `deploy_edge_function`, full file contents, `verify_jwt: false` except `join`). Background calls use `private.cron_headers()` and check `x-cron-key`.
 - AI: edge function `ai`, Google Gemini free tier (no billing account). Cups: Cito API free plan (500 calls/month).
 - Plans: Free / Standard €3.99 (€29.99/yr) / Pro €6.99 (€49.99/yr). **Payments not live.** Launch month: Pro free for signed-in players until 13 Dec 2026 00:00 Berlin (`LAUNCH_END`, `effective_plan()`); task `trig_01Sk5ecjDTpg1mFZYAbPasRc` posts the end on 13 Dec. Open: owner decides to extend or turn on payments.
-- Overlay = paid perk; phone remote = the free stand-in. Personal Plan: Free 1/week, Standard 1/day, Pro 3/day (`coach_use`); the after-routine "next session" plan is free.
+- Overlay: free for everyone signed in (Chime, Wave/Minimal); Standard adds every sound and animation, Pro own sound (1.42.0). Phone remote for console. Personal Plan: Free 1/week, Standard 1/day, Pro 3/day (`coach_use`); the after-routine "next session" plan is free. Invite: 7 days Standard for both per friend after their first routine (`claim_rewards`, 046).
 
 ## Tools and release
 

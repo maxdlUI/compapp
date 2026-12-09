@@ -3,7 +3,7 @@
 // writes every time window of the last 35 and next 21 days into public.cups (the past ones let the app show weekly
 // cups as "expected" before Epic lists them, Epic only lists a few days ahead) and removes older windows.
 // {"remind": true} (030_cup_reminders.sql, every 5 minutes when one is due): sends the "45 min before" Discord DMs,
-// the evening PC reminder after a phone sign-in ("pc:first") and the "Your next session" plan ("next:plan", 044_next_plan.sql).
+// the PC reminders after a phone sign-in ("pc:first", "pc:again"), "Send it to my PC" ("pc:app", 045_get_app.sql) and the "Your next session" plan ("next:plan", 044_next_plan.sql).
 // Secrets: CITO_API_KEY, DISCORD_BOT_TOKEN. Deploy with verify_jwt = false (the cron key is checked here).
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
@@ -39,13 +39,21 @@ async function remind() {
     if (!ch?.id) continue;
     const u = Math.floor(t / 1000);
     let content = `⏰ **${clip(r.name, 100)}** starts <t:${u}:t> (<t:${u}:R>).\nWarm up now: 3 min hands, then the Cup warm-up.\n<https://repline.pages.dev/>`;
-    if (String(r.window_id).startsWith("pc:")) {
-      // the evening reminder after a phone sign-in (join function): skip it when the player already trained
+    let comps: unknown[] | undefined;
+    const GET = { type: 2, style: 5, label: "Get the Windows app", url: "https://repline.pages.dev/#get" };
+    if (r.window_id === "pc:app") {
+      // "Send it to my PC" from a phone (045_get_app.sql): the download page link, sent right away
+      content = `💻 **Repline for Windows** · free\nOpen this on your **PC**: the download starts there, then three short steps.\n<https://repline.pages.dev/#get>`;
+      comps = [{ type: 1, components: [GET] }];
+    } else if (String(r.window_id).startsWith("pc:")) {
+      // the reminders after a phone sign-in (join function, tonight and the next evening): skipped once the player trained
       const { count } = await db.from("routine_runs").select("id", { count: "exact", head: true }).eq("user_id", r.user_id);
       if (count) continue;
-      content = `🎮 Time for your first Repline routine. Open this on your **PC**: Quick Start takes 15 minutes, one map, no setup.\n<https://repline.pages.dev/#quick>`;
+      content = r.window_id === "pc:again"
+        ? `🎮 Still on for your first routine? On your **PC**: Quick Start is 15 minutes on one map. With the Windows app the timer sits over your game.`
+        : `🎮 Time for your first Repline routine. Open this on your **PC**: Quick Start takes 15 minutes, one map, no setup.`;
+      comps = [{ type: 1, components: [{ type: 2, style: 5, label: "Quick Start · 15 min", url: "https://repline.pages.dev/#quick" }, GET] }];
     }
-    let comps: unknown[] | undefined;
     if (r.window_id === "next:plan") {
       // "Your next session" (044_next_plan.sql): the plan the player built after their last routine, at the time they picked.
       // Skipped when they already started a routine since they made it, or the plan is done.
