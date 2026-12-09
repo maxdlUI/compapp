@@ -1,0 +1,196 @@
+<title>Plan in 10s</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE occasion: app trailer, Apple/Spotify-grade motion
+   IDEA the real Personal Plan screen, building itself on camera
+   PICTURE the 9:16 frame playing live, scrubbable
+   COLOUR black ground, white ink, grey set types, green only for done
+   TYPE Barlow 500/700/800
+   LAYOUT laptop: frame left, beats right; phone: frame, then beats */
+@font-face{font-family:B;font-weight:500;src:url(data:font/woff2;base64,@@F500@@)}
+@font-face{font-family:B;font-weight:700;src:url(data:font/woff2;base64,@@F700@@)}
+@font-face{font-family:B;font-weight:800;src:url(data:font/woff2;base64,@@F800@@)}
+:root{--bg:#000;--ink:#f5f5f7;--mut:#8e8e93;--line:#2c2c2e;--card:#111113}
+body{background:var(--bg);color:var(--ink);font-family:B,system-ui,sans-serif;margin:0}
+.page{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px,env(safe-area-inset-right,0px)) 48px max(5vw,16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:40px;align-items:start}
+.page h1{font-size:40px;line-height:1.05;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:#c7c7cc;font-size:17px;margin:0 0 22px;line-height:1.45}
+.view{position:relative;width:100%;aspect-ratio:9/16;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:#000}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden;background:#000}
+.ctl{display:flex;gap:10px;align-items:center;margin-top:12px}
+.ctl button{font:700 14px B,sans-serif;background:var(--ink);color:#000;border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
+.ctl input{flex:1;min-width:0;accent-color:#f5f5f7}
+.ctl span{font:600 14px B,monospace;color:var(--mut);width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.beats{list-style:none;padding:0;margin:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.beats li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.beats li b{font-size:15px;font-variant-numeric:tabular-nums}
+.beats li span{color:#c7c7cc;font-size:15px;line-height:1.4}
+.beats li.on b,.beats li.on span{color:#fff}.beats li.on{box-shadow:inset 3px 0 0 #f5f5f7;padding-left:10px}
+h2{font-size:20px;margin:28px 0 10px}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font:500 14px/1.5 ui-monospace,monospace;color:#e5e5ea;margin:0}
+.note{color:#c7c7cc;font-size:15px;line-height:1.5;margin:0}
+@media (max-width:760px){.page{grid-template-columns:minmax(0,1fr)}.view{max-width:380px;margin:0 auto}}
+/* ---------- stage (1080x1920) ---------- */
+#stage *{box-sizing:border-box}
+.bg{position:absolute;inset:-120px;background:url(@@BG@@) center/cover;filter:blur(90px) saturate(0) brightness(.55);opacity:.9}
+.vig{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 30%,transparent 0,rgba(0,0,0,.55) 60%,#000 100%)}
+.hook{position:absolute;left:84px;right:84px;top:150px}
+.hook .w{display:inline-block;font-weight:800;font-size:128px;line-height:1;letter-spacing:-4px;margin-right:28px;will-change:transform,opacity,filter}
+.clock{position:absolute;left:84px;top:440px;padding:14px 26px;border-radius:999px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.14);display:flex;align-items:center;gap:14px;font-weight:800;font-size:44px;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.clock i{width:46px;height:46px;border-radius:50%;background:#30d158;display:grid;place-items:center;font-style:normal}
+.clock i svg{width:26px;height:26px}
+.cam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 1500px}
+.panel{position:absolute;left:72px;right:72px;top:600px;border-radius:56px;background:rgba(22,22,24,.78);border:1.5px solid rgba(255,255,255,.12);box-shadow:0 60px 140px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(30px);padding:54px 56px;overflow:hidden}
+.ph{display:flex;align-items:center;gap:18px;margin-bottom:34px}
+.ph .ic{width:62px;height:62px;border-radius:18px;background:#f5f5f7;display:grid;place-items:center}
+.ph b{font-size:44px;letter-spacing:-1px}.ph span{margin-left:auto;font-size:28px;color:var(--mut);font-weight:600}
+.lbl{font-size:28px;color:var(--mut);font-weight:600;margin-bottom:16px}
+.chips{display:flex;gap:14px;position:relative;margin-bottom:34px}
+.chip{flex:1;text-align:center;font-weight:700;font-size:34px;padding:20px 0;border-radius:999px;border:1.5px solid #3a3a3e;color:#c7c7cc;position:relative;z-index:1}
+.sel{position:absolute;top:0;height:100%;border-radius:999px;background:#f5f5f7;z-index:0}
+.chip.on{color:#000}
+.ta{border-radius:30px;background:#0b0b0c;border:1.5px solid #3a3a3e;padding:34px 36px;min-height:250px;font-size:46px;line-height:1.25;font-weight:600;letter-spacing:-.5px}
+.ta .ph2{color:#5a5a5e}
+.caret{display:inline-block;width:5px;height:54px;background:#f5f5f7;vertical-align:-8px;margin-left:3px;border-radius:2px}
+.btn{margin-top:34px;height:120px;border-radius:999px;display:grid;place-items:center;font-weight:800;font-size:42px;color:#000;background:linear-gradient(180deg,#fff,#dcdce0);box-shadow:0 20px 60px rgba(255,255,255,.18),inset 0 -2px 0 rgba(0,0,0,.08);position:relative;overflow:hidden}
+.btn .sh{position:absolute;top:0;bottom:0;width:220px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);transform:skewX(-20deg)}
+.inwrap{overflow:hidden}
+.got{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+.got span{font-weight:700;font-size:32px;padding:14px 26px;border-radius:999px;background:#2c2c2e;color:#f5f5f7;display:inline-block}
+.rt{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:22px}
+.rt b{font-size:58px;letter-spacing:-1.5px}.rt span{font-size:30px;color:var(--mut);font-weight:600}
+.sbar{display:flex;gap:8px;height:18px;margin-bottom:30px}
+.sbar i{border-radius:9px;display:block;transform-origin:0 50%}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:28px;align-items:center;padding:20px 0;border-top:1.5px solid #232325}
+.row img{width:150px;height:96px;border-radius:18px;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.row b{display:block;font-size:38px;letter-spacing:-.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row em{display:block;font-style:normal;font-size:28px;color:var(--mut);margin-top:4px}
+.row .m{font-weight:800;font-size:38px;font-variant-numeric:tabular-nums}
+.start{margin-top:30px;height:120px;border-radius:999px;display:grid;place-items:center;font-weight:800;font-size:42px;color:#000;background:linear-gradient(180deg,#fff,#dcdce0)}
+.foot{position:absolute;left:0;right:0;bottom:120px;text-align:center;font-weight:700;font-size:36px;color:#c7c7cc}
+.flash{position:absolute;inset:0;background:#fff;pointer-events:none}
+</style>
+
+<div class="page" id="page">
+  <div>
+    <div class="view" id="view"><div id="stage">
+      <div class="bg" id="bg"></div><div class="vig"></div>
+      <div class="hook" id="hook"></div>
+      <div class="clock" id="clock"><span id="clk">0.0 s</span><i id="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
+      <div class="cam" id="cam"><div class="panel" id="panel">
+        <div class="ph"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 3l2.2 5.6L20 9.3l-4.5 3.9L17 19l-5-3-5 3 1.5-5.8L4 9.3l5.8-.7z" fill="#000"/></svg></div><b>Personal Plan</b><span id="phs">Made for you</span></div>
+        <div class="inwrap" id="inwrap"><div id="inner">
+          <div class="lbl">Time</div>
+          <div class="chips" id="chips"><div class="sel" id="sel"></div><div class="chip">15</div><div class="chip">30</div><div class="chip">45</div><div class="chip">60</div><div class="chip">90</div></div>
+          <div class="lbl">What do you want to train?</div>
+          <div class="ta" id="ta"></div>
+          <div class="btn" id="btn"><span>Build my routine</span><div class="sh" id="sh"></div></div>
+        </div></div>
+        <div id="out">
+          <div class="lbl" id="gl">What I understood</div>
+          <div class="got" id="got"><span>45 min</span><span>Edits</span><span>Cup tomorrow</span></div>
+          <div class="rt" id="rt"><b>Edits, cup-ready</b><span>5 sets · 45 min</span></div>
+          <div class="sbar" id="sbar"></div>
+          <div id="rows"></div>
+          <div class="start" id="start">Start this routine</div>
+        </div>
+      </div></div>
+      <div class="flash" id="flash"></div>
+    </div></div>
+    <div class="ctl"><button id="pp" type="button">Pause</button><input id="scrub" type="range" min="0" max="12" step="0.01" value="0" aria-label="Time"><span id="tt">0.0</span></div>
+  </div>
+  <div>
+    <h1>Your plan in 10 seconds</h1>
+    <p class="lead">TikTok, 12 s loop, 1080×1920 at 60 fps. Pure motion graphics of the real Personal Plan screen: same texts, same sets, same result layout as the app. Tap a beat to jump there.</p>
+    <ul class="beats" id="beats"></ul>
+    <h2>Sound</h2>
+    <p class="note">Beat at 128 bpm (our own generator, free), UI sounds on every key event: soft key ticks while typing, a click on "Build", a whoosh per set card, a bright ping on the green check. No voice: the text carries it, and a trailer reads better without one. If you want a voice anyway, Liam says only the hook.</p>
+    <h2>Caption</h2>
+<pre>45 min, bad edits, cup tomorrow. Here's your plan.
+Type what you want to fix, get a routine with real maps and timers.
+Save it for your next cup.
+What would you type in? 👇
+#fortnite #fortnitetips #fortnitecompetitive #fncs #fortniteedits</pre>
+  </div>
+</div>
+
+<script>
+const IMG=@@IMGS@@;
+const SETS=[["Tjino Tracking","Warm hands first",8,IMG.k,"#d6d6da"],["Edit wall","Clean first, then fast",12,IMG.v,"#b2b2b8"],["Freebuild · 110%","Edits under speed",10,IMG.a,"#b2b2b8"],["Piece control","Edits in a fight",10,IMG.v,"#8c8c92"],["Cup check","Nothing new before a cup",5,IMG.p,"#68686e"]];
+const TEXT="45 min, my edits are bad. Cup tomorrow.";
+const T=12;
+const BEATS=[[0,"Hook","“Your plan in 10 seconds.” word by word, blur to sharp. Stopwatch starts top right."],[0.7,"Panel","Personal Plan card rises in on a spring. Background: blurred map, slow drift."],[1.2,"Time","Selector glides 30 → 45 min."],[1.6,"Typing","Camera pushes in, the request types itself with a caret."],[4.35,"Build","Button press, shine sweep, white flash frame."],[4.7,"Understood","Input folds away. Chips pop: 45 min · Edits · Cup tomorrow."],[5.4,"Routine","Title, then the set bar grows segment by segment."],[5.8,"Sets","Five sets fly in one after another, with map pictures and minutes."],[7.7,"Done","Stopwatch stops at 7.1 s, green check, ping."],[8.2,"Start","“Start this routine” glows. Camera eases out."],[11.3,"Loop","Fades back to the first frame, so it loops."]];
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,d)=>cl((t-a)/d);
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const spr=x=>x<=0?0:x>=1?1:1-Math.exp(-6.5*x)*Math.cos(9.5*x); // overshoot spring
+const lerp=(a,b,x)=>a+(b-a)*x;
+// build static parts
+const hw="Your plan in 10 seconds.".split(" ");$("hook").innerHTML=hw.map((w,i)=>`<span class="w">${w}</span>`+(i==1?"<br>":"")).join("");
+$("sbar").innerHTML=SETS.map(s=>`<i style="flex:${s[2]};background:${s[4]}"></i>`).join("");
+$("rows").innerHTML=SETS.map((s,i)=>`<div class="row"><img src="${s[3]}" alt=""><span style="min-width:0"><b>${i+1} · ${s[0]}</b><em>${s[1]}</em></span><span class="m">${s[2]} min</span></div>`).join("");
+const chipEls=[...document.querySelectorAll(".chip")];
+let innerH=0;
+function render(t){
+  // hook words
+  document.querySelectorAll(".hook .w").forEach((w,i)=>{const x=eo(p(t,0.05+i*0.09,0.45));w.style.opacity=x;w.style.transform=`translateY(${(1-x)*60}px)`;w.style.filter=`blur(${(1-x)*16}px)`;});
+  const hk=$("hook");hk.style.transform=`translateY(${-eio(p(t,4.6,0.8))*40}px)`;
+  // bg drift
+  $("bg").style.transform=`translate(${Math.sin(t*0.5)*40}px,${Math.cos(t*0.4)*30}px) scale(${1.05+t*0.004})`;
+  // clock
+  const c0=0.6,c1=7.7,el=cl(t-c0,0,c1-c0);$("clk").textContent=el.toFixed(1)+" s";
+  const ck=$("clock");ck.style.opacity=eo(p(t,0.3,0.4));
+  const okx=spr(p(t,c1,0.6));$("ok").style.transform=`scale(${okx})`;$("ok").style.opacity=cl(okx*3);
+  ck.style.transform=`scale(${1+Math.sin(p(t,c1,0.35)*Math.PI)*0.12})`;ck.style.transformOrigin="0 50%";
+  // panel in
+  const pin=spr(p(t,0.55,1.0));$("panel").style.transform=`translateY(${(1-pin)*700}px)`;$("panel").style.opacity=cl(p(t,0.55,0.25));
+  // camera: push in while typing, ease out for result
+  const zin=eio(p(t,1.5,0.9)), zout=eio(p(t,4.5,1.1)), zend=eio(p(t,8.2,3));
+  const s=lerp(1,1.06,zin)*lerp(1,1/1.06,zout)*lerp(1,1.04,zend), ty=0;
+  $("cam").style.transform=`translateY(${ty}px) scale(${s})`;
+  // time chips 30 -> 45
+  const cw=chipEls[0].offsetWidth,gap=14,sx=eio(p(t,1.2,0.45)),pos=lerp(1,2,sx);
+  $("sel").style.left=pos*(cw+gap)+"px";$("sel").style.width=cw+"px";
+  chipEls.forEach((c,i)=>c.classList.toggle("on",Math.abs(pos-i)<0.5));
+  // typing
+  const n=Math.floor(cl((t-1.75)/2.4)*TEXT.length);const blink=(t*2.2%1)<.6||(t>1.6&&t<4.2);
+  $("ta").innerHTML=(n?`<span>${TEXT.slice(0,n)}</span>`:`<span class="ph2">e.g. 45 min, my box fights are bad…</span>`)+(t<4.5&&blink?'<span class="caret"></span>':"");
+  // button press + shine
+  const pr=p(t,4.25,0.3),press=pr>0&&pr<1?Math.sin(pr*Math.PI):0;$("btn").style.transform=`scale(${1-press*0.06})`;
+  $("sh").style.left=lerp(-300,1100,eio(p(t,4.3,0.6)))+"px";
+  $("flash").style.opacity=Math.max(0,0.22*(1-p(t,4.42,0.35)))*(t>4.42?1:0);
+  // fold input away
+  if(!innerH)innerH=$("inner").offsetHeight;const fold=eio(p(t,4.55,0.6));
+  $("inwrap").style.height=(innerH*(1-fold))+"px";$("inner").style.opacity=1-p(t,4.5,0.3);$("inner").style.transform=`translateY(${-fold*80}px)`;
+  $("phs").style.opacity=p(t,5.2,0.4);
+  // result
+  const out=$("out");out.style.display=t>4.6?"block":"none";
+  $("gl").style.opacity=eo(p(t,4.75,0.3));
+  [...$("got").children].forEach((e,i)=>{const x=spr(p(t,4.85+i*0.14,0.6));e.style.transform=`scale(${x})`;e.style.opacity=cl(x*2);});
+  const rx=eo(p(t,5.35,0.45));$("rt").style.opacity=rx;$("rt").style.transform=`translateY(${(1-rx)*30}px)`;
+  [...$("sbar").children].forEach((e,i)=>{e.style.transform=`scaleX(${eo(p(t,5.5+i*0.1,0.45))})`;});
+  [...$("rows").children].forEach((e,i)=>{const x=spr(p(t,5.8+i*0.28,0.75));e.style.opacity=cl(p(t,5.8+i*0.28,0.2));e.style.transform=`translateX(${(1-x)*900}px)`;});
+  const st=spr(p(t,8.2,0.8));$("start").style.opacity=cl(st*2);$("start").style.transform=`scale(${0.85+0.15*st})`;
+  const glow=t>9?0.25+0.15*Math.sin((t-9)*3):0.25*cl(st);$("start").style.boxShadow=`0 0 ${80}px rgba(255,255,255,${glow})`;
+  // loop fade
+  const lf=p(t,11.3,0.7);$("stage").style.filter=lf>0?`brightness(${1-lf})`:"none";
+}
+// player
+const view=$("view"),stage=$("stage");
+function fit(){stage.style.transform=`scale(${view.clientWidth/1080})`;}
+const RENDER=location.hash==="#render";
+if(RENDER){document.body.innerHTML="";document.body.appendChild(stage);stage.style.transform="none";document.body.style.background="#000";window.render=render;render(0);}
+else{
+  addEventListener("resize",fit);fit();
+  $("beats").innerHTML=BEATS.map(b=>`<li data-t="${b[0]}"><b>${b[0].toFixed(1)} s</b><span><strong>${b[1]}.</strong> ${b[2]}</span></li>`).join("");
+  let play=true,t0=performance.now(),cur=0;
+  const li=[...document.querySelectorAll(".beats li")];
+  function frame(now){if(play)cur=((now-t0)/1000)%T;render(cur);$("scrub").value=cur;$("tt").textContent=cur.toFixed(1);
+    let k=0;BEATS.forEach((b,i)=>{if(cur>=b[0])k=i});li.forEach((e,i)=>e.classList.toggle("on",i===k));requestAnimationFrame(frame);}
+  requestAnimationFrame(frame);
+  $("pp").onclick=()=>{play=!play;$("pp").textContent=play?"Pause":"Play";if(play)t0=performance.now()-cur*1000;};
+  $("scrub").oninput=e=>{cur=+e.target.value;play=false;$("pp").textContent="Play";};
+  li.forEach(e=>e.onclick=()=>{cur=+e.dataset.t;t0=performance.now()-cur*1000;});
+}
+</script>
