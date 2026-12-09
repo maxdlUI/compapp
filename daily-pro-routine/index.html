@@ -1462,6 +1462,52 @@ html.anim .rp-c { animation: rpDeal .5s cubic-bezier(.2,.8,.2,1) both; animation
 .pmode-tag { font: 600 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; color: #000; background: #f5f5f7; }
 .pmode-tag.free { color: #d1d1d6; background: none; box-shadow: inset 0 0 0 1px var(--steel); }
 @media (prefers-reduced-motion: reduce) { :root:not(.anim) .pm[aria-checked="true"]::after { animation: none; display: none; } }
+/* Routine picker: poster cards (owner's pick 8 Dec 2026, draft "Picker A") */
+.goal.poster { padding: 0; gap: 0; min-height: 0; align-content: start; background: #0e0e0e; border-radius: 28px; }
+.goal.poster.tall { min-height: 0; }
+.gp-hero { position: relative; display: block; height: 120px; }
+.gp-hero > img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; background: #0b0b0c; transition: transform .6s var(--ease); }
+.goal.poster:hover .gp-hero > img { transform: scale(1.04); }
+.gp-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,14,14,0) 30%, #0e0e0e); }
+.gp-stack { position: absolute; left: 24px; bottom: -14px; display: flex; z-index: 1; }
+.gp-stack > img, .gp-stack > span { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; box-shadow: 0 0 0 3px #0e0e0e; background: #1d1d1f; }
+.gp-stack > * + * { margin-left: -10px; }
+.gp-stack > span { display: grid; place-items: center; font-size: 13px; font-weight: 600; color: #aeaeb2; }
+.gp-tag { position: absolute; right: 16px; top: 16px; z-index: 1; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 10px; background: #f5f5f7; color: #000; }
+.gp-body { display: grid; gap: 6px; padding: 28px 24px 22px; }
+.goal.poster .gt { font-size: 26px; }
+.goal.poster .meta { margin-top: 8px; font-size: 13px; color: #d1d1d6; }
+.goal.poster .arr { background: #f5f5f7; color: #000; font-weight: 700; }
+.goal.poster:hover .arr { transform: translateX(3px); }
+.goal.poster.pp-card { box-shadow: inset 0 0 0 2px #f5f5f7; }
+.goal.poster.pp-card .gp-hero { margin: 2px 2px 0; }
+.goal.poster.pp-card .gp-hero > img { border-radius: 26px 26px 0 0; }
+.goal.poster .devtag { margin-bottom: 4px; }
+.pro-card-pick { background: #0e0e0e; border-radius: 28px; }
+.lens .len { background: #0e0e0e; }
+.lens .len:hover { background: #161618; }
+.len-bar { display: flex; gap: 2px; margin-top: 10px; }
+.len-bar i { height: 6px; border-radius: 3px; background: #f5f5f7; min-width: 2px; }
+.len.locked .len-bar i { background: #636366; }
+.len.start { box-shadow: inset 0 0 0 2px #f5f5f7; }
+/* Timer: ambient light (owner's pick 8 Dec 2026, draft "Timer C") */
+#v-training { position: relative; isolation: isolate; }
+#v-training:fullscreen { background: #000; overflow: auto; }
+.tr-amb { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.tr-amb img { position: absolute; left: 4%; top: 2%; width: 92%; height: min(88%, 760px); object-fit: cover; filter: blur(90px) saturate(.2); opacity: 0; transition: opacity 1.2s var(--ease); }
+.tr-amb img.on { opacity: .55; }
+#v-training .stage, #v-training .info .card { background: rgba(20,20,22,.55); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); border-radius: 32px; -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
+#v-training .stage[data-type="rest"] { background: rgba(16,16,18,.7); }
+#v-training .dial-mid .t { text-shadow: 0 0 40px rgba(255,255,255,.25); }
+#v-training .dial .tr-trk { stroke: rgba(255,255,255,.12); }
+#v-training .dial .tr-arc { stroke: #fff; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(255,255,255,.8)); transition: stroke-dasharray .25s linear; }
+#v-training .dial .tr-head { fill: #fff; filter: drop-shadow(0 0 8px #fff); transition: cx .25s linear, cy .25s linear; }
+#v-training .round { background: rgba(255,255,255,.1); }
+#v-training .round:hover { background: rgba(255,255,255,.18); }
+#v-training .shot { box-shadow: none; }
+#v-training .next-list li { border-top-color: rgba(255,255,255,.08); }
+#v-training .next-list li:first-child { border-top: 0; }
+#v-training div.code { background: rgba(0,0,0,.5); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); border-radius: 18px; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2024,6 +2070,7 @@ select.tm-in { appearance: auto; }
 
 <!-- Training -->
 <main class="view wrap flowv" data-view="training" id="v-training" hidden style="padding-top:24px">
+  <div class="tr-amb" aria-hidden="true"><img id="tr-amb" alt=""></div>
   <button class="back" type="button" data-go="plan">Plan</button>
   <div class="train">
     <section class="stage" id="stage" data-status="bereit" aria-label="Timer">
@@ -3558,7 +3605,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.42.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.43.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -3812,6 +3859,28 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
 
   /* ---------- Home ---------- */
   /* the sets inside a routine as a strip of pictures (Normal length, or the only one) */
+  function goalImgs(z) {
+    let ls = z.lengths || [], l = ls[1] || ls[0];
+    if (z.start) l = quickGoal().lengths[0];
+    if (z.quick) { const a = goal("aim"), m = goal("mechanics"); l = { sets: [].concat(a && a.lengths[0] ? a.lengths[0].sets : [], m && m.lengths[0] ? m.lengths[0].sets : []) }; }
+    if (!l || !l.sets) return { imgs: [], rest: 0 };
+    const seen = new Set(), imgs = [], all = [];
+    l.sets.forEach((b) => { if (b && b.img && !seen.has(b.img)) { seen.add(b.img); all.push(b.img); if (imgs.length < 4) imgs.push(b.img); } });
+    return { imgs, rest: l.sets.length - imgs.length, all };
+  }
+  // Big picture on a poster card: a map or art picture (no screenshots of menus), a different one per card where possible.
+  let heroUsed = new Set();
+  function heroOf(all) {
+    const ok = all.filter((u) => /\/(map|art)-/.test(u));
+    const pick = ok.find((u) => !heroUsed.has(u)) || ok[0] || all[0] || "";
+    if (pick) heroUsed.add(pick);
+    return pick;
+  }
+  // Poster card (routine picker): the routine's first set picture on top, its sets as a small stack.
+  function posterTop(imgs, rest, tag, hero) {
+    if (!imgs.length) return tag ? `<span class="gp-hero"><span class="gp-tag">${tag}</span></span>` : "";
+    return `<span class="gp-hero" aria-hidden="true"><img src="${esc(thumbOf(hero || imgs[0]))}" alt="" loading="lazy" decoding="async"><span class="gp-stack">${imgs.map((u) => `<img src="${esc(thumbOf(u))}" alt="" loading="lazy" decoding="async">`).join("")}${rest > 0 ? `<span>+${rest}</span>` : ""}</span>${tag ? `<span class="gp-tag">${tag}</span>` : ""}</span>`;
+  }
   function goalStrip(z) {
     let ls = z.lengths || [], l = ls[1] || ls[0];
     if (z.start) l = quickGoal().lengths[0];
@@ -3831,12 +3900,17 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     else a.href = "#goal";
     const ts = (z.lengths || []).map((l) => totalMin(l.sets)).filter((x) => x != null);
     const range = ts.length ? (ts.length > 1 ? `${fmtMin(Math.min(...ts))} – ${fmtMin(Math.max(...ts))}` : fmtMin(ts[0])) : (z.range || "");
+    if (mode === "pick") {
+      const gi = goalImgs(z);
+      a.classList.add("poster");
+      a.innerHTML = `${posterTop(gi.imgs, gi.rest, "", heroOf(gi.all))}<span class="gp-body">${z.dev ? '<span class="devtag">For devs only</span>' : ""}<span class="gt">${esc(z.name)}</span><span class="gd">${esc(z.text)}</span><span class="meta"><span>${esc(range)}</span><span class="arr" aria-hidden="true">›</span></span></span>`;
+    } else
     a.innerHTML = `${goalStrip(z) || `<svg class="gi" aria-hidden="true"><use href="#${z.icon}"/></svg>`}<span style="display:grid;gap:8px">${z.dev ? '<span class="devtag">For devs only</span>' : ""}<span class="gt">${esc(z.name)}</span><span class="gd">${esc(z.text)}</span><span class="meta"><span>${esc(range)}</span><span class="arr" aria-hidden="true">›</span></span></span>`;
     a.addEventListener("click", (e) => { e.preventDefault(); if (z.start) { go("quick"); return; } if (z.quick) { go("goal"); return; } if (S.goal !== z.id) { S.goal = z.id; S.len = null; resetRun(); } save(); go("length"); });
     return a;
   }
   // Personal Plan (the coach): stands out with a band on top, a ring in the player's set colours and their own sets.
-  function aiCard() {
+  function aiCard(mode) {
     const a = document.createElement("a");
     a.className = "goal g-ki pp-card"; a.href = "#ai";
     const z = coachGoal(), sets = z ? z.lengths[0].sets : null;
@@ -3848,6 +3922,11 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     pool.forEach((b) => { if (b && b.img && !seen.has(b.img) && imgs.length < 3) { seen.add(b.img); imgs.push(b.img); } });
     const rest = sets ? Math.max(0, sets.length - imgs.length) : 2;
     const tot = sets ? totalMin(sets) : null;
+    if (mode === "pick") {
+      a.classList.add("poster");
+      a.innerHTML = `${posterTop(imgs, rest, "Made for you", heroOf(pool.map((b) => b && b.img).filter(Boolean)))}<span class="gp-body"><span class="gt">Personal Plan</span><span class="gd">${z ? "Your routine for today is ready." : "A routine made for you. New every day."}</span><span class="meta"><span>${z && tot ? "Built today · " + fmtMin(tot) : "Standard &amp; Pro · 15 min – 8 h"}</span><span class="arr" aria-hidden="true">›</span></span></span>`;
+      return a;
+    }
     a.innerHTML = `<span class="pp-band">Made for you · new every day</span><span class="gstrip" aria-hidden="true">${ring}${imgs.map((u) => `<img src="${esc(thumbOf(u))}" alt="" loading="lazy" decoding="async">`).join("")}${rest > 0 ? `<span>+${rest}</span>` : ""}</span><span style="display:grid;gap:8px"><span class="pp-pers">Personal</span><span class="gt">Personal Plan</span><span class="gd">${z ? "Your routine for today is ready." : "A routine made for you. New every day."}</span><span class="meta"><span>${z && tot ? "Built today · " + fmtMin(tot) : "Standard &amp; Pro · 15 min – 8 h"}</span><span class="arr" aria-hidden="true">›</span></span></span>`;
     return a;
   }
@@ -3881,14 +3960,14 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
 
   /* ---------- Steps ---------- */
   function buildPick() {
-    const g = $("pick-goals"); g.innerHTML = "";
+    const g = $("pick-goals"); g.innerHTML = ""; heroUsed = new Set();
     g.appendChild(goalCard(QUICK_CARD, "pick"));
     GOALS.forEach((z) => g.appendChild(goalCard(z, "pick")));
     const pr = document.createElement("div");
     pr.className = "goal g-ki pro-card-pick";
     pr.innerHTML = `<svg class="gi" aria-hidden="true"><use href="#i-cup"/></svg><span style="display:grid;gap:8px"><span><span class="pro" style="margin-left:0">✦ Pro</span> <span class="soon" style="margin-left:6px">Coming Soon</span></span><span class="gt">Pro routines</span><span class="gd">Routines from pros and partners.</span></span>`;
     g.appendChild(pr);
-    g.appendChild(aiCard());
+    g.appendChild(aiCard("pick"));
     buildMy();
   }
   function buildMy() {
@@ -3931,7 +4010,9 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       b.type = "button"; b.className = "len"; b.setAttribute("aria-pressed", S.len === l.id ? "true" : "false");
       const locked = lengthLocked(goal(S.goal), l);
       if (locked) b.classList.add("locked");
-      b.innerHTML = `<span class="small">${esc(l.name)}${locked ? ' <span class="lock">🔒 <b>Standard</b></span>' : ""}</span><span><span class="stat">${fmtMin(t)}</span><br><span class="small">${bl.length} sets</span>${newP && l === shortest ? '<br><span class="len-tag">Start here</span>' : t >= 180 ? `<br><span class="small">End any time, every minute counts</span>` : ""}</span>`;
+      if (newP && l === shortest) b.classList.add("start");
+      const bar = `<span class="len-bar" aria-hidden="true">${bl.map((x) => `<i style="flex:${Math.max(1, x.min || 5)} 1 0"></i>`).join("")}</span>`;
+      b.innerHTML = `<span class="small">${esc(l.name)}${locked ? ' <span class="lock">🔒 <b>Standard</b></span>' : ""}</span><span><span class="stat">${fmtMin(t)}</span><br><span class="small">${bl.length} sets</span>${bar}${newP && l === shortest ? '<span class="len-tag">Start here</span>' : t >= 180 ? `<span class="small" style="display:block;margin-top:6px">End any time, every minute counts</span>` : ""}</span>`;
       b.addEventListener("click", () => { if (locked) { toast("Standard unlocks every length."); go("plans"); return; } if (S.len !== l.id) { S.len = l.id; resetRun(); } save(); go("plan"); });
       box.appendChild(b);
     });
@@ -4087,9 +4168,29 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (b.min != null) return elapsed() / (b.min * 60000);
     return S.status === "bereit" ? 0 : Math.min(0.92, 0.08 + elapsed() / 600000 * 0.84);
   }
+  // Timer ring (ambient light design, 8 Dec 2026): one glowing arc for the current set, a dot at its end.
+  function trRing(p) {
+    const svg = $("tr-dial").querySelector("svg"), arc = svg.querySelector(".tr-arc"), hd = svg.querySelector(".tr-head");
+    if (!arc) return;
+    p = clamp(p || 0, 0, 1);
+    arc.setAttribute("stroke-dasharray", `${p * C} ${C}`);
+    hd.setAttribute("cx", 100 + R * Math.cos(p * 2 * Math.PI)); hd.setAttribute("cy", 100 + R * Math.sin(p * 2 * Math.PI));
+    hd.style.opacity = p > 0 ? 1 : 0;
+  }
+  // The current set's picture, blurred, as soft light behind the timer.
+  function ambient(b) {
+    const im = $("tr-amb"); if (!im) return;
+    const u = b && b.img ? thumbOf(b.img) : "";
+    if (!u) { im.classList.remove("on"); im.removeAttribute("src"); return; }
+    if (im.getAttribute("src") === u) { im.classList.add("on"); return; }
+    im.classList.remove("on");
+    im.onload = () => im.classList.add("on");
+    im.src = u;
+  }
   function buildTraining() {
     const bl = list(), b = cur(), z = goal(S.goal), l = length(S.goal, S.len);
-    drawDial($("tr-dial").querySelector("svg"), bl.map((x) => ({ w: x.min || 1, color: tcol(x), cur: x === b })), { fill: true });
+    $("tr-dial").querySelector("svg").innerHTML = `<circle class="tr-trk" cx="100" cy="100" r="${R}" fill="none" stroke-width="4"></circle><circle class="tr-arc" cx="100" cy="100" r="${R}" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 ${C}"></circle><circle class="tr-head" cx="${100 + R}" cy="100" r="5"></circle>`;
+    ambient(b);
     $("stage").dataset.type = b.type;
     $("stage").style.setProperty("--sc", tcol(b));
     $("tr-pos").innerHTML = `<i style="background:${tcol(b)}"></i>${TYPES[b.type].label} · Set ${S.b + 1} of ${bl.length}`;
@@ -4157,7 +4258,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     else main.textContent = S.status === "laeuft" ? "Pause" : (S.status === "pause" ? "Resume" : "Start");
     main.disabled = kill && S.status !== "fertig" && !swm;
     rb.disabled = swm ? false : kill ? killsDone(S.b) === 0 : (S.status === "bereit" && e === 0);
-    fillDial($("tr-dial").querySelector("svg"), bl.map((_, i) => fillFor(i)));
+    trRing(fillFor(S.b));
     gameUI();
     document.title = swm ? `Get ready ${$("tr-clock").textContent} · Repline` : S.status === "laeuft" && !kill ? `${$("tr-clock").textContent} · Repline` : (window.__rlTitle = window.__rlTitle || document.title);
     pushOverlay();
