@@ -40,7 +40,7 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
 .clock i{width:46px;height:46px;border-radius:50%;background:#30d158;display:grid;place-items:center;font-style:normal}
 .clock i svg{width:26px;height:26px}
 .cam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 1500px}
-.panel{position:absolute;left:72px;right:72px;top:600px;border-radius:56px;background:rgba(22,22,24,.78);border:1.5px solid rgba(255,255,255,.12);box-shadow:0 60px 140px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(30px);padding:54px 56px;overflow:hidden}
+.panel{position:absolute;left:72px;right:72px;top:600px;max-height:1500px;border-radius:56px;background:rgba(22,22,24,.78);border:1.5px solid rgba(255,255,255,.12);box-shadow:0 60px 140px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(30px);padding:54px 56px;overflow:hidden}
 .ph{display:flex;align-items:center;gap:18px;margin-bottom:34px}
 .ph .ic{width:62px;height:62px;border-radius:18px;background:#f5f5f7;display:grid;place-items:center}
 .ph b{font-size:44px;letter-spacing:-1px}.ph span{margin-left:auto;font-size:28px;color:var(--mut);font-weight:600}
@@ -62,11 +62,27 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
 .sbar{display:flex;gap:8px;height:18px;margin-bottom:30px}
 .sbar i{border-radius:9px;display:block;transform-origin:0 50%}
 .row{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:28px;align-items:center;padding:20px 0;border-top:1.5px solid #232325}
-.row img{width:150px;height:96px;border-radius:18px;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.row img{width:150px;height:96px;border-radius:18px;object-fit:cover;filter:saturate(1.15)}
 .row b{display:block;font-size:38px;letter-spacing:-.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row em{display:block;font-style:normal;font-size:28px;color:var(--mut);margin-top:4px}
 .row .m{font-weight:800;font-size:38px;font-variant-numeric:tabular-nums}
 .start{margin-top:30px;height:120px;border-radius:999px;display:grid;place-items:center;font-weight:800;font-size:42px;color:#000;background:linear-gradient(180deg,#fff,#dcdce0)}
+.cap{position:absolute;left:84px;right:84px;top:150px;font-weight:800;font-size:104px;line-height:1;letter-spacing:-3px}
+.cap span{position:absolute;left:0;top:0;white-space:nowrap}
+#ctn{will-change:transform}
+.bot{margin-top:46px;padding-top:40px;border-top:1.5px solid #232325}
+.bh{display:flex;gap:20px;align-items:center;margin-bottom:28px}
+.bic{width:76px;height:76px;border-radius:50%;background:#f5f5f7;display:grid;place-items:center;flex:none}
+.bh b{display:block;font-size:42px;letter-spacing:-.5px}.bh span{font-size:28px;color:var(--mut)}
+.bm{border-radius:34px;padding:30px 36px;font-size:40px;line-height:1.3;font-weight:600;margin-bottom:20px;max-width:88%;transform-origin:0 0}
+.bt{background:#232325;border-top-left-radius:10px}
+.me{background:#f5f5f7;color:#000;margin-left:auto;border-top-right-radius:10px;transform-origin:100% 0}
+.bm p{margin:0 0 10px}.bm p:last-child{margin:0}
+.dots{display:inline-flex;gap:12px;padding:30px 36px}.dots i{width:16px;height:16px;border-radius:50%;background:#c7c7cc;display:block}
+.bin{display:flex;gap:16px;align-items:center;margin-top:10px}
+.bq{flex:1;min-width:0;border-radius:999px;background:#0b0b0c;border:1.5px solid #3a3a3e;padding:26px 32px;font-size:34px;font-weight:600;white-space:nowrap;overflow:hidden}
+.bq .ph2{color:#5a5a5e}
+.bs{border-radius:999px;background:#f5f5f7;color:#000;font-weight:800;font-size:32px;padding:26px 36px}
 .foot{position:absolute;left:0;right:0;bottom:120px;text-align:center;font-weight:700;font-size:36px;color:#c7c7cc}
 .flash{position:absolute;inset:0;background:#fff;pointer-events:none}
 </style>
@@ -75,9 +91,9 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
   <div>
     <div class="view" id="view"><div id="stage">
       <div class="bg" id="bg"></div><div class="vig"></div>
-      <div class="hook" id="hook"></div>
+      <div class="hook" id="hook"></div><div class="cap" id="cap"><span id="c1">Tips right after.</span><span id="c2">Ask it anything.</span></div>
       <div class="clock" id="clock"><span id="clk">0.0 s</span><i id="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
-      <div class="cam" id="cam"><div class="panel" id="panel">
+      <div class="cam" id="cam"><div class="panel" id="panel"><div id="ctn">
         <div class="ph"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 3l2.2 5.6L20 9.3l-4.5 3.9L17 19l-5-3-5 3 1.5-5.8L4 9.3l5.8-.7z" fill="#000"/></svg></div><b>Personal Plan</b><span id="phs">Made for you</span></div>
         <div class="inwrap" id="inwrap"><div id="inner">
           <div class="lbl">Time</div>
@@ -93,15 +109,26 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
           <div class="sbar" id="sbar"></div>
           <div id="rows"></div>
           <div class="start" id="start">Start this routine</div>
+          <div class="bot" id="bot">
+            <div class="bh"><span class="bic"><svg width="40" height="40" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="4" fill="#000"/><circle cx="9.5" cy="13" r="1.6" fill="#f5f5f7"/><circle cx="14.5" cy="13" r="1.6" fill="#f5f5f7"/><path d="M12 7V4" stroke="#000" stroke-width="2" stroke-linecap="round"/></svg></span><div><b>Repline Bot</b><span>Tips for this routine. Ask me anything about it.</span></div></div>
+            <div id="log">
+              <div class="bm bt dots" id="d1"><i></i><i></i><i></i></div>
+              <div class="bm bt" id="m1"><p>• Edit wall: clean first, then fast. Never rush an edit.</p><p>• Freebuild 110%: pure speed, small mistakes are fine.</p><p>• Cup tomorrow: same settings, nothing new.</p></div>
+              <div class="bm me" id="m2">How do I stop misediting under pressure?</div>
+              <div class="bm bt dots" id="d2"><i></i><i></i><i></i></div>
+              <div class="bm bt" id="m3">Play the Edit wall at 90% until 10 edits in a row are clean. Then back to 110%. In real fights, edit only when your crosshair is already on the wall.</div>
+            </div>
+            <div class="bin"><div class="bq" id="bq"></div><div class="bs" id="bs">Send</div></div>
+          </div>
         </div>
-      </div></div>
+      </div></div></div>
       <div class="flash" id="flash"></div>
     </div></div>
-    <div class="ctl"><button id="pp" type="button">Pause</button><input id="scrub" type="range" min="0" max="12" step="0.01" value="0" aria-label="Time"><span id="tt">0.0</span></div>
+    <div class="ctl"><button id="pp" type="button">Pause</button><input id="scrub" type="range" min="0" max="19" step="0.01" value="0" aria-label="Time"><span id="tt">0.0</span></div>
   </div>
   <div>
     <h1>Your plan in 10 seconds</h1>
-    <p class="lead">TikTok, 12 s loop, 1080×1920 at 60 fps. Pure motion graphics of the real Personal Plan screen: same texts, same sets, same result layout as the app. Tap a beat to jump there.</p>
+    <p class="lead">TikTok, 19 s loop, 1080×1920 at 60 fps. Pure motion graphics of the real Personal Plan screen: same texts, same sets, same result layout as the app. Tap a beat to jump there.</p>
     <ul class="beats" id="beats"></ul>
     <h2>Sound</h2>
     <p class="note">Beat at 128 bpm (our own generator, free), UI sounds on every key event: soft key ticks while typing, a click on "Build", a whoosh per set card, a bright ping on the green check. No voice: the text carries it, and a trailer reads better without one. If you want a voice anyway, Liam says only the hook.</p>
@@ -118,8 +145,8 @@ What would you type in? 👇
 const IMG=@@IMGS@@;
 const SETS=[["Tjino Tracking","Warm hands first",8,IMG.k,"#d6d6da"],["Edit wall","Clean first, then fast",12,IMG.v,"#b2b2b8"],["Freebuild · 110%","Edits under speed",10,IMG.a,"#b2b2b8"],["Piece control","Edits in a fight",10,IMG.v,"#8c8c92"],["Cup check","Nothing new before a cup",5,IMG.p,"#68686e"]];
 const TEXT="45 min, my edits are bad. Cup tomorrow.";
-const T=12;
-const BEATS=[[0,"Hook","“Your plan in 10 seconds.” word by word, blur to sharp. Stopwatch starts top right."],[0.7,"Panel","Personal Plan card rises in on a spring. Background: blurred map, slow drift."],[1.2,"Time","Selector glides 30 → 45 min."],[1.6,"Typing","Camera pushes in, the request types itself with a caret."],[4.35,"Build","Button press, shine sweep, white flash frame."],[4.7,"Understood","Input folds away. Chips pop: 45 min · Edits · Cup tomorrow."],[5.4,"Routine","Title, then the set bar grows segment by segment."],[5.8,"Sets","Five sets fly in one after another, with map pictures and minutes."],[7.7,"Done","Stopwatch stops at 7.1 s, green check, ping."],[8.2,"Start","“Start this routine” glows. Camera eases out."],[11.3,"Loop","Fades back to the first frame, so it loops."]];
+const T=19;
+const BEATS=[[0,"Hook","“Your plan in 10 seconds.” word by word, blur to sharp. Stopwatch starts top right."],[0.7,"Panel","Personal Plan card rises in on a spring. Background: blurred map, slow drift."],[1.2,"Time","Selector glides 30 → 45 min."],[1.6,"Typing","Camera pushes in, the request types itself with a caret."],[4.35,"Build","Button press, shine sweep, white flash frame."],[4.7,"Understood","Input folds away. Chips pop: 45 min · Edits · Cup tomorrow."],[5.4,"Routine","Title, then the set bar grows segment by segment."],[5.8,"Sets","Five sets fly in one after another, with map pictures and minutes."],[7.7,"Done","Stopwatch stops at 7.1 s, green check, ping."],[8.2,"Start","“Start this routine” glows."],[9.0,"Tips","Hook blurs out, “Tips right after.” in. The screen scrolls to the Repline Bot, it writes, three tips for this routine pop in line by line."],[12.6,"Ask","“Ask it anything.” The question types itself, Send."],[14.6,"Answer","Bot writes, then a real answer to the question."],[18.3,"Loop","Fades back to the first frame, so it loops."]];
 const $=id=>document.getElementById(id);
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const p=(t,a,d)=>cl((t-a)/d);
@@ -141,10 +168,10 @@ function render(t){
   // clock
   const c0=0.6,c1=7.7,el=cl(t-c0,0,c1-c0);$("clk").textContent=el.toFixed(1)+" s";
   const ck=$("clock");ck.style.opacity=eo(p(t,0.3,0.4));
-  const okx=spr(p(t,c1,0.6));$("ok").style.transform=`scale(${okx})`;$("ok").style.opacity=cl(okx*3);
+  const okx0=0;const okx=spr(p(t,c1,0.6));$("ok").style.transform=`scale(${okx})`;$("ok").style.opacity=cl(okx*3);
   ck.style.transform=`scale(${1+Math.sin(p(t,c1,0.35)*Math.PI)*0.12})`;ck.style.transformOrigin="0 50%";
   // panel in
-  const pin=spr(p(t,0.55,1.0));$("panel").style.transform=`translateY(${(1-pin)*700}px)`;$("panel").style.opacity=cl(p(t,0.55,0.25));
+  const pin=spr(p(t,0.55,1.0));$("panel").style.opacity=cl(p(t,0.55,0.25));
   // camera: push in while typing, ease out for result
   const zin=eio(p(t,1.5,0.9)), zout=eio(p(t,4.5,1.1)), zend=eio(p(t,8.2,3));
   const s=lerp(1,1.06,zin)*lerp(1,1/1.06,zout)*lerp(1,1.04,zend), ty=0;
@@ -173,8 +200,41 @@ function render(t){
   [...$("rows").children].forEach((e,i)=>{const x=spr(p(t,5.8+i*0.28,0.75));e.style.opacity=cl(p(t,5.8+i*0.28,0.2));e.style.transform=`translateX(${(1-x)*900}px)`;});
   const st=spr(p(t,8.2,0.8));$("start").style.opacity=cl(st*2);$("start").style.transform=`scale(${0.85+0.15*st})`;
   const glow=t>9?0.25+0.15*Math.sin((t-9)*3):0.25*cl(st);$("start").style.boxShadow=`0 0 ${80}px rgba(255,255,255,${glow})`;
+  // ---- bot phase ----
+  const ph=eio(p(t,9.0,0.8));
+  hk.style.opacity=1-p(t,9.0,0.35);hk.style.filter=`blur(${p(t,9.0,0.35)*16}px)`;
+  ck.style.opacity=eo(p(t,0.3,0.4))*(1-p(t,8.9,0.3));
+  const cA=$("c1"),cB=$("c2");
+  const a1=eo(p(t,9.25,0.5))*(1-p(t,12.6,0.3)),a2=eo(p(t,12.75,0.5));
+  cA.style.opacity=a1;cA.style.transform=`translateY(${(1-eo(p(t,9.25,0.5)))*50}px)`;cA.style.filter=`blur(${(1-a1)*12}px)`;
+  cB.style.opacity=a2;cB.style.transform=`translateY(${(1-a2)*50}px)`;cB.style.filter=`blur(${(1-a2)*12}px)`;
+  $("panel").style.transform=`translateY(${(1-pin)*700-ph*250}px)`;
+  const bot=$("bot"),m3=$("m3");
+  if(!window._bo&&t>4.7){window._bo=bot.offsetTop;}bot.style.opacity=eo(p(t,9.2,0.5));
+  // log items
+  const vis=(id,a,b)=>{const e=$(id);const on=t>=a&&(b==null||t<b);e.style.display=on?"":"none";return e;};
+  const d1=vis("d1",9.9,10.7),m1=vis("m1",10.7),m2=vis("m2",14.25),d2=vis("d2",14.5,15.4),mm3=vis("m3",15.4);
+  [d1,d2].forEach(d=>[...d.children].forEach((i,k)=>{i.style.transform=`translateY(${-Math.max(0,Math.sin(t*9-k*0.9))*10}px)`;i.style.opacity=.5+.5*Math.max(0,Math.sin(t*9-k*0.9));}));
+  const pop=(e,a)=>{const x=spr(p(t,a,0.55));e.style.transform=`scale(${0.6+0.4*x})`;e.style.opacity=cl(x*2);};
+  pop(d1,9.9);pop(m1,10.7);pop(m2,14.25);pop(d2,14.5);pop(mm3,15.4);
+  [...m1.children].forEach((e,i)=>{const x=eo(p(t,10.8+i*0.55,0.45));e.style.opacity=x;e.style.transform=`translateX(${(1-x)*40}px)`;});
+  const bh=bot.querySelector(".bh");const bx=eo(p(t,9.5,0.5));bh.style.opacity=bx;bh.style.transform=`translateY(${(1-bx)*30}px)`;
+  // question typing
+  const Q="How do I stop misediting under pressure?";const qn=Math.floor(cl((t-12.9)/1.1)*Q.length);
+  $("bq").innerHTML=t>=14.25?'<span class="ph2">Ask about your routine…</span>':(qn?Q.slice(0,qn):'<span class="ph2">Ask about your routine…</span>')+(t>12.9&&t<14.25?'<span class="caret" style="height:40px;vertical-align:-6px"></span>':"");
+  const sp=p(t,14.05,0.25);$("bs").style.transform=`scale(${1-(sp>0&&sp<1?Math.sin(sp*Math.PI):0)*0.1})`;
+  // scroll the panel content: first to the bot, then follow the chat
+  const sc1=eio(p(t,9.0,0.9))*(window._bo+20);
+  const sc2=eio(p(t,14.2,0.6))*(m2.style.display==""?m2.offsetHeight+20:0);
+  const sc3=eio(p(t,15.35,0.6))*(mm3.style.display==""?Math.max(0,mm3.offsetHeight-120):0);
+  $("ctn").style.transform=`translateY(${-(sc1+sc2+sc3)}px)`;
+  // panel height: input -> result -> chat
+  const pn=$("panel"),stE=$("start");
+  if(t<4.55){pn.style.height="";window._h0=pn.offsetHeight;}
+  else{const h0=window._h0||1000,h1=stE.offsetTop+stE.offsetHeight+54,h2=1920-350-110;
+    pn.style.height=lerp(lerp(h0,h1,eio(p(t,4.55,0.7))),h2,ph)+"px";}
   // loop fade
-  const lf=p(t,11.3,0.7);$("stage").style.filter=lf>0?`brightness(${1-lf})`:"none";
+  const lf=p(t,18.3,0.7);$("stage").style.filter=lf>0?`brightness(${1-lf})`:"none";
 }
 // player
 const view=$("view"),stage=$("stage");
