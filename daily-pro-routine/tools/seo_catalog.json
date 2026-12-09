@@ -224,6 +224,32 @@
      "sets": [
       [
        "kovaaks",
+       5
+      ],
+      [
+       "editWall",
+       5
+      ],
+      [
+       "fast",
+       5
+      ],
+      [
+       "piece",
+       5
+      ],
+      [
+       "real",
+       10
+      ]
+     ]
+    },
+    {
+     "id": "normal",
+     "name": "Normal",
+     "sets": [
+      [
+       "kovaaks",
        8
       ],
       [
@@ -257,8 +283,54 @@
      ]
     },
     {
-     "id": "normal",
-     "name": "Normal",
+     "id": "long",
+     "name": "Long",
+     "sets": [
+      [
+       "kovaaks",
+       10
+      ],
+      [
+       "tjUpd",
+       5
+      ],
+      [
+       "v5Flick",
+       5
+      ],
+      [
+       "editWall",
+       10
+      ],
+      [
+       "slow",
+       8
+      ],
+      [
+       "fast",
+       8
+      ],
+      [
+       "piece",
+       12
+      ],
+      [
+       "box",
+       10
+      ],
+      [
+       "ranked",
+       20
+      ],
+      [
+       "vod",
+       2
+      ]
+     ]
+    },
+    {
+     "id": "pro",
+     "name": "Pro day",
      "sets": [
       [
        "kovaaks",
@@ -315,76 +387,6 @@
       [
        "vod",
        20
-      ],
-      [
-       "fixDrill",
-       10
-      ]
-     ]
-    },
-    {
-     "id": "long",
-     "name": "Long",
-     "sets": [
-      [
-       "kovaaks",
-       10
-      ],
-      [
-       "tjUpd",
-       10
-      ],
-      [
-       "v5Flick",
-       5
-      ],
-      [
-       "v5Bounce",
-       5
-      ],
-      [
-       "editWall",
-       10
-      ],
-      [
-       "slow",
-       10
-      ],
-      [
-       "fast",
-       10
-      ],
-      [
-       "piece",
-       10
-      ],
-      [
-       "box",
-       25
-      ],
-      [
-       "turtle",
-       20
-      ],
-      [
-       "real",
-       20
-      ],
-      [
-       "brk",
-       5
-      ],
-      [
-       "clutch",
-       90
-      ],
-      [
-       "ranked",
-       90
-      ],
-      [
-       "vod",
-       15
       ],
       [
        "fixDrill",
@@ -485,6 +487,32 @@
      "sets": [
       [
        "kovaaks",
+       3
+      ],
+      [
+       "editWall",
+       3
+      ],
+      [
+       "fast",
+       3
+      ],
+      [
+       "piece",
+       3
+      ],
+      [
+       "prep",
+       3
+      ]
+     ]
+    },
+    {
+     "id": "normal",
+     "name": "Normal",
+     "sets": [
+      [
+       "kovaaks",
        6
       ],
       [
@@ -510,8 +538,8 @@
      ]
     },
     {
-     "id": "normal",
-     "name": "Normal",
+     "id": "long",
+     "name": "Long",
      "sets": [
       [
        "kovaaks",
@@ -548,56 +576,6 @@
       [
        "turtle",
        17
-      ],
-      [
-       "prep",
-       5
-      ]
-     ]
-    },
-    {
-     "id": "long",
-     "name": "Long",
-     "sets": [
-      [
-       "kovaaks",
-       10
-      ],
-      [
-       "tjUpd",
-       10
-      ],
-      [
-       "v5Flick",
-       5
-      ],
-      [
-       "v5Bounce",
-       4
-      ],
-      [
-       "editWall",
-       6
-      ],
-      [
-       "slow",
-       5
-      ],
-      [
-       "fast",
-       5
-      ],
-      [
-       "piece",
-       8
-      ],
-      [
-       "box",
-       15
-      ],
-      [
-       "turtle",
-       30
       ],
       [
        "prep",

@@ -3,7 +3,7 @@
 // The token is used once for the join and is never stored. Then the bot sends a short welcome DM.
 // From a phone (body.phone, 1 Dec 2026) the DM carries the link for the PC, and body.at (tonight 19:00 on the
 // player's device) becomes a one-time "pc:" row in cup_reminders: the `cups` function DMs a reminder then,
-// unless the player has trained by then.
+// unless the player has trained by then; "pc:again" the next evening (1.42.0). Both DMs carry the Windows app link (#get).
 // Secrets: DISCORD_BOT_TOKEN. Deploy with verify_jwt = true.
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
@@ -38,13 +38,15 @@ Deno.serve(async (req) => {
   if (first && phone && isFinite(at) && at > Date.now() + 30 * 60000 && at < Date.now() + 30 * 3600000) {
     // stored 45 min after the wanted time, because cup reminders go out 45 min before starts_at
     await db.from("cup_reminders").upsert({ user_id: u.user.id, window_id: "pc:first", name: "Train on your PC", starts_at: new Date(at + 45 * 60000).toISOString(), sent_at: null }, { onConflict: "user_id,window_id" });
+    // and once more the next evening, if they still haven't trained (1.42.0)
+    await db.from("cup_reminders").upsert({ user_id: u.user.id, window_id: "pc:again", name: "Train on your PC", starts_at: new Date(at + 24 * 3600000 + 45 * 60000).toISOString(), sent_at: null }, { onConflict: "user_id,window_id" });
   }
   if (first && phone) {
     const ch = await fetch(API + "/users/@me/channels", { method: "POST", headers: { Authorization: `Bot ${BOT}`, "Content-Type": "application/json" }, body: JSON.stringify({ recipient_id: me.id }) }).then((x) => x.ok ? x.json() : null).catch(() => null);
     const when = isFinite(at) && at > Date.now() + 30 * 60000 ? ` I'll remind you here at <t:${Math.floor(at / 1000)}:t>.` : "";
     if (ch && ch.id) await fetch(`${API}/channels/${ch.id}/messages`, { method: "POST", headers: { Authorization: `Bot ${BOT}`, "Content-Type": "application/json" }, body: JSON.stringify({
-      content: `You're in the Repline Discord${prof.username ? ", " + String(prof.username).slice(0, 40) : ""}! 🎉\nRepline runs on your **PC**: open this link there and start Quick Start (15 min, one map, no setup).${when}\n<${SITE}/#quick>`,
-      components: [{ type: 1, components: [{ type: 2, style: 5, label: "Open on PC · Quick Start", url: `${SITE}/#quick` }] }],
+      content: `You're in the Repline Discord${prof.username ? ", " + String(prof.username).slice(0, 40) : ""}! 🎉\nRepline runs on your **PC**: open this there and start Quick Start (15 min, one map, no setup). The Windows app puts the timer over your game.${when}`,
+      components: [{ type: 1, components: [{ type: 2, style: 5, label: "Open on PC · Quick Start", url: `${SITE}/#quick` }, { type: 2, style: 5, label: "Get the Windows app", url: `${SITE}/#get` }] }],
     }) }).catch(() => {});
   } else if (first) {
     const ch = await fetch(API + "/users/@me/channels", { method: "POST", headers: { Authorization: `Bot ${BOT}`, "Content-Type": "application/json" }, body: JSON.stringify({ recipient_id: me.id }) }).then((x) => x.ok ? x.json() : null).catch(() => null);
