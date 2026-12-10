@@ -2,6 +2,25 @@
 
 Running log for the daily TikTok task. Read it before each new video, add what you learn after each analysis. Newest on top.
 
+## Self-review before every video (owner's rule, 10 Dec 2026)
+
+Before the storyboard goes to the owner, check the whole video against this list. Fix each failed point first, and put the check in the storyboard. A video the owner calls flat has failed this check.
+
+1. **Frame 1 with sound off:** would a Fortnite player who has never heard of Repline understand, in under 1 s, what this is for and why it concerns them? They need to see Fortnite (gameplay, a map, a known moment) and read a hook of 7 words or fewer that names their problem or a payoff ("Cold hands = lost first fight", "Stop freebuilding for hours", "Cup tonight?").
+2. **Purpose in the first 2 s:** say plainly what the thing is ("a training plan for your weak spot"), never a bare feature name ("Your plan", "Personal Plan").
+3. **Repline is the answer, not the topic.** The video starts with the player's problem, then the app solves it. No brand opening and no logo outro.
+4. **Payoff before the middle.** At most 15 s and one idea. The end loops back to the start.
+5. **The voice says the hook in the first second**, the same words as the text.
+6. **A reason to save and a reason to comment**, both tied to the content (a number, a choice, "what's your weak spot?").
+7. **Compare with the 3 best videos in this log** (views, saves): what do they do in frames 0–1 that this one doesn't?
+
+## 10 Dec 2026: why "Your plan in 10 seconds" did not work (owner's feedback)
+
+- The hook "Your plan in 10 seconds" does not say what the plan is for or why a Fortnite player needs it. The first frame shows a stopwatch and text, no Fortnite. Fails points 1–3.
+- 19 s with the payoff (the finished routine) only at about 7 s. Fails point 4.
+- Better version: frame 1 = Fortnite clip + "Your edits are slow? Type it." Then the routine builds itself on that weak spot, then "Save it for tonight" plus "What's your weak spot?". 12–14 s.
+- The "Repline on Windows" spec ad (`flow/`, 10 Dec) has the same weakness: it opens on the app window with "Today". As it is, it suits a paid ad or a Discord/website post, not an organic TikTok. For TikTok, open with the overlay over the game plus a hook.
+
 ## 9 Dec 2026: "Cup tonight? Your last hour" (cup day minute by minute)
 
 - After ~31 h (owner's screenshot): **5,806 views, 218 likes, 95 saves (1.6 %), 73 shares (1.3 %), 7 comments, 11 new followers**, avg watch 10.9 s of 15.6 s (70 %), **36.6 % to the end** (best so far; box breathing 20.7 %). One spike of ~2.6K/h early.

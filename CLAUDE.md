@@ -37,7 +37,7 @@ This repository is **Repline**; everything lives in `daily-pro-routine/`. Replin
 
 ## Marketing
 
-- TikTok via the vidIQ connector; **only drafts, never publish**; the owner approves every post. Daily TikTok task and the 3-a-day rule: see `NOTES.md` ("TikTok"). Storyboard Artifact first for every video. Every finished video comes with its caption in one code block (hook + short line + "save it" + question + hashtags, English).
+- TikTok via the vidIQ connector; **only drafts, never publish**; the owner approves every post. Daily TikTok task and the 3-a-day rule: see `NOTES.md` ("TikTok"). Storyboard Artifact first for every video. **Before every storyboard, run the self-review in `marketing/learnings.md` (hook, purpose in 2 s, Fortnite in frame 1, ≤15 s) and fix it yourself; the owner will not catch it for you.** Every finished video comes with its caption in one code block (hook + short line + "save it" + question + hashtags, English).
 - Outreach to creators/coaches must say plainly that Repline earns nothing yet, so creator codes only pay out later.
 
 ## Other docs
