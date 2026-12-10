@@ -1,16 +1,16 @@
 <title>Repline Flow</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* VOICE occasion: product spec ad, cinematic UI motion
-   IDEA Repline's real numbers (playtime, set minutes, weekly rank, set timer) as glowing UI objects
-   PICTURE the 9:16 frame playing live, scrubbable, with the reference rhythm
-   COLOUR near-black ground, white glow strokes, grey; green only when a set is done
+/* VOICE occasion: product spec ad for the Windows app, cinematic camera
+   IDEA the real Repline Windows window floating in 3D, the camera flies from feature to feature
+   PICTURE the 9:16 frame playing live, scrubbable
+   COLOUR near-black ground, white light, grey; green only when a set is done
    TYPE Barlow 500/700/800
    LAYOUT laptop: frame left, beats right; phone: frame, then beats */
 @font-face{font-family:B;font-weight:500;src:url(data:font/woff2;base64,@@F500@@)}
 @font-face{font-family:B;font-weight:700;src:url(data:font/woff2;base64,@@F700@@)}
 @font-face{font-family:B;font-weight:800;src:url(data:font/woff2;base64,@@F800@@)}
-:root{--bg:#000;--ink:#f5f5f7;--mut:#8e8e93;--line:#2c2c2e;--card:#111113}
+:root{--bg:#000;--ink:#f5f5f7;--mut:#8e8e93;--line:#2c2c2e}
 body{background:var(--bg);color:var(--ink);font-family:B,system-ui,sans-serif;margin:0}
 .page{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px,env(safe-area-inset-right,0px)) 48px max(5vw,16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:40px;align-items:start}
 .page h1{font-size:40px;line-height:1.05;letter-spacing:-.02em;margin:0 0 6px}
@@ -31,248 +31,142 @@ h2{font-size:20px;margin:28px 0 10px}
 @media (max-width:760px){.page{grid-template-columns:minmax(0,1fr)}.view{max-width:380px;margin:0 auto}}
 /* ---------- stage ---------- */
 #stage *{box-sizing:border-box}
-.bg{position:absolute;inset:0;background:radial-gradient(900px 1100px at 50% 40%,#1d1d20 0%,#0d0d0f 55%,#040405 100%)}
-.leak{position:absolute;left:-200px;right:-200px;top:-300px;height:900px;background:radial-gradient(closest-side,rgba(255,255,255,.07),transparent);}
-.L{position:absolute;inset:0}
-.glow{filter:drop-shadow(0 0 10px rgba(255,255,255,.55)) drop-shadow(0 0 30px rgba(255,255,255,.25))}
-/* s1 3d chart */
-#c3d{position:absolute;left:90px;top:520px;width:900px;height:1000px;transform-origin:50% 50%;transform-style:preserve-3d}
-.c3card{position:absolute;inset:0;border-radius:60px;background:linear-gradient(180deg,#1b1b1e,#101012);border:2px solid #2a2a2e}
-.c3card .h{position:absolute;left:70px;top:60px;font-size:34px;color:#8e8e93;font-weight:600}
-.c3card .v{position:absolute;left:70px;top:100px;font-size:96px;font-weight:800;color:#e5e5ea;letter-spacing:-2px}
-.c3bars{position:absolute;left:70px;right:70px;top:300px;height:230px;display:flex;gap:30px;align-items:flex-end}
-.c3bars i{flex:1;background:#3a3a3e;border-radius:12px;display:block}
-.c3days{position:absolute;left:70px;right:70px;top:550px;display:flex;justify-content:space-between;color:#5a5a5e;font-size:30px;font-weight:700}
-.c3fg{position:absolute;left:40px;right:40px;bottom:60px;height:360px;display:flex;gap:9px;align-items:flex-end}
-.c3fg i{flex:1;border-radius:6px 6px 2px 2px;display:block;transform-origin:50% 100%}
-/* s2 flat chart */
-#s2 .hd{position:absolute;left:120px;top:420px}
-#s2 .hd small{display:block;font-size:40px;color:#8e8e93;font-weight:600}
-#s2 .hd b{display:block;font-size:150px;font-weight:800;letter-spacing:-4px;line-height:1}
-#ch{position:absolute;left:0;top:780px;width:1080px;height:640px}
-.bar{position:absolute;bottom:90px;width:110px;border-radius:22px;background:#2a2a2d;overflow:hidden}
-.bar .f{position:absolute;left:0;right:0;bottom:0;border-radius:22px}
-.day{position:absolute;bottom:0;width:110px;text-align:center;font-size:40px;font-weight:700;color:#5a5a5e}
-.goal{position:absolute;left:-200px;right:-200px;height:0;border-top:4px dashed rgba(255,255,255,.55);z-index:2}
-.goal span{position:absolute;left:300px;top:-56px;font-size:32px;color:#8e8e93;font-weight:700}
-/* pills */
-.pill{position:absolute;display:flex;align-items:center;justify-content:center;gap:18px;border-radius:999px;background:rgba(255,255,255,.04)}
-.pill svg.rr{position:absolute;inset:-10px;width:calc(100% + 20px);height:calc(100% + 20px);overflow:visible}
-.pill .ic{width:60px;height:60px;flex:none}
-.pill .n{font-size:84px;font-weight:700;letter-spacing:-2px;font-variant-numeric:tabular-nums;color:#f2f2f7}
-.plab{position:absolute;font-size:56px;font-weight:600;color:#e5e5ea;text-align:center;width:420px}
-#rank{position:absolute;left:0;right:0;text-align:center}
-#rank small{display:block;font-size:52px;font-weight:600;color:#c7c7cc}
-#rank b{font-size:190px;font-weight:800;letter-spacing:-5px;font-variant-numeric:tabular-nums}
-#rank em{font-style:normal;font-size:70px;vertical-align:40px;margin-left:16px;color:#c7c7cc}
-/* s6 tile */
-#tile{position:absolute;left:390px;top:810px;width:300px;height:300px;border-radius:78px;transform-origin:50% 50%;background:linear-gradient(160deg,#1e1e21,#0c0c0d);box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.08)}
-#tile svg{position:absolute}
-#gglow{position:absolute;left:540px;top:960px;width:1300px;height:1300px;margin:-650px 0 0 -650px;border-radius:50%;background:radial-gradient(closest-side,rgba(48,209,88,.55),rgba(48,209,88,.18) 45%,transparent 75%)}
-#pix{position:absolute;inset:0}
-/* s7 ui */
-#s7 .t{position:absolute;left:300px;font-size:52px;font-weight:700;color:#f5f5f7}
-#mini{position:absolute;left:300px;width:170px;height:170px;border-radius:46px;border:3px solid rgba(255,255,255,.85);display:grid;place-items:center;box-shadow:0 0 30px rgba(255,255,255,.35)}
-#card7{position:absolute;left:300px;width:520px;height:470px;border-radius:64px;background:linear-gradient(160deg,#232326,#131315);box-shadow:inset 0 0 0 2px rgba(255,255,255,.1),0 30px 80px rgba(0,0,0,.5);padding:56px}
-#card7 .ic{display:flex;align-items:center;gap:22px;margin-bottom:60px}
-#card7 .chip{display:inline-block;font-size:32px;font-weight:700;background:#3a3a3e;color:#f5f5f7;border-radius:999px;padding:8px 22px;margin-bottom:18px;font-variant-numeric:tabular-nums}
-#card7 b{display:block;font-size:50px;font-weight:700}
-#card7 span{display:block;font-size:38px;color:#8e8e93;font-weight:600;margin-top:4px}
-/* s8 button */
+.bg{position:absolute;inset:0;background:radial-gradient(900px 1200px at 50% 45%,#202023 0%,#0c0c0e 55%,#030304 100%)}
+#halo{position:absolute;left:540px;top:980px;width:1600px;height:1600px;margin:-800px 0 0 -800px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.10),transparent 70%)}
+#cam{position:absolute;inset:0}
+#win{position:absolute;left:0;top:0;width:1280px;height:864px;transform-origin:0 0;border-radius:14px;overflow:hidden;background:#000;
+ box-shadow:0 0 0 1.5px rgba(255,255,255,.14),0 60px 160px rgba(0,0,0,.85),0 0 120px rgba(255,255,255,.06)}
+.tb{height:44px;background:#1c1c1e;display:flex;align-items:center;gap:12px;padding-left:16px;font-size:17px;font-weight:600;color:#e5e5ea;border-bottom:1px solid #2a2a2d}
+.tb .ctr{margin-left:auto;display:flex;height:100%}
+.tb .ctr span{width:58px;display:grid;place-items:center;color:#c7c7cc;font-size:18px}
+#scr{position:relative;width:1280px;height:820px;overflow:hidden;background:#000}
+#img{position:absolute;left:0;top:0;width:1280px;background-size:1280px auto;background-repeat:no-repeat}
+#hand{position:absolute;left:198px;top:99px;width:556px;height:417px;display:none}
+#sheen{position:absolute;inset:-40%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.10) 48%,rgba(255,255,255,.02) 55%,transparent 62%);pointer-events:none}
+#lab{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:92px;font-weight:800;letter-spacing:-2.5px;line-height:1}
+#lab small{display:block;font-size:40px;font-weight:600;color:#a1a1a6;letter-spacing:0;margin-top:18px}
+/* overlay scene */
+#ov{position:absolute;inset:0;display:none;overflow:hidden}
+#game{position:absolute;inset:-60px;background:url(@@GAME@@) center/cover;filter:saturate(1.1) brightness(.85)}
+#gvig{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 50%,transparent 40%,rgba(0,0,0,.6) 100%)}
+#cap{position:absolute;left:70px;top:640px;display:flex;align-items:center;gap:28px;padding:26px 40px 26px 26px;border-radius:44px;background:rgba(16,16,18,.82);border:2px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);box-shadow:0 30px 90px rgba(0,0,0,.6);transform-origin:0 50%}
+#cap .r{width:120px;height:120px;position:relative;flex:none}
+#cap .r b{position:absolute;inset:0;display:grid;place-items:center;font-size:40px;font-weight:800}
+#cap .m{display:grid;gap:4px}
+#cap .k{font-size:26px;color:#a1a1a6;font-weight:600}
+#cap .n{font-size:40px;font-weight:700}
+#cap .x{font-size:26px;color:#8e8e93}
+#cap .t{margin-left:30px;text-align:right}
+#cap .t b{display:block;font-size:66px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+#cap .t span{font-size:26px;color:#8e8e93}
+/* end */
+#end{position:absolute;inset:0;display:none}
 #btn{position:absolute;left:90px;top:870px;width:900px;height:180px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:24px;font-size:66px;font-weight:700;color:#fff;overflow:hidden;
  background:linear-gradient(90deg,rgba(60,60,64,.75),rgba(120,120,126,.75) 60%,rgba(235,235,240,.9));box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.3),0 0 60px rgba(255,255,255,.12)}
 #btn .sh{position:absolute;top:0;bottom:0;width:260px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg)}
-/* s9 logo */
-#logo{position:absolute;left:0;right:0;top:860px;display:flex;align-items:center;justify-content:center;gap:34px}
+#logo{position:absolute;left:0;right:0;top:840px;display:flex;align-items:center;justify-content:center;gap:34px}
 #logo b{font-size:150px;font-weight:800;letter-spacing:-4px}
-#url{position:absolute;left:0;right:0;top:930px;text-align:center;font-size:44px;color:#8e8e93;font-weight:600}
+#url{position:absolute;left:0;right:0;top:1060px;text-align:center;font-size:44px;color:#a1a1a6;font-weight:600}
 .fl{position:absolute;inset:0;background:#fff;pointer-events:none;opacity:0}
 </style>
 
 <div class="page">
   <div>
     <div class="view" id="view"><div id="stage">
-      <div class="bg"></div><div class="leak" id="leak"></div>
-      <div class="L" id="world">
-        <div class="L" id="s1"><div id="c3d"><div class="c3card"><div class="h">This week</div><div class="v">4h 20m</div><div class="c3bars" id="c3bars"></div><div class="c3days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div><div class="c3fg" id="c3fg"></div></div></div></div>
-        <div class="L" id="s2"><div class="hd" id="hd"><small>Thursday, 10 December</small><b id="hdv">1h 05m</b></div><div id="ch"></div></div>
-        <div class="L" id="s3"><div class="L" id="row"></div><div id="rank"><small>Weekly rank</small><b id="rk">#48</b><em>▲</em></div></div>
-        <div class="L" id="s6"><div id="gglow"></div><div id="tile"></div><canvas id="pix" width="1080" height="1920"></canvas></div>
-        <div class="L" id="s7"></div>
-        <div class="L" id="s8"><div id="btn"><svg width="54" height="54" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#fff"/></svg><span>Start routine</span><div class="sh" id="bsh"></div></div></div>
-        <div class="L" id="s9"><div id="logo"></div><div id="url">repline.pages.dev</div></div>
+      <div class="bg"></div><div id="halo"></div>
+      <div id="cam"><div id="win"><div class="tb"><span id="tbi"></span>Repline<div class="ctr"><span>—</span><span>▢</span><span>✕</span></div></div><div id="scr"><div id="img"></div><img id="hand" alt=""><div id="sheen"></div></div></div></div>
+      <div id="ov"><div id="game"></div><div id="gvig"></div>
+        <div id="cap"><div class="r"><svg viewBox="0 0 120 120" width="120" height="120"><circle cx="60" cy="60" r="50" fill="none" stroke="#3a3a3e" stroke-width="10"/><circle id="capc" cx="60" cy="60" r="50" fill="none" stroke="#f5f5f7" stroke-width="10" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)"/><path id="capk" d="M40 62l13 13 28-30" fill="none" stroke="#30d158" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="70" stroke-dashoffset="70"/></svg><b id="capn">1<small style="font-size:22px;color:#8e8e93">/3</small></b></div>
+          <div class="m"><span class="k">Mechanics · Set 1 of 3</span><span class="n">Edit wall</span><span class="x">Next · Freebuild 110%</span></div><div class="t"><b id="capt">0:03</b><span>left</span></div></div>
       </div>
+      <div id="end"><div id="btn"><svg width="54" height="54" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#fff"/></svg><span>Start routine</span><div class="sh" id="bsh"></div></div><div id="logo"></div><div id="url">Windows app · repline.pages.dev</div></div>
+      <div id="scrim" style="position:absolute;left:0;right:0;top:0;height:520px;background:linear-gradient(#000 0%,rgba(0,0,0,.75) 45%,transparent);pointer-events:none"></div><div id="lab"></div>
       <div class="fl" id="fl"></div>
     </div></div>
-    <div class="ctl"><button id="pp" type="button">Pause</button><input id="scrub" type="range" min="0" max="10.8" step="0.01" value="0" aria-label="Time"><span id="tt">0.0</span></div>
+    <div class="ctl"><button id="pp" type="button">Pause</button><input id="scrub" type="range" min="0" max="15" step="0.01" value="0" aria-label="Time"><span id="tt">0.0</span></div>
   </div>
   <div>
-    <h1>Repline in 10 seconds</h1>
-    <p class="lead">Spec-ad style like the reference: glowing UI objects, counters, whip cuts, depth blur. Same rhythm and length (10.8 s), only Repline's own numbers and screens. 1080×1920 at 60 fps, no voice, beat + whooshes. Tap a beat to jump there.</p>
+    <h1>Repline on Windows</h1>
+    <p class="lead">Same spec-ad style as the reference, now with the real Windows app: real screens from the current app, the window floating in 3D and the camera flying from feature to feature. 15 s, 1080×1920 at 60 fps, beat + whooshes, no voice. Tap a beat to jump there.</p>
     <ul class="beats" id="beats"></ul>
-    <h2>What changed from the reference</h2>
-    <p class="note">Screen time → playtime this week. Sleep / Focus / Rest → Aim / Mechanics / Fights minutes from the routine. Score → weekly rank (the real leaderboard ranks by playtime). App icon + lock → Repline icon, its ring fills like a set timer and turns green when the set is done. Blocked apps → next set card with its countdown. Purple glow → white (our black and white rule); green only for “done”.</p>
+    <h2>Notes</h2>
+    <p class="note">All screens are real captures of the app as it is today (demo account “Ace”, so names on the leaderboard are demo data). The hand warm-up and the timer run for real: the hand is a captured sequence of the 3D hand, the timer shows its real countdown. The overlay shot is drawn to match the Windows overlay (it sits over the game, so it can't be captured in a browser).</p>
   </div>
 </div>
 
 <script>
-const T=10.8;
-const BEATS=[[0,"3D chart","Tilted playtime card, camera dollies in, bars grow with glow."],[0.65,"Whip","Motion blur cut into the flat week chart."],[0.75,"Thursday","“1h 05m”. Thursday's bar fills white, crosses the dashed goal line, the top turns green."],[1.5,"Collapse","The bar shrinks into a glowing dot."],[1.65,"Aim","Dot becomes a pill, counts 1 → 15 min, ring draws around it, label blurs in."],[2.7,"Pan","Camera slides, Mechanics counts 0 → 20, Fights enters."],[3.65,"Rank","Camera tilts, a bracket joins the three, weekly rank counts #48 → #7 ▲."],[4.7,"Icon","Blur cut to the Repline icon, a light traces its border."],[5.2,"Drop","The light becomes a dot above the icon and drops in, pixels burst."],[5.85,"Set done","A set ring fills inside the icon, closes, green glow + check."],[6.75,"Next set","UI rises in: “Set done”, “Next ›” card, Freebuild 110%, 5:00 counting down."],[7.85,"Start","Whip to a long glass button “Start routine”, shine, press."],[8.55,"Logo","Button squeezes into the Repline logo, blur resolves."],[9.9,"URL","repline.pages.dev, fade out."]];
+const T=15;
+const A=@@ASSETS@@;
+const BEATS=[[0,"Today","The window flies in from deep space, rotates to face us and pushes into “Warm up your hands”."],[1.9,"Routines","Whip. Low angle over the routine cards, the page scrolls while the camera sweeps."],[3.5,"Hand warm-up","The window swings in from the side, camera dollies into the 3D hand while it moves."],[5.7,"Timer","Close-up on the running countdown, then the camera slides to the set card and the map code."],[7.7,"Personal Plan","From the typed request up to “Your routine”, then down to the Repline Bot tips."],[9.9,"Leaderboard","Orbit around the podium, push into #1."],[11.5,"Overlay","Cut to the game: the Repline overlay slides in, counts the last seconds, the ring closes green."],[13.0,"End","“Start routine” glass button, pressed, turns into the Repline logo. Windows app · repline.pages.dev."]];
 const $=id=>document.getElementById(id);
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const p=(t,a,d)=>cl((t-a)/d);
 const eo=x=>1-Math.pow(1-x,3), eo5=x=>1-Math.pow(1-x,5), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, ei=x=>x*x*x;
 const spr=x=>x<=0?0:x>=1?1:1-Math.exp(-6*x)*Math.cos(10*x);
 const lerp=(a,b,x)=>a+(b-a)*x;
-const show=(id,a,b)=>{const e=$(id);e.style.display=(T&&t_>=a&&t_<b)?"":"none";return e;};
-let t_=0;
-// ---------- static build ----------
-const c3=[.55,.8,.45,.7,.35,.6,.25];$("c3bars").innerHTML=c3.map(h=>`<i style="height:${h*100}%"></i>`).join("");
-const FG=[];for(let i=0;i<46;i++){const r=Math.abs(Math.sin(i*1.7)+Math.sin(i*.43))*.5;FG.push(.15+r*.85);}
-$("c3fg").innerHTML=FG.map((h,i)=>`<i style="height:${h*100}%;background:${i%9==4?'linear-gradient(#fff,#bdbdc2)':(i%3?'linear-gradient(#d6d6da,#6e6e73)':'linear-gradient(#8e8e93,#3a3a3e)')};box-shadow:0 0 ${i%9==4?24:10}px rgba(255,255,255,${i%9==4?.6:.25})"></i>`).join("");
-const WK=[["M",.62],["T",.4],["W",.78],["T",0],["F",.5],["S",.3],["S",.66]],BW=104,BG=34,CH=470;
-const x0=540-BW/2-3*(BW+BG);
-$("ch").innerHTML=`<div class="goal" id="goal" style="bottom:${90+CH*.62}px"><span>Goal 1h</span></div>`+WK.map((w,i)=>`<div class="bar" id="b${i}" style="left:${x0+i*(BW+BG)}px;height:${CH}px"><div class="f" id="f${i}" style="height:${w[1]*100}%;background:#3a3a3e"></div></div><div class="day" style="left:${x0+i*(BW+BG)}px;${i==3?'color:#f5f5f7':''}">${w[0]}</div>`).join("");
-const IC={
- aim:'<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" fill="none" stroke="#f2f2f7" stroke-width="2.2"/><circle cx="12" cy="12" r="2" fill="#f2f2f7"/><path d="M12 1.5v5M12 17.5v5M1.5 12h5M17.5 12h5" stroke="#f2f2f7" stroke-width="2.2" stroke-linecap="round"/></svg>',
- mech:'<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="#f2f2f7" stroke-width="2.2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18" stroke="#f2f2f7" stroke-width="1.6"/><rect x="9" y="9" width="6" height="6" fill="#f2f2f7"/></svg>',
- fight:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 4l10 10M14 14l-2.5 4.5M14 14l4.5-2.5M20 4L10 14M10 14l2.5 4.5M10 14l-4.5-2.5" stroke="#f2f2f7" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M17 17l3 3M7 17l-3 3" stroke="#f2f2f7" stroke-width="2.6" stroke-linecap="round"/></svg>'};
-const PILLS=[["aim","Aim",15,540],["mech","Mechanics",20,1000],["fight","Fights",25,1460]];
-$("row").innerHTML=PILLS.map((q,i)=>`<div class="pill" id="p${i}"><svg class="rr" id="rr${i}"><rect id="rrr${i}" fill="none" stroke="#f5f5f7" stroke-width="10" stroke-linecap="round"/></svg>${IC[q[0]]}<span class="n" id="pn${i}">0</span></div><div class="plab" id="pl${i}">${q[1]}</div>`).join("")+
- `<svg id="brk" style="position:absolute;left:0;top:0;width:2200px;height:1920px;overflow:visible"><path id="brp" d="" fill="none" stroke="#e5e5ea" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-// repline ring logo svg
-function ringSVG(sz,segs){const C=50,R=38,W=11,G=6;const sh=['#f5f5f7','#d6d6da','#b2b2b8','#8c8c92','#68686e'];let h='';
+function ringSVG(sz){const C=50,R=38,W=11,G=6;const sh=['#f5f5f7','#d6d6da','#b2b2b8','#8c8c92','#68686e'];let h='';
  const pt=(a,r)=>{a=(a-90)*Math.PI/180;return [C+r*Math.cos(a),C+r*Math.sin(a)]};
  for(let i=0;i<5;i++){const a0=i*72+G/2,a1=(i+1)*72-G/2,[x0,y0]=pt(a0,R),[x1,y1]=pt(a1,R);h+=`<path d="M${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1}" fill="none" stroke="${sh[i]}" stroke-width="${W}"/>`;}
  for(let k=0;k<12;k++){const r0=R-W/2-5,r1=r0-(k%3?3:6),[a,b]=pt(k*30,r0),[c,d]=pt(k*30,r1);h+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#e5e5ea" stroke-width="${k%3?1.2:2}"/>`;}
  return `<svg width="${sz}" height="${sz}" viewBox="0 0 100 100">${h}</svg>`;}
-$("tile").innerHTML=`<div id="tlogo" style="position:absolute;inset:40px">${ringSVG(220)}</div>
- <svg id="tring" width="300" height="300" viewBox="0 0 300 300" style="left:0;top:0"><circle cx="150" cy="150" r="92" fill="none" stroke="#2c2c2e" stroke-width="18"/><circle id="trc" cx="150" cy="150" r="92" fill="none" stroke="#f5f5f7" stroke-width="18" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="578" transform="rotate(-90 150 150)"/><path id="tck" d="M112 152l26 26 52-58" fill="none" stroke="#30d158" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="130" stroke-dashoffset="130"/></svg>
- <svg id="trace" width="340" height="340" viewBox="0 0 340 340" style="left:-20px;top:-20px;overflow:visible"><rect id="trr" x="20" y="20" width="300" height="300" rx="78" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>`;
-$("stage").insertAdjacentHTML("beforeend",`<div id="dot" style="position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:17px;background:#fff;box-shadow:0 0 30px 8px rgba(255,255,255,.6)"></div>`);
-$("s7").innerHTML=`<div class="t" id="t7a">Set done</div><div id="mini"><svg width="80" height="80" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#30d158" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
- <div class="t" id="t7b">Next ›</div><div id="card7"><div class="ic"><svg width="70" height="70" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="#c7c7cc" stroke-width="2"/><path d="M3 10h18M8 5v14" stroke="#c7c7cc" stroke-width="1.6"/></svg><svg width="48" height="48" viewBox="0 0 24 24"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="#c7c7cc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><svg width="70" height="70" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="none" stroke="#c7c7cc" stroke-width="2"/><path d="M12 9v4l3 2M9 2.5h6" stroke="#c7c7cc" stroke-width="2" stroke-linecap="round"/></svg></div><div class="chip" id="cd">5:00</div><b>Freebuild · 110%</b><span>Mechanics V5</span></div>`;
-$("logo").innerHTML=ringSVG(190)+"<b>Repline</b>";
-// pixels
-const PX=[];{let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<420;i++){const a=r()*Math.PI*2,d=Math.pow(r(),.6);PX.push({a,d,sz:[14,20,28,36][Math.floor(r()*4)],c:r()<.12?'#30d158':(r()<.5?'#f5f5f7':(r()<.5?'#8e8e93':'#3a3a3e')),delay:r()*.15,sp:.6+r()*.8});}}
-const ctx=$("pix").getContext("2d");
-// rounded-rect path for pill ring
-function rrPath(el,w,h,prog){const r=h/2;el.setAttribute("x",10);el.setAttribute("y",10);el.setAttribute("width",w);el.setAttribute("height",h);el.setAttribute("rx",r);const L=2*(w-h)+Math.PI*h;el.setAttribute("stroke-dasharray",L);el.setAttribute("stroke-dashoffset",L*(1-prog));}
-// ---------- render ----------
-function blurIn(e,x,amt=24,dy=0){e.style.opacity=x;e.style.filter=`blur(${(1-x)*amt}px)`;e.style.transform=`translateY(${(1-x)*dy}px)`;}
-function render(t){t_=t;
-  $("leak").style.transform=`translateX(${Math.sin(t*.6)*120}px)`;
-  // ===== S1 3D chart 0-0.75
-  const s1=$("s1");s1.style.display=t<0.8?"":"none";
-  if(t<0.8){const k=eio(p(t,0,0.75));
-    $("c3d").style.transform=`perspective(1500px) translate3d(${lerp(-60,40,k)}px,${lerp(200,-120,k)}px,${lerp(-300,260,k)}px) rotateX(${lerp(62,48,k)}deg) rotateZ(${lerp(-32,-14,k)}deg)`;
-    [...$("c3fg").children].forEach((e,i)=>{e.style.transform=`scaleY(${eo(p(t,0.05+i*0.008,0.35))})`;});
-    const wb=p(t,0.6,0.18);s1.style.filter=`blur(${2+wb*30}px)`;s1.style.opacity=1-wb*.6;s1.style.transform=`translateY(${-ei(wb)*300}px) scaleY(${1+wb*.3})`;}
-  // ===== S2 flat chart 0.62-1.7
-  const s2=$("s2");s2.style.display=t>=0.62&&t<1.75?"":"none";
-  if(t>=0.62&&t<1.75){const wi=eo(p(t,0.62,0.22));s2.style.filter=`blur(${(1-wi)*26}px)`;s2.style.opacity=cl(wi*1.6);
-    const zoom=lerp(1.25,1.06,eo5(p(t,0.62,1.0)));s2.style.transform=`translateY(${(1-wi)*260}px) scale(${zoom})`;s2.style.transformOrigin="540px 1100px";
-    blurIn($("hd"),eo(p(t,0.7,0.3)),20,20);
-    const fill=eo(p(t,0.82,0.55));const top=eo(p(t,1.18,0.3));const h=lerp(0,.86,fill)+0*top;
-    const f=$("f3");f.style.height=(h*100)+"%";
-    const gl=.62/.86;// goal fraction of the filled bar
-    f.style.background=top>0?`linear-gradient(to top,#f5f5f7 0%,#f5f5f7 ${gl*100}%,#30d158 ${gl*100}%,#30d158 100%)`:"#f5f5f7";
-    if(h<.62){f.style.background="#f5f5f7";}
-    const bl=p(t,1.38,0.12);$("b3").style.boxShadow=`0 0 ${40+bl*60}px rgba(255,255,255,${.35+bl*.4})`;f.style.filter=`brightness(${1+bl*.6})`;
-    $("hdv").textContent="1h "+String(Math.round(lerp(0,5,eo(p(t,0.82,0.6))))).padStart(2,"0")+"m";
-    // collapse into dot
-    const cp=eio(p(t,1.45,0.22));
-    WK.forEach((w,i)=>{if(i!=3){$("b"+i).style.opacity=1-cp;}});
-    document.querySelectorAll("#ch .day").forEach(d=>d.style.opacity=1-cp);$("goal").style.opacity=1-cp;$("hd").style.opacity=eo(p(t,0.7,0.3))*(1-cp);
-    const b3=$("b3");b3.style.height=lerp(CH,34,cp)+"px";b3.style.width=lerp(BW,34,cp)+"px";b3.style.left=lerp(x0+3*(BW+BG),540-17,cp)+"px";b3.style.bottom=lerp(90,90+CH*.4,cp)+"px";b3.style.borderRadius=lerp(22,17,cp)+"px";
-    b3.style.background=cp>0?`rgba(42,42,45,${1-cp})`:"#2a2a2d";
+$("tbi").innerHTML=ringSVG(22);$("logo").innerHTML=ringSVG(190)+"<b>Repline</b>";
+// shots: [start, end, image, label, sub, camera keys [t, s, rx, ry, rz, fx, fy(page), scroll]]
+const SH=[
+ [0,1.95,"home","Today","Warm-up, routine, cool-down",[[0,0.338,38,62,-10,640,410,0],[1.15,1.04,10,-14,2,640,410,0],[1.95,2.21,4,-6,0,542,410,0]]],
+ [1.9,3.55,"goal","Routines","From 15 minutes to a full day",[[1.9,2.21,42,22,-6,423,373,0],[2.75,1.196,18,-18,3,640,560,180],[3.55,1.755,10,-28,0,640,780,380]]],
+ [3.5,5.75,"warm","Hand warm-up","Follow the 3D hand",[[3.5,0.806,4,40,0,640,410,0],[4.3,1.495,2,10,0,476,330,0],[5.75,2.73,4,-6,0,476,308,0]]],
+ [5.7,7.75,"train","Timer + map codes","Every set, step by step",[[5.7,3.51,0,-26,0,440,180,0],[6.6,2.015,4,-8,0,600,260,0],[7.75,2.665,6,18,0,850,350,0]]],
+ [7.7,9.95,"ai","Personal Plan","Write it, get a routine, ask the bot",[[7.7,2.47,12,24,0,317,1021,560],[8.75,1.69,6,-10,0,713,430,120],[9.95,2.145,4,-18,0,912,957,560]]],
+ [9.9,11.55,"board","Leaderboard","Playtime counts. Monthly prizes.",[[9.9,1.105,30,-42,0,640,410,0],[10.75,2.21,8,12,0,471,360,0],[11.55,2.795,4,22,0,471,340,0]]]
+];
+function camAt(keys,t){if(t<=keys[0][0])return keys[0];for(let i=0;i<keys.length-1;i++){const a=keys[i],b=keys[i+1];if(t<=b[0]){const x=eio(p(t,a[0],b[0]-a[0]));return a.map((v,j)=>j==0?t:lerp(v,b[j],x));}}return keys[keys.length-1];}
+let curImg="";
+function setImg(n){if(curImg===n)return;curImg=n;$("img").style.backgroundImage=`url(${A[n]})`;}
+function render(t){
+  $("halo").style.transform=`translate(${Math.sin(t*.7)*80}px,${Math.cos(t*.5)*60}px)`;
+  let sh=null;for(const s of SH){if(t>=s[0]&&t<s[1])sh=s;}
+  const inWin=!!sh&&t<11.55;$("cam").style.display=inWin?"":"none";
+  let lab=null,labA=0;
+  if(inWin){const [a,b,img,L,sub,keys]=sh;
+    let n=img;if(img==="train"){n="train"+Math.min(3,Math.floor(cl(t-5.9,0,9)/0.55));}
+    setImg(n);
+    const c=camAt(keys,t);const [,s,rx,ry,rz,fx,fyP,scroll]=c;const fy=fyP-scroll;
+    $("img").style.height=(img==="goal"?2427:img==="ai"?1531:820)+"px";$("img").style.transform=`translateY(${-scroll}px)`;
+    const wIn=1-eo(p(t,a,0.22)),wOut=b<11.5?ei(p(t,b-0.16,0.16)):0;const blur=Math.max(wIn,wOut)*34;
+    const stretch=1+wOut*.25+wIn*.18;
+    $("win").style.transform=`translate(540px,${1000+wOut*-260+wIn*220}px) perspective(2200px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${s}) scaleY(${stretch}) translate(${-fx}px,${-(fy+44)}px)`;
+    $("cam").style.filter=blur>0.5?`blur(${blur}px)`:"none";$("cam").style.opacity=1-wOut*.4;
+    $("sheen").style.transform=`translateX(${-ry*18+(t-a)*120}px)`;
+    const hd=$("hand");if(img==="warm"){hd.style.display="block";const k=Math.floor((t-a)*12)%36;if(hd.dataset.k!=k){hd.src=A["w"+String(k).padStart(2,"0")];hd.dataset.k=k;}}else hd.style.display="none";
+    lab=[L,sub];labA=eo(p(t,a+0.12,0.35))*(1-p(t,b-0.22,0.15));
   }
-  // dot position (stage coords): bar collapse ends near (540, ~1165)
-  const dot=$("dot");
-  // ===== S3 pills 1.62-4.7
-  const s3=$("s3");s3.style.display=t>=1.6&&t<4.85?"":"none";
-  if(t>=1.6&&t<4.85){
-    // camera
-    const pan=eio(p(t,2.7,0.75)), tilt=eio(p(t,3.62,0.8));
-    const camX=lerp(0,-230,pan)+lerp(0,-230,tilt)*0, sc=lerp(1,0.78,tilt);
-    const row=$("row");row.style.transform=`translate(${camX*(1-tilt)+lerp(0,-359,tilt)}px,${lerp(0,260,tilt)}px) scale(${sc})`;row.style.transformOrigin="540px 960px";
-    s3.style.filter=`blur(${Math.max(0,(1-eo(p(t,1.6,0.12)))*6, p(t,4.62,0.2)*28)}px)`;s3.style.opacity=1-p(t,4.68,0.15);
-    PILLS.forEach((q,i)=>{const a=[1.62,2.85,3.25][i];const g=spr(p(t,a,0.55)),g2=eo5(p(t,a,0.9));
-      const W=lerp(60,380,g2),H=lerp(60,160,eo5(p(t,a,0.5)));const el=$("p"+i);
-      el.style.width=W+"px";el.style.height=H+"px";el.style.left=(q[3]-W/2)+"px";el.style.top=(960-H/2)+"px";
-      el.style.opacity=t>=a?1:0;el.style.boxShadow=`0 0 ${20+30*g}px rgba(255,255,255,${.12*g})`;
-      const v=Math.round(lerp(t>=a?1:0,q[2],eo5(p(t,a+0.05,0.9))));$("pn"+i).textContent=v;
-      el.querySelector(".ic").style.opacity=$("pn"+i).style.opacity=cl(p(t,a+0.05,0.2));
-      const rr=$("rr"+i);rr.setAttribute("viewBox",`0 0 ${W+20} ${H+20}`);rrPath($("rrr"+i),W,H,eo(p(t,a+0.05,0.9))*.9+.1*p(t,a+0.8,0.3));
-      rr.style.filter=`drop-shadow(0 0 12px rgba(255,255,255,.7))`;
-      const lb=$("pl"+i);lb.style.left=(q[3]-210)+"px";lb.style.top="1070px";blurIn(lb,eo(p(t,a+0.15,0.45)),18,-20);});
-    // bracket
-    const bk=eio(p(t,3.75,0.55));const y1=840,y0=760,xs=PILLS.map(q=>q[3]);
-    $("brp").setAttribute("d",`M${xs[0]} ${y1} L${xs[0]} ${y0} Q${xs[0]} ${y0-10} ${xs[0]+10} ${y0-10} L${xs[2]-10} ${y0-10} Q${xs[2]} ${y0-10} ${xs[2]} ${y0} L${xs[2]} ${y1} M${xs[1]} ${y0-10} L${xs[1]} ${y0-60}`);
-    const bp=$("brp");const L=2600;bp.setAttribute("stroke-dasharray",L);bp.setAttribute("stroke-dashoffset",L*(1-bk));bp.style.opacity=bk>0?1:0;
-    $("brk").style.filter="drop-shadow(0 0 10px rgba(255,255,255,.6))";
-    const rk=$("rank");rk.style.top=lerp(1150,560,tilt)+"px";const ra=eo(p(t,3.85,0.5));blurIn(rk,ra,26,40);
-    $("rk").textContent="#"+Math.round(lerp(48,7,eo5(p(t,3.85,0.85))));
+  const ov=$("ov");const ovOn=t>=11.5&&t<13.1;ov.style.display=ovOn?"block":"none";
+  if(ovOn){const wi=eo(p(t,11.5,0.25));const wo=ei(p(t,12.92,0.16));ov.style.filter=`blur(${(1-wi)*30+wo*30}px)`;ov.style.opacity=1-wo*.4;
+    $("game").style.transform=`scale(${lerp(1.18,1.05,eo(p(t,11.5,1.6)))}) translateX(${lerp(30,-30,p(t,11.5,1.6))}px)`;
+    const ci=spr(p(t,11.75,0.7));const cap=$("cap");cap.style.transform=`translateX(${(1-ci)*-900}px) scale(${lerp(.9,1,ci)})`;cap.style.opacity=cl(p(t,11.75,0.15));
+    const left=Math.max(0,3-Math.floor(cl(t-11.95,0,9)/0.28));$("capt").textContent="0:0"+left;
+    const fr=eio(p(t,11.8,0.85));$("capc").setAttribute("stroke-dashoffset",314*(1-fr));
+    const dn=t>=12.65;$("capc").setAttribute("stroke",dn?"#30d158":"#f5f5f7");$("capn").style.opacity=dn?0:1;$("capk").setAttribute("stroke-dashoffset",70*(1-eo(p(t,12.65,0.2))));
+    cap.style.boxShadow=`0 30px 90px rgba(0,0,0,.6),0 0 ${dn?80:0}px rgba(48,209,88,${dn?.45:0})`;
+    lab=["Overlay over your game","Windows app"];labA=eo(p(t,11.62,0.35))*(1-p(t,12.8,0.15));
   }
-  // the dot: from collapsed bar to first pill
-  const dOn=t>=1.5&&t<1.68;dot.style.display=dOn?"":"none";
-  if(dOn){dot.style.left="540px";dot.style.top=lerp(1165,960,eio(p(t,1.5,0.15)))*1+"px";dot.style.opacity=cl(p(t,1.5,0.06));}
-  // ===== S6 icon 4.7-6.85
-  const s6=$("s6");s6.style.display=t>=4.7&&t<6.95?"":"none";
-  if(t>=4.7&&t<6.95){
-    const wi=eo(p(t,4.7,0.25));s6.style.filter=`blur(${(1-wi)*30 + p(t,6.72,0.18)*30}px)`;s6.style.opacity=cl(wi*1.5)*(1-p(t,6.78,0.15));
-    const tile=$("tile");const zoom=lerp(1.35,1.6,eo(p(t,5.6,1.2)));tile.style.transform=`translateY(${(1-wi)*-260}px) scale(${zoom})`;
-    // border trace
-    const tr=p(t,4.82,0.4);const L=1100;const trr=$("trr");const seg=lerp(60,1100,Math.sin(tr*Math.PI)*.5);
-    trr.setAttribute("stroke-dasharray",`${seg} ${L}`);trr.setAttribute("stroke-dashoffset",-L*eio(tr)*1.1);trr.style.opacity=t<5.25&&t>4.82?1:0;
-    $("trace").style.filter="drop-shadow(0 0 10px #fff) drop-shadow(0 0 22px rgba(255,255,255,.6))";
-    // dot above, drop
-    const dIn=t>=5.2&&t<5.68;
-    if(dIn){dot.style.display="";const up=eo(p(t,5.2,0.25)),dr=ei(p(t,5.48,0.2));dot.style.left="540px";dot.style.top=(lerp(740,640,up)+dr*300)+"px";dot.style.height=lerp(34,70,dr)+"px";dot.style.opacity=1;}
-    else if(!dOn)dot.style.display="none";
-    // pixel burst
-    ctx.clearRect(0,0,1080,1920);const pb=p(t,5.66,0.55);
-    if(pb>0&&pb<1){PX.forEach(q=>{const x=cl((pb-q.delay)/(1-q.delay));if(x<=0)return;const r=eo(x)*620*q.d*q.sp;ctx.globalAlpha=(1-x)*.9;ctx.fillStyle=q.c;ctx.fillRect(540+Math.cos(q.a)*r-q.sz/2,960+Math.sin(q.a)*r*1.2-q.sz/2,q.sz,q.sz);});ctx.globalAlpha=1;}
-    // tile content swap: logo -> timer ring
-    const sw=p(t,5.66,0.25);$("tlogo").style.opacity=1-sw;$("tlogo").style.filter=`blur(${sw*14}px)`;
-    $("tring").style.opacity=sw;tile.style.filter=sw>0&&sw<1?`blur(${Math.sin(sw*Math.PI)*8}px)`:"none";
-    const fillr=eio(p(t,5.85,0.45));$("trc").setAttribute("stroke-dashoffset",578*(1-fillr));
-    const done=p(t,6.3,0.2);$("trc").setAttribute("stroke",done>0?"#30d158":"#f5f5f7");
-    $("tck").setAttribute("stroke-dashoffset",130*(1-eo(p(t,6.32,0.25))));
-    const gg=$("gglow");const pulse=spr(p(t,6.3,0.6));gg.style.opacity=cl(pulse)*(0.9-0.2*p(t,6.6,0.3));gg.style.transform=`scale(${0.5+0.5*pulse})`;
-    tile.style.boxShadow=`0 30px 80px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.08),0 0 ${60*done}px rgba(48,209,88,${.5*done})`;
-  }else{ctx.clearRect(0,0,1080,1920);}
-  // ===== S7 ui 6.75-7.95
-  const s7=$("s7");s7.style.transformOrigin="540px 960px";s7.style.display=t>=6.72&&t<8.0?"":"none";
-  if(t>=6.72&&t<8.0){const wi=eo(p(t,6.72,0.3));const drift=lerp(0,-140,eio(p(t,6.72,1.25)));
-    s7.style.filter=`blur(${(1-wi)*24 + p(t,7.75,0.18)*36}px)`;s7.style.opacity=cl(wi*1.4)*(1-p(t,7.82,0.12));s7.style.transform=`translate(-120px,${(1-wi)*220+drift}px) scale(${lerp(1.5,1.38,wi)})`;
-    const base=540;$("t7a").style.top=base+"px";$("mini").style.top=(base+90)+"px";$("t7b").style.top=(base+320)+"px";$("card7").style.top=(base+410)+"px";
-    [["t7a",6.78],["mini",6.84],["t7b",6.92],["card7",6.98]].forEach(([id,a])=>blurIn($(id),eo(p(t,a,0.35)),16,50));
-    const sec=300-Math.floor(cl(t-7.1,0,10)*2.4);$("cd").textContent=Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");
-  }
-  // ===== S8 button 7.85-8.7
-  const s8=$("s8");s8.style.display=t>=7.85&&t<8.72?"":"none";
-  if(t>=7.85&&t<8.72){const wi=eo5(p(t,7.85,0.35));const b=$("btn");
-    const pr=p(t,8.42,0.22);
+  const en=$("end");en.style.display=t>=13.0?"block":"none";
+  if(t>=13.0){const wi=eo5(p(t,13.0,0.35));const b=$("btn");const pr=p(t,13.62,0.22);b.style.display=t<13.9?"":"none";
     b.style.transform=`translateX(${(1-wi)*700}px) scaleX(${(1+(1-wi)*.25)*(1-Math.sin(pr*Math.PI/2)*.55)}) scaleY(${1-Math.sin(pr*Math.PI/2)*.15})`;
-    s8.style.filter=`blur(${(1-wi)*28 + pr*24}px)`;s8.style.opacity=cl(wi*2)*(1-p(t,8.58,0.12));
-    $("bsh").style.left=lerp(-400,1100,eio(p(t,8.0,0.5)))+"px";
-    b.style.boxShadow=`inset 0 2px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.3),0 0 ${60+pr*80}px rgba(255,255,255,${.12+pr*.35})`;
+    b.style.filter=`blur(${(1-wi)*28+pr*24}px)`;b.style.opacity=cl(wi*2)*(1-p(t,13.78,0.12));
+    $("bsh").style.left=lerp(-400,1100,eio(p(t,13.15,0.5)))+"px";
+    const lo=$("logo");const li=eo(p(t,13.75,0.4));lo.style.opacity=t>=13.75?cl(li*1.5)*(1-p(t,14.7,0.3)):0;lo.style.filter=`blur(${(1-li)*30}px)`;lo.style.transform=`scale(${lerp(1.25,1,eo5(p(t,13.75,0.9)))})`;
+    lo.querySelector("svg").style.transform=`rotate(${lerp(-120,0,eo5(p(t,13.75,1.0)))}deg)`;
+    const u=$("url");const ua=eo(p(t,14.0,0.35));u.style.opacity=ua*(1-p(t,14.7,0.3));u.style.transform=`translateY(${(1-ua)*20}px)`;u.style.filter=`blur(${(1-ua)*10}px)`;
   }
-  // ===== S9 logo
-  const s9=$("s9");s9.style.display=t>=8.55?"":"none";
-  if(t>=8.55){const li=eo(p(t,8.55,0.4));const lo=$("logo");lo.style.opacity=cl(li*1.5)*(1-p(t,9.85,0.25));lo.style.filter=`blur(${(1-li)*30 + p(t,9.85,0.25)*14}px)`;lo.style.transform=`scale(${lerp(1.25,1,eo5(p(t,8.55,0.9)))+0.02*p(t,8.9,1.0)})`;
-    const u=$("url");u.style.opacity=eo(p(t,10.0,0.3))*(1-p(t,10.55,0.25));u.style.filter=`blur(${(1-eo(p(t,10.0,0.3)))*10}px)`;
-    // logo ring spins in
-    lo.querySelector("svg").style.transform=`rotate(${lerp(-120,0,eo5(p(t,8.55,1.0)))}deg)`;}
-  $("fl").style.opacity=Math.max(0.18*(1-p(t,8.55,0.25))*(t>=8.55?1:0),0.12*(1-p(t,6.3,0.25))*(t>=6.3?1:0));
+  const lb=$("lab");if(lab&&labA>0){if(lb.dataset.v!==lab[0]){lb.innerHTML=`${lab[0]}<small>${lab[1]}</small>`;lb.dataset.v=lab[0];}lb.style.opacity=labA;lb.style.filter=`blur(${(1-labA)*16}px)`;lb.style.transform=`translateY(${(1-labA)*24}px)`;lb.style.display="";}else lb.style.display="none";$("scrim").style.opacity=lab?labA:0;
+  let fl=0;[1.9,3.5,5.7,7.7,9.9,11.5,13.75].forEach(c=>{const x=p(t,c,0.2);if(t>=c&&x<1)fl=Math.max(fl,.14*(1-x));});$("fl").style.opacity=fl;
 }
-// ---------- player ----------
 const view=$("view"),stage=$("stage");
 function fit(){stage.style.transform=`scale(${view.clientWidth/1080})`;}
 if(location.hash==="#render"){document.body.innerHTML="";document.body.appendChild(stage);stage.style.transform="none";window.render=render;render(0);}
 else{addEventListener("resize",fit);fit();
-  $("beats").innerHTML=BEATS.map(b=>`<li data-t="${b[0]}"><b>${b[0].toFixed(2)} s</b><span><strong>${b[1]}.</strong> ${b[2]}</span></li>`).join("");
+  $("beats").innerHTML=BEATS.map(b=>`<li data-t="${b[0]}"><b>${b[0].toFixed(1)} s</b><span><strong>${b[1]}.</strong> ${b[2]}</span></li>`).join("");
   let play=true,t0=performance.now(),cur=0;const li=[...document.querySelectorAll(".beats li")];
   function frame(now){if(play)cur=((now-t0)/1000)%T;render(cur);$("scrub").value=cur;$("tt").textContent=cur.toFixed(1);let k=0;BEATS.forEach((b,i)=>{if(cur>=b[0])k=i});li.forEach((e,i)=>e.classList.toggle("on",i===k));requestAnimationFrame(frame);}
   requestAnimationFrame(frame);
