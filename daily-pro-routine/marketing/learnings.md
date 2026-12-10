@@ -2,6 +2,31 @@
 
 Running log for the daily TikTok task. Read it before each new video, add what you learn after each analysis. Newest on top.
 
+## Self-review before every video (owner's rule, 10 Dec 2026)
+
+Before the storyboard goes to the owner, check the whole video against this list. Fix each failed point first, and put the check in the storyboard. A video the owner calls flat has failed this check.
+
+1. **Frame 1 with sound off:** would a Fortnite player who has never heard of Repline understand, in under 1 s, what this is for and why it concerns them? They need to see Fortnite (gameplay, a map, a known moment) and read a hook of 7 words or fewer that names their problem or a payoff ("Cold hands = lost first fight", "Stop freebuilding for hours", "Cup tonight?").
+2. **Purpose in the first 2 s:** say plainly what the thing is ("a training plan for your weak spot"), never a bare feature name ("Your plan", "Personal Plan").
+3. **Repline is the answer, not the topic.** The video starts with the player's problem, then the app solves it. No brand opening and no logo outro.
+4. **Payoff before the middle.** At most 15 s and one idea. The end loops back to the start.
+5. **The voice says the hook in the first second**, the same words as the text.
+6. **A reason to save and a reason to comment**, both tied to the content (a number, a choice, "what's your weak spot?").
+7. **Compare with the 3 best videos in this log** (views, saves): what do they do in frames 0–1 that this one doesn't?
+
+## 10 Dec 2026: why "Your plan in 10 seconds" did not work (owner's feedback)
+
+- The hook "Your plan in 10 seconds" does not say what the plan is for or why a Fortnite player needs it. The first frame shows a stopwatch and text, no Fortnite. Fails points 1–3.
+- 19 s with the payoff (the finished routine) only at about 7 s. Fails point 4.
+- Better version: frame 1 = Fortnite clip + "Your edits are slow? Type it." Then the routine builds itself on that weak spot, then "Save it for tonight" plus "What's your weak spot?". 12–14 s.
+- The "Repline on Windows" spec ad (`flow/`, 10 Dec) has the same weakness: it opens on the app window with "Today". As it is, it suits a paid ad or a Discord/website post, not an organic TikTok. For TikTok, open with the overlay over the game plus a hook.
+
+## 9 Dec 2026: "Cup tonight? Your last hour" (cup day minute by minute)
+
+- After ~31 h (owner's screenshot): **5,806 views, 218 likes, 95 saves (1.6 %), 73 shares (1.3 %), 7 comments, 11 new followers**, avg watch 10.9 s of 15.6 s (70 %), **36.6 % to the end** (best so far; box breathing 20.7 %). One spike of ~2.6K/h early.
+- Why it worked: a timeline with a big clock gives a reason to keep watching ("what happens at 6:00?"), full-screen gameplay the whole time, 15.6 s. Shares are our highest: people send it to their cup duo.
+- Saves are lower than the follow-along tools (4-5 %). Next: keep the clock/timeline format and add a part people want to come back to (a list or a tool), keep ≤ 16 s, and a question that is easy to answer ("What time is your cup?" got 7 comments).
+
 ## 8 Dec 2026: "Cold hands = lost first fight" (30 s hand warm-up)
 
 - After ~44 h (owner's screenshot): **1,414 views, 84 likes, 73 saves (5.2 %), 23 shares, 4 comments, 4 new followers**, avg watch 8.7 s of 18.8 s (46 %), 17.4 % to the end. One spike around hour 9 (~300/h).
@@ -41,7 +66,8 @@ Running log for the daily TikTok task. Read it before each new video, add what y
 
 | Date | Video | Length | Views | Likes | Saves | Notes |
 |---|---|---|---|---|---|---|
-| 8 Dec | Cup day minute by minute (6:00 PM hook, 5:15 hands, 5:20 edits + 1v1s, 5:55 same settings, 5:59 one breath, 6:00 queue, "What time is your cup?"; full-screen gameplay, big clock top left; `out/2026-12-08-cup-day.mp4`) | 15.6 s | – | – | – | new Drive clips (folder `fortnitre`, 2 + 4 Dec): c5 20.0, c7 9.0 + 1.0, c4 3.0, c3 0.3; voice Liam one take |
+| 9 Dec | Your plan in 10 seconds (pure motion graphics of the Personal Plan: hook + stopwatch, request types itself, 5 sets fly in with colored map pictures, stopwatch stops at 7.1 s, then Repline Bot tips and a question with a real answer; HTML rendered frame by frame at 60 fps, `plan10/`, `out/2026-12-09-plan-10s.mp4`) | 19 s | – | – | – | first motion-graphics video (owner's wish); voice Liam one take (only the headlines), own 128 bpm beat + kit SFX |
+| 8 Dec | Cup day minute by minute (6:00 PM hook, 5:15 hands, 5:20 edits + 1v1s, 5:55 same settings, 5:59 one breath, 6:00 queue, "What time is your cup?"; full-screen gameplay, big clock top left; `out/2026-12-08-cup-day.mp4`) | 15.6 s | 5,806 | 218 | 95 | new Drive clips (folder `fortnitre`, 2 + 4 Dec): c5 20.0, c7 9.0 + 1.0, c4 3.0, c3 0.3; voice Liam one take |
 | 6 Dec | 30 s hand warm-up (follow-along like box breathing: dark screen, the Repline 3D hand doing 4 moves × 3.5 s, countdown, "Save this", loops; `hand-warmup/`) | 18.8 s | 1,414 | 84 | 73 | hook "Cold hands = lost first fight" in frame 1, voice Liam |
 | 30 Nov | Rate these edits 1–10 (Edits Part 3) | 13.7 s | – | – | – | g3 28.6/30.9/9.0, g2 35.3, g1 0.6/30.0 |
 | 28 Nov | Focus Cue (fight makes you forget, Repline calls it out; cursor + camera, real in-game cue clip; `gen_cue.py`) | 17 s | – | – | – | g1 14.0 / 0.2 / 26.0 (3x replay) / 27.6 / 28.65 half speed |
