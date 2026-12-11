@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:B;src:url(/home/user/compapp/daily-pro-routine/vendor/barlow-800.woff2);font-weight:800}
+@font-face{font-family:B;src:url(/home/user/compapp/daily-pro-routine/vendor/barlow-600.woff2);font-weight:600}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:B,sans-serif;color:#f5f5f7}
+.L{position:absolute;inset:0;display:none}
+.t{position:absolute;left:90px;right:150px;top:300px;font-weight:800;font-size:150px;line-height:.95;letter-spacing:-.02em;text-transform:uppercase;text-shadow:0 6px 30px rgba(0,0,0,.55)}
+.t span{background:#f5f5f7;color:#000;padding:0 18px;text-shadow:none;display:inline-block;margin-top:14px}
+.s{position:absolute;left:92px;right:150px;font-weight:600;font-size:62px;text-shadow:0 4px 20px rgba(0,0,0,.7)}
+#orbw{position:absolute;left:540px;top:930px;width:0;height:0}
+#orb{position:absolute;left:-300px;top:-300px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(245,245,247,.95),rgba(245,245,247,.7) 60%,rgba(245,245,247,.25));box-shadow:0 0 120px rgba(255,255,255,.35)}
+#ring{position:absolute;left:-360px;top:-360px;width:720px;height:720px}
+#num{position:absolute;left:-200px;width:400px;top:-110px;text-align:center;font-weight:800;font-size:200px;color:#000;line-height:1}
+#ph{position:absolute;left:0;right:0;top:1330px;text-align:center;font-weight:800;font-size:110px;text-transform:uppercase;letter-spacing:-.01em;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+#src{position:absolute;left:0;right:0;top:250px;text-align:center;font-weight:600;font-size:40px;color:#d8d8dc;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+#cnt{position:absolute;left:0;right:0;top:310px;text-align:center;font-weight:800;font-size:56px;text-transform:uppercase}
+.chip{position:absolute;left:92px;top:1180px;font-weight:600;font-size:40px;padding:14px 28px;border-radius:99px;background:rgba(0,0,0,.6);border:2px solid rgba(255,255,255,.25)}
+</style></head><body>
+<div class="L" id="A"><div class="t">Lost the<br><span>fight?</span></div><div class="s" id="a2" style="top:680px">Breathe like this.</div></div>
+<div class="L" id="Bz"><div id="src">Cyclic sigh · Stanford study, 2023</div><div id="cnt">One breath</div>
+ <div id="orbw"><svg id="ring" viewBox="0 0 720 720"><circle cx="360" cy="360" r="350" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="8"/><circle id="arc" cx="360" cy="360" r="350" fill="none" stroke="#f5f5f7" stroke-width="8" stroke-linecap="round" transform="rotate(-90 360 360)" stroke-dasharray="2199" stroke-dashoffset="2199"/></svg><div id="orb"></div><div id="num">2</div></div>
+ <div id="ph">In · nose</div></div>
+<div class="L" id="C"><div class="t">Did it<br><span>work?</span></div><div class="s" id="c2" style="top:680px">Save it for your next cup.</div><div class="chip" id="c3">Repline · Between games, in the overlay</div></div>
+<script>
+const $=id=>document.getElementById(id);
+const ez=p=>.5-.5*Math.cos(Math.PI*Math.min(1,Math.max(0,p)));
+const B0=2.1,C0=11.1;
+function pop(el,t0,t){const p=Math.min(1,Math.max(0,(t-t0)/.18));el.style.opacity=p;el.style.transform=`scale(${.85+.15*(1-Math.pow(1-p,3))})`;el.style.transformOrigin='left center'}
+function render(t){
+ $('A').style.display=t<B0?'block':'none';$('Bz').style.display=(t>=B0&&t<C0)?'block':'none';$('C').style.display=t>=C0?'block':'none';
+ if(t<B0){pop($('A').querySelector('.t'),0,t);pop($('a2'),1.15,t)}
+ else if(t<C0){const r=t-B0;let sc,ph,n;
+  if(r<2){sc=.45+.4*ez(r/2);ph='In · nose';n=2-Math.floor(r)}
+  else if(r<3){sc=.85+.15*ez(r-2);ph='In again';n=1}
+  else{sc=1-.55*ez((r-3)/6);ph='Out · slow';n=9-Math.floor(r)}
+  const intro=Math.min(1,r/.25);
+  $('orb').style.transform=`scale(${(sc*intro).toFixed(4)})`;$('num').style.transform=`scale(${(.6+.4*sc)*intro})`;
+  $('num').textContent=Math.max(1,n);$('ph').textContent=ph;$('arc').style.strokeDashoffset=2199*(1-Math.min(1,r/9));
+  $('ring').style.opacity=intro}
+ else{pop($('C').querySelector('.t'),C0,t);pop($('c2'),C0+.6,t);pop($('c3'),C0+1.0,t)}
+}
+render(0);
+</script></body></html>

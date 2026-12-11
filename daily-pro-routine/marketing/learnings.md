@@ -66,6 +66,7 @@ Before the storyboard goes to the owner, check the whole video against this list
 
 | Date | Video | Length | Views | Likes | Saves | Notes |
 |---|---|---|---|---|---|---|
+| 11 Dec | Lost the fight? Breathe like this (one cyclic sigh as a follow-along: fight hook full screen, gameplay blurs and slows, orb 2 s in / 1 s in again / 6 s out with count and ring, "Cyclic sigh · Stanford study, 2023", end "Did it work?" + save line + small Repline chip; `lost-fight/`, overlay rendered in Playwright over ffmpeg-cut clips) | 13.7 s | – | – | – | c2 35.55–37.65 (stop before the kill feed name at 37.75), c1 21.6–23.85 at 0.25x blurred, c2 32.0–34.6; voice Liam one take; beat only in hook and end, pad + breath noise in the middle |
 | 9 Dec | Your plan in 10 seconds (pure motion graphics of the Personal Plan: hook + stopwatch, request types itself, 5 sets fly in with colored map pictures, stopwatch stops at 7.1 s, then Repline Bot tips and a question with a real answer; HTML rendered frame by frame at 60 fps, `plan10/`, `out/2026-12-09-plan-10s.mp4`) | 19 s | – | – | – | first motion-graphics video (owner's wish); voice Liam one take (only the headlines), own 128 bpm beat + kit SFX |
 | 8 Dec | Cup day minute by minute (6:00 PM hook, 5:15 hands, 5:20 edits + 1v1s, 5:55 same settings, 5:59 one breath, 6:00 queue, "What time is your cup?"; full-screen gameplay, big clock top left; `out/2026-12-08-cup-day.mp4`) | 15.6 s | 5,806 | 218 | 95 | new Drive clips (folder `fortnitre`, 2 + 4 Dec): c5 20.0, c7 9.0 + 1.0, c4 3.0, c3 0.3; voice Liam one take |
 | 6 Dec | 30 s hand warm-up (follow-along like box breathing: dark screen, the Repline 3D hand doing 4 moves × 3.5 s, countdown, "Save this", loops; `hand-warmup/`) | 18.8 s | 1,414 | 84 | 73 | hook "Cold hands = lost first fight" in frame 1, voice Liam |
@@ -77,6 +78,7 @@ Before the storyboard goes to the owner, check the whole video against this list
 
 ## Clip windows already used
 
+- 11 Dec (Lost the fight): c2 35.55–37.65, c2 32.0–34.6, c1 21.6–23.85. c2 37.75+ shows "KNOCKED DOWN <name>" in the middle: never use.
 - New Drive clips (subfolder `fortnitre`, c1–c7 = files in list order, 2 Dec 18.50 … 4 Dec 19.14): 8 Dec used c5 20.0–22.4 (build battle), c7 9.0–10.4 (edits), c7 1.0–2.3 (1v1, opponent close), c4 3.0–5.9 (piece control), c3 0.3–2.95 (realistics fight). c2 8–13 / c3 35–40 show the scoreboard with player names: never use. c5 10–11, 36–37 and c6 22–24, 35–36 are black screens.
 
 - g3 (edit wall, "Fortnite 2026.11.26 - 20.50.18.04.DVR.mp4"): 16.3–21.3
