@@ -13,6 +13,19 @@ contextBridge.exposeInMainWorld("replineDesktop", {
     onSettings: (cb) => ipcRenderer.on("overlay:settings", (_e, s) => cb(s))
   },
   onHotkey: (cb) => ipcRenderer.on("hotkey", (_e, name) => cb(name)),
+  onWindow: (cb) => ipcRenderer.on("win:state", (_e, s) => cb(s)),
+  keys: {
+    get: () => ipcRenderer.invoke("keys:get"),
+    set: (m) => ipcRenderer.invoke("keys:set", JSON.parse(JSON.stringify(m || {}))),
+    pause: (on) => ipcRenderer.send("keys:pause", !!on)
+  },
+  music: {
+    get: () => ipcRenderer.invoke("music:get"),
+    pick: () => ipcRenderer.invoke("music:pick"),
+    scan: () => ipcRenderer.invoke("music:scan"),
+    forget: () => ipcRenderer.invoke("music:forget"),
+    head: (rel) => ipcRenderer.invoke("music:head", String(rel || ""))
+  },
   cue: (c) => ipcRenderer.send("cue:show", JSON.parse(JSON.stringify(c || {}))),
   head: (v) => ipcRenderer.send("head:set", { word: String((v && v.word) || ""), plan: String((v && v.plan) || "") }),
   tunnel: (c) => ipcRenderer.send("tunnel:set", JSON.parse(JSON.stringify(c || {}))),

@@ -1339,7 +1339,11 @@ a { text-decoration-color: rgba(245,245,247,.35); }
 .dstep.now .ddot { color: #fff; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.45); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 6px rgba(255,255,255,.05); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .dstep.now .dbox { position: relative; overflow: hidden; background: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.03)); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), inset 0 1px 0 rgba(255,255,255,.35), 0 20px 50px -20px rgba(0,0,0,.9); }
 .dstep.now .dbox::after { content: ""; position: absolute; top: -50%; bottom: -50%; left: -40%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.12), transparent); transform: rotate(12deg); animation: glassSweep 6s ease-in-out infinite; pointer-events: none; }
-@keyframes glassSweep { 0%, 60% { left: -40%; } 100% { left: 130%; } }
+/* 1.45.0 perf: the sweep moves with transform (no page layout per frame). Same path: left -40% → 130% of the card = 170% of the card,
+   written in the sweep's own width (170 / width %). */
+@keyframes glassSweep { 0%, 60% { transform: translateX(0) rotate(12deg); } 100% { transform: translateX(425%) rotate(12deg); } }
+@keyframes glassSweep30 { 0%, 60% { transform: translateX(0) rotate(12deg); } 100% { transform: translateX(566.667%) rotate(12deg); } }
+@keyframes glassSweep35 { 0%, 60% { transform: translateX(0) rotate(12deg); } 100% { transform: translateX(485.714%) rotate(12deg); } }
 .dstep.now .dbh .dtag { color: #fff; }
 .dstep.now .dacts .go, #plan-start, #co-build, #co-start, #wu-go { color: #fff; font-weight: 600; background: linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,255,255,.10)); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.45), inset 0 1px 0 rgba(255,255,255,.8), inset 0 -10px 20px -10px rgba(255,255,255,.25), 0 10px 24px -10px rgba(0,0,0,.8); transition: background .2s, transform .12s; }
 .dstep.now .dacts .go:hover, #plan-start:hover, #co-build:hover, #co-start:hover, #wu-go:hover { color: #fff; background: linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,.16)); }
@@ -1390,7 +1394,7 @@ html.anim .rp-c { animation: rpDeal .5s cubic-bezier(.2,.8,.2,1) both; animation
 .cuph::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, rgba(11,11,12,.9), rgba(11,11,12,.35) 75%); }
 .cuph-poster { position: absolute; right: 18px; top: 18px; bottom: 18px; aspect-ratio: 1; max-width: 42%; border-radius: 20px; background-size: cover; background-position: center; z-index: 1; box-shadow: 0 20px 50px -10px rgba(0,0,0,.8), inset 0 0 0 1px rgba(255,255,255,.25); }
 .cuph-in { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr); max-width: 60%; gap: 16px 24px; align-items: end; padding: clamp(18px, 3vw, 28px); }
-.cuph-in::after { content: ""; position: absolute; top: -50%; bottom: -50%; left: -40%; width: 30%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.08), transparent); transform: rotate(12deg); animation: glassSweep 8s ease-in-out infinite; pointer-events: none; }
+.cuph-in::after { content: ""; position: absolute; top: -50%; bottom: -50%; left: -40%; width: 30%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.08), transparent); transform: rotate(12deg); animation: glassSweep30 8s ease-in-out infinite; pointer-events: none; }
 .cuph-tags { display: flex; gap: 6px; flex-wrap: wrap; }
 .cuph-tag { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: #f5f5f7; color: #000; }
 .cuph-tag.out { background: rgba(0,0,0,.35); color: #e5e5ea; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
@@ -1661,7 +1665,7 @@ body.signed #v-home > section:not(#home-me) { display: none; }
 .launch-wrap { padding: 16px var(--gut-r) 0 var(--gut-l); }
 /* Launch banner (1 Dec 2026): a glass strip with a big countdown, so the last days are hard to miss */
 .launch { position: relative; overflow: hidden; max-width: 1060px; display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; padding: 12px 12px 12px 18px !important; border-radius: 20px; font-size: 14px; color: #c7c7cc; background: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.03)) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), inset 0 1px 0 rgba(255,255,255,.3) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-.launch::after { content: ""; position: absolute; top: -50%; bottom: -50%; left: -40%; width: 30%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.10), transparent); transform: rotate(12deg); animation: glassSweep 7s ease-in-out infinite; pointer-events: none; }
+.launch::after { content: ""; position: absolute; top: -50%; bottom: -50%; left: -40%; width: 30%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.10), transparent); transform: rotate(12deg); animation: glassSweep30 7s ease-in-out infinite; pointer-events: none; }
 .launch-tag { background: none; color: #000; background: #f5f5f7; padding: 4px 10px; border-radius: 999px; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 .launch-txt { flex: 1 1 260px; color: #c7c7cc; }
 .launch-txt b { color: var(--porcelain); }
@@ -1719,7 +1723,7 @@ a.c-card:hover { box-shadow: inset 0 0 0 1px var(--steel); background: #141416; 
 .dr-back { font: inherit; font-size: 14px; color: var(--ash); background: none; border: 0; padding: 4px 0; cursor: pointer; }
 .dr-back:hover { color: var(--porcelain); }
 .pcard { position: relative; overflow: hidden; border-radius: 20px; padding: 18px; display: grid; gap: 14px; background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.03)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), inset 0 1px 0 rgba(255,255,255,.35), 0 24px 50px -24px #000; }
-.pcard::after { content: ""; position: absolute; top: -50%; bottom: -50%; left: -40%; width: 35%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.1), transparent); transform: rotate(12deg); animation: glassSweep 7s ease-in-out infinite; pointer-events: none; }
+.pcard::after { content: ""; position: absolute; top: -50%; bottom: -50%; left: -40%; width: 35%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.1), transparent); transform: rotate(12deg); animation: glassSweep35 7s ease-in-out infinite; pointer-events: none; }
 .pc-who { display: flex; gap: 12px; align-items: center; min-width: 0; } .pc-who > div { min-width: 0; display: grid; justify-items: start; }
 .pc-av { width: 56px; height: 56px; border-radius: 50%; flex: none; object-fit: cover; background: #3a3a3c; display: grid; place-items: center; font-weight: 700; font-size: 22px; }
 .pc-who b { font-size: 20px; letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
@@ -1869,6 +1873,7 @@ select.tm-in { appearance: auto; }
   <a class="sp-it" href="#goal" data-sec="train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg>Train</a>
   <a class="sp-it" href="#stats" data-sec="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-5M10 20v-8M15 20v-11M20 20V4"/></svg>Progress</a>
   <a class="sp-it" href="#teams" data-sec="teams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10c-4-2-7-5.5-7-10V6zM12 8v8"/></svg>Teams</a>
+  <a class="sp-it" href="#music" data-sec="music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>Music</a>
   <a class="sp-it" href="#more" data-sec="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>More<span class="sp-badge" hidden></span></a>
   <div class="sp-wk" id="sp-wk" aria-label="This week"></div>
   <button class="sp-me out" type="button" id="sp-me" aria-haspopup="dialog" aria-controls="drawer">Sign in</button>
@@ -2435,6 +2440,11 @@ select.tm-in { appearance: auto; }
   <div id="aim-body"></div>
 </main>
 
+<!-- Music (1.45.0) -->
+<main class="view wrap flowv" data-view="music" id="v-music" hidden>
+  <div class="mu-head"><h1 class="d-l">Music</h1><div class="mu-folder" id="mu-folder" hidden></div></div>
+  <div id="mu-body"></div>
+</main>
 <main class="view wrap flowv" data-view="more" id="v-more" hidden>
   <div class="vhead"><div><h1 class="d-l">More.</h1><p class="lead">News, Mind &amp; Body, in-game tools, plans and help.</p></div></div>
   <div class="more-tiles">
@@ -3372,6 +3382,7 @@ function play(clip, text) {
 }
 function emit(c) {
   if (c.voice && c.say) c.clip = clipFor(c);
+  if (c.voice && c.say && window.ReplineMusic) ReplineMusic.duck(4000); // 1.45.0: music quieter while the line plays
   if (DESK && DESK.cue) { try { DESK.cue(c); return; } catch (e) {} }
   if (c.tone) tone();
   if (c.voice && c.say) setTimeout(() => play(c.clip, c.say), c.tone ? 380 : 0);
@@ -3483,7 +3494,7 @@ function paint() {
   $("fc-s-cues").textContent = r ? r.c : 0;
   $("fc-s-rate").textContent = p == null ? "–" : p + " %";
   $("fc-s-stage").textContent = stage();
-  $("fc-keys").textContent = DESK ? "Focus Cue in game: Ctrl+Shift+1 did it · Ctrl+Shift+2 forgot (after a fight)" : "On this page: press 1 or 2. In the Windows app it's Ctrl+Shift+1 / 2 in game.";
+  { const kl = (n, d) => (window.ReplineKeys && ReplineKeys.label(n)) || d; $("fc-keys").textContent = DESK ? `Focus Cue in game: ${kl("cueYes", "off")} did it · ${kl("cueNo", "off")} forgot (after a fight)` : `On this page: press 1 or 2. In the Windows app it's ${kl("cueYes", "Ctrl+Shift+1")} / ${kl("cueNo", "Ctrl+Shift+2")} in game.`; }
 }
 function chips(el, items, isOn, pick) {
   if (!el) return;
@@ -3611,6 +3622,639 @@ watch = setInterval(tick, 2000);
 setTimeout(syncTunnel, 1500);
 })();
 </script>
+<style id="mu-145">
+/* 1.45.0 Music: page, player bar, keybinds (owner's draft marketing/music/preview.html) */
+#v-music { padding-bottom: 40px; }
+.mu-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: end; margin: 8px 0 18px; }
+.mu-head h1 { margin: 0; }
+.mu-folder { display: flex; gap: 12px; align-items: center; background: var(--carbon); border-radius: 12px; padding: 10px 14px; font-size: 14px; color: var(--ash); min-width: 0; flex-wrap: wrap; }
+.mu-folder svg { width: 18px; height: 18px; flex: none; }
+.mu-folder b { color: var(--porcelain); font-weight: 600; overflow-wrap: anywhere; }
+.mu-tools { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.mu-search { flex: 1 1 220px; min-width: 0; background: var(--carbon); border: 1px solid var(--keyline); border-radius: 999px; padding: 9px 16px; color: var(--porcelain); font: inherit; font-size: 16px; }
+.mu-lists { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
+.mu-chip { font: inherit; font-size: 14px; padding: 6px 13px; border-radius: 999px; background: var(--carbon); color: var(--ash); cursor: pointer; border: 0; }
+.mu-chip[aria-pressed="true"] { background: #3a3a3c; color: var(--porcelain); }
+.mu-chip.add { background: none; box-shadow: inset 0 0 0 1px var(--keyline); }
+.mu-new { display: flex; gap: 6px; align-items: center; }
+.mu-new input { background: var(--carbon); border: 1px solid var(--keyline); border-radius: 999px; padding: 6px 12px; color: var(--porcelain); font: inherit; font-size: 14px; width: 180px; max-width: 50vw; }
+.mu-lact { display: flex; gap: 14px; font-size: 14px; color: var(--ash); margin: -4px 0 12px; flex-wrap: wrap; }
+.mu-lact button { background: none; border: 0; color: var(--ash); font: inherit; cursor: pointer; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+.mu-lact button.danger { color: #ff453a; }
+.mu-tracks { border-top: 1px solid var(--keyline); }
+.mu-tr { display: grid; grid-template-columns: 32px minmax(0, 1fr) minmax(0, .8fr) 52px 36px; gap: 12px; align-items: center; padding: 0 8px; min-height: 46px; border-bottom: 1px solid var(--keyline); font-size: 15px; content-visibility: auto; contain-intrinsic-size: auto 46px; }
+.mu-tr:hover { background: #121214; }
+.mu-tr .n { color: #6e6e73; font-variant-numeric: tabular-nums; font-size: 13px; text-align: right; }
+.mu-tr .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: none; border: 0; color: inherit; font: inherit; text-align: left; padding: 12px 0; cursor: pointer; }
+.mu-tr .a { color: var(--ash); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mu-tr .d { color: #6e6e73; font-variant-numeric: tabular-nums; font-size: 13px; text-align: right; }
+.mu-tr.cur .t { font-weight: 700; } .mu-tr.cur .n { color: var(--porcelain); }
+.mu-pl { width: 32px; height: 32px; border-radius: 999px; border: 0; background: none; color: var(--ash); cursor: pointer; display: grid; place-items: center; }
+.mu-pl:hover { background: #2c2c2e; color: var(--porcelain); }
+.mu-pl svg { width: 16px; height: 16px; }
+.mu-menu { grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap; padding: 0 0 10px 44px; align-items: center; font-size: 13px; color: var(--ash); }
+.mu-menu label { display: inline-flex; gap: 6px; align-items: center; background: var(--carbon); border-radius: 999px; padding: 5px 12px; cursor: pointer; color: var(--porcelain); font-size: 14px; }
+.mu-menu input { accent-color: #30d158; }
+.mu-more { margin: 14px 0; }
+.mu-empty { display: grid; gap: 12px; justify-items: start; padding: 28px 0; max-width: 560px; }
+.mu-empty h2 { margin: 0; font-size: 28px; letter-spacing: -.4px; }
+.mu-empty p { margin: 0; color: var(--ash); }
+.mu-note { font-size: 13px; color: #6e6e73; margin-top: 18px; }
+/* Player bar: on every page while a song is loaded */
+.mu-bar { position: fixed; z-index: 60; left: var(--spine); right: 0; bottom: 0; padding: 10px max(18px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) 18px; background: rgba(9, 9, 10, .97); border-top: 1px solid var(--keyline); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px 14px; align-items: center; }
+.mu-bar[hidden] { display: none; }
+body.mu-on { padding-bottom: 104px; }
+.mu-now { min-width: 0; display: grid; }
+.mu-now b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 15px; }
+.mu-now span { font-size: 13px; color: var(--ash); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mu-ctl { display: flex; gap: 4px; align-items: center; }
+.mu-ic { width: 38px; height: 38px; border-radius: 999px; border: 0; background: none; color: var(--porcelain); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.mu-ic svg { width: 18px; height: 18px; }
+.mu-ic.off { color: #6e6e73; }
+.mu-ic.big { background: #f5f5f7; color: #000; width: 44px; height: 44px; }
+.mu-vol { display: flex; justify-content: flex-end; align-items: center; gap: 8px; color: var(--ash); font-size: 13px; }
+.mu-vol svg { width: 16px; height: 16px; flex: none; }
+.mu-vol input, .mu-prog input { accent-color: #f5f5f7; }
+.mu-vol input { width: 110px; }
+.mu-prog { grid-column: 1 / -1; display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; gap: 10px; align-items: center; font-size: 12px; color: #6e6e73; font-variant-numeric: tabular-nums; }
+.mu-prog span:last-child { text-align: right; }
+.mu-prog input { width: 100%; margin: 0; height: 16px; }
+@media (max-width: 700px) {
+  .mu-bar { left: 0; grid-template-columns: minmax(0, 1fr) auto; }
+  .mu-vol { display: none; }
+  .mu-tr { grid-template-columns: 26px minmax(0, 1fr) 44px 32px; }
+  .mu-tr .a { display: none; }
+  .mu-menu { padding-left: 0; }
+}
+/* Keybinds page in the profile drawer */
+.kb-group { margin-bottom: 18px; }
+.kb-group h3 { margin: 0 0 2px; }
+.kb-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--keyline); font-size: 15px; }
+.kb-row.new .lbl::after { content: "New"; margin-left: 8px; font-size: 11px; padding: 1px 8px; border-radius: 999px; background: #3a3a3c; color: var(--porcelain); vertical-align: 1px; }
+.kb-key { font: inherit; font-size: 13px; font-weight: 600; background: var(--carbon); border: 1px solid var(--keyline); color: var(--porcelain); border-radius: 6px; padding: 6px 10px; cursor: pointer; white-space: nowrap; min-width: 128px; text-align: center; }
+.kb-key.rec { border-color: #f5f5f7; background: #2c2c2e; }
+.kb-key.bad { border-color: #ff453a; }
+.kb-reset { background: none; border: 0; color: #6e6e73; cursor: pointer; font: inherit; font-size: 13px; min-width: 40px; padding: 0; }
+.kb-reset[disabled] { visibility: hidden; }
+.dr-foot .lnk { border: 0; background: none; color: inherit; font: inherit; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.kb-msg { font-size: 14px; min-height: 20px; color: #ff453a; margin: 4px 0 8px; }
+.kb-why { font-size: 12px; color: #ff453a; grid-column: 1 / -1; margin-top: -4px; }
+</style>
+<script>
+/* ---------- Keybinds (1.45.0) ----------
+   Every key Repline listens to can be changed in Profile → Keybinds. In-game keys (Windows app) are Electron accelerators
+   ("CommandOrControl+Shift+N") and need Ctrl or Alt; keys in the Repline window are one key ("Space", "R").
+   Saved in settings.keys (synced with the account), only the ones that differ from the default. */
+(function () {
+  const DEF = [
+    ["In game (Windows app)", "g", [["toggle", "Start / pause the set", "CommandOrControl+Shift+Space"], ["next", "Next set", "CommandOrControl+Shift+N"], ["restart", "Restart the set", "CommandOrControl+Shift+R"], ["end", "End routine and open Repline", "CommandOrControl+Shift+E"], ["overlay", "Show / hide the overlay", "CommandOrControl+Shift+O"], ["breath", "Breathing guide", "CommandOrControl+Shift+B"], ["head", "Between games", "CommandOrControl+Shift+H"], ["cueYes", "Focus Cue: did it", "CommandOrControl+Shift+1"], ["cueNo", "Focus Cue: forgot", "CommandOrControl+Shift+2"]]],
+    ["Music (Windows app)", "g", [["mPlay", "Play / pause music", "CommandOrControl+Shift+M", 1], ["mNext", "Next song", "CommandOrControl+Shift+.", 1], ["mPrev", "Previous song", "CommandOrControl+Shift+,", 1], ["mUp", "Music louder", "CommandOrControl+Shift+Up", 1], ["mDown", "Music quieter", "CommandOrControl+Shift+Down", 1]]],
+    ["In the Repline window", "w", [["wToggle", "Start / pause", "Space"], ["wRestart", "Restart the set", "R"], ["wNext", "Next set", "N"], ["wFull", "Full screen", "F"]]]
+  ];
+  const ALL = {}; DEF.forEach(([g, kind, rows]) => rows.forEach((r) => { ALL[r[0]] = { label: r[1], def: r[2], kind, isNew: !!r[3], group: g }; }));
+  const GLOBAL = Object.keys(ALL).filter((n) => ALL[n].kind === "g");
+  const DESK = window.replineDesktop || null;
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  function own() {
+    if (window.RL) return RL.settings.keys || {};
+    try { return (JSON.parse(localStorage.getItem("rl.settings")) || {}).keys || {}; } catch (e) { return {}; }
+  }
+  const get = (n) => { const o = own(); return n in o && typeof o[n] === "string" ? o[n] : (ALL[n] ? ALL[n].def : ""); };
+  const pretty = (a) => String(a || "").replace(/CommandOrControl/g, "Ctrl").replace(/\bnum(\d)/, "Num $1");
+  let failed = [], hotOn = true, rec = null, msg = "";
+  function sync() {
+    if (!(DESK && DESK.keys)) return;
+    const m = {}; GLOBAL.forEach((n) => { m[n] = get(n); });
+    DESK.keys.set(m).then((r) => { if (r) { failed = r.failed || []; hotOn = r.on !== false; } }).catch(() => {});
+  }
+  // In-window key from a keydown event: "Space" or one upper-case character (as before 1.45: R, N, F follow the keyboard layout)
+  const winKey = (e) => (e.code === "Space" ? "Space" : e.key && e.key.length === 1 ? e.key.toUpperCase() : /^F\d+$/.test(e.key) ? e.key : "");
+  const is = (e, n) => { const k = get(n); return !!k && winKey(e) === k; };
+  const CODE = { Period: ".", Comma: ",", Slash: "/", Semicolon: ";", Quote: "'", BracketLeft: "[", BracketRight: "]", Backslash: "\\", Backquote: "`", Equal: "=", Minus: "-", ArrowUp: "Up", ArrowDown: "Down", ArrowLeft: "Left", ArrowRight: "Right", Space: "Space", Tab: "Tab", Home: "Home", End: "End", PageUp: "PageUp", PageDown: "PageDown", Insert: "Insert", Delete: "Delete", Backspace: "Backspace", Enter: "Enter" };
+  function accelOf(e) {
+    let k = "";
+    if (/^Key[A-Z]$/.test(e.code)) k = e.code.slice(3);
+    else if (/^Digit\d$/.test(e.code)) k = e.code.slice(5);
+    else if (/^F([1-9]|1\d|2[0-4])$/.test(e.code)) k = e.code;
+    else if (/^Numpad\d$/.test(e.code)) k = "num" + e.code.slice(6);
+    else k = CODE[e.code] || "";
+    if (!k) return null;
+    return [e.ctrlKey && "CommandOrControl", e.altKey && "Alt", e.shiftKey && "Shift", k].filter(Boolean).join("+");
+  }
+  function html() {
+    const desk = !!(DESK && DESK.keys);
+    let h = `<section class="dr-sec"><p class="dr-foot" style="margin-top:0">Click a key, then press the new one. Esc cancels.${desk ? "" : " In-game and music keys work in the Windows app; they are saved with your account."}</p>`;
+    if (desk && !hotOn) h += `<p class="dr-foot">In-game keys are off. Turn on “Hotkeys in game” in Overlay &amp; sound.</p>`;
+    h += `<div class="kb-msg" id="kb-msg" role="status">${esc(msg)}</div>`;
+    DEF.forEach(([g, kind, rows]) => {
+      h += `<div class="kb-group"><h3>${esc(g)}</h3>${rows.map(([n]) => {
+        const k = get(n), bad = failed.indexOf(n) >= 0;
+        return `<div class="kb-row${ALL[n].isNew ? " new" : ""}"><span class="lbl">${esc(ALL[n].label)}</span><button type="button" class="kb-key${rec === n ? " rec" : ""}${bad ? " bad" : ""}" data-kb="${n}">${rec === n ? "Press keys…" : esc(pretty(k) || "Off")}</button><button type="button" class="kb-reset" data-kb-reset="${n}" ${k === ALL[n].def ? "disabled" : ""}>Reset</button>${bad ? `<span class="kb-why">${esc(pretty(k))} is taken by Windows or another program. Pick another key.</span>` : ""}</div>`;
+      }).join("")}</div>`;
+    });
+    h += `<button class="pill sm out" type="button" id="kb-all">Reset all to default</button></section>`;
+    return h;
+  }
+  let host = null;
+  function paint() { if (host && host.isConnected) { host.innerHTML = html(); } }
+  function save(n, v) {
+    const s = RL.settings; const o = Object.assign({}, s.keys || {});
+    if (v === ALL[n].def) delete o[n]; else o[n] = v;
+    s.keys = o; RL.saveSettings();
+    if (ALL[n].kind === "g") sync();
+    RL.pushOverlay(true);
+  }
+  function stopRec() { if (rec && DESK && DESK.keys && ALL[rec].kind === "g") DESK.keys.pause(false); rec = null; }
+  function onKey(e) {
+    if (!rec) return;
+    if (!host || !host.isConnected) { stopRec(); return; }
+    e.preventDefault(); e.stopPropagation();
+    if (e.key === "Escape") { stopRec(); msg = ""; paint(); return; }
+    if (["Control", "Shift", "Alt", "Meta", "AltGraph", "CapsLock"].indexOf(e.key) >= 0) return;
+    const n = rec, kind = ALL[n].kind;
+    let v;
+    if (kind === "g") {
+      v = accelOf(e);
+      if (!v) { msg = "This key can't be used. Try a letter, a number or F1–F24."; paint(); return; }
+      if (!(e.ctrlKey || e.altKey)) { msg = "In-game keys need Ctrl or Alt, so they never fire while you play."; paint(); return; }
+    } else {
+      if (e.ctrlKey || e.altKey || e.metaKey) { msg = "Keys in the Repline window are one key without Ctrl or Alt."; paint(); return; }
+      v = winKey(e);
+      if (!v) { msg = "This key can't be used. Try a letter, a number or Space."; paint(); return; }
+    }
+    const used = Object.keys(ALL).find((x) => x !== n && ALL[x].kind === kind && get(x) === v);
+    if (used) { msg = `${pretty(v)} is already used for “${ALL[used].label}”. Change that one first.`; paint(); return; }
+    msg = ""; stopRec(); save(n, v); paint();
+  }
+  addEventListener("keydown", onKey, true);
+  function bind(root) {
+    host = root.querySelector("#kb-host");
+    if (!host) { stopRec(); return; }
+    if (DESK && DESK.keys) DESK.keys.get().then((r) => { if (r) { failed = r.failed || []; hotOn = r.on !== false; paint(); } }).catch(() => {});
+    host.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-kb]"), r = e.target.closest("[data-kb-reset]");
+      if (b) { const n = b.dataset.kb; stopRec(); rec = n; msg = ""; if (ALL[n].kind === "g" && DESK && DESK.keys) DESK.keys.pause(true); paint(); }
+      else if (r) { stopRec(); msg = ""; save(r.dataset.kbReset, ALL[r.dataset.kbReset].def); paint(); }
+      else if (e.target.closest("#kb-all")) { stopRec(); msg = ""; RL.settings.keys = {}; RL.saveSettings(); sync(); RL.pushOverlay(true); paint(); }
+    });
+  }
+  // Labels for the overlay ("Ctrl+Shift+N to start"); "" when that key is off
+  const labels = () => ({ toggle: pretty(get("toggle")), next: pretty(get("next")) });
+  window.ReplineKeys = { get, is, pretty, label: (n) => pretty(get(n)), labels, sync, html: () => `<div id="kb-host">${html()}</div>`, bind, leave: stopRec };
+})();
+</script>
+<script>
+/* ---------- Music (1.45.0) ----------
+   The player picks one folder on their PC; Repline lists the MP3 files in it (subfolders too) and plays them.
+   "All" is the folder; playlists are only the ones the player makes (rl.music.lists, this device). No sample content.
+   Windows app: folder via the main process (music:pick/scan/head), files play from file://.
+   Website: Chrome/Edge folder picker (handle kept in IndexedDB; the browser asks again after a restart).
+   Titles, artists and lengths come from the ID3 tags (cached in rl.music.tags), the file name when there are none.
+   Settings (synced): settings.music = { ov: "always" | "break" | "off", duck: true, pauseEnd: false, vol: 60 }.
+   The song shows in the overlay (overlayState().music) only while it plays; "break" = only in the switch break. */
+(function () {
+  const DESK = window.replineDesktop || null;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const ls = { get(k, f) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? f : v; } catch (e) { return f; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+  const webOK = !DESK && typeof window.showDirectoryPicker === "function";
+  const can = !!(DESK && DESK.music) || webOK;
+  const cfg = () => { const s = window.RL ? RL.settings : {}; const m = Object.assign({ ov: "always", duck: true, pauseEnd: false, vol: 60 }, s.music || {}); return m; };
+  function setCfg(patch) { if (!window.RL) return; RL.settings.music = Object.assign(cfg(), patch); RL.saveSettings(); }
+  const fmt = (x) => { x = Math.max(0, Math.floor(x || 0)); return Math.floor(x / 60) + ":" + String(x % 60).padStart(2, "0"); };
+
+  /* ----- state ----- */
+  let folder = { name: "", files: [], state: "none" }; // state: none | loading | ready | reconnect | missing
+  let tags = ls.get("rl.music.tags", {});
+  let lists = ls.get("rl.music.lists", []);
+  let sel = "all", q = "", shown = 400, menuFor = null, naming = null, confirmDel = false;
+  let queue = [], cur = null, shuffle = !!ls.get("rl.music.shuffle", false), repeat = !!ls.get("rl.music.repeat", false), hist = [];
+  let webDir = null, opened = false;
+  const audio = new Audio(); audio.preload = "auto";
+  let duckUntil = 0, duckT = 0;
+  const vol = () => cfg().vol / 100;
+  function applyVol() { const v = vol(); audio.volume = Math.max(0, Math.min(1, Date.now() < duckUntil ? v * 0.3 : v)); }
+
+  /* ----- ID3 tags and length ----- */
+  const ss = (b, i) => ((b[i] & 127) << 21) | ((b[i + 1] & 127) << 14) | ((b[i + 2] & 127) << 7) | (b[i + 3] & 127);
+  const be = (b, i) => ((b[i] << 24) >>> 0) + (b[i + 1] << 16) + (b[i + 2] << 8) + b[i + 3];
+  function txt(b) {
+    if (!b.length) return "";
+    const enc = b[0], body = b.subarray(1);
+    let s = "";
+    try { s = new TextDecoder(enc === 1 ? "utf-16" : enc === 2 ? "utf-16be" : enc === 3 ? "utf-8" : "latin1").decode(body); } catch (e) { s = ""; }
+    return s.replace(/^﻿/, "").split("\u0000")[0].trim();
+  }
+  const SR = { 3: [44100, 48000, 32000], 2: [22050, 24000, 16000], 0: [11025, 12000, 8000] };
+  const BR1 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320], BR2 = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160];
+  function frameDur(f, bytes) {
+    for (let i = 0; i + 4 < f.length; i++) {
+      if (f[i] !== 255 || (f[i + 1] & 0xe0) !== 0xe0) continue;
+      const ver = (f[i + 1] >> 3) & 3, layer = (f[i + 1] >> 1) & 3, bri = f[i + 2] >> 4, sri = (f[i + 2] >> 2) & 3;
+      if (ver === 1 || layer !== 1 || bri === 0 || bri === 15 || sri === 3) continue;
+      const sr = SR[ver][sri], spf = ver === 3 ? 1152 : 576, mono = (f[i + 3] >> 6) === 3;
+      const x = i + 4 + (ver === 3 ? (mono ? 17 : 32) : (mono ? 9 : 17));
+      const tag = String.fromCharCode(f[x], f[x + 1], f[x + 2], f[x + 3]);
+      if ((tag === "Xing" || tag === "Info") && x + 12 <= f.length && (be(f, x + 4) & 1)) { const n = be(f, x + 8); if (n) return n * spf / sr; }
+      const v = i + 36;
+      if (v + 18 <= f.length && String.fromCharCode(f[v], f[v + 1], f[v + 2], f[v + 3]) === "VBRI") { const n = be(f, v + 14); if (n) return n * spf / sr; }
+      const kbps = (ver === 3 ? BR1 : BR2)[bri];
+      return kbps ? (bytes - i) * 8 / (kbps * 1000) : 0;
+    }
+    return 0;
+  }
+  // h = ID3v2 tag (or the first bytes), fr = bytes where the audio starts, tail = last 128 bytes
+  function parse(h, fr, tail, size, audioAt) {
+    let t = "", a = "", d = 0;
+    if (h.length >= 10 && h[0] === 73 && h[1] === 68 && h[2] === 51) {
+      const ver = h[3], end = Math.min(h.length, 10 + ss(h, 6));
+      let p = 10;
+      if (h[5] & 64) p += ver === 4 ? ss(h, 10) : be(h, 10) + 4;
+      const hl = ver === 2 ? 6 : 10;
+      while (p + hl <= end) {
+        const id = String.fromCharCode.apply(null, h.subarray(p, p + (ver === 2 ? 3 : 4)));
+        const n = ver === 2 ? (h[p + 3] << 16) | (h[p + 4] << 8) | h[p + 5] : ver === 4 ? ss(h, p + 4) : be(h, p + 4);
+        if (!/^[A-Z0-9]{3,4}$/.test(id) || n <= 0) break;
+        const body = h.subarray(p + hl, Math.min(end, p + hl + n));
+        if (id === "TIT2" || id === "TT2") t = txt(body);
+        else if (id === "TPE1" || id === "TP1") a = txt(body);
+        else if ((id === "TLEN" || id === "TLE") && !d) { const ms = +txt(body); if (ms > 1000) d = ms / 1000; }
+        p += hl + n;
+      }
+    }
+    if ((!t || !a) && tail && tail.length === 128 && tail[0] === 84 && tail[1] === 65 && tail[2] === 71) {
+      const l1 = (o) => String.fromCharCode.apply(null, tail.subarray(o, o + 30)).split("\u0000")[0].trim();
+      t = t || l1(3); a = a || l1(33);
+    }
+    if (!d) d = frameDur(fr, size - audioAt);
+    return { t: t.slice(0, 200), a: a.slice(0, 200), d: Math.round(d) };
+  }
+  const id3len = (b) => (b.length >= 10 && b[0] === 73 && b[1] === 68 && b[2] === 51 ? 10 + ss(b, 6) + (b[5] & 16 ? 10 : 0) : 0);
+  async function readWeb(file) {
+    const u8 = async (a, b) => new Uint8Array(await file.slice(a, b).arrayBuffer());
+    const first = await u8(0, 10), tl = id3len(first);
+    const h = tl ? await u8(0, Math.min(tl, 65536)) : first;
+    return parse(h, await u8(tl, tl + 4096), file.size >= 128 ? await u8(file.size - 128, file.size) : null, file.size, tl);
+  }
+  async function readDesk(f) {
+    const r = await DESK.music.head(f.rel); if (!r) return null;
+    return parse(r.tag, r.frame, r.tail, r.size, r.audioAt);
+  }
+  const keyOf = (f) => f.rel + "|" + f.size;
+  const baseName = (rel) => rel.split("/").pop().replace(/\.mp3$/i, "");
+  const info = (f) => { const x = tags[keyOf(f)] || {}; return { t: x.t || baseName(f.rel), a: x.a || "", d: x.d || 0 }; };
+  let tagRun = 0, saveTagsT = 0, paintT = 0;
+  async function readTags() {
+    const run = ++tagRun; let n = 0;
+    for (const f of folder.files.slice()) {
+      if (run !== tagRun) return;
+      try {
+        if (f.handle && !f.size) { const file = await f.handle.getFile(); f.size = file.size; f.file = file; }
+        if (tags[keyOf(f)]) continue;
+        let r = null;
+        if (f.handle) { r = await readWeb(f.file || await f.handle.getFile()); f.file = null; } else if (DESK) r = await readDesk(f);
+        if (r) tags[keyOf(f)] = r;
+      } catch (e) { /* unreadable file: the file name is used */ }
+      if (++n % 25 === 0) { schedulePaint(); await new Promise((r) => setTimeout(r, 0)); }
+    }
+    schedulePaint(); clearTimeout(saveTagsT); saveTagsT = setTimeout(saveTags, 300);
+  }
+  function saveTags() {
+    // keep only files of the current folder, so the cache never grows past the folder
+    const keep = {}; folder.files.forEach((f) => { const k = keyOf(f); if (tags[k]) keep[k] = tags[k]; });
+    tags = keep; ls.set("rl.music.tags", keep);
+  }
+  function schedulePaint() { clearTimeout(paintT); paintT = setTimeout(() => { if (isOpen()) renderTracks(); updateBar(); }, 250); }
+
+  /* ----- folder ----- */
+  const sortFiles = (a) => a.sort((x, y) => x.rel.localeCompare(y.rel, undefined, { numeric: true, sensitivity: "base" }));
+  async function loadDesk(r) {
+    if (!r || !r.root) { folder = { name: "", files: [], state: "none" }; return; }
+    folder = { name: r.root, files: sortFiles((r.files || []).map((f) => ({ rel: f.rel, size: f.size, url: f.url }))), state: r.missing ? "missing" : "ready" };
+    readTags();
+  }
+  // IndexedDB keeps the website's folder handle between visits
+  function idb(mode, fn) {
+    return new Promise((res) => {
+      try {
+        const o = indexedDB.open("repline", 1);
+        o.onupgradeneeded = () => o.result.createObjectStore("kv");
+        o.onsuccess = () => { try { const tx = o.result.transaction("kv", mode); const r = fn(tx.objectStore("kv")); tx.oncomplete = () => res(r && r.result); tx.onerror = () => res(null); } catch (e) { res(null); } };
+        o.onerror = () => res(null);
+      } catch (e) { res(null); }
+    });
+  }
+  async function scanWeb(dir) {
+    const out = [];
+    async function walk(d, pre, depth) {
+      if (depth > 8) return;
+      for await (const h of d.values()) {
+        if (out.length >= 5000) return;
+        if (h.name.startsWith(".")) continue;
+        if (h.kind === "directory") await walk(h, pre + h.name + "/", depth + 1);
+        else if (/\.mp3$/i.test(h.name)) out.push({ rel: pre + h.name, size: 0, handle: h });
+      }
+    }
+    await walk(dir, "", 0);
+    folder = { name: dir.name, files: sortFiles(out), state: "ready" };
+    readTags();
+  }
+  async function init() {
+    if (DESK && DESK.music) { folder.state = "loading"; try { await loadDesk(await DESK.music.scan()); } catch (e) { folder.state = "none"; } }
+    else if (webOK) {
+      const h = await idb("readonly", (s) => s.get("musicDir"));
+      if (h) { webDir = h; let p = "prompt"; try { p = await h.queryPermission({ mode: "read" }); } catch (e) {} if (p === "granted") { folder.state = "loading"; try { await scanWeb(h); } catch (e) { folder = { name: h.name, files: [], state: "reconnect" }; } } else folder = { name: h.name, files: [], state: "reconnect" }; }
+    }
+    if (isOpen()) render();
+  }
+  async function pick() {
+    if (DESK && DESK.music) { const r = await DESK.music.pick(); if (r) { await loadDesk(r); stop(); } render(); return; }
+    if (!webOK) return;
+    try {
+      const h = await window.showDirectoryPicker({ id: "repline-music", mode: "read" });
+      webDir = h; await idb("readwrite", (s) => s.put(h, "musicDir"));
+      folder.state = "loading"; render(); stop(); await scanWeb(h);
+    } catch (e) { /* cancelled */ }
+    render();
+  }
+  async function reconnect() {
+    if (!webDir) return pick();
+    try { if ((await webDir.requestPermission({ mode: "read" })) === "granted") { folder.state = "loading"; render(); await scanWeb(webDir); } } catch (e) {}
+    render();
+  }
+  async function refresh() {
+    if (DESK && DESK.music) { await loadDesk(await DESK.music.scan()); }
+    else if (webDir) { try { await scanWeb(webDir); } catch (e) {} }
+    render();
+  }
+  async function forget() {
+    stop();
+    if (DESK && DESK.music) await DESK.music.forget(); else await idb("readwrite", (s) => s.delete("musicDir"));
+    webDir = null; folder = { name: "", files: [], state: "none" }; tags = {}; ls.set("rl.music.tags", {});
+    render();
+  }
+
+  /* ----- playlists (only the player's own) ----- */
+  const saveLists = () => ls.set("rl.music.lists", lists);
+  const byRel = () => { const m = {}; folder.files.forEach((f) => { m[f.rel] = f; }); return m; };
+  function songsOf(listId) {
+    if (listId === "all") return folder.files;
+    const l = lists.find((x) => x.id === listId), m = byRel();
+    return l ? l.songs.map((r) => m[r]).filter(Boolean) : [];
+  }
+  function visible() {
+    const norm = (x) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const s = norm(q.trim());
+    const src = songsOf(sel);
+    return s ? src.filter((f) => { const i = info(f); return norm(i.t + " " + i.a + " " + f.rel).indexOf(s) >= 0; }) : src;
+  }
+
+  /* ----- playback ----- */
+  let objUrl = "";
+  async function srcOf(f) {
+    if (f.url) return f.url;
+    if (objUrl) { URL.revokeObjectURL(objUrl); objUrl = ""; }
+    const file = await f.handle.getFile(); objUrl = URL.createObjectURL(file); return objUrl;
+  }
+  async function play(f, fromQueue) {
+    if (!f) return;
+    if (!fromQueue) queue = visible().slice();
+    if (cur && cur !== f) { hist.push(cur); if (hist.length > 200) hist.shift(); }
+    cur = f;
+    try { audio.src = await srcOf(f); applyVol(); await audio.play(); } catch (e) { if (window.RL) RL.toast("Couldn't play this file"); }
+    meta(); updateBar(); paintCur(); ping();
+  }
+  function toggle() {
+    if (!cur) { const v = visible(); if (v.length) play(shuffle ? v[Math.floor(Math.random() * v.length)] : v[0]); return; }
+    if (audio.paused) audio.play().catch(() => {}); else audio.pause();
+  }
+  function nextSong(auto) {
+    if (!cur && !queue.length) { toggle(); return; }
+    if (auto && repeat) { audio.currentTime = 0; audio.play().catch(() => {}); return; }
+    const qq = queue.length ? queue : visible(); if (!qq.length) return;
+    let n;
+    if (shuffle && qq.length > 1) { do { n = qq[Math.floor(Math.random() * qq.length)]; } while (n === cur); }
+    else { const i = qq.indexOf(cur); n = qq[(i + 1) % qq.length]; }
+    play(n, true);
+  }
+  function prevSong() {
+    if (!cur) return;
+    if (audio.currentTime > 3) { audio.currentTime = 0; return; }
+    let p = null;
+    if (shuffle && hist.length) p = hist.pop();
+    else { const qq = queue.length ? queue : visible(), i = qq.indexOf(cur); p = qq[(i - 1 + qq.length) % qq.length]; }
+    if (p) { const h = hist.length; play(p, true); if (shuffle) hist.length = h; }
+  }
+  function stop() { audio.pause(); audio.removeAttribute("src"); try { audio.load(); } catch (e) {} cur = null; queue = []; hist = []; updateBar(); ping(); }
+  function nudge(d) { setCfg({ vol: Math.max(0, Math.min(100, cfg().vol + d)) }); applyVol(); updateBar(); if (window.RL) RL.toast(`Music ${cfg().vol} %`); }
+  function duck(ms) {
+    if (!cur || audio.paused || !cfg().duck) return;
+    duckUntil = Date.now() + (ms || 3500); applyVol();
+    clearTimeout(duckT); duckT = setTimeout(applyVol, (ms || 3500) + 50);
+  }
+  audio.addEventListener("ended", () => nextSong(true));
+  audio.addEventListener("play", () => { updateBar(); paintCur(); ping(); });
+  audio.addEventListener("pause", () => { updateBar(); paintCur(); ping(); });
+  audio.addEventListener("loadedmetadata", () => {
+    if (cur && isFinite(audio.duration) && audio.duration > 0) { const k = keyOf(cur), x = tags[k] || info(cur); if (Math.abs((x.d || 0) - audio.duration) > 2) { tags[k] = { t: (tags[k] || {}).t || "", a: (tags[k] || {}).a || "", d: Math.round(audio.duration) }; clearTimeout(saveTagsT); saveTagsT = setTimeout(saveTags, 1000); } }
+    updateBar();
+  });
+  let lastSec = -1;
+  audio.addEventListener("timeupdate", () => { const s = Math.floor(audio.currentTime); if (s !== lastSec) { lastSec = s; progress(); } });
+  function ping() { if (window.RL) RL.pushOverlay(true); }
+  function meta() {
+    if (!("mediaSession" in navigator) || !cur) return;
+    const i = info(cur);
+    try { navigator.mediaSession.metadata = new MediaMetadata({ title: i.t, artist: i.a, album: "Repline" }); } catch (e) {}
+  }
+  if ("mediaSession" in navigator) {
+    const set = (a, f) => { try { navigator.mediaSession.setActionHandler(a, f); } catch (e) {} };
+    set("play", () => { if (cur) audio.play().catch(() => {}); else toggle(); }); set("pause", () => audio.pause());
+    set("nexttrack", () => nextSong()); set("previoustrack", () => prevSong());
+  }
+
+  /* ----- player bar (every page) ----- */
+  const IC = {
+    play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
+    prev: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>',
+    next: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>',
+    shuf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3c5 0 5 10 10 10h3M4 17h3c2 0 3-2 4-4M14 9c1-1 2-2 3-2h3M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>',
+    rep: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3"/></svg>',
+    vol: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+    folder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg>'
+  };
+  let bar = null;
+  function buildBar() {
+    bar = document.createElement("div"); bar.className = "mu-bar"; bar.id = "mu-bar"; bar.hidden = true; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Music player");
+    bar.innerHTML = `<div class="mu-now"><b id="mu-nt"></b><span id="mu-na"></span></div>
+      <div class="mu-ctl"><button class="mu-ic" type="button" id="mu-shuf" aria-label="Shuffle">${IC.shuf}</button><button class="mu-ic" type="button" id="mu-prev" aria-label="Previous song">${IC.prev}</button><button class="mu-ic big" type="button" id="mu-play" aria-label="Play">${IC.play}</button><button class="mu-ic" type="button" id="mu-next" aria-label="Next song">${IC.next}</button><button class="mu-ic" type="button" id="mu-rep" aria-label="Repeat this song">${IC.rep}</button></div>
+      <div class="mu-vol">${IC.vol}<input type="range" id="mu-vol" min="0" max="100" aria-label="Music volume"><span id="mu-vv"></span></div>
+      <div class="mu-prog"><span id="mu-pc">0:00</span><input type="range" id="mu-seek" min="0" max="1000" value="0" aria-label="Position in song"><span id="mu-pd">0:00</span></div>`;
+    document.body.appendChild(bar);
+    $("mu-play").addEventListener("click", toggle);
+    $("mu-next").addEventListener("click", () => nextSong());
+    $("mu-prev").addEventListener("click", prevSong);
+    $("mu-shuf").addEventListener("click", () => { shuffle = !shuffle; ls.set("rl.music.shuffle", shuffle); updateBar(); });
+    $("mu-rep").addEventListener("click", () => { repeat = !repeat; ls.set("rl.music.repeat", repeat); updateBar(); });
+    $("mu-vol").addEventListener("input", (e) => { if (window.RL) RL.settings.music = Object.assign(cfg(), { vol: +e.target.value }); applyVol(); $("mu-vv").textContent = e.target.value; });
+    $("mu-vol").addEventListener("change", (e) => setCfg({ vol: +e.target.value }));
+    let seeking = false;
+    $("mu-seek").addEventListener("input", (e) => { seeking = true; if (isFinite(audio.duration)) $("mu-pc").textContent = fmt(audio.duration * e.target.value / 1000); });
+    $("mu-seek").addEventListener("change", (e) => { seeking = false; if (isFinite(audio.duration)) audio.currentTime = audio.duration * e.target.value / 1000; ping(); });
+    progress = () => {
+      if (!bar || bar.hidden) return;
+      const d = isFinite(audio.duration) ? audio.duration : (cur ? info(cur).d : 0);
+      if (!seeking) { $("mu-pc").textContent = fmt(audio.currentTime); $("mu-seek").value = d ? Math.round(audio.currentTime / d * 1000) : 0; }
+      $("mu-pd").textContent = fmt(d);
+    };
+  }
+  let progress = () => {};
+  function updateBar() {
+    if (!bar) return;
+    const on = !!cur;
+    bar.hidden = !on; document.body.classList.toggle("mu-on", on);
+    if (!on) return;
+    const i = info(cur);
+    $("mu-nt").textContent = i.t; $("mu-na").textContent = i.a || cur.rel.split("/").slice(0, -1).join(" / ");
+    $("mu-play").innerHTML = audio.paused ? IC.play : IC.pause; $("mu-play").setAttribute("aria-label", audio.paused ? "Play" : "Pause");
+    $("mu-shuf").classList.toggle("off", !shuffle); $("mu-shuf").setAttribute("aria-pressed", shuffle);
+    $("mu-rep").classList.toggle("off", !repeat); $("mu-rep").setAttribute("aria-pressed", repeat);
+    const v = cfg().vol; if (document.activeElement !== $("mu-vol")) $("mu-vol").value = v; $("mu-vv").textContent = v;
+    progress();
+  }
+
+  /* ----- the Music page ----- */
+  const isOpen = () => { const v = $("v-music"); return !!(v && !v.hidden); };
+  function render() {
+    const body = $("mu-body"), fl = $("mu-folder"); if (!body) return;
+    fl.hidden = !(folder.state === "ready" || folder.state === "missing");
+    if (!fl.hidden) fl.innerHTML = `${IC.folder}<span><b>${esc(folder.name)}</b> · ${folder.files.length} ${folder.files.length === 1 ? "song" : "songs"}</span><button class="pill sm out" type="button" id="mu-refresh">Refresh</button><button class="pill sm out" type="button" id="mu-change">Change folder</button>`;
+    if (!can) {
+      body.innerHTML = `<div class="mu-empty"><h2>Your music while you train</h2><p>Repline plays the MP3 files from a folder on your PC. On the website this works in Chrome and Edge on a computer. Or use the Windows app.</p><span data-download="sm"></span></div>`;
+      if (window.RL && RL.fillDownloads) RL.fillDownloads(body);
+      return;
+    }
+    if (folder.state === "loading") { body.innerHTML = `<div class="mu-empty"><p>Reading your folder…</p></div>`; return; }
+    if (folder.state === "reconnect") { body.innerHTML = `<div class="mu-empty"><h2>Open your music again</h2><p>Your browser asks again for “${esc(folder.name)}” after a restart.</p><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="pill" type="button" id="mu-reconnect">Open ${esc(folder.name)}</button><button class="pill out" type="button" id="mu-pick">Choose another folder</button></span></div>`; return; }
+    if (folder.state === "none") {
+      body.innerHTML = `<div class="mu-empty"><h2>Your music while you train</h2><p>Pick a folder on your PC. Repline plays the MP3 files in it and in its subfolders. Nothing is uploaded.</p><button class="pill" type="button" id="mu-pick">Choose a music folder</button></div>`;
+      return;
+    }
+    if (folder.state === "missing") { body.innerHTML = `<div class="mu-empty"><h2>Folder not found</h2><p>“${esc(folder.name)}” isn't there anymore. Plug in the drive or choose another folder.</p><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="pill" type="button" id="mu-pick">Choose a music folder</button><button class="pill out" type="button" id="mu-forget">Forget folder</button></span></div>`; return; }
+    if (!folder.files.length) { body.innerHTML = `<div class="mu-empty"><h2>No MP3 files here</h2><p>Repline found no MP3 files in “${esc(folder.name)}” or its subfolders.</p><button class="pill" type="button" id="mu-pick">Choose another folder</button></div>`; return; }
+    if (sel !== "all" && !lists.some((l) => l.id === sel)) sel = "all";
+    const L = lists.find((l) => l.id === sel);
+    body.innerHTML = `<div class="mu-tools"><input class="mu-search" id="mu-q" type="search" placeholder="Search songs or artists" aria-label="Search songs" value="${esc(q)}"><button class="pill sm out" type="button" id="mu-shufall">Shuffle all</button></div>
+      <div class="mu-lists" role="group" aria-label="Playlists"><button type="button" class="mu-chip" data-list="all" aria-pressed="${sel === "all"}">All</button>${lists.map((l) => `<button type="button" class="mu-chip" data-list="${esc(l.id)}" aria-pressed="${sel === l.id}">${esc(l.name)}</button>`).join("")}${naming === "new" ? `<span class="mu-new"><input id="mu-name" maxlength="40" placeholder="Playlist name" aria-label="Playlist name"><button class="pill sm" type="button" id="mu-name-ok">Create</button><button class="pill sm out" type="button" id="mu-name-x">Cancel</button></span>` : `<button type="button" class="mu-chip add" id="mu-newlist">+ New playlist</button>`}</div>
+      ${L ? (naming === L.id ? `<div class="mu-lact"><span class="mu-new"><input id="mu-name" maxlength="40" value="${esc(L.name)}" aria-label="Playlist name"><button class="pill sm" type="button" id="mu-name-ok">Save</button><button class="pill sm out" type="button" id="mu-name-x">Cancel</button></span></div>`
+        : `<div class="mu-lact"><span>${L.songs.length} ${L.songs.length === 1 ? "song" : "songs"}${L.songs.length ? "" : " · add songs with + in All"}</span><button type="button" id="mu-rename">Rename</button>${confirmDel ? `<button type="button" class="danger" id="mu-del-yes">Delete “${esc(L.name)}”?</button><button type="button" id="mu-del-no">Keep</button>` : `<button type="button" id="mu-del">Delete playlist</button>`}</div>`) : ""}
+      <div class="mu-tracks" id="mu-tracks"></div><div id="mu-morewrap"></div>`;
+    renderTracks();
+    const ni = $("mu-name"); if (ni) { ni.focus(); ni.select(); }
+  }
+  function rowHTML(f, k) {
+    const i = info(f), on = f === cur;
+    let h = `<div class="mu-tr${on ? " cur" : ""}" data-rel="${esc(f.rel)}"><span class="n">${on && !audio.paused ? "▶" : k + 1}</span><button type="button" class="t" data-play>${esc(i.t)}</button><span class="a">${esc(i.a)}</span><span class="d">${i.d ? fmt(i.d) : ""}</span><button type="button" class="mu-pl" data-menu aria-label="Add to playlist" aria-expanded="${menuFor === f.rel}">${IC.plus}</button>`;
+    if (menuFor === f.rel) h += `<div class="mu-menu">${lists.length ? lists.map((l) => `<label><input type="checkbox" data-in="${esc(l.id)}" ${l.songs.indexOf(f.rel) >= 0 ? "checked" : ""}>${esc(l.name)}</label>`).join("") : "Make a playlist first: + New playlist."}</div>`;
+    return h + "</div>";
+  }
+  function renderTracks() {
+    const box = $("mu-tracks"); if (!box) return;
+    const v = visible();
+    box.innerHTML = v.length ? v.slice(0, shown).map(rowHTML).join("") : `<div class="mu-empty"><p>${q ? "No song matches your search." : "No songs in this playlist yet. Open All and add songs with +."}</p></div>`;
+    $("mu-morewrap").innerHTML = v.length > shown ? `<button class="pill sm out mu-more" type="button" id="mu-more">Show ${Math.min(400, v.length - shown)} more of ${v.length - shown}</button>` : "";
+  }
+  function paintCur() {
+    const box = $("mu-tracks"); if (!box || !isOpen()) return;
+    box.querySelectorAll(".mu-tr").forEach((r) => {
+      const on = !!cur && r.dataset.rel === cur.rel; r.classList.toggle("cur", on);
+      const n = r.querySelector(".n"); if (on && !audio.paused) n.textContent = "▶"; else if (n.textContent === "▶") n.textContent = String([].indexOf.call(box.children, r) + 1);
+    });
+  }
+  function onClick(e) {
+    const t = e.target, m = byRel;
+    if (t.closest("#mu-pick") || t.closest("#mu-change")) { pick(); return; }
+    if (t.closest("#mu-reconnect")) { reconnect(); return; }
+    if (t.closest("#mu-refresh")) { refresh(); return; }
+    if (t.closest("#mu-forget")) { forget(); return; }
+    if (t.closest("#mu-shufall")) { shuffle = true; ls.set("rl.music.shuffle", true); const v = visible(); if (v.length) play(v[Math.floor(Math.random() * v.length)]); return; }
+    if (t.closest("#mu-more")) { shown += 400; renderTracks(); return; }
+    const chip = t.closest("[data-list]"); if (chip) { sel = chip.dataset.list; shown = 400; menuFor = null; naming = null; confirmDel = false; render(); return; }
+    if (t.closest("#mu-newlist")) { naming = "new"; render(); return; }
+    if (t.closest("#mu-name-x")) { naming = null; render(); return; }
+    if (t.closest("#mu-name-ok")) { saveName(); return; }
+    if (t.closest("#mu-rename")) { naming = sel; confirmDel = false; render(); return; }
+    if (t.closest("#mu-del")) { confirmDel = true; render(); return; }
+    if (t.closest("#mu-del-no")) { confirmDel = false; render(); return; }
+    if (t.closest("#mu-del-yes")) { lists = lists.filter((l) => l.id !== sel); saveLists(); sel = "all"; confirmDel = false; render(); return; }
+    const row = t.closest(".mu-tr"); if (!row) return;
+    const f = m()[row.dataset.rel]; if (!f) return;
+    if (t.closest("[data-menu]")) { menuFor = menuFor === f.rel ? null : f.rel; renderTracks(); return; }
+    if (t.closest("[data-play]")) { if (f === cur) toggle(); else play(f); }
+  }
+  function saveName() {
+    const inp = $("mu-name"); const name = inp ? inp.value.trim().slice(0, 40) : "";
+    if (!name) { if (inp) inp.focus(); return; }
+    if (naming === "new") { const id = "l" + Date.now().toString(36); lists.push({ id, name, songs: [] }); sel = id; }
+    else { const l = lists.find((x) => x.id === naming); if (l) l.name = name; }
+    saveLists(); naming = null; render();
+  }
+  function onChange(e) {
+    const c = e.target.closest("[data-in]"); if (!c) return;
+    const l = lists.find((x) => x.id === c.dataset.in), rel = c.closest(".mu-tr").dataset.rel; if (!l) return;
+    const i = l.songs.indexOf(rel);
+    if (c.checked && i < 0) l.songs.push(rel); else if (!c.checked && i >= 0) l.songs.splice(i, 1);
+    saveLists();
+    if (sel === l.id) renderTracks();
+  }
+  let qT = 0;
+  function onInput(e) { if (e.target.id === "mu-q") { clearTimeout(qT); const v = e.target.value; qT = setTimeout(() => { q = v; shown = 400; renderTracks(); }, 120); } }
+  function onKeydown(e) { if (e.target.id === "mu-name") { if (e.key === "Enter") saveName(); else if (e.key === "Escape") { e.stopPropagation(); naming = null; render(); } } }
+
+  /* ----- settings in Profile → Overlay & sound ----- */
+  function drawerHTML(sw) {
+    const c = cfg(), M = [["always", "Always"], ["break", "Only in breaks"], ["off", "Off"]];
+    return `<section class="dr-sec"><h3>Music</h3><div class="group">
+      ${DESK ? `<div class="row" style="flex-wrap:wrap;gap:8px"><span>Show the song in the overlay</span><span class="seg" role="group" aria-label="Show the song in the overlay">${M.map(([id, t]) => `<button type="button" data-muov="${id}" aria-pressed="${c.ov === id}">${t}</button>`).join("")}</span></div>` : ""}
+      ${sw("mu-duck", "Quieter during voice lines and set alerts", c.duck !== false)}
+      ${sw("mu-pend", "Pause music when a routine ends", !!c.pauseEnd)}
+      <div class="row"><label for="mu-dvol">Music volume</label><input class="range" id="mu-dvol" type="range" min="0" max="100" step="5" value="${c.vol}"></div>
+    </div><p class="dr-foot">${DESK ? "“Only in breaks” shows the song in the switch break between sets. Off keeps the overlay as before. " : ""}Music volume is separate from Repline's sounds.</p></section>`;
+  }
+  function bindDrawer(root) {
+    root.querySelectorAll("[data-muov]").forEach((b) => b.addEventListener("click", () => { setCfg({ ov: b.dataset.muov }); root.querySelectorAll("[data-muov]").forEach((x) => x.setAttribute("aria-pressed", x === b)); ping(); }));
+    const d = root.querySelector("#mu-duck"); if (d) d.addEventListener("change", () => setCfg({ duck: d.checked }));
+    const p = root.querySelector("#mu-pend"); if (p) p.addEventListener("change", () => setCfg({ pauseEnd: p.checked }));
+    const v = root.querySelector("#mu-dvol"); if (v) { v.addEventListener("input", () => { RL.settings.music = Object.assign(cfg(), { vol: +v.value }); applyVol(); updateBar(); }); v.addEventListener("change", () => setCfg({ vol: +v.value })); }
+  }
+
+  /* ----- what the overlay shows ----- */
+  function ovInfo(status) {
+    if (!cur || audio.paused) return null;
+    const m = cfg().ov; if (m === "off" || (m === "break" && status !== "wechsel")) return null;
+    const i = info(cur), d = isFinite(audio.duration) ? audio.duration : i.d;
+    return { show: true, title: i.t, artist: i.a, playing: true, pos: audio.currentTime, dur: Math.round(d || 0), at: Date.now() };
+  }
+
+  function open() {
+    if (!opened) { opened = true; const v = $("v-music"); v.addEventListener("click", onClick); v.addEventListener("change", onChange); v.addEventListener("input", onInput); v.addEventListener("keydown", onKeydown); }
+    render();
+  }
+  function key(name) {
+    if (name === "mPlay") toggle(); else if (name === "mNext") nextSong(); else if (name === "mPrev") prevSong();
+    else if (name === "mUp") nudge(10); else if (name === "mDown") nudge(-10);
+  }
+  function start() {
+    buildBar(); applyVol();
+    if (DESK && DESK.music && DESK.music.onDuck) DESK.music.onDuck((ms) => duck(ms));
+    init();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+  window.ReplineMusic = { open, key, duck, ovInfo, drawerHTML, bindDrawer, routineEnd: () => { if (cfg().pauseEnd && cur && !audio.paused) audio.pause(); }, playing: () => !!cur && !audio.paused };
+})();
+</script>
 <script>
 /* =====================================================================
    SITE — site-wide values. Optional values that are null are simply hidden.
@@ -3619,7 +4263,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.44.1", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.45.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -3764,6 +4408,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   const settings = Object.assign({ sound: true, awake: true, alertSound: "chime", alertAnim: "wave", switchSec: 30, weekGoal: 5, freezes: 0, freezeAt: "", best: 0, rpc: true, rpcName: true }, store.get(SET, {}));
   const CUSTOM = "rl.customSound";
   const saveSettings = () => { settings.savedAt = Date.now(); store.set(SET, settings); cloudPush(); };
+  // 1.45.0: small bridge for the Music and Keybinds modules (they live in their own script above)
+  window.RL = { settings, saveSettings: () => saveSettings(), toast: (m) => toast(m), pushOverlay: (f) => pushOverlay(f), fillDownloads: (el) => fillDownloads(el) };
   let testOn = false; // set from the account: only dev accounts see the test routine
   try { localStorage.removeItem("rl.test"); } catch (e) {}
   const syncTest = () => { const i = GOALS.indexOf(TEST_GOAL); if (testOn && i < 0) GOALS.push(TEST_GOAL); if (!testOn && i >= 0) GOALS.splice(i, 1); };
@@ -4177,6 +4823,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   };
   const playAlert = (id) => { try { (SOUND_FX[id] || SOUND_FX.chime)(); } catch (e) {} };
   function beep() {
+    if (settings.sound && window.ReplineMusic) ReplineMusic.duck(2500);
     if (settings.sound && !overlayHandlesSound()) playAlert(aSnd());
     try { navigator.vibrate && navigator.vibrate([120, 80, 120]); } catch (e) {}
   }
@@ -4387,10 +5034,12 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   addEventListener("keydown", (e) => {
     if (e.key === "Escape" && drawerOpen) { closeDrawer(); return; }
     if (view !== "training" || drawerOpen || !$("modal").hidden || e.target.closest('textarea, input:not([type="checkbox"])') || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.code === "Space") { e.preventDefault(); if (!$("b-main").disabled) mainAction(); }
-    else if (e.key === "r" || e.key === "R") restart();
-    else if (e.key === "n" || e.key === "N") { if (canNext()) nextBlock(); }
-    else if (e.key === "f" || e.key === "F") toggleFull();
+    // 1.45.0: keys from Profile → Keybinds (default Space, R, N, F)
+    const K = window.ReplineKeys;
+    if (K ? K.is(e, "wToggle") : e.code === "Space") { e.preventDefault(); if (!$("b-main").disabled) mainAction(); }
+    else if (K ? K.is(e, "wRestart") : (e.key === "r" || e.key === "R")) restart();
+    else if (K ? K.is(e, "wNext") : (e.key === "n" || e.key === "N")) { if (canNext()) nextBlock(); }
+    else if (K ? K.is(e, "wFull") : (e.key === "f" || e.key === "F")) toggleFull();
   });
   addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && S.status === "laeuft") keepAwake(true); save(); });
 
@@ -4409,7 +5058,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       segs: bl.map((x) => ({ w: x.min || 1, color: tcol(x) })), done: bl.map((_, i) => !!S.done[i]),
       status: S.status, kind: kill ? "kills" : (b.min != null ? "timer" : "watch"),
       kills: kill ? [killsDone(S.b), b.kills.length] : null, total: b.min != null ? b.min * 60000 : null,
-      elapsed: elapsed(), at: Date.now(), switchEnd: S.status === "wechsel" ? S.swEnd : null, sound: !!settings.sound, auto: !!l.auto, alertSound: aSnd(), alertAnim: aAnim(), skin: "", ring: ""
+      elapsed: elapsed(), at: Date.now(), switchEnd: S.status === "wechsel" ? S.swEnd : null, sound: !!settings.sound, auto: !!l.auto, alertSound: aSnd(), alertAnim: aAnim(), skin: "", ring: "",
+      music: window.ReplineMusic ? ReplineMusic.ovInfo(S.status) : null, kl: window.ReplineKeys ? ReplineKeys.labels() : null
     };
   }
   function pushOverlay(force) {
@@ -4572,6 +5222,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   if (DESK) {
     const cs0 = store.get(CUSTOM, null); if (cs0 && cs0.data && DESK.overlay.custom) DESK.overlay.custom(cs0.data);
     DESK.onHotkey((name) => {
+      if (/^m[A-Z]/.test(name)) { if (window.ReplineMusic) ReplineMusic.key(name); return; }
       if (name === "cueYes" || name === "cueNo") { if (window.ReplineCue) ReplineCue.answer(name === "cueYes"); return; }
       if (typeof gateOn !== "undefined" && gateOn) return;
       if (!(S.active && length(S.goal, S.len) && canTrain())) return;
@@ -4582,6 +5233,18 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       pushOverlay(true);
     });
     setInterval(() => pushOverlay(true), 5000);
+    /* 1.45.0 perf: while the app window is minimized, or in the background while Fortnite or KovaaK's runs, decorative
+       animations and the snow rest (nobody sees them). Timer, overlay, music and hotkeys keep running. */
+    if (DESK.onWindow) {
+      let win = { min: false, focus: true };
+      const idleSync = () => {
+        const idle = !!win.min || (!win.focus && (gameRunning("fortnite") || gameRunning("kovaaks")));
+        document.documentElement.classList.toggle("rl-idle", idle);
+        if (!idle && window.ReplineSnow) ReplineSnow.kick();
+      };
+      DESK.onWindow((w) => { win = w || win; idleSync(); });
+      if (DESK.game && DESK.game.onState) DESK.game.onState(() => setTimeout(idleSync, 0));
+    }
   }
 
   /* ---------- 1.8 · routines that really count ----------
@@ -5835,6 +6498,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   function linkRow(label, url) { return url ? `<a class="row" href="${esc(url)}" target="_blank" rel="noopener"><span>${label}</span></a>` : ""; }
   let autoSt = null; // Start with Windows (Windows app 1.30.0+)
   if (DESK && DESK.autostart) DESK.autostart.get().then((v) => { autoSt = v; }).catch(() => {});
+  const keyL = (n) => esc((window.ReplineKeys && ReplineKeys.label(n)) || "off");
   function sw(id, label, on) { return `<div class="row"><label for="${id}">${label}</label><span class="switch"><input type="checkbox" id="${id}" ${on ? "checked" : ""}><i></i></span></div>`; }
   let drawerTab = "home", csInfo = false, confirmReset = null;
   const hasCustom = () => !!(account && account.real && (planId() === "pro" || (account.items || []).indexOf("custom_sound") >= 0));
@@ -5884,6 +6548,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     ["training", "Training", "Reminders, breaks, cup region", '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'],
     ["look", "Overlay & sound", DESK ? "In-game overlay, alerts, motion" : "Motion, Windows app", '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M14 8h4v3h-4zM8 21h8"/>'],
     ["social", "Friends & codes", "Invite link, creator code, teams", '<circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5M15 15c2 0 5 1 6 4"/>'],
+    ["keys", "Keybinds", "Every hotkey, music keys", '<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>'],
     ["help", "Help", "Report a bug, suggest a feature, FAQ, app version", '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"/>']];
   function profileHomeHTML() {
     const rank = store.get("rl.rank", null); let tm = null; try { tm = (myTeams || [])[0]; } catch (e) { /* teams not loaded yet */ }
@@ -5892,7 +6557,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     return `<section class="pcard"><div class="pc-who">${av}<div><b>${esc(account.name || "Player")}${account.real ? (account.isDev ? '<span class="badge">Dev</span>' : "") : '<span class="badge">Demo</span>'}</b><span class="pc-plan">${esc(pl.toUpperCase())}</span>${tm ? `<a class="pc-team" href="#teams">${esc(tm.name)} · ${tm.size === 2 ? "Duo" : "Trio"}</a>` : '<a class="pc-team" href="#teams">No team yet · create or join</a>'}</div></div>
       <div class="pc-nums">${(() => { const pg = store.get("rl.prog", null); return pg ? `<div><b>${pg.elo || 1000} Elo</b><span>${esc(pg.rank || rankOfElo(pg.elo || 1000))} · Level ${levelOf(pg.xp).l}</span></div>` : ""; })()}<div><b>${fmtPlay(weekMin())}</b><span>played this week</span></div><div><b>${rank && rank.rank ? "#" + rank.rank : "–"}</b><span>weekly board</span></div><div><b>${store.get(DONE, 0)}</b><span>routines done</span></div></div>
       <button class="pc-share" type="button" id="pc-share">Share my card</button></section>
-      <div class="pc-areas">${DR_AREAS.map(([k, n, sub, ic], i) => `<button type="button" class="pc-a${i === DR_AREAS.length - 1 ? " wide" : ""}" data-tab="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><span><b>${esc(n)}</b><small>${esc(sub)}</small></span>${i === DR_AREAS.length - 1 ? '<i aria-hidden="true">›</i>' : ""}</button>`).join("")}</div>
+      <div class="pc-areas">${DR_AREAS.map(([k, n, sub, ic], i) => `<button type="button" class="pc-a${i >= DR_AREAS.length - 2 ? " wide" : ""}" data-tab="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><span><b>${esc(n)}</b><small>${esc(sub)}</small></span>${i === DR_AREAS.length - 1 ? '<i aria-hidden="true">›</i>' : ""}</button>`).join("")}</div>
       <div class="pc-foot"><span>Repline ${esc(SITE.download.version || "")}</span><span><button type="button" data-tab="account">Sign out · Delete account</button></span></div>`;
   }
   function renderDrawer() {
@@ -5970,13 +6635,16 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
           <div class="row"><span>Updates<br><span class="tiny">${txt}</span></span>${st === "ready" ? '<button class="pill sm" type="button" id="upd-now">Restart</button>' : `<button class="pill sm out" type="button" id="upd-check" ${st === "checking" || st === "downloading" || u.enabled === false ? "disabled" : ""}>Check now</button>`}</div>
         </div><p class="dr-foot">Repline updates itself. New versions download in the background and install when you restart the app.${autoSt && autoSt.available ? " With “Start with Windows” on, Repline waits in the taskbar after you turn on your PC." : ""}</p></section>`;
       }
+    } else if (drawerTab === "keys") {
+      h += window.ReplineKeys ? ReplineKeys.html() : "";
     } else if (drawerTab === "look") {
+      if (window.ReplineMusic) h += ReplineMusic.drawerHTML(sw);
       h += `<section class="dr-sec"><h3>Motion</h3><div class="group">${sw("set-motion", "Animations", anim())}${sw("set-intro", "Start intro before a routine", settings.intro !== false)}${sw("set-snow", "Winter snow on Today", (() => { try { return localStorage.getItem("rl.snow") !== "off"; } catch (e) { return true; } })())}</div></section>`;
       if (DESK) h += `<section class="dr-sec"><h3>Discord</h3><div class="group">${sw("rpc-on", "Show my training on Discord", settings.rpc !== false)}${sw("rpc-name", "Show the routine name", settings.rpcName !== false)}</div><p class="dr-foot">While a routine runs, friends see “Playing Repline” with your set and time left on your Discord profile. Needs the Discord app open on this PC.</p></section>`;
       if (DESK) {
         const cs = store.get(CUSTOM, null), unlocked = hasCustom();
         h += `<section class="dr-sec"><h3>Set alerts</h3>
-          <div class="ap-wrap"><div class="ov done" id="ap"><div class="ovc"><div class="ring"><svg viewBox="0 0 64 64" id="ap-ring" aria-hidden="true"></svg><b>2<small>/4</small></b></div><div class="meta"><span class="chip"><i></i>Set done</span><span class="name">→ Freebuild · 90%</span><span class="next">Ctrl+Shift+N to start</span></div><div class="time"><b>Done</b><span>next set</span></div><div class="bar" id="ap-bar"></div></div><div class="fx" id="ap-fx"></div></div></div>
+          <div class="ap-wrap"><div class="ov done" id="ap"><div class="ovc"><div class="ring"><svg viewBox="0 0 64 64" id="ap-ring" aria-hidden="true"></svg><b>2<small>/4</small></b></div><div class="meta"><span class="chip"><i></i>Set done</span><span class="name">→ Freebuild · 90%</span><span class="next">${keyL("next")} to start</span></div><div class="time"><b>Done</b><span>next set</span></div><div class="bar" id="ap-bar"></div></div><div class="fx" id="ap-fx"></div></div></div>
           <div class="group">
             <div class="row pro-row"><label class="snd" for="al-custom"><input type="radio" name="al-s" id="al-custom" value="custom" ${settings.alertSound === "custom" ? "checked" : ""} ${unlocked && cs ? "" : "disabled"}>Custom sound<span class="pro">✦ Pro</span></label>
               ${unlocked ? `${cs ? `<button class="play-s" type="button" data-al-play="custom" aria-label="Play custom sound"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>` : ""}<button class="pill sm out" type="button" id="cs-up">${cs ? "Replace" : "Upload"}</button>` : `<button class="pill sm out" type="button" id="cs-info">Unlock</button>`}</div>
@@ -5994,7 +6662,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
             <span class="small">Sign in with Discord to turn on the in-game overlay: set, time left, finish alerts, 8 positions, size and opacity.</span>
             <button class="pill sm" type="button" id="ov-plans" style="justify-self:start">Sign in</button></div>
             <div class="group" style="margin-top:12px">${sw("ov-keys", "Hotkeys in game", ov.hotkeys)}</div>
-            <p class="dr-foot">${ov.hotkeys ? "Ctrl+Shift+Space start/pause · Ctrl+Shift+N next set when done · Ctrl+Shift+R restart · Ctrl+Shift+E end routine · Ctrl+Shift+B breathing · Ctrl+Shift+H between games · Ctrl+Shift+1 / 2 Focus Cue did it / forgot." : "Hotkeys are off."}</p></section>`;
+            <p class="dr-foot">${ov.hotkeys ? `Start/pause ${keyL("toggle")} · next set ${keyL("next")}. Change every key in <button class="lnk" type="button" data-tab="keys">Keybinds</button>.` : "Hotkeys are off."}</p></section>`;
         } else if (ov) {
           const P = [["tl", "Top left"], ["tc", "Top center"], ["tr", "Top right"], ["ml", "Middle left"], [null, ""], ["mr", "Middle right"], ["bl", "Bottom left"], ["bc", "Bottom center"], ["br", "Bottom right"]];
           h += `<section class="dr-sec"><h3>In-game overlay</h3><div class="group">
@@ -6005,7 +6673,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
             <div class="row"><span>Size</span><span class="seg" role="group" aria-label="Overlay size">${[["s", "S"], ["m", "M"], ["l", "L"]].map(([id, t]) => `<button type="button" data-size="${id}" aria-pressed="${ov.size === id}">${t}</button>`).join("")}</span></div>
             <div class="row"><label for="ov-op">Opacity</label><input class="range" id="ov-op" type="range" min="40" max="100" step="5" value="${Math.round(ov.opacity * 100)}"></div>
             ${sw("ov-keys", "Hotkeys in game", ov.hotkeys)}
-          </div><p class="dr-foot">${ov.hotkeys ? "Ctrl+Shift+Space start/pause · Ctrl+Shift+N next set when done · Ctrl+Shift+R restart · Ctrl+Shift+E end routine · Ctrl+Shift+B breathing in the overlay · Ctrl+Shift+H between games · Ctrl+Shift+1 / 2 Focus Cue did it / forgot · Ctrl+Shift+O overlay on/off. " : ""}Set Fortnite to Windowed Fullscreen so the overlay can show on top.</p></section>`;
+          </div><p class="dr-foot">${ov.hotkeys ? `Start/pause ${keyL("toggle")} · next set ${keyL("next")} · overlay on/off ${keyL("overlay")}. Change every key in <button class="lnk" type="button" data-tab="keys">Keybinds</button>. ` : ""}Set Fortnite to Windowed Fullscreen so the overlay can show on top.</p></section>`;
     }
       } else {
         h += `<section class="dr-sec"><h3>Windows app</h3><div class="teaser-card">
@@ -6018,6 +6686,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     body.innerHTML = h;
     fillDownloads(body);
     bindDrawer();
+    if (window.ReplineMusic) ReplineMusic.bindDrawer(body);
+    if (window.ReplineKeys) ReplineKeys.bind(body);
   }
   // guilds.join: on sign-in Repline adds you to its Discord server, so reminders and gift DMs can reach you
   // (Discord bots can only message people who share a server with them). The token is used once, never stored.
@@ -6301,7 +6971,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       const st = state.data || {};
       // newest wins: settings changed on this device after the last upload are kept and uploaded
       const remoteAt = st.settings ? (+st.settings.savedAt || Date.parse(st.updated_at || "") || 0) : 0;
-      if (st.settings && Object.keys(st.settings).length && remoteAt >= (+settings.savedAt || 0)) { Object.assign(settings, st.settings); store.set(SET, settings); setSound(settings.sound); try { newsBadge(); newsToast(); } catch (e) {} }
+      if (st.settings && Object.keys(st.settings).length && remoteAt >= (+settings.savedAt || 0)) { Object.assign(settings, st.settings); store.set(SET, settings); if (window.ReplineKeys) ReplineKeys.sync(); setSound(settings.sound); try { newsBadge(); newsToast(); } catch (e) {} }
       else if (+settings.savedAt) cloudPending = true;
       const lf = store.get(FOCUS, null);
       if (st.focus && st.focus.text && (!lf || (st.focus.day || "") >= (lf.day || ""))) store.set(FOCUS, st.focus);
@@ -7230,8 +7900,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     progress: [["stats", "Stats"], ["aim", "Aim"], ["board", "Leaderboard"], ["friends", "Friends"]],
     more: [["more", "Overview"], ["news", "News"], ["mind", "Mind & Body"], ["cue", "In-game Tools"], ["plans", "Plans"]]
   };
-  const SEC_OF = { home: "home", goal: "train", length: "train", plan: "train", training: "train", done: "train", builder: "train", ai: "train", studio: "train", insights: "more", stats: "progress", aim: "progress", badges: "progress", board: "progress", friends: "progress", teams: "teams", more: "more", mind: "more", cue: "more", plans: "more", partners: "more", news: "more", remote: "home", get: "more" };
-  const SEC_TITLE = { home: "Today", train: "Train", progress: "Progress", community: "Community", teams: "Teams", news: "News", more: "More" };
+  const SEC_OF = { home: "home", goal: "train", length: "train", plan: "train", training: "train", done: "train", builder: "train", ai: "train", studio: "train", insights: "more", stats: "progress", aim: "progress", badges: "progress", board: "progress", friends: "progress", teams: "teams", music: "music", more: "more", mind: "more", cue: "more", plans: "more", partners: "more", news: "more", remote: "home", get: "more" };
+  const SEC_TITLE = { home: "Today", train: "Train", progress: "Progress", community: "Community", teams: "Teams", music: "Music", news: "News", more: "More" };
   /* News tab (1.29.0): one post per release with a screenshot (table news_posts, 027_news.sql).
      settings.newsSeen = highest post id the player has seen (synced), settings.newsToast = last post shown as the small card. */
   const NEWS = "rl.news";
@@ -8356,7 +9026,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   }, { passive: true });
 
   /* ---------- Routing ---------- */
-  const ORDER = ["", "goal", "length", "plan", "training", "done", "ai", "plans", "partners", "builder", "board", "stats", "aim", "friends", "studio", "mind", "cue", "more", "news", "teams", "remote", "insights", "get"];
+  const ORDER = ["", "goal", "length", "plan", "training", "done", "ai", "plans", "partners", "builder", "board", "stats", "aim", "friends", "studio", "mind", "cue", "more", "news", "teams", "remote", "insights", "get", "music"];
   let view = null;
   document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => go(b.dataset.go)));
   document.querySelectorAll("[data-scroll]").forEach((a) => a.addEventListener("click", (e) => {
@@ -8556,6 +9226,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (window.ReplineWarm) { if (id === "mind") ReplineWarm.open(); else ReplineWarm.close(); }
     if (window.ReplineHead) { if (id === "mind") ReplineHead.open(); else ReplineHead.close(); }
     if (window.ReplineCue && id === "cue") ReplineCue.open();
+    if (window.ReplineMusic && id === "music") ReplineMusic.open();
     if (id === "friends") buildFriends();
     if (id === "teams") buildTeams();
     if (id === "studio") buildStudio();
@@ -8570,6 +9241,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (id === "training") buildTraining();
     pushOverlay(true);
     if (id === "done" && window.ReplineMind) ReplineMind.renderDone($("done-mind"));
+    if (id === "done" && window.ReplineMusic && first === false) ReplineMusic.routineEnd();
     if (id === "done") { streakUI("done"); if (!$("done-sum").textContent) $("done-sum").textContent = "Routine done."; }
     if (!first || id !== "home") scrollTo(0, 0);
     updateResume();
@@ -8581,6 +9253,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   if (S.goal && (!length(S.goal, S.len) || S.b >= list().length)) { S = fresh(); store.del(KEY); }
   function pushRpc() { if (DESK && DESK.rpc) { try { DESK.rpc.set({ on: settings.rpc !== false, name: settings.rpcName !== false }); } catch (e) {} } }
   pushRpc();
+  if (window.ReplineKeys) ReplineKeys.sync();
   updateLaunchBar();
   if (signedIn() && !sb) { applyFreezes(); checkBadges(true); }
   syncDeskReminder(); setInterval(syncDeskReminder, 5 * 60 * 1000);
@@ -8733,6 +9406,8 @@ window.ReplineFX = (function () {
 .rl-snowman.on { bottom: 0; }
 .rl-snowman .arm { transform-origin: 78px 72px; animation: rlWave 1s ease-in-out infinite alternate; }
 @keyframes rlWave { to { transform: rotate(-28deg); } }
+.rl-snowman.rest .arm { animation-play-state: paused; }
+html.rl-idle *, html.rl-idle *::before, html.rl-idle *::after { animation-play-state: paused !important; } /* 1.45.0 perf: the arm only waves while the snowman is out */
 .rl-stoast { position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); opacity: 0; background: #f5f5f7; color: #000; font-weight: 700; padding: 11px 18px; border-radius: 999px; z-index: 62; transition: .35s; pointer-events: none; white-space: nowrap; }
 .rl-stoast.on { opacity: 1; transform: translate(-50%, 0); }
 </style>
@@ -8741,30 +9416,42 @@ window.ReplineFX = (function () {
 window.ReplineSnow = (function () {
   const season = () => { const m = new Date().getMonth(); return m === 11 || m === 0 || m === 1; };
   const enabled = () => { try { if (localStorage.getItem("rl.snow") === "off") return false; } catch (e) {} return document.documentElement.classList.contains("anim") && season(); };
-  const home = () => { const v = document.getElementById("v-home"); return v && !v.hidden && document.visibilityState === "visible"; };
+  const home = () => { const v = document.getElementById("v-home"); return v && !v.hidden && document.visibilityState === "visible" && !document.documentElement.classList.contains("rl-idle"); };
   let cv, cx, W = 0, H = 0, flakes = [], bits = [], caps = new Map(), storm = 0, mouse = { x: -999, y: -999, vx: 0 }, sleigh = null, raf = 0, man, tEl, lastSleigh = 0;
   let seed = (Date.now() % 100000) + 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const rmq = matchMedia("(prefers-reduced-motion: reduce)"), reduce = () => rmq.matches;
   const target = () => Math.round(Math.min(140, W * H / 10000) * (reduce() ? .35 : 1) * (storm ? 4 : 1));
   const make = (top) => { const z = .35 + rnd() * .65; return { x: rnd() * W, y: top ? -10 : rnd() * H, z, r: .8 + z * 2.1, ph: rnd() * 6.28, gold: rnd() < 1 / 1500 }; };
   const toast = (t) => { tEl.textContent = t; tEl.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => tEl.classList.remove("on"), 2200); };
   const resize = () => { if (!cv) return; const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); };
-  const cards = () => { const out = []; document.querySelectorAll("#v-home :is(.c-card, .dbox, .cuph, .goal)").forEach((el) => { if (out.length > 40) return; const r = el.getBoundingClientRect(); if (r.width > 60 && r.bottom > 0 && r.top < H) out.push({ el, r }); }); return out; };
+  // 1.45.0 perf: the card list is looked up twice a second, not every frame (same cards, same snow)
+  let cardEls = [], cardAt = 0;
+  const cardList = () => { const n = performance.now(); if (n - cardAt > 500) { cardAt = n; cardEls = Array.from(document.querySelectorAll("#v-home :is(.c-card, .dbox, .cuph, .goal)")); } return cardEls; };
+  const cards = () => { const out = []; cardList().forEach((el) => { if (out.length > 40) return; const r = el.getBoundingClientRect(); if (r.width > 60 && r.bottom > 0 && r.top < H) out.push({ el, r }); }); return out; };
   const capOf = (el) => { if (!caps.has(el)) caps.set(el, new Float32Array(48)); return caps.get(el); };
   /* Snow caps live in the page next to their card (not on the fixed canvas), so they scroll with it
      without lagging a frame, stay under menus and popups, and never reach past the card's rounded corners. */
   const CAP_H = 14, capEls = new Map();
+  // 1.45.0 perf: a cap is only redrawn when its snow or its width changed, and its position is only written when it moved,
+  // so the page no longer has to lay itself out again every frame. Looks exactly the same.
+  const ovf = new WeakMap(), capSum = new WeakMap();
   function paintCaps() {
     const d = Math.min(devicePixelRatio || 1, 2);
     for (const [el, a] of caps) {
       let cv2 = capEls.get(el);
       if (!el.isConnected || !el.offsetParent) { if (cv2) cv2.remove(); capEls.delete(el); if (!el.isConnected) caps.delete(el); continue; }
-      if (!a.some((h) => h > .2)) { if (cv2) cv2.hidden = true; continue; }
-      const inside = getComputedStyle(el).overflow === "visible", host = inside ? el : el.offsetParent, w = el.offsetWidth; // inside the card it also follows the hover lift
-      if (!cv2 || cv2.parentNode !== host) { if (cv2) cv2.remove(); cv2 = document.createElement("canvas"); cv2.className = "rl-cap"; cv2.setAttribute("aria-hidden", "true"); host.appendChild(cv2); capEls.set(el, cv2); }
-      cv2.hidden = false;
-      if (cv2.width !== Math.round(w * d)) { cv2.width = Math.round(w * d); cv2.height = CAP_H * d; cv2.style.width = w + "px"; }
-      cv2.style.left = (inside ? -el.clientLeft : el.offsetLeft) + "px"; cv2.style.top = ((inside ? -el.clientTop : el.offsetTop) - CAP_H + 1) + "px";
+      if (!a.some((h) => h > .2)) { if (cv2 && !cv2.hidden) cv2.hidden = true; continue; }
+      if (!ovf.has(el)) ovf.set(el, getComputedStyle(el).overflow === "visible");
+      const inside = ovf.get(el), host = inside ? el : el.offsetParent, w = el.offsetWidth; // inside the card it also follows the hover lift
+      if (!cv2 || cv2.parentNode !== host) { if (cv2) cv2.remove(); cv2 = document.createElement("canvas"); cv2.className = "rl-cap"; cv2.setAttribute("aria-hidden", "true"); host.appendChild(cv2); capEls.set(el, cv2); capSum.delete(cv2); }
+      if (cv2.hidden) cv2.hidden = false;
+      if (cv2.width !== Math.round(w * d)) { cv2.width = Math.round(w * d); cv2.height = CAP_H * d; cv2.style.width = w + "px"; capSum.delete(cv2); }
+      const L = (inside ? -el.clientLeft : el.offsetLeft) + "px", T = ((inside ? -el.clientTop : el.offsetTop) - CAP_H + 1) + "px";
+      if (cv2.style.left !== L) cv2.style.left = L;
+      if (cv2.style.top !== T) cv2.style.top = T;
+      let sum = 0; for (let i = 0; i < a.length; i++) sum += a[i] * (i + 1);
+      if (capSum.get(cv2) === sum) continue;
+      capSum.set(cv2, sum);
       const g = cv2.getContext("2d"); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, CAP_H); g.fillStyle = "#f5f5f7";
       const n = a.length, pad = 14, span = w - pad * 2;
       g.beginPath(); g.moveTo(pad, CAP_H);
@@ -8819,11 +9506,11 @@ window.ReplineSnow = (function () {
   const typing = (e) => { const t = e.target; return t && t.closest && t.closest("input, textarea, select, [contenteditable]"); };
   const blizzard = () => { storm = 1; toast("Blizzard"); clearTimeout(blizzard.t); blizzard.t = setTimeout(() => storm = 0, 8000); };
   const burst = () => { for (const f of flakes) { const a = Math.atan2(f.y - H / 2, f.x - W / 2); f.x += Math.cos(a) * 140 * f.z; f.y += Math.sin(a) * 140 * f.z; } toast("gg"); };
-  const showMan = () => { man.classList.add("on"); clearTimeout(showMan.t); showMan.t = setTimeout(() => man.classList.remove("on"), 6000); };
+  const showMan = () => { man.classList.remove("rest"); man.classList.add("on"); clearTimeout(showMan.t); showMan.t = setTimeout(() => { man.classList.remove("on"); showMan.t = setTimeout(() => man.classList.add("rest"), 950); }, 6000); };
   function init() {
     cv = document.createElement("canvas"); cv.id = "rl-snow"; cv.setAttribute("aria-hidden", "true"); cx = cv.getContext("2d"); document.body.appendChild(cv);
     tEl = document.createElement("div"); tEl.className = "rl-stoast"; tEl.setAttribute("role", "status"); document.body.appendChild(tEl);
-    document.body.insertAdjacentHTML("beforeend", '<svg class="rl-snowman" viewBox="0 -10 110 150" aria-hidden="true"><circle cx="55" cy="108" r="32" fill="#f5f5f7"/><circle cx="55" cy="62" r="22" fill="#f5f5f7"/><circle cx="55" cy="28" r="16" fill="#f5f5f7"/><path d="M38 14h34v-4H38zM43 10V-6h24v16z" fill="#1d1d1f"/><circle cx="49" cy="25" r="2" fill="#000"/><circle cx="61" cy="25" r="2" fill="#000"/><path d="M55 30l10 3-10 1z" fill="#a1a1a6"/><path d="M40 46h30v6H40z" fill="#3a3a3c"/><circle cx="55" cy="62" r="2" fill="#000"/><circle cx="55" cy="72" r="2" fill="#000"/><path d="M34 66L12 52" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round"/><path class="arm" d="M76 66l22-16M93 53l6-8" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round" fill="none"/></svg>');
+    document.body.insertAdjacentHTML("beforeend", '<svg class="rl-snowman rest" viewBox="0 -10 110 150" aria-hidden="true"><circle cx="55" cy="108" r="32" fill="#f5f5f7"/><circle cx="55" cy="62" r="22" fill="#f5f5f7"/><circle cx="55" cy="28" r="16" fill="#f5f5f7"/><path d="M38 14h34v-4H38zM43 10V-6h24v16z" fill="#1d1d1f"/><circle cx="49" cy="25" r="2" fill="#000"/><circle cx="61" cy="25" r="2" fill="#000"/><path d="M55 30l10 3-10 1z" fill="#a1a1a6"/><path d="M40 46h30v6H40z" fill="#3a3a3c"/><circle cx="55" cy="62" r="2" fill="#000"/><circle cx="55" cy="72" r="2" fill="#000"/><path d="M34 66L12 52" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round"/><path class="arm" d="M76 66l22-16M93 53l6-8" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round" fill="none"/></svg>');
     man = document.body.lastElementChild;
     resize(); for (let i = 0; i < target(); i++) flakes.push(make(false));
     addEventListener("resize", resize);

@@ -125,6 +125,14 @@ body.cue-miss .cuep { box-shadow: inset 0 0 0 2px #8e8e93; } body.cue-miss .cuep
 .breath b { display: block; font-size: 22px; font-weight: 700; letter-spacing: -.3px; }
 .breath span { font-size: 13px; color: #86868b; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .breath .n { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; color: #f5f5f7; }
+/* 1.45.0: song line under the card while music plays (can be switched off in Settings) */
+.mus { display: none; grid-column: 1 / 4; align-items: center; gap: 8px; margin-top: 8px; padding-top: 7px; border-top: 1px solid rgba(255,255,255,.1); font-size: 12px; color: var(--ash); min-width: 0; }
+.mus svg { width: 12px; height: 12px; flex: none; fill: currentColor; }
+.mus b { font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.mus span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; }
+.mus em { font-style: normal; font-variant-numeric: tabular-nums; flex: none; }
+body.music .card { grid-template-rows: 1fr auto auto; }
+body.music .mus { display: flex; }
 @media (prefers-reduced-motion: reduce) { .card, .swap, .bar i::after, .ring .fil, .ring, .wave { transition: none !important; animation: none !important; } }
 </style>
 </head>
@@ -138,6 +146,7 @@ body.cue-miss .cuep { box-shadow: inset 0 0 0 2px #8e8e93; } body.cue-miss .cuep
     </div>
     <div class="time"><b id="clock">0:00</b><span id="sub"></span></div>
     <div class="bar" id="bar"></div>
+    <div class="mus" id="mus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5v7.6A2.5 2.5 0 1 0 7.5 12.4V5.6l6-1.4v4.4a2.5 2.5 0 1 0 1.5 2.3V1z"/></svg><b id="mtitle"></b><span id="martist"></span><em id="mtime"></em></div>
   </div>
   <div class="wave" aria-hidden="true"></div>
   <div class="hint">Drag to place · then click Done in Repline</div>
@@ -243,6 +252,16 @@ body.cue-miss .cuep { box-shadow: inset 0 0 0 2px #8e8e93; } body.cue-miss .cuep
     ["neon", "carbon", "glass", "gold"].forEach((k) => document.body.classList.toggle("sk-" + k, st.skin === k));
     ["neon", "bold", "thin", "pulse"].forEach((k) => document.body.classList.toggle("rg-" + k, st.ring === k));
     if (!s) return;
+    const mu = st.music && st.music.show ? st.music : null;
+    document.body.classList.toggle("music", !!mu);
+    if (mu) {
+      $("mtitle").textContent = mu.title || "";
+      $("martist").textContent = mu.artist ? "· " + mu.artist : "";
+      const pos = mu.playing ? (mu.pos || 0) + (Date.now() - (mu.at || Date.now())) / 1000 : (mu.pos || 0);
+      const mm = (x) => { x = Math.max(0, Math.floor(x)); return Math.floor(x / 60) + ":" + String(x % 60).padStart(2, "0"); };
+      $("mtime").textContent = mu.playing ? (mu.dur ? `${mm(Math.min(pos, mu.dur))} / ${mm(mu.dur)}` : mm(pos)) : "Paused";
+    }
+    const kl = st.kl || {}, kT = kl.toggle || "Ctrl+Shift+Space", kN = kl.next || "Ctrl+Shift+N";
     const key = `${s.routine}|${s.idx}|${s.count}|${s.segs.map((x) => x.w + x.color).join()}`;
     if (key !== lastKey) {
       drawRing(s);
@@ -264,7 +283,7 @@ body.cue-miss .cuep { box-shadow: inset 0 0 0 2px #8e8e93; } body.cue-miss .cuep
       document.body.classList.remove("warn", "done", "paused");
       $("chip").innerHTML = `<i></i>Get ready`;
       $("name").textContent = s.name;
-      $("next").textContent = s.kind === "kills" ? (hotkeys ? "Ctrl+Shift+Space when ready" : "Open the map") : (hotkeys ? "Starts on its own · Ctrl+Shift+Space now" : "Starts on its own");
+      $("next").textContent = s.kind === "kills" ? (hotkeys && kl.toggle !== "" ? kT + " when ready" : "Open the map") : (hotkeys && kl.toggle !== "" ? "Starts on its own · " + kT + " now" : "Starts on its own");
       $("clock").textContent = clock(swLeft + 999);
       $("sub").textContent = "to switch";
       return;
@@ -284,7 +303,7 @@ body.cue-miss .cuep { box-shadow: inset 0 0 0 2px #8e8e93; } body.cue-miss .cuep
     if (finished) {
       $("chip").innerHTML = `<i></i>${s.next ? "Set done" : "All sets done"}`;
       $("name").textContent = s.next ? `→ ${s.next}` : "Routine done";
-      $("next").textContent = s.auto ? (s.next ? "Starting next set…" : "Finishing…") : s.next ? (hotkeys ? "Ctrl+Shift+N to start" : "Start it in Repline") : (hotkeys ? "Ctrl+Shift+N to finish" : "Finish it in Repline");
+      $("next").textContent = s.auto ? (s.next ? "Starting next set…" : "Finishing…") : s.next ? (hotkeys && kl.next !== "" ? kN + " to start" : "Start it in Repline") : (hotkeys && kl.next !== "" ? kN + " to finish" : "Finish it in Repline");
     } else {
       $("chip").innerHTML = `<i style="background:${s.color}"></i>${s.type}`;
       $("name").textContent = s.name;
