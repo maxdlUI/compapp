@@ -1,0 +1,271 @@
+<title>Repline music player</title>
+<meta name="claude:search" content="Draft for a Repline update: a music player that plays MP3 files from a folder on your PC, a now-playing line in the in-game overlay that can be switched off, a keybind editor for every hotkey, and a performance plan. Dark app mock-ups in black and white with working example controls.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday product draft, calm
+   IDEA the Repline app itself: real screens with sample music, clickable
+   PICTURE the music page with its player bar, then the overlay over Fortnite
+   COLOUR black, greys, white accent; green only for "done"
+   TYPE Barlow 800 headings + Barlow text
+   LAYOUT tabs on top; each tab is one app screen with notes beside it, stacked on a phone */
+:root{color-scheme:dark;--bg:#000;--s1:#0c0c0e;--s2:#161618;--s3:#222225;--ink:#f5f5f7;--ink2:#a1a1a6;--ink3:#6e6e73;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+h2{font-weight:700;font-size:24px;margin:0 0 10px;letter-spacing:-.01em}
+h3{font-size:17px;margin:18px 0 6px}
+p{margin:0 0 10px;color:var(--ink2)}
+.lead{font-size:18px;max-width:760px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 26px}
+.tab{font:600 15px Barlow,sans-serif;color:var(--ink2);background:var(--s2);border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:#000}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start}
+.notes li{margin-bottom:8px;color:var(--ink2)} .notes b{color:var(--ink)}
+.notes ul{padding-left:18px;margin:0}
+.win{background:var(--s1);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;grid-template-columns:64px minmax(0,1fr);min-height:560px}
+.spine{background:#050506;border-right:1px solid var(--line);display:grid;align-content:start;gap:14px;padding:16px 0;justify-items:center}
+.spine i{width:34px;height:34px;border-radius:12px;background:var(--s3);display:block}
+.spine i.on{background:var(--ink)}
+.main{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.mhead{padding:22px 24px 12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end}
+.mhead h2{font-size:30px;font-weight:800;margin:0}
+.folder{display:flex;gap:12px;align-items:center;background:var(--s2);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--ink2)}
+.folder b{color:var(--ink);font-weight:600}
+.btn{font:600 14px Barlow,sans-serif;border-radius:999px;padding:8px 14px;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
+.btn.pri{background:var(--ink);color:#000;border-color:var(--ink)}
+.tools{display:flex;gap:8px;padding:0 24px 10px;flex-wrap:wrap}
+.search{flex:1 1 200px;background:var(--s2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--ink);font:16px Barlow,sans-serif}
+.lists{display:flex;gap:6px;padding:0 24px 12px;flex-wrap:wrap}
+.chip{font-size:14px;padding:5px 12px;border-radius:999px;background:var(--s2);color:var(--ink2);cursor:pointer;border:0;font-family:inherit}
+.chip.on{background:var(--s3);color:var(--ink)}
+.tracks{overflow:auto;padding:0 12px;max-height:380px}
+.tr{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,.8fr) auto;gap:12px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.tr:hover{background:var(--s2)}
+.tr .n{color:var(--ink3);font-variant-numeric:tabular-nums;font-size:13px}
+.tr .a{color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr .d{color:var(--ink3);font-variant-numeric:tabular-nums}
+.tr.cur .t{font-weight:700} .tr.cur .n{color:var(--ink)}
+.bar{border-top:1px solid var(--line);background:#09090a;padding:12px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center}
+.now b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .now span{font-size:13px;color:var(--ink2)}
+.ctl{display:flex;gap:6px;align-items:center}
+.ic{width:38px;height:38px;border-radius:999px;border:0;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.ic.big{background:var(--ink);color:#000;width:44px;height:44px}
+.ic svg{width:18px;height:18px}
+.ic.off{color:var(--ink3)}
+.prog{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.track{height:4px;background:var(--s3);border-radius:999px;position:relative}
+.track i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:999px}
+.vol{display:flex;justify-content:flex-end;align-items:center;gap:8px;color:var(--ink2);font-size:13px}
+input[type=range]{accent-color:#f5f5f7;width:110px}
+.empty{padding:22px 24px;display:grid;gap:10px;justify-items:start}
+.game{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(180deg,#9fb6c9 0%,#6b8aa6 38%,#1d3b5c 39%,#0f2440 100%);border:1px solid var(--line)}
+.game::after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:52%;background:linear-gradient(180deg,#22476e,#12233c);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);opacity:.9}
+.cap{position:absolute;left:4%;top:7%;z-index:2;display:grid;gap:0;background:rgba(14,14,16,.88);border:1px solid rgba(255,255,255,.14);border-radius:24px;min-width:300px;max-width:88%;transform-origin:0 0}
+.cap .row{display:flex;align-items:center;gap:14px;padding:10px 18px 10px 10px}
+.ring{width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#fff;border-right-color:#fff;display:grid;place-items:center;font-weight:700}
+.cm{display:grid;line-height:1.2} .cm small{font-size:12px;color:var(--ink2)} .cm b{font-size:17px} .cm em{font-style:normal;font-size:12px;color:var(--ink3)}
+.ct{margin-left:auto;text-align:right;line-height:1} .ct b{font-size:26px;font-variant-numeric:tabular-nums} .ct small{display:block;font-size:11px;color:var(--ink3);margin-top:4px}
+.music{display:flex;align-items:center;gap:10px;border-top:1px solid rgba(255,255,255,.1);padding:8px 18px 9px;font-size:13px;color:#e5e5ea}
+.music svg{width:14px;height:14px;flex:none}
+.music span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music .mt{margin-left:auto;color:var(--ink3);font-variant-numeric:tabular-nums}
+.seg{display:inline-flex;background:var(--s2);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;color:var(--ink2);font:600 14px Barlow,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#000}
+.panel{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.set{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.set:last-child{border-bottom:0}
+.set span small{display:block;color:var(--ink3);font-size:13px}
+.sw{width:46px;height:28px;border-radius:999px;background:var(--s3);border:0;position:relative;cursor:pointer;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw[aria-checked=true]{background:#30d158}.sw[aria-checked=true]::after{transform:translateX(18px)}
+.kgroup{margin-bottom:18px}
+.kgroup h3{margin:0 0 4px;font-size:15px;color:var(--ink2);font-weight:600}
+.kr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.kr.new .lbl::after{content:"New";margin-left:8px;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--s3);color:var(--ink)}
+.key{font:600 13px Barlow,sans-serif;background:var(--s2);border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer;white-space:nowrap;min-width:140px;text-align:center}
+.key.rec{border-color:#fff;background:var(--s3)}
+.key.bad{border-color:#ff453a}
+.reset{background:none;border:0;color:var(--ink3);cursor:pointer;font:14px Barlow,sans-serif}
+.msg{font-size:14px;min-height:20px;color:#ff453a;margin-top:6px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:0;border-block:1px solid var(--line);margin:8px 0 22px}
+.nums div{padding:16px 4px;display:grid}
+.nums b{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums} .nums span{font-size:14px;color:var(--ink2)}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:12px}
+.plan .panel h3{margin-top:0}
+.open{margin-top:30px;border-top:1px solid var(--line);padding-top:20px}
+.open ol{padding-left:20px;color:var(--ink2)} .open b{color:var(--ink)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.win{grid-template-columns:minmax(0,1fr)}.spine{display:none}.bar{grid-template-columns:minmax(0,1fr) auto}.vol{display:none}.tr{grid-template-columns:24px minmax(0,1fr) auto}.tr .a{display:none}.cap{transform:scale(.8)}.key{min-width:0}}
+</style>
+
+<div class="band">
+  <h1>Music in Repline</h1>
+  <p class="lead">Draft for the next update. Pick a folder on your PC and Repline plays its MP3 files. What's playing can show in the overlay, or not. Every hotkey can be changed in Settings, the new music keys too. Everything below is clickable; songs and folder are examples.</p>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-t="music">Music page</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="overlay">Overlay</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="keys">Keybinds</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="perf">Performance</button>
+  </div>
+
+  <section id="t-music" class="grid">
+    <div class="win">
+      <div class="spine"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+      <div class="main">
+        <div>
+          <div class="mhead"><h2>Music</h2>
+            <div class="folder"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h6l2 2h10v10H3z"/></svg><span><b>D:\Music\Training</b> · <span id="cnt">14</span> songs</span><button class="btn" id="chg">Change folder</button></div>
+          </div>
+          <div class="tools"><input class="search" id="q" placeholder="Search songs or artists" aria-label="Search"><button class="btn" id="shuf">Shuffle all</button></div>
+          <div class="lists" id="lists"></div>
+        </div>
+        <div class="tracks" id="tracks"></div>
+        <div class="bar">
+          <div class="now"><b id="nt">–</b><span id="na">Pick a song</span></div>
+          <div class="ctl">
+            <button class="ic off" id="b-shuf" title="Shuffle" aria-label="Shuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h3c5 0 5 10 10 10h3M4 17h3c2 0 3-2 4-4M14 9c1-1 2-2 3-2h3M18 4l3 3-3 3M18 14l3 3-3 3"/></svg></button>
+            <button class="ic" id="b-prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+            <button class="ic big" id="b-play" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor" id="pi"><path d="M7 4v16l13-8z"/></svg></button>
+            <button class="ic" id="b-next" aria-label="Next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+            <button class="ic off" id="b-rep" title="Repeat" aria-label="Repeat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3"/></svg></button>
+          </div>
+          <div class="vol"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/></svg><input type="range" id="vol" min="0" max="100" value="60" aria-label="Volume"><span id="vv">60</span></div>
+          <div class="prog"><span id="pc">0:00</span><div class="track"><i id="pb" style="width:0"></i></div><span id="pd">0:00</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <h2>How it works</h2>
+      <ul>
+        <li><b>Folder:</b> "Choose a music folder" opens the Windows folder picker. Repline reads MP3 files in it and in its subfolders. Each subfolder becomes a list (the chips above).</li>
+        <li><b>Song names</b> come from the MP3 tags (title, artist, length). No tags: the file name.</li>
+        <li><b>Nothing leaves your PC.</b> No upload, no account needed for the files. Repline only remembers the folder path.</li>
+        <li><b>The player bar</b> stays at the bottom on every page, also during a routine. Music keeps playing when you switch pages or minimise the app.</li>
+        <li><b>Focus Cue and Look Around:</b> while a voice line plays, the music gets quieter for a moment, then back up.</li>
+        <li><b>Folder changes</b> (new songs) show up the next time you open Music, or with "Refresh".</li>
+        <li><b>Website:</b> works in Chrome and Edge (they can open a folder); Safari and Firefox show "Use the Windows app or Chrome for music".</li>
+      </ul>
+      <p style="margin-top:12px"><button class="btn" id="demo-empty">Show the first-time view</button></p>
+    </div>
+  </section>
+
+  <section id="t-overlay" class="grid" hidden>
+    <div>
+      <div class="game"><div class="cap" id="cap">
+        <div class="row"><div class="ring">1</div><div class="cm"><small>Mechanics · Set 1 of 3</small><b>Edit wall</b><em>Next: Freebuild 110%</em></div><div class="ct"><b>4:12</b><small>left</small></div></div>
+        <div class="music" id="om"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 17V5l11-2v12"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/></svg><span id="ot">Night Drive · Kael</span><span class="mt" id="otm">1:48</span></div>
+      </div></div>
+      <p style="margin-top:12px;font-size:14px">The overlay over Fortnite. The music line is one row under the set; with "Off" the overlay looks exactly like today.</p>
+    </div>
+    <div class="panel">
+      <h2>Overlay & sound → Music</h2>
+      <div class="set"><span>Show what's playing in the overlay</span>
+        <div class="seg" id="omode"><button aria-pressed="false" data-m="off">Off</button><button aria-pressed="true" data-m="always">Always</button><button aria-pressed="false" data-m="break">Only in breaks</button></div></div>
+      <div class="set"><span>Quieter during voice lines<small>Focus Cue, Look Around, set alerts</small></span><button class="sw" role="switch" aria-checked="true" aria-label="Quieter during voice lines"></button></div>
+      <div class="set"><span>Pause music when a routine ends</span><button class="sw" role="switch" aria-checked="false" aria-label="Pause music when a routine ends"></button></div>
+      <div class="set"><span>Music volume<small>Separate from Repline's sounds</small></span><input type="range" min="0" max="100" value="60" aria-label="Music volume"></div>
+      <p style="margin-top:10px;font-size:14px">"Only in breaks" shows the song in the 30-second switch break between sets, so the set view stays clean while you play.</p>
+    </div>
+  </section>
+
+  <section id="t-keys" class="grid" hidden>
+    <div class="panel">
+      <h2>Settings → Keybinds</h2>
+      <p style="font-size:14px">Click a key, then press the new combination. Esc cancels. The same key twice is blocked with a message.</p>
+      <div id="kb"></div>
+      <div class="msg" id="kmsg" role="status"></div>
+      <p><button class="btn" id="kreset">Reset all to default</button></p>
+    </div>
+    <div class="notes">
+      <h2>Rules</h2>
+      <ul>
+        <li><b>In game</b> keys work while Fortnite is in front (Windows app). They need Ctrl or Alt, so they never trigger by accident while you play.</li>
+        <li><b>In the Repline window</b> keys work when Repline is in front (website and app). A single key is fine there.</li>
+        <li><b>Conflicts:</b> a combination used twice, or one Windows or another program already uses, is refused with the reason.</li>
+        <li><b>Saved</b> with your settings, so they follow you to every PC you sign in on.</li>
+        <li>The "Hotkeys on" switch in the overlay settings stays; it turns all in-game keys off at once.</li>
+        <li>The FAQ answer "Which keys can I use?" reads your own keys instead of the fixed list.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="t-perf" hidden>
+    <h2>Faster, with the same look</h2>
+    <p class="lead">Measured today on the built app (Chrome, 10 seconds, no clicks). The training screen is already almost idle. Today and the home page work all the time even when nothing changes.</p>
+    <div class="nums">
+      <div><b>~54 ms</b><span>work per second on Today without input</span></div>
+      <div><b>~1.6 ms</b><span>work per second on the training screen</span></div>
+      <div><b>2,850</b><span>page elements on Today</span></div>
+      <div><b>19</b><span>separate timers in the code</span></div>
+    </div>
+    <div class="plan">
+      <div class="panel"><h3>Do nothing when nobody looks</h3><p>When Repline is minimised or Fortnite is in front, snow, glows and timers pause. Timer and overlay keep running exactly as now. Goal: close to 0 % CPU from the Repline window during a match.</p></div>
+      <div class="panel"><h3>Draw only what is on screen</h3><p>Parts of a page below the screen are skipped by the browser until you scroll to them. Pages you never open are built when you open them, not at start.</p></div>
+      <div class="panel"><h3>One clock instead of 19</h3><p>The countdowns, the cup timer and the launch counter share one timer that ticks once a second and stops when nothing needs it.</p></div>
+      <div class="panel"><h3>Cheaper glass and shadows</h3><p>Blur effects behind moving parts are drawn once and reused. Same look, less work for the graphics card while you play.</p></div>
+      <div class="panel"><h3>Faster start</h3><p>Fewer first requests to the server, cached results reused for a minute, fonts and pictures loaded in the order you see them.</p></div>
+      <div class="panel"><h3>Music without cost</h3><p>The player decodes one song at a time, reads tags once and remembers them, so a folder with 2,000 songs opens quickly.</p></div>
+    </div>
+    <p style="margin-top:18px">Every animation stays as it is. Before release I measure the same pages again and show you both numbers. Anyone who wants less motion already has "Reduce motion" in Overlay & sound.</p>
+  </section>
+
+  <div class="open">
+    <h2>Your call</h2>
+    <ol>
+      <li><b>Plan:</b> music free for everyone, or the overlay line only for Standard? My suggestion: all free, because it brings people back daily.</li>
+      <li><b>Place in the menu:</b> its own "Music" icon in the left menu, or under More? My suggestion: own icon, the player bar is everywhere anyway.</li>
+      <li><b>File types:</b> only MP3, or also M4A, WAV and FLAC? Windows can play all of them at no extra cost.</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+{
+const songs=[["Night Drive","Kael","3:41","Chill"],["Box Fight Anthem","Verso","2:58","Hype"],["Low Ground","Mira Vale","3:12","Chill"],["Ramp Rush","Neon Static","2:44","Hype"],["Last Circle","Odd Hours","4:05","Hype"],["Quiet Edits","Lumen","3:27","Focus"],["Turtle Mode","Verso","3:03","Hype"],["Freebuild","Kael","3:50","Focus"],["Cold Hands","Mira Vale","2:39","Chill"],["Second Zone","Odd Hours","3:16","Focus"],["Piece Control","Neon Static","3:09","Hype"],["Sunset Drop","Lumen","4:12","Chill"],["Clutch","Verso","2:51","Hype"],["Warm-up","Kael","3:33","Focus"]];
+const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sec=t=>{const[m,s]=t.split(":");return +m*60+ +s};const fmt=x=>Math.floor(x/60)+":"+String(Math.floor(x%60)).padStart(2,"0");
+let list="All",cur=-1,playing=false,pos=0,shuf=false,rep=false,timer=null,ovMode="always";
+function shown(){const q=$("q").value.toLowerCase();return songs.map((s,i)=>[s,i]).filter(([s])=>(list==="All"||s[3]===list)&&(s[0]+" "+s[1]).toLowerCase().includes(q))}
+function lists(){$("lists").innerHTML=["All","Chill","Focus","Hype"].map(l=>`<button class="chip${l===list?" on":""}" data-l="${l}">${l}</button>`).join("")}
+function render(){$("tracks").innerHTML=shown().map(([s,i],k)=>`<div class="tr${i===cur?" cur":""}" data-i="${i}"><span class="n">${i===cur&&playing?"▶":k+1}</span><span class="t">${esc(s[0])}</span><span class="a">${esc(s[1])}</span><span class="d">${s[2]}</span></div>`).join("")||`<p style="padding:14px">No songs match.</p>`}
+function upd(){const s=songs[cur];$("nt").textContent=s?s[0]:"–";$("na").textContent=s?s[1]:"Pick a song";$("pi").innerHTML=playing?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M7 4v16l13-8z"/>';const d=s?sec(s[2]):0;$("pd").textContent=fmt(d);$("pc").textContent=fmt(pos);$("pb").style.width=d?(pos/d*100)+"%":"0";$("ot").textContent=s?s[0]+" · "+s[1]:"Night Drive · Kael";$("otm").textContent=fmt(pos);render()}
+function play(i){cur=i;pos=0;playing=true;tick();upd()}
+function tick(){clearInterval(timer);if(!playing)return;timer=setInterval(()=>{pos++;if(pos>=sec(songs[cur][2]))next();upd()},1000)}
+function next(){if(rep){pos=0;return}cur=shuf?Math.floor(Math.random()*songs.length):(cur+1)%songs.length;pos=0}
+lists();render();
+$("lists").onclick=e=>{const b=e.target.closest("[data-l]");if(b){list=b.dataset.l;lists();render()}};
+$("q").oninput=render;
+$("tracks").onclick=e=>{const r=e.target.closest("[data-i]");if(r)play(+r.dataset.i)};
+$("b-play").onclick=()=>{if(cur<0){play(0);return}playing=!playing;tick();upd()};
+$("b-next").onclick=()=>{if(cur<0)cur=0;next();playing=true;tick();upd()};
+$("b-prev").onclick=()=>{if(pos>3)pos=0;else cur=(Math.max(cur,0)-1+songs.length)%songs.length,pos=0;playing=true;tick();upd()};
+$("b-shuf").onclick=e=>{shuf=!shuf;e.currentTarget.classList.toggle("off",!shuf)};
+$("b-rep").onclick=e=>{rep=!rep;e.currentTarget.classList.toggle("off",!rep)};
+$("shuf").onclick=()=>{shuf=true;$("b-shuf").classList.remove("off");play(Math.floor(Math.random()*songs.length))};
+$("vol").oninput=e=>$("vv").textContent=e.target.value;
+$("chg").onclick=()=>{$("chg").textContent="Opening folder picker…";setTimeout(()=>$("chg").textContent="Change folder",1200)};
+$("demo-empty").onclick=e=>{const t=$("tracks");if(t.dataset.empty){delete t.dataset.empty;render();e.target.textContent="Show the first-time view";return}t.dataset.empty=1;t.innerHTML=`<div class="empty"><h2>Your music while you train</h2><p>Choose a folder with MP3 files. They stay on your PC.</p><button class="btn pri">Choose a music folder</button></div>`;e.target.textContent="Back to the library"};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===b));["music","overlay","keys","perf"].forEach(t=>$("t-"+t).hidden=t!==b.dataset.t)});
+$("omode").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;ovMode=b.dataset.m;$("omode").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("om").hidden=ovMode==="off";
+  const c=$("cap").querySelector(".cm");c.innerHTML=ovMode==="break"?'<small>Switch break</small><b>Next: Freebuild 110%</b><em>Map code 2424-4344-7824</em>':'<small>Mechanics · Set 1 of 3</small><b>Edit wall</b><em>Next: Freebuild 110%</em>';$("cap").querySelector(".ct b").textContent=ovMode==="break"?"0:24":"4:12"};
+document.querySelectorAll(".sw").forEach(s=>s.onclick=()=>s.setAttribute("aria-checked",s.getAttribute("aria-checked")!=="true"));
+const DEF=[["In game (Windows app)",[["toggle","Start / pause the set","Ctrl+Shift+Space"],["next","Next set","Ctrl+Shift+N"],["restart","Restart the set","Ctrl+Shift+R"],["overlay","Show / hide the overlay","Ctrl+Shift+O"],["open","Open Repline","Ctrl+Shift+E"],["breath","Breathing guide","Ctrl+Shift+B"],["head","Between games","Ctrl+Shift+H"],["cueYes","Focus Cue: yes","Ctrl+Shift+1"],["cueNo","Focus Cue: no","Ctrl+Shift+2"]]],["Music",[["mPlay","Play / pause music","Ctrl+Shift+M",1],["mNext","Next song","Ctrl+Shift+.",1],["mPrev","Previous song","Ctrl+Shift+,",1],["mUp","Music louder","Ctrl+Shift+Up",1],["mDown","Music quieter","Ctrl+Shift+Down",1]]],["In the Repline window",[["wToggle","Start / pause","Space"],["wRestart","Restart","R"],["wNext","Next","N"],["wFull","Full screen","F"]]]];
+let K={};const reset=()=>DEF.forEach(([,r])=>r.forEach(x=>K[x[0]]=x[2]));reset();let rec=null;
+function kb(){$("kb").innerHTML=DEF.map(([g,r])=>`<div class="kgroup"><h3>${g}</h3>${r.map(x=>`<div class="kr${x[3]?" new":""}"><span class="lbl">${x[1]}</span><button class="key${rec===x[0]?" rec":""}" data-k="${x[0]}">${rec===x[0]?"Press keys…":esc(K[x[0]])}</button><button class="reset" data-r="${x[0]}" title="Back to default">Reset</button></div>`).join("")}</div>`).join("")}
+kb();
+$("kb").onclick=e=>{const b=e.target.closest("[data-k]");if(b){rec=b.dataset.k;$("kmsg").textContent="";kb();return}const r=e.target.closest("[data-r]");if(r){DEF.forEach(([,l])=>l.forEach(x=>{if(x[0]===r.dataset.r)K[x[0]]=x[2]}));kb()}};
+$("kreset").onclick=()=>{reset();rec=null;$("kmsg").textContent="";kb()};
+const game=id=>DEF[0][1].concat(DEF[1][1]).some(x=>x[0]===id);
+addEventListener("keydown",e=>{if(!rec)return;e.preventDefault();if(e.key==="Escape"){rec=null;kb();return}if(["Control","Shift","Alt","Meta"].includes(e.key))return;
+  const k=(e.key===" "?"Space":e.key.startsWith("Arrow")?e.key.slice(5):e.key.length===1?e.key.toUpperCase():e.key);const combo=[e.ctrlKey&&"Ctrl",e.altKey&&"Alt",e.shiftKey&&"Shift",k].filter(Boolean).join("+");
+  if(game(rec)&&!(e.ctrlKey||e.altKey)){$("kmsg").textContent="In-game keys need Ctrl or Alt, so they never fire while you play.";return}
+  const used=Object.entries(K).find(([id,v])=>v===combo&&id!==rec);if(used){$("kmsg").textContent=combo+" is already used. Change that one first.";return}
+  K[rec]=combo;rec=null;$("kmsg").textContent="";kb()});
+}
+</script>
