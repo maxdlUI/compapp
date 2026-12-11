@@ -1,0 +1,154 @@
+<title>Setup card preview</title>
+<meta name="claude:search" content="Preview of a Repline feature: players type their Fortnite settings (sensitivity, DPI, keybinds, monitor, gear) and get a black and white card to share, with eDPI worked out and their Repline training time. Form on one side, the live card on the other, like a pro settings page for your own setup.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a working tool for players
+   IDEA the spec sheet pros get on settings sites, but for you, printed as a card
+   PICTURE the live 4:5 share card with keycaps for the binds
+   COLOUR black ground, #f5f5f7 ink, greys; green only for the verified mark
+   TYPE Barlow 800 display + Barlow
+   LAYOUT laptop: form left, card right (sticky); phone: card first, form below */
+:root{color-scheme:dark;--bg:#000;--ink:#f5f5f7;--mut:#8e8e93;--line:#2c2c2e;--card:#111113;--field:#1c1c1e;--ok:#30d158}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{max-width:1240px;margin:0 auto;padding-block:32px 56px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font-weight:800;font-size:clamp(32px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 26px;max-width:68ch}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:40px;align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.cardcol{order:-1}}
+.cardcol{position:sticky;top:16px}
+@media(max-width:860px){.cardcol{position:static}}
+fieldset{border:0;margin:0 0 22px;padding:0}
+legend{font-weight:700;font-size:18px;margin-bottom:10px;padding:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+label{display:block;font-size:14px;color:var(--mut)}
+input{display:block;width:100%;margin-top:4px;font:500 16px Barlow,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+input:focus{outline:2px solid var(--ink);outline-offset:1px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+button{font:600 15px Barlow,sans-serif;border-radius:99px;padding:11px 20px;border:1px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer}
+button.pri{background:var(--ink);color:#000;border-color:var(--ink)}
+button:hover{filter:brightness(1.15)}
+.note{font-size:14px;color:var(--mut);margin-top:10px;min-height:20px}
+/* the card */
+.sc{aspect-ratio:4/5;background:#000;border:1px solid #3a3a3c;border-radius:22px;padding:7% 7% 6%;display:flex;flex-direction:column;gap:4.5%;container-type:inline-size;position:relative;overflow:hidden}
+.sc::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 85% -10%,rgba(255,255,255,.10),transparent 60%);pointer-events:none}
+.hd{display:flex;align-items:center;gap:4cqw}
+.av{width:15cqw;height:15cqw;border-radius:50%;background:var(--ink);color:#000;display:grid;place-items:center;font-weight:800;font-size:7cqw;flex:none}
+.nm{font-weight:800;font-size:8cqw;line-height:1;letter-spacing:-.02em;overflow-wrap:anywhere}
+.tag{font-size:3.6cqw;color:var(--mut);margin-top:1.2cqw}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3cqw}
+.big div{border-top:1px solid var(--line);padding-top:2.4cqw}
+.big b{display:block;font-weight:800;font-size:8.4cqw;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big span{font-size:3.4cqw;color:var(--mut)}
+.keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2cqw}
+.k{text-align:center}
+.cap{aspect-ratio:1;border-radius:2.4cqw;background:linear-gradient(#2c2c2e,#1c1c1e);border:1px solid #48484a;box-shadow:inset 0 -1.4cqw 0 #0d0d0e;display:grid;place-items:center;font-weight:800;font-size:5cqw;padding-bottom:1cqw;overflow:hidden;white-space:nowrap}
+.k span{display:block;font-size:2.9cqw;color:var(--mut);margin-top:1.2cqw}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6cqw 4cqw;font-size:3.6cqw}
+.specs div{display:flex;justify-content:space-between;gap:2cqw;border-bottom:1px solid #1f1f21;padding-bottom:1.2cqw}
+.specs i{font-style:normal;color:var(--mut)}
+.specs b{font-weight:600;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ft{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:3cqw;font-size:3.4cqw;color:var(--mut)}
+.ft strong{color:var(--ink);font-weight:700}
+.ok{color:var(--ok)}
+.logo{font-weight:800;color:var(--ink);font-size:4.2cqw;letter-spacing:-.01em;white-space:nowrap}
+h2{font-size:22px;margin:44px 0 12px;letter-spacing:-.01em}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:#d1d1d6}
+.box b{color:var(--ink);display:block;margin-bottom:4px}
+</style>
+
+<div class="band">
+<h1>Setup card</h1>
+<p class="sub">Preview. Players type their Fortnite settings once and get a card to post or send to a duo, coach or org. Repline works out eDPI and adds the training time it measured. Type on the left, the card changes live. Values are an example.</p>
+
+<div class="wrap">
+<form id="f" autocomplete="off">
+ <fieldset><legend>Player</legend><div class="grid">
+  <label>Name<input id="name" value="Kaze"></label>
+  <label>Region<input id="region" value="EU"></label>
+  <label>Plays<input id="mode" value="Cups, ranked"></label></div></fieldset>
+ <fieldset><legend>Mouse and sensitivity</legend><div class="grid">
+  <label>DPI<input id="dpi" inputmode="numeric" value="800"></label>
+  <label>X sens %<input id="sx" inputmode="decimal" value="6.4"></label>
+  <label>Y sens %<input id="sy" inputmode="decimal" value="6.4"></label>
+  <label>Targeting %<input id="tg" inputmode="decimal" value="45"></label>
+  <label>Scope %<input id="sc" inputmode="decimal" value="45"></label>
+  <label>Polling Hz<input id="poll" inputmode="numeric" value="1000"></label></div></fieldset>
+ <fieldset><legend>Build keys</legend><div class="grid">
+  <label>Wall<input id="kWall" value="Q"></label>
+  <label>Floor<input id="kFloor" value="F"></label>
+  <label>Stairs<input id="kStairs" value="C"></label>
+  <label>Roof<input id="kRoof" value="X"></label>
+  <label>Edit<input id="kEdit" value="E"></label>
+  <label>Reset<input id="kReset" value="M5"></label></div></fieldset>
+ <fieldset><legend>Screen and gear</legend><div class="grid">
+  <label>Monitor<input id="hz" value="240 Hz"></label>
+  <label>Resolution<input id="res" value="1920×1080"></label>
+  <label>FPS cap<input id="fps" value="240"></label>
+  <label>Mouse<input id="mouse" value="Logitech G Pro X Superlight"></label>
+  <label>Keyboard<input id="kb" value="Wooting 60HE"></label>
+  <label>Headset<input id="hs" value="HyperX Cloud II"></label></div></fieldset>
+ <div class="row"><button type="button" class="pri" id="copy">Copy as text</button><button type="button" id="reset">Reset example</button></div>
+ <div class="note" id="msg" aria-live="polite"></div>
+</form>
+
+<div class="cardcol">
+ <div class="sc" id="card">
+  <div class="hd"><div class="av" id="cAv">K</div><div><div class="nm" id="cName">Kaze</div><div class="tag" id="cTag">EU · Cups, ranked</div></div></div>
+  <div class="big">
+   <div><b id="cEdpi">51.2</b><span>eDPI</span></div>
+   <div><b id="cSens">6.4%</b><span>X / Y sens</span></div>
+   <div><b id="cDpi">800</b><span>DPI</span></div></div>
+  <div class="keys" id="cKeys"></div>
+  <div class="specs" id="cSpecs"></div>
+  <div class="ft"><div><strong>14 h 20 min</strong> trained this month <span class="ok">✓ Verified</span></div><div class="logo">Repline</div></div>
+ </div>
+</div>
+</div>
+
+<h2>How it would work in Repline</h2>
+<div class="how">
+ <div class="box"><b>Where</b>Profile → Setup. Fill it once, change it any time. Free for everyone.</div>
+ <div class="box"><b>Share</b>"Save image" makes a 1080×1350 PNG for TikTok, Discord or X. A link like repline.pages.dev/#setup=kaze shows the card to anyone, with "Make yours" under it.</div>
+ <div class="box"><b>What is real</b>Settings are what the player types; Repline never reads Fortnite files. Only the training time comes from Repline, and "Verified" shows only when the player has the mark on the leaderboard.</div>
+ <div class="box"><b>Why</b>Pro settings pages are some of the most visited Fortnite pages. This is the same for every player, and each shared card links back to Repline.</div>
+</div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const IDS=["name","region","mode","dpi","sx","sy","tg","sc","poll","kWall","kFloor","kStairs","kRoof","kEdit","kReset","hz","res","fps","mouse","kb","hs"];
+const DEF={};IDS.forEach(i=>DEF[i]=$(i).value);
+const num=v=>{const n=parseFloat(String(v).replace(",","."));return isFinite(n)?n:null};
+const fmt=n=>n==null?"–":(Math.round(n*10)/10).toLocaleString("en-US");
+function render(){
+ const v={};IDS.forEach(i=>v[i]=$(i).value.trim());
+ $("cName").textContent=v.name||"Your name";$("cAv").textContent=(v.name||"?").charAt(0).toUpperCase();
+ $("cTag").textContent=[v.region,v.mode].filter(Boolean).join(" · ")||"Fortnite";
+ const dpi=num(v.dpi),sx=num(v.sx),sy=num(v.sy);
+ $("cEdpi").textContent=dpi!=null&&sx!=null?fmt(dpi*sx/100):"–";
+ $("cSens").textContent=sx==null?"–":(sy!=null&&sy!==sx?`${fmt(sx)}/${fmt(sy)}`:fmt(sx)+"%");
+ $("cDpi").textContent=dpi==null?"–":String(dpi);
+ const keys=[["Wall",v.kWall],["Floor",v.kFloor],["Stairs",v.kStairs],["Roof",v.kRoof],["Edit",v.kEdit],["Reset",v.kReset]];
+ const ck=$("cKeys");ck.textContent="";
+ keys.forEach(([l,k])=>{const d=document.createElement("div");d.className="k";const c=document.createElement("div");c.className="cap";c.textContent=(k||"–").slice(0,5);const s=document.createElement("span");s.textContent=l;d.append(c,s);ck.append(d)});
+ const specs=[["Targeting",v.tg&&v.tg+"%"],["Scope",v.sc&&v.sc+"%"],["Polling",v.poll&&v.poll+" Hz"],["Monitor",v.hz],["Resolution",v.res],["FPS cap",v.fps],["Mouse",v.mouse],["Keyboard",v.kb],["Headset",v.hs]].filter(x=>x[1]);
+ const cs=$("cSpecs");cs.textContent="";
+ specs.slice(0,8).forEach(([a,b])=>{const d=document.createElement("div");const i=document.createElement("i");i.textContent=a;const bb=document.createElement("b");bb.textContent=b;d.append(i,bb);cs.append(d)});
+ try{localStorage.setItem("rl.setupPreview",JSON.stringify(v))}catch(e){}
+}
+try{const s=JSON.parse(localStorage.getItem("rl.setupPreview")||"null");if(s)IDS.forEach(i=>{if(typeof s[i]==="string")$(i).value=s[i]})}catch(e){}
+$("f").addEventListener("input",render);
+$("f").addEventListener("submit",e=>e.preventDefault());
+$("reset").addEventListener("click",()=>{IDS.forEach(i=>$(i).value=DEF[i]);render();$("msg").textContent="Example restored."});
+$("copy").addEventListener("click",async()=>{
+ const g=i=>$(i).value.trim();
+ const t=`${g("name")} · Fortnite setup\nDPI ${g("dpi")} · Sens ${g("sx")}/${g("sy")}% · eDPI ${$("cEdpi").textContent}\nTargeting ${g("tg")}% · Scope ${g("sc")}% · ${g("poll")} Hz\nWall ${g("kWall")} · Floor ${g("kFloor")} · Stairs ${g("kStairs")} · Roof ${g("kRoof")} · Edit ${g("kEdit")} · Reset ${g("kReset")}\n${g("hz")} · ${g("res")} · FPS ${g("fps")}\n${g("mouse")} · ${g("kb")} · ${g("hs")}`;
+ try{await navigator.clipboard.writeText(t);$("msg").textContent="Copied."}catch(e){$("msg").textContent="Copy is blocked here; in Repline it works."}
+});
+render();
+}
+</script>

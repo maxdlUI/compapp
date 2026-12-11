@@ -1888,8 +1888,8 @@ select.tm-in { appearance: auto; }
     <button class="acct-btn" type="button" id="acct-open-in" aria-haspopup="dialog" aria-controls="drawer" aria-label="Account" hidden></button>
   </div>
 </header>
-<div class="launch-wrap" id="launch-bar" hidden><div class="launch" role="region" aria-label="Launch month">
-  <span class="launch-tag">Launch month</span>
+<div class="launch-wrap" id="launch-bar" hidden><div class="launch" role="region" aria-label="Free Pro">
+  <span class="launch-tag">Free Pro</span>
   <span class="launch-txt" id="launch-txt"></span>
   <span class="launch-cd" data-countdown aria-label="Time left"></span>
   <span class="launch-act" id="launch-act"></span>
@@ -4263,7 +4263,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.45.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.45.1", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -4423,8 +4423,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   // Dev accounts can look at the site as a Free, Standard or Pro player ("View as" in the account panel).
   const viewAs = () => { const v = account && account.isDev ? store.get("rl.viewAs", null) : null; return v === "free" || v === "standard" || v === "pro" ? v : null; };
   const devMode = () => !!(account && account.isDev && !viewAs());
-  // Launch month: everyone who signs in gets every Standard and Pro feature until LAUNCH_END. After that the plans apply again.
-  const LAUNCH_END = Date.parse("2026-12-13T00:00:00+01:00");
+  // Launch (extended 11 Dec 2026 to 12 Feb 2027): everyone who signs in gets every Standard and Pro feature until LAUNCH_END. After that the plans apply again.
+  const LAUNCH_END = Date.parse("2027-02-13T00:00:00+01:00");
   const launchActive = () => Date.now() < LAUNCH_END;
   function planId() {
     if (!account) return "free";
@@ -6585,7 +6585,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       h += `<section class="dr-sec"><div class="profile">${account.avatar ? `<img class="avatar" src="${esc(account.avatar)}" alt="">` : `<div class="avatar" aria-hidden="true">${esc((account.name || "?").slice(0, 1).toUpperCase())}</div>`}<div><b>${esc(account.name || "Player")}${account.real ? (account.isDev ? '<span class="badge">Dev</span>' : "") : '<span class="badge">Demo</span>'}</b><span class="small">Signed in with Discord${account.real ? " · synced" : ""}</span></div></div></section>`;
       if (account.isDev) h += devHTML();
       h += `<section class="dr-sec"><div class="group">${account.isDev ? '<button class="row go" type="button" data-nav="studio">Routine Studio <span class="tiny" style="color:var(--c1)">Dev</span></button><button class="row go" type="button" data-nav="insights">Insights <span class="tiny" style="color:var(--c1)">Dev</span></button>' : ""}<button class="row go" type="button" data-nav="stats">Your stats</button><button class="row go" type="button" data-nav="aim">Aim progress</button></div></section>`;
-      h += `<section class="dr-sec"><h3>Subscription</h3><div class="group"><div class="row"><span>Plan</span><span class="val">${planName()}${devMode() ? " · all unlocked (dev)" : viewAs() ? " · view as (dev)" : launchActive() ? " · free in launch month" : account.bonusPlan && account.bonusUntil && new Date(account.bonusUntil) > new Date() ? ` · ${planWord(account.bonusPlan)} until ${new Date(account.bonusUntil).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}` : ""}</span></div><button class="row go" type="button" id="to-plans">See plans</button><div class="row"><span>Manage subscription</span><span class="soon">Coming Soon</span></div></div><p class="dr-foot">Creator code and your invite link are under Friends &amp; codes.</p></section>`;
+      h += `<section class="dr-sec"><h3>Subscription</h3><div class="group"><div class="row"><span>Plan</span><span class="val">${planName()}${devMode() ? " · all unlocked (dev)" : viewAs() ? " · view as (dev)" : launchActive() ? " · free until " + launchEndText() : account.bonusPlan && account.bonusUntil && new Date(account.bonusUntil) > new Date() ? ` · ${planWord(account.bonusPlan)} until ${new Date(account.bonusUntil).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}` : ""}</span></div><button class="row go" type="button" id="to-plans">See plans</button><div class="row"><span>Manage subscription</span><span class="soon">Coming Soon</span></div></div><p class="dr-foot">Creator code and your invite link are under Friends &amp; codes.</p></section>`;
     }
     if (account) {
       h += `<section class="dr-sec"><div class="group">
@@ -7208,7 +7208,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     const lc = $("plans-launch");
     lc.hidden = !launchActive();
     if (launchActive()) {
-      lc.innerHTML = `<div style="display:grid;gap:8px"><span class="launch-tag" style="justify-self:start">Launch month</span><b style="font-size:clamp(22px,3vw,30px);letter-spacing:-.4px">Every Standard and Pro feature is free until ${launchEndText()}.</b><span class="small">For everyone who signs in with Discord: every routine length, unlimited own routines, the in-game overlay and your own sound. After that, Free, Standard and Pro work as shown below.</span></div><div style="display:grid;gap:10px;justify-items:end"><span class="launch-cd big" data-countdown></span>${signedIn() ? '<span class="tiny">You have Pro right now</span>' : '<button class="pill" type="button" data-signin="plans">Sign in with Discord</button>'}</div>`;
+      lc.innerHTML = `<div style="display:grid;gap:8px"><span class="launch-tag" style="justify-self:start">Free Pro</span><b style="font-size:clamp(22px,3vw,30px);letter-spacing:-.4px">Pro is free for everyone who signs in, until ${launchEndText()}.</b><span class="small">Sign in with Discord, nothing to pay, no card. You get everything in Pro: every routine length, unlimited own routines, 3 Personal Plans a day, the in-game overlay and your own sound. After ${launchEndText()}, Free, Standard and Pro work as shown below.</span></div><div style="display:grid;gap:10px;justify-items:end"><span class="launch-cd big" data-countdown></span>${signedIn() ? '<span class="tiny">You have Pro right now</span>' : '<button class="pill" type="button" data-signin="plans">Sign in with Discord</button>'}</div>`;
       bindLock(lc); tickLaunch();
     }
     const cur = planId(), euro = (n) => "€" + n.toFixed(2);
@@ -7671,9 +7671,9 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (x.kind === "gift") { t = `A gift from ${x.from || "Repline"}`; b = `You got <b>${planWord(x.plan)} for ${monthsWord(+x.months || 1)}</b>. ${x.note ? esc(x.note) : "Thanks for helping make Repline better."}`; }
     else if (x.kind === "idea") { ic = x.status === "fixed" ? "star" : "check"; t = x.status === "fixed" ? "Your idea is live" : x.status === "working" ? "Your idea is planned" : "Thanks for your idea"; b = x.status === "fixed" ? `Idea #${esc(String(x.id))} (“${esc(x.what || "")}”) is now in Repline. <b>Thank you</b> for suggesting it!` : x.status === "working" ? `Idea #${esc(String(x.id))} (“${esc(x.what || "")}”) is planned. We'll let you know when it's live.` : `Idea #${esc(String(x.id))} (“${esc(x.what || "")}”) isn't planned right now, but we keep every idea in mind. Thanks!`; }
     else if (x.kind === "bug") { ic = "check"; t = x.status === "fixed" ? "Your bug is fixed" : "Thanks for your report"; b = x.status === "fixed" ? `Bug #${esc(String(x.id))} (“${esc(x.what || "")}”) is fixed. <b>Thank you</b> for reporting it, you helped make Repline better!` : `We checked bug #${esc(String(x.id))} (“${esc(x.what || "")}”): it works as intended. Thanks for taking the time to report it!`; }
-    else if (x.kind === "rank") { ic = "star"; t = `New rank: ${x.rank_name || ""}`; b = `You reached <b>${esc(x.rank_name || "")}</b>. <b>${x.days} days ${planWord(x.plan)}</b> are yours${launchActive() ? ", starting when the launch month ends" : ""}.`; }
-    else if (x.kind === "invite_friend") { t = "Invite reward"; b = `${x.name ? esc(x.name) : "Your friend"} finished their first routine. <b>7 days Standard</b> for both of you${launchActive() ? ", starting when the launch month ends" : ""}.`; ic = "share"; }
-    else if (x.kind === "invited") { t = "Welcome gift"; b = `You joined with ${x.name ? esc(x.name) + "'s" : "a friend's"} link and finished your first routine. <b>7 days Standard</b> for both of you${launchActive() ? ", starting when the launch month ends" : ""}.`; ic = "gift"; }
+    else if (x.kind === "rank") { ic = "star"; t = `New rank: ${x.rank_name || ""}`; b = `You reached <b>${esc(x.rank_name || "")}</b>. <b>${x.days} days ${planWord(x.plan)}</b> are yours${launchActive() ? ", starting when free Pro ends (" + launchEndText() + ")" : ""}.`; }
+    else if (x.kind === "invite_friend") { t = "Invite reward"; b = `${x.name ? esc(x.name) : "Your friend"} finished their first routine. <b>7 days Standard</b> for both of you${launchActive() ? ", starting when free Pro ends (" + launchEndText() + ")" : ""}.`; ic = "share"; }
+    else if (x.kind === "invited") { t = "Welcome gift"; b = `You joined with ${x.name ? esc(x.name) + "'s" : "a friend's"} link and finished your first routine. <b>7 days Standard</b> for both of you${launchActive() ? ", starting when free Pro ends (" + launchEndText() + ")" : ""}.`; ic = "gift"; }
     else if (x.kind === "invite") { t = "Invite reward"; b = "3 friends trained with Repline. <b>1 month Standard</b> is yours. Thanks for spreading the word."; ic = "share"; }
     else if (x.kind === "monthly") { ic = x.rank === 1 ? "star" : x.rank <= 10 ? "crown" : "medal"; t = `#${x.rank} last month`; b = x.rank === 1 ? "You won the month. <b>3 months Pro</b> are yours." : x.rank <= 3 ? "You made the podium. <b>1 month Pro</b> is yours." : "Top 10. <b>1 month Standard</b> is yours."; }
     else if (x.kind === "weekly_top3") { ic = "medal"; t = `#${x.rank} last week`; b = "You finished in the Top 3. Look out for your shout-out on our Discord."; }
@@ -7804,7 +7804,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
           <span class="small">Once they sign up with your link and finish their first routine. Every friend counts.</span>
           <span class="tiny">Bonus: 3 friends who train on 3 days add 1 month Standard.</span><div class="inv-slots">${slots.map((x) => `<div class="${x.ok ? "ok" : ""}">${x.u ? avHTML(x.u) : `<span class="av" style="background:var(--steel);color:var(--ash)">${x.ok ? "✓" : "+"}</span>`}<span>${esc(x.name)}</span></div>`).join("")}</div>
           <div class="inline-in"><code style="flex:1;min-width:0;font-size:14px;background:#000;padding:12px 14px;border-radius:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(refLink().replace(/^https?:\/\//, ""))}</code><button class="pill" type="button" id="inv-copy">Copy link</button></div>
-          <span class="tiny">${earned ? `${monthsWord(earned)} earned so far. ` : ""}Rewards start after the launch month and add on top of your plan.</span>
+          <span class="tiny">${earned ? `${monthsWord(earned)} earned so far. ` : ""}Rewards start after free Pro ends (${launchEndText()}) and add on top of your plan.</span>
         </div>
       </div>
       <div style="display:grid;gap:24px;align-content:start">
@@ -8966,8 +8966,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     });
   }
 
-  /* ---------- Launch month: countdown bar ---------- */
-  function launchEndText() { return new Date(LAUNCH_END - 1000).toLocaleDateString("en-GB", { day: "numeric", month: "long" }); }
+  /* ---------- Free Pro (launch): countdown bar ---------- */
+  function launchEndText() { return new Date(LAUNCH_END - 1000).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }); }
   function cdText() {
     const ms = Math.max(0, LAUNCH_END - Date.now()), t = Math.floor(ms / 1000);
     const d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), s2 = t % 60, p2 = (n) => String(n).padStart(2, "0");
@@ -8977,14 +8977,14 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   function tickLaunch() {
     const txt = cdText();
     document.querySelectorAll("[data-countdown]").forEach((el) => { el.textContent = txt; });
-    if (launchWasActive && !launchActive()) { launchWasActive = false; updateLaunchBar(); refreshView(); pushOverlay(true); toast("The launch month is over. Thanks for training with Repline!"); }
+    if (launchWasActive && !launchActive()) { launchWasActive = false; updateLaunchBar(); refreshView(); pushOverlay(true); toast("Free Pro has ended. Thanks for training with Repline!"); }
   }
   function updateLaunchBar() {
     const bar = $("launch-bar"), hideDay = store.get("rl.launchHide", "");
     const show = launchActive() && hideDay !== today();
     bar.hidden = !show;
     if (!show) return;
-    $("launch-txt").innerHTML = signedIn() ? `You have <b>every Pro feature free</b> until ${esc(launchEndText())}. Try it all.` : `<b>Every Standard and Pro feature is free</b> for everyone who signs in, until ${esc(launchEndText())}.`;
+    $("launch-txt").innerHTML = signedIn() ? `You have <b>Pro for free</b> until ${esc(launchEndText())}. Nothing to pay.` : `<b>Sign in and get Pro for free</b> until ${esc(launchEndText())}. No card, nothing to pay.`;
     $("launch-act").innerHTML = signedIn() ? `<a class="pill out" href="#plans">What's included</a>` : `<button class="pill" type="button" data-signin="">Sign in with Discord</button>`;
     bindLock($("launch-act"));
     tickLaunch();
