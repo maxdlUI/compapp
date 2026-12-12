@@ -17,4 +17,3 @@ Alles liegt in [`daily-pro-routine/`](daily-pro-routine/):
 - `desktop/`: Windows-App (Electron)
 - `supabase/`: Datenbank-Änderungen und die Edge Function `remind`
 - `tools/`: Build, Deploy auf Cloudflare, Windows-Release
-- `BACKLOG.md`, `DISCORD.md`: Stand und offene Punkte
