@@ -1830,6 +1830,11 @@ select.tm-in { appearance: auto; }
 .tm-rev > div { display: grid; grid-template-columns: minmax(0, 90px) 50px minmax(0, 1fr); gap: 8px; font-size: 13.5px; padding: 8px 10px; border-radius: 12px; background: #161618; overflow-wrap: anywhere; }
 .tm-rev .p { font: 600 13.5px var(--mono); }
 .tm-mem { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; } .tm-mem b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tm-mem small { color: var(--ash); font-size: 13px; }
+/* Founding Player (1.46.0): gold metal name, a light runs through it (variant B, owner 12 Dec 2026). Moves only with Animations on. */
+.fp { --g1: #c9932e; --g2: #f5c451; --g3: #fff0b8; background: linear-gradient(100deg, var(--g1) 0%, var(--g2) 35%, var(--g3) 50%, var(--g2) 65%, var(--g1) 100%); background-size: 250% 100%; background-position: 40% 0; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 6px rgba(245,196,81,.35)); cursor: help; }
+html.anim .fp { animation: fpSweep 3.6s linear infinite; }
+@keyframes fpSweep { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+.fp-pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; color: #2a1c00; background: linear-gradient(90deg, #f5c451, #fff0b8); letter-spacing: 0; }
 .tm-cuplist { display: grid; gap: 8px; max-height: 52vh; overflow: auto; }
 .tm-cupc { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: center; text-align: left; font: inherit; color: inherit; background: var(--graphite); border: 0; box-shadow: inset 0 0 0 1px var(--keyline); border-radius: 12px; padding: 8px; cursor: pointer; }
 .tm-cupc:hover { box-shadow: inset 0 0 0 1px #48484a; } .tm-cupc b { display: block; } .tm-cupc small { color: var(--ash); font-size: 13px; }
@@ -4263,7 +4268,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.45.1", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.46.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -5251,6 +5256,12 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
      The server notes the start of a routine and checks the real time at the end. In the Windows app the game also has
      to run during the game sets (process list only: Repline never touches Fortnite's memory, files or network). */
   const VMARK = '<svg class="vmark" viewBox="0 0 16 16" role="img" aria-label="Verified"><title>Verified: trained with the game running</title><path d="M8 1l1.8 1.3 2.2-.1.7 2.1 1.8 1.3-.7 2.1.7 2.1-1.8 1.3-.7 2.1-2.2-.1L8 15l-1.8-1.3-2.2.1-.7-2.1-1.8-1.3.7-2.1-.7-2.1 1.8-1.3.7-2.1 2.2.1z" fill="currentColor"/><path d="M5.3 8.2l1.8 1.8 3.6-3.7" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  // Founding Player (1.46.0): every account created before LAUNCH_END (13 Feb 2027 00:00 Berlin) keeps a gold name, forever.
+  // The server sends founded = "YYYY-MM" (join month, Berlin) or null; own card uses account.created.
+  function foundedOf(created) { const t = Date.parse(created || ""); if (!(t < LAUNCH_END)) return null; return new Date(t).toLocaleDateString("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit" }).slice(0, 7); }
+  function fpTip(f) { const [y, m] = String(f || "").split("-").map(Number); return y && m ? "Founding Player · joined " + new Date(Date.UTC(y, m - 1, 15)).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" }) : "Founding Player"; }
+  function fpName(name, f) { return f ? `<span class="fp" title="${esc(fpTip(f))}" data-fp="${esc(fpTip(f))}">${esc(name)}<span class="sr-only">, Founding Player</span></span>` : esc(name); }
+  document.addEventListener("click", (e) => { const t = e.target.closest && e.target.closest("[data-fp]"); if (t) toast(t.dataset.fp); });
   let gameState = { fortnite: false, kovaaks: false, at: 0, ok: true }, gameWatching = false, runBusy = false;
   const detectOn = () => !!(DESK && DESK.game && settings.gameDetect !== false && gameState.ok !== false);
   const GAME_NAME = { fortnite: "Fortnite", kovaaks: "KovaaK's" };
@@ -6552,9 +6563,10 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     ["help", "Help", "Report a bug, suggest a feature, FAQ, app version", '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"/>']];
   function profileHomeHTML() {
     const rank = store.get("rl.rank", null); let tm = null; try { tm = (myTeams || [])[0]; } catch (e) { /* teams not loaded yet */ }
-    const pl = planName() + (launchActive() && !devMode() ? " · free until 12 Dec" : "");
+    const pl = planName() + (launchActive() && !devMode() ? " · free until " + new Date(LAUNCH_END - 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "");
+    const fd = account.real ? foundedOf(account.created) : null;
     const av = account.avatar ? `<img class="pc-av" src="${esc(account.avatar)}" alt="">` : `<span class="pc-av">${esc((account.name || "?").slice(0, 1).toUpperCase())}</span>`;
-    return `<section class="pcard"><div class="pc-who">${av}<div><b>${esc(account.name || "Player")}${account.real ? (account.isDev ? '<span class="badge">Dev</span>' : "") : '<span class="badge">Demo</span>'}</b><span class="pc-plan">${esc(pl.toUpperCase())}</span>${tm ? `<a class="pc-team" href="#teams">${esc(tm.name)} · ${tm.size === 2 ? "Duo" : "Trio"}</a>` : '<a class="pc-team" href="#teams">No team yet · create or join</a>'}</div></div>
+    return `<section class="pcard"><div class="pc-who">${av}<div><b>${fpName(account.name || "Player", fd)}${account.real ? (account.isDev ? '<span class="badge">Dev</span>' : "") : '<span class="badge">Demo</span>'}</b><span class="pc-plan">${esc(pl.toUpperCase())}</span>${fd ? `<span class="fp-pill" style="justify-self:start;margin-top:4px">${esc(fpTip(fd))}</span>` : ""}${tm ? `<a class="pc-team" href="#teams">${esc(tm.name)} · ${tm.size === 2 ? "Duo" : "Trio"}</a>` : '<a class="pc-team" href="#teams">No team yet · create or join</a>'}</div></div>
       <div class="pc-nums">${(() => { const pg = store.get("rl.prog", null); return pg ? `<div><b>${pg.elo || 1000} Elo</b><span>${esc(pg.rank || rankOfElo(pg.elo || 1000))} · Level ${levelOf(pg.xp).l}</span></div>` : ""; })()}<div><b>${fmtPlay(weekMin())}</b><span>played this week</span></div><div><b>${rank && rank.rank ? "#" + rank.rank : "–"}</b><span>weekly board</span></div><div><b>${store.get(DONE, 0)}</b><span>routines done</span></div></div>
       <button class="pc-share" type="button" id="pc-share">Share my card</button></section>
       <div class="pc-areas">${DR_AREAS.map(([k, n, sub, ic], i) => `<button type="button" class="pc-a${i >= DR_AREAS.length - 2 ? " wide" : ""}" data-tab="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><span><b>${esc(n)}</b><small>${esc(sub)}</small></span>${i === DR_AREAS.length - 1 ? '<i aria-hidden="true">›</i>' : ""}</button>`).join("")}</div>
@@ -7208,7 +7220,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     const lc = $("plans-launch");
     lc.hidden = !launchActive();
     if (launchActive()) {
-      lc.innerHTML = `<div style="display:grid;gap:8px"><span class="launch-tag" style="justify-self:start">Free Pro</span><b style="font-size:clamp(22px,3vw,30px);letter-spacing:-.4px">Pro is free for everyone who signs in, until ${launchEndText()}.</b><span class="small">Sign in with Discord, nothing to pay, no card. You get everything in Pro: every routine length, unlimited own routines, 3 Personal Plans a day, the in-game overlay and your own sound. After ${launchEndText()}, Free, Standard and Pro work as shown below.</span></div><div style="display:grid;gap:10px;justify-items:end"><span class="launch-cd big" data-countdown></span>${signedIn() ? '<span class="tiny">You have Pro right now</span>' : '<button class="pill" type="button" data-signin="plans">Sign in with Discord</button>'}</div>`;
+      lc.innerHTML = `<div style="display:grid;gap:8px"><span class="launch-tag" style="justify-self:start">Free Pro</span><b style="font-size:clamp(22px,3vw,30px);letter-spacing:-.4px">Pro is free for everyone who signs in, until ${launchEndText()}.</b><span class="small">Sign in with Discord, nothing to pay, no card. You get everything in Pro: every routine length, unlimited own routines, 3 Personal Plans a day, the in-game overlay and your own sound. After ${launchEndText()}, Free, Standard and Pro work as shown below.</span><span class="small">Everyone who signs up before then is a <span class="fp">Founding Player</span>: a gold name on every leaderboard, on the profile card and in Teams, for good. No plan needed.</span></div><div style="display:grid;gap:10px;justify-items:end"><span class="launch-cd big" data-countdown></span>${signedIn() ? '<span class="tiny">You have Pro right now</span>' : '<button class="pill" type="button" data-signin="plans">Sign in with Discord</button>'}</div>`;
       bindLock(lc); tickLaunch();
     }
     const cur = planId(), euro = (n) => "€" + n.toFixed(2);
@@ -7691,8 +7703,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   function demoBoard(fo) {
     const me = { username: (account && account.name) || "you", is_me: true, points: 955, streak: 12 };
     const all = [["nyxbuilds", 1586, 22], ["kxvin", 1412, 19], ["tiltproof", 1377, 9], ["vortexqt", 1290, 27], ["ramprush", 1244, 9], ["edit.exe", 1198, 41], ["coldhands", 1150, 14], ["sunsetboxer", 1102, 6], ["lowground", 1087, 18], ["pieceking", 1041, 11]];
-    let rows = (fo ? all.filter((_, i) => i === 1 || i === 6) : all).map(([u, p, s]) => ({ username: u, points: p, streak: s, elo: 1000 + p * 3, life: p * 2 }));
-    me.elo = 1000 + me.points * 3; me.life = me.points * 2;
+    let rows = (fo ? all.filter((_, i) => i === 1 || i === 6) : all).map(([u, p, s], i) => ({ username: u, points: p, streak: s, elo: 1000 + p * 3, life: p * 2, founded: i % 3 === 2 ? null : "2026-1" + (1 + i % 2) }));
+    me.elo = 1000 + me.points * 3; me.life = me.points * 2; me.founded = foundedOf((account && account.created) || new Date().toISOString());
     rows.push(me);
     rows.sort((a, b) => (boardTab === "elo" ? b.elo - a.elo : b.points - a.points));
     rows = rows.map((r, i) => Object.assign(r, { rank: i + 1, training_now: fo && r.username === "kxvin", total: rows.length }));
@@ -7730,8 +7742,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       <div class="c-card" style="background:var(--graphite);box-shadow:inset 0 0 0 1px var(--keyline)"><b>Fair play</b><span class="tiny" style="font-size:13px;line-height:1.5">Signed-in accounts only, you count from day one. One account per person. Suspicious timers are checked and can be removed. Team accounts don't win prizes.</span></div>
     </div>`;
   }
-  const nameStyle = () => "";
-  // 1.37.0: rank and total playtime next to every name
+    // 1.37.0: rank and total playtime next to every name
   const rkChip = (r) => r && r.elo != null ? `<span class="lb-rk">${esc(r.title || rankOfElo(+r.elo || 1000))}</span>` : "";
   // Minutes trained this week (Monday to today), from this device's tracked time.
   const weekMin = () => { let m = 0; const wk = weekStart(new Date()); for (let i = 0; i < 7; i++) { const d = dShift(wk, i); if (d <= new Date()) m += dayMin(today(d)); } return m; };
@@ -7752,7 +7763,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     const me = rows.find((r) => r.is_me);
     let pod = "";
     if (top.length >= 3 && !fo) {
-      pod = `<div class="podium">${[top[1], top[0], top[2]].map((r, i) => `<div class="pod p${[2, 1, 3][i]}">${avHTML(r.username, r.avatar_url, " lg")}<b${nameStyle(r)}>${esc(r.username)}${r.verified ? VMARK : ""}</b>${rkChip(r)}<span class="tiny">${val(r)}</span><span class="pl">${[2, 1, 3][i]}</span></div>`).join("")}</div>`;
+      pod = `<div class="podium">${[top[1], top[0], top[2]].map((r, i) => `<div class="pod p${[2, 1, 3][i]}">${avHTML(r.username, r.avatar_url, " lg")}<b>${fpName(r.username, r.founded)}${r.verified ? VMARK : ""}</b>${rkChip(r)}<span class="tiny">${val(r)}</span><span class="pl">${[2, 1, 3][i]}</span></div>`).join("")}</div>`;
     }
     const shown = rows.filter((r) => !(pod && r.rank <= 3)).filter((r) => r.rank <= 50 || r.is_me);
     let h = `<div class="lb head"><span>Rank</span><span></span><span>Player</span><span>Elo</span><span></span></div>`;
@@ -7760,7 +7771,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     shown.forEach((r) => {
       if (r.rank > lastRank + 1 && r.is_me) h += `<div class="tiny" style="text-align:center;padding:4px">· · ·</div>`;
       lastRank = r.rank;
-      h += `<div class="lb${r.is_me ? " me" : ""}"><b>${r.rank}</b>${avHTML(r.username, r.avatar_url)}<span>${r.is_me ? "<b>You</b> · " : ""}<span${nameStyle(r)}>${esc(r.username)}</span>${r.verified ? VMARK : ""}${rkChip(r)}${r.training_now ? '<span class="live">Training now</span>' : ""}</span><span>${val(r)}</span><span class="tiny"></span></div>`;
+      h += `<div class="lb${r.is_me ? " me" : ""}"><b>${r.rank}</b>${avHTML(r.username, r.avatar_url)}<span>${r.is_me ? "<b>You</b> · " : ""}${fpName(r.username, r.founded)}${r.verified ? VMARK : ""}${rkChip(r)}${r.training_now ? '<span class="live">Training now</span>' : ""}</span><span>${val(r)}</span><span class="tiny"></span></div>`;
     });
     const others = rows.filter((r) => !r.is_me && (st ? r.streak > 0 : r.points > 0)).length;
     let note = "";
@@ -8423,7 +8434,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
         ${t.tasks.length ? t.tasks.map((k) => `<div class="tm-task"><b>${esc(k.title)}</b><span class="tm-dots">${tDots(k, t)}</span><small>${k.times}× ${esc(dueTxt(k.due))}${goal(k.goal) ? "" : " · routine not found"}</small><button class="lnk" type="button" data-tkdel="${k.id}">Remove</button></div>`).join("") : '<p class="tm-mut">Nothing assigned yet.</p>'}
         <button class="tm-glass" type="button" data-tassign>Assign a routine</button></div>
     </div><div class="tm-col">${tFocusBox(t, true)}${tCupBox(t, true)}${tReviewForm(t)}${tReviews(t)}
-      <div class="tm-box"><h3>Team</h3>${t.members.map((m) => `<div class="tm-mem">${avHTML(m.name, m.avatar)}<b>${esc(m.name)}${m.me ? " (you)" : ""}</b><small>${esc(tRole(m.role))}</small></div>`).join("")}<button class="lnk" type="button" data-tleave style="justify-self:start">Leave team</button></div>
+      <div class="tm-box"><h3>Team</h3>${t.members.map((m) => `<div class="tm-mem">${avHTML(m.name, m.avatar)}<b>${fpName(m.name, m.founded)}${m.me ? " (you)" : ""}</b><small>${esc(tRole(m.role))}</small></div>`).join("")}<button class="lnk" type="button" data-tleave style="justify-self:start">Leave team</button></div>
     </div></div>`;
   }
   function teamPlayerHTML(t) {
@@ -8433,10 +8444,10 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       <div class="tm-box"><h3>From your coach <small>also on your Today page</small></h3>
         ${tasks.length ? tasks.map((k) => { const n = (k.done || {})[me.id] || 0; let d = ""; for (let i = 0; i < k.times; i++) d += `<i class="${i < n ? "ok" : ""}">${i + 1}</i>`; return `<div class="tm-task"><b>${esc(k.title)}</b><span class="tm-dots">${d}</span><small>${k.times}× ${esc(dueTxt(k.due))} · ${Math.min(n, k.times)} done${n >= k.times ? " ✓" : ""}</small>${n < k.times && goal(k.goal) ? `<button class="pill sm" type="button" data-tstart="${k.id}">Start</button>` : ""}</div>`; }).join("") : '<p class="tm-mut">No tasks right now. Your coach can assign routines here.</p>'}
         <p class="tm-mut" style="margin:0">Only routines played to the end count for tasks.</p></div>
-      <div class="tm-box"><h3>Your team this week</h3>${t.members.filter((m) => isPlayerRole(m.role)).map((m) => `<div class="tm-mem">${avHTML(m.name, m.avatar)}<b>${esc(m.name)}${m.me ? " (you)" : ""}</b><small>${m.week_routines} routines · ${fmtPlay(m.week_min)}</small></div>`).join("")}</div>
+      <div class="tm-box"><h3>Your team this week</h3>${t.members.filter((m) => isPlayerRole(m.role)).map((m) => `<div class="tm-mem">${avHTML(m.name, m.avatar)}<b>${fpName(m.name, m.founded)}${m.me ? " (you)" : ""}</b><small>${m.week_routines} routines · ${fmtPlay(m.week_min)}</small></div>`).join("")}</div>
       ${tReviewForm(t)}
     </div><div class="tm-col">${tFocusBox(t, false)}${tCupBox(t, false)}
-      <div class="tm-box"><h3>Team</h3>${t.members.map((m) => `<div class="tm-mem">${avHTML(m.name, m.avatar)}<b>${esc(m.name)}${m.me ? " (you)" : ""}</b><small>${esc(tRole(m.role))}</small></div>`).join("")}
+      <div class="tm-box"><h3>Team</h3>${t.members.map((m) => `<div class="tm-mem">${avHTML(m.name, m.avatar)}<b>${fpName(m.name, m.founded)}${m.me ? " (you)" : ""}</b><small>${esc(tRole(m.role))}</small></div>`).join("")}
         <p class="tm-mut" style="margin:0">Your coaches see your training stats while you're in this team.</p><button class="lnk" type="button" data-tleave style="justify-self:start">Leave team</button></div>
     </div></div>`;
   }
@@ -8984,7 +8995,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     const show = launchActive() && hideDay !== today();
     bar.hidden = !show;
     if (!show) return;
-    $("launch-txt").innerHTML = signedIn() ? `You have <b>Pro for free</b> until ${esc(launchEndText())}. Nothing to pay.` : `<b>Sign in and get Pro for free</b> until ${esc(launchEndText())}. No card, nothing to pay.`;
+    $("launch-txt").innerHTML = signedIn() ? `You have <b>Pro for free</b> until ${esc(launchEndText())}. Your gold <span class="fp">Founding Player</span> name stays for good.` : `<b>Sign in and get Pro for free</b> until ${esc(launchEndText())}. Sign up before then and keep a gold name for good.`;
     $("launch-act").innerHTML = signedIn() ? `<a class="pill out" href="#plans">What's included</a>` : `<button class="pill" type="button" data-signin="">Sign in with Discord</button>`;
     bindLock($("launch-act"));
     tickLaunch();
