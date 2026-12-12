@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:B;src:url(/home/user/compapp/daily-pro-routine/vendor/barlow-800.woff2);font-weight:800}
+@font-face{font-family:B;src:url(/home/user/compapp/daily-pro-routine/vendor/barlow-600.woff2);font-weight:600}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:B,sans-serif;color:#f5f5f7}
+.L{position:absolute;inset:0;display:none}
+#clk{position:absolute;left:70px;top:200px;font-weight:800;font-size:96px;letter-spacing:-.02em;text-shadow:0 4px 24px rgba(0,0,0,.7)}
+#clk small{font-size:52px;margin-left:10px}
+.t{position:absolute;left:70px;right:120px;top:420px;font-weight:800;font-size:140px;line-height:.95;letter-spacing:-.02em;text-transform:uppercase;text-shadow:0 6px 30px rgba(0,0,0,.55)}
+.t span{background:#f5f5f7;color:#000;padding:0 18px;text-shadow:none;display:inline-block;margin-top:14px}
+.s{position:absolute;left:74px;right:120px;font-weight:600;font-size:60px;text-shadow:0 4px 20px rgba(0,0,0,.7)}
+.li{position:absolute;left:70px;right:90px;font-weight:800;font-size:60px;line-height:1.1;white-space:nowrap;background:rgba(0,0,0,.72);padding:18px 30px;border-radius:24px;opacity:0}
+.li i{font-style:normal;color:#30d158;margin-left:14px}
+#big{position:absolute;left:70px;top:1160px;font-weight:800;font-size:230px;line-height:.9;color:#ff453a;text-transform:uppercase;letter-spacing:-.03em;text-shadow:0 8px 40px rgba(0,0,0,.6);opacity:0}
+.rw{position:absolute;left:70px;right:90px;font-weight:800;font-size:64px;background:rgba(0,0,0,.72);padding:16px 30px;border-radius:24px;opacity:0}
+.rw b{display:inline-block;width:190px;color:#c7c7cc}
+.rw.on{background:#f5f5f7;color:#000}.rw.on b{color:#555}
+.chip{position:absolute;left:74px;top:1040px;font-weight:600;font-size:40px;padding:14px 28px;border-radius:99px;background:rgba(0,0,0,.6);border:2px solid rgba(255,255,255,.25)}
+</style></head><body>
+<div id="clk">5:45<small>PM</small></div>
+<div class="L" id="A"><div class="t">My pro cup<br><span>warm-up</span></div><div class="s" id="a2" style="top:800px">(it went great)</div></div>
+<div class="L" id="Bl">
+ <div class="li" style="top:470px">Change sens. Again.<i>✓</i></div>
+ <div class="li" style="top:600px">Watch a pro clip. Feel pro.<i>✓</i></div>
+ <div class="li" style="top:730px">Second energy drink.<i>✓</i></div>
+ <div class="li" style="top:860px">One Zone Wars. Die first.<i>✓</i></div>
+ <div class="li" style="top:990px">Queue. Cold hands.<i>✓</i></div>
+ <div id="big">Placed<br>87th.</div>
+</div>
+<div class="L" id="Cw"><div class="t" style="font-size:120px">What works<br><span>15 min</span></div>
+ <div class="rw" style="top:880px"><b>5:45</b>Hands · 2 min</div>
+ <div class="rw" style="top:1020px"><b>5:47</b>Edits + freebuild · 8 min</div>
+ <div class="rw" style="top:1160px"><b>5:55</b>1v1s · 5 min</div></div>
+<div class="L" id="D"><div class="t" style="font-size:120px">Be honest.<br><span>What's yours?</span></div><div class="s" id="d2" style="top:920px">Save it for your next cup.</div><div class="chip" id="d3">Repline · Cup warm-up, 15 min</div></div>
+<script>
+const $=id=>document.getElementById(id);
+let T={};  // filled by rend.js
+function pop(el,t0,t){const p=Math.min(1,Math.max(0,(t-t0)/.16));el.style.opacity=p;el.style.transform=`scale(${.85+.15*(1-Math.pow(1-p,3))})`;el.style.transformOrigin='left center'}
+function clock(t){
+ let m;
+ if(t<T.list[0]) m=45;
+ else if(t<T.c) {const k=T.list.filter(x=>t>=x).length; m=[45,46,50,55,58,60][k]}
+ else if(t<T.d){m=t<T.rows[1]?45:t<T.rows[2]?47:55}
+ else m=45;
+ $('clk').innerHTML=(m>=60?'6:00':'5:'+String(m).padStart(2,'0'))+'<small>PM</small>';
+ $('clk').style.color=(t>=T.big&&t<T.c)?'#ff453a':'#f5f5f7';
+}
+function render(t){
+ $('A').style.display=t<T.list[0]?'block':'none';
+ $('Bl').style.display=(t>=T.list[0]&&t<T.c)?'block':'none';
+ $('Cw').style.display=(t>=T.c&&t<T.d)?'block':'none';
+ $('D').style.display=t>=T.d?'block':'none';
+ clock(t);
+ if(t<T.list[0]){pop($('A').querySelector('.t'),0,t);pop($('a2'),.7,t)}
+ else if(t<T.c){document.querySelectorAll('.li').forEach((el,i)=>{pop(el,T.list[i],t); if(t>=T.big) el.style.opacity=.25});pop($('big'),T.big,t)}
+ else if(t<T.d){pop($('Cw').querySelector('.t'),T.c,t);document.querySelectorAll('.rw').forEach((el,i)=>{pop(el,T.rows[i],t);el.classList.toggle('on',t>=T.rows[i]&&(i==2||t<T.rows[i+1]))})}
+ else{pop($('D').querySelector('.t'),T.d,t);pop($('d2'),T.d+.5,t);pop($('d3'),T.d+.8,t)}
+}
+</script></body></html>
