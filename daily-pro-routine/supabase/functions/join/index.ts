@@ -4,6 +4,7 @@
 // From a phone (body.phone, 1 Dec 2026) the DM carries the link for the PC, and body.at (tonight 19:00 on the
 // player's device) becomes a one-time "pc:" row in cup_reminders: the `cups` function DMs a reminder then,
 // unless the player has trained by then; "pc:again" the next evening (1.42.0). Both DMs carry the Windows app link (#get).
+// Founding Player (1.46.0): accounts made before 13 Feb 2027 00:00 Berlin get the Discord role on every sign-in (idempotent).
 // Secrets: DISCORD_BOT_TOKEN. Deploy with verify_jwt = true.
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
@@ -12,6 +13,7 @@ const BOT = Deno.env.get("DISCORD_BOT_TOKEN") || "";
 const GUILD = "1570385914096783381";
 const API = "https://discord.com/api/v10";
 const SITE = "https://repline.pages.dev";
+const FOUNDING_ROLE = "1581307727484035235", FOUNDING_END = Date.parse("2027-02-13T00:00:00+01:00");
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const out = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
 
@@ -27,10 +29,11 @@ Deno.serve(async (req) => {
   // who is this Discord token for? It must be the same Discord account as the Repline profile.
   const me = await fetch(API + "/users/@me", { headers: { Authorization: `Bearer ${token}` } }).then((r) => r.ok ? r.json() : null).catch(() => null);
   if (!me || !me.id) return out({ error: "discord_token" }, 400);
-  const { data: prof } = await db.from("profiles").select("discord_id, discord_joined_at, username").eq("id", u.user.id).maybeSingle();
+  const { data: prof } = await db.from("profiles").select("discord_id, discord_joined_at, username, created_at").eq("id", u.user.id).maybeSingle();
   if (!prof || String(prof.discord_id) !== String(me.id)) return out({ error: "mismatch" }, 403);
   const r = await fetch(`${API}/guilds/${GUILD}/members/${me.id}`, { method: "PUT", headers: { Authorization: `Bot ${BOT}`, "Content-Type": "application/json" }, body: JSON.stringify({ access_token: token }) });
   if (r.status !== 201 && r.status !== 204) { console.log("join failed", r.status, (await r.text()).slice(0, 200)); return out({ error: "join_failed", status: r.status }, 502); }
+  if (Date.parse(prof.created_at) < FOUNDING_END) await fetch(`${API}/guilds/${GUILD}/members/${me.id}/roles/${FOUNDING_ROLE}`, { method: "PUT", headers: { Authorization: `Bot ${BOT}`, "X-Audit-Log-Reason": "Founding Player" } }).catch(() => {});
   const first = !prof.discord_joined_at;
   if (first) await db.from("profiles").update({ discord_joined_at: new Date().toISOString() }).eq("id", u.user.id);
   const phone = body.phone === true;
