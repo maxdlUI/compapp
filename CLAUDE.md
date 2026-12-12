@@ -53,7 +53,7 @@ Free / Standard €3.99 (€29.99/yr) / Pro €6.99 (€49.99/yr). **Payments no
 - Secrets live in Supabase / env network secrets (Cloudflare, Discord: send `Authorization: Bot x`, proxy fills it).
 
 ## Discord
-Server `1570385914096783381`, bot/app `1570194691465420870`, invite https://discord.gg/3WeFB27Nk9. Channels: #announcements `1570387421269467186`, #download `1570387423895224410`, #report-a-bug `1572181354353926165`, #suggest-a-feature `1572183657177940049`, #ask-a-question `1572188220970635324`, partners `1570387452609433690`; plus welcome, rules, general, clips, find-a-duo, my-routines, voice rooms, private team-chat/dev-log. Roles: Founder, Mod, Dev, Partner, Pro, Standard, App updates, Updates `<@&1570387326834581535>`, Cup player, Grinder, Founding Player `1581307727484035235` (gold; `join` adds it on sign-in for accounts before LAUNCH_END). Bot can only DM members (that's why `join`).
+Server `1570385914096783381`, bot/app `1570194691465420870`, invite https://discord.gg/3WeFB27Nk9. Channels: #announcements `1570387421269467186`, #download `1570387423895224410`, #report-a-bug `1572181354353926165`, #suggest-a-feature `1572183657177940049`, #ask-a-question `1572188220970635324`, partners `1570387452609433690`; plus welcome, rules, general, clips, find-a-duo, my-routines, voice rooms, private team-chat/dev-log. Roles: Founder, Mod, Dev, Partner, Pro, Standard, App updates, Updates `<@&1570387326834581535>`, Cup player, Grinder, Founding Player `1581307727484035235` (gold, shown separately; `join` adds it on sign-in for accounts before LAUNCH_END). Bot can only DM members (that's why `join`).
 
 ## After every release
 1. Discord post in #announcements, ping `<@&1570387326834581535>`, short English, with an image (multipart `files[0]`).
