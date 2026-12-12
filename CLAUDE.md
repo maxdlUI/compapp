@@ -40,7 +40,7 @@ Free / Standard €3.99 (€29.99/yr) / Pro €6.99 (€49.99/yr). **Payments no
 - Build `python3 tools/build_app.py` → `app/` + `desktop/app/` (+ SEO pages). Local: `python3 -m http.server 8765 -d daily-pro-routine/app`; Playwright: `serviceWorkers:'block'`, abort `/supabase/`, set localStorage `rl.account` for signed-in demo.
 - Deploy `bash tools/deploy.sh preview|production` (Cloudflare Pages, one worker file, ~5.3 MB raw / ~3.3 MB gzipped; still deploys, keep it small).
 - Windows: `desktop/` (Electron, `main.js`, overlay, tunnel). Version in `desktop/package.json` + `SITE.download.version`. Before raising: `git fetch origin main`, compare version (other sessions release too). Push → `.github/workflows/windows-build.yml` builds → download artifact `windows-installer` → `python3 tools/publish_windows.py <dir>` (R2 + release.json). Only when app code changed.
-- Supabase `wjwjvwjwlipjxsgufffj`: migrations `daily-pro-routine/supabase/0NN_*.sql` in order (latest 049; MCP `apply_migration`, keep the file). RLS everywhere; helpers not callable via API.
+- Supabase `wjwjvwjwlipjxsgufffj`: migrations `daily-pro-routine/supabase/0NN_*.sql` in order (latest 050; MCP `apply_migration`, keep the file). RLS everywhere; helpers not callable via API.
 - Edge functions (`supabase/functions/*`, MCP `deploy_edge_function`, full file, `verify_jwt:false` except `join`; background calls use `private.cron_headers()` + check `x-cron-key`):
   - `ai`: Gemini free tier (no billing). Modes ask/plan/chat. Facts in `ai/knowledge.ts`.
   - `ask`: #ask-a-question bot (every minute): AI answer first, then FAQ, else DM devs; also welcome/day-3/comeback DMs.
@@ -68,6 +68,6 @@ Server `1570385914096783381`, bot/app `1570194691465420870`, invite https://disc
 ## Status (12 Dec 2026)
 - Live: website + Windows **1.45.1** (Free Pro until 12 Feb 2027). 1.45.0 = music, keybinds, performance.
 - Numbers 11 Dec: 178 players, +14 in 24 h, +141 in 7 days, 80 active in 7 days, 19 started / 7 counted a routine in 24 h, 1089 min, referrals 0.
-- **Next: build Founding Player, variant B** (owner picked 12 Dec): gold metal gradient with a moving light sweep on the name (`marketing/founding-player/preview.html`), for every account with `profiles.created_at` < 13 Feb 2027 00:00 Berlin, forever; on all leaderboards, profile card, Teams; tooltip "Founding Player · joined <month>"; pause with reduced motion; announce in the Free Pro bar/Plans. Discord role: not decided.
+- 1.46.0 Founding Player (variant B): gold sweep name for accounts created before 13 Feb 2027 00:00 Berlin, forever. Server: `founded_month()`, `leaderboard.founded` (replaced unused name_color), `team_view` members `founded` (migration 050). Client: `fpName()`/`foundedOf()`, leaderboard, profile card pill, Teams, Free Pro bar + Plans text. Discord role: not decided.
 - Open (owner): which of the 20 ideas to build (`marketing/feature-ideas/preview.html`); tax/payments setup (suggested Paddle or Lemon Squeezy); Microsoft Store account.
 - Outreach to creators must say Repline earns nothing yet (creator codes pay out later).
