@@ -1,45 +1,73 @@
-# Notes for Claude
+# Repline: everything Claude needs (single source, 12 Dec 2026)
 
-This repository is **Repline**; everything lives in `daily-pro-routine/`. Repline and the old KREVO project are separate; never mix them.
+Repo = **Repline**, all code in `daily-pro-routine/`. Never mix with the old KREVO project. Older detail: git history (NOTES.md, BACKLOG.md etc. were removed 12 Dec 2026).
 
-**Feature details live in `daily-pro-routine/NOTES.md`** (internals, function names, tables, owner decisions per feature). Grep it for the feature before changing anything. Add a short entry there after each release; keep this file short.
+## Owner rules
+- Reply in **German, very short**: result + open questions only. Critical, no cheering. App/site/posts in **English**, Apple-style, plain facts, **no slogans**. Never invent facts.
+- **Black and white only.** Accent `--blue` = white `#f5f5f7` with black text; `--c1..--c5` grey. Allowed colours: gold/silver/bronze (podium, Founding Player), green = done, red = danger, orange only in Mind focus games. Glass only on the Today "now" step and key buttons (`#plan-start`, `#co-build`, `#co-start`, `#wu-go`).
+- **Nothing that costs money** without asking. Hosting only Cloudflare (Pages + R2). No Windows code signing.
+- **Preview first** (Artifact) for bigger features; build after OK.
+- Never ask for tokens/secrets in chat. Keep the owner's email/personal data private.
+- Fix stale things yourself (texts, bots, tasks, perks) and say what changed.
+- Git: session branch → commit, push → PR into `main` and merge (standing OK). Only `gh api` REST works. No model names in commits.
 
-## How the owner wants to work
+## Product (https://repline.pages.dev)
+Daily Fortnite training: pick a routine, play set by set with timers, map codes (copy) and KovaaK's playlist codes. Web (PC/Mac/phone) + Windows app (Electron, overlay). Sign-in with Discord; guests can train (not counted). Never touches Fortnite (no ban risk).
+- **Routines** (`routine_catalog`, edit in Routine Studio `#studio`, dev only; `index.html` holds only a fallback): Quick Start 15 min (`#quick`, first routine), Quick: Aim, Quick: Mechanics, Daily Pro Routine (Short 30/Normal 60/Long 90/Pro day ~4 h/Full day 8.5 h), Cup warm-up (15/30/60). Free = Short versions. Sets: Tjino Tracking/Updated (KovaaK's, mouse only), V5 Aim, Edit wall, Freebuild 90%/fast, Piece control, 1v1 Build Fights, Turtle Fights, Pro/Clutch Realistics, Ranked with one focus, Scrims, VOD review, Fix drill. 30 s break between sets. Skip/back/end any time; every minute counts (server heartbeat `run_beat`, `server_minutes()`).
+- **Own routines**: Free 1, Standard 2, Pro unlimited; share/import by code (`custom_routines`).
+- **Personal Plan** (`#ai`): time 15–90 min + free text → routine from catalog sets (COACH logic on device + Gemini reads the text). Free 1/week, Standard 1/day, Pro 3/day (`coach_use`). Repline Bot chat gives tips per set and after the routine (40 AI calls/player/day, `ai_use`). Can be saved to My routines.
+- **Your next session** (free): after each routine 2 questions → next routine (15–60 min); optional Discord DM at a chosen time with "Start my plan" (`#next`, `next_plans`). Same weak spot 3×/week = harder.
+- **Coach logic (owner)**: order aim → mechanics → fights → live → review; 1 h default = 15 min each aim/mech/fights/ranked; <35 min no live; drills ≤15 min; 5 min break per hour; Freebuild 90% in every routine; cup day = warm-up only ≤60 min; weak spots map to sets (edits → Edit wall/Freebuild 90%, box fights → Turtle/Piece control, aim → Tjino/V5/1v1, nerves → ranked focus/Clutch); "good in creative, bad in game" → cap 60 FPS + worse subregion; bad crosshair → Radar/V5 map.
+- **Elo/ranks**: 1000 + 1/min + 10/full routine + 5/training day + 30 once. Rookie, Grinder 1300, Contender 2200, Semi-Pro 4000, Pro 8200, Elite 19000; new rank gives plan days once (`grant_plan_later`, start after Free Pro). XP/levels on done page + training fact with source.
+- **Leaderboard**: tabs Elo (default), This week/This month (playtime). Prizes: monthly #1 3 mo Pro, #2–3 1 mo Pro, #4–10 1 mo Standard; weekly Top 3 Discord shout-out (`claim_rewards`). Verified mark = Windows app saw Fortnite/KovaaK's running. Devs shown, never get prizes.
+- **Today**: day path (warm-up/routine/cool-down), cup calendar (Cito API → `cups`, region button, "expected" weekly cups, cash cups first `cupTier()`), "Remind me 45 min before" DM, team tasks, next plan, news card.
+- **Mind & Body** (`#mind`): Cup head (Mental warm-up 5 min, Calm hands 2 min, Between games 60 s), breathing (box, sighing, long exhale free; rest Pro), focus games, 3D hand & arm warm-up (3/6 min).
+- **In-game Tools** (`#cue`): Focus Cue (voice cue word), Focus Tunnel (Windows, darkens edges; Pump Mode), Look Around (voice callouts). Voices in `voice/`.
+- **Teams** (`#teams`): Duo/Trio, ≤2 coaches, free; coach sees stats, notes, assigns routines, focus of the week, team cup, post-cup review. RPCs `team_*`.
+- **Profile**: player card + Account, Training (reminders, breaks, region, tracking), Overlay & sound, Friends & codes (invite, creator code), Keybinds (all hotkeys, synced `settings.keys`), Help (bug, idea, privacy, version).
+- **Music** (`#music`, free): MP3 folder on PC, own playlists, player bar, ducking; overlay song line; hotkeys. Web: Chrome/Edge only.
+- **Phone remote** (`#remote`, free): control a PC routine from the phone (6-digit code/QR, `remote_*`).
+- **Stats, Aim** (`#aim`, KovaaK's results from Windows app), **Friends**, **News** (`#news`, `news_posts`), **Get the app** (`#get`, "Send it to my PC"), **Plans**, **Insights** (`#insights`, dev only: funnel, events, verdicts), **TV** (`/tv/`, owner only, key in `private.app_keys`, never share).
+- **Invite**: friend signs up via link + first routine → 7 days Standard for both; 3 friends on 3 days → +1 month Standard.
+- **Winter**: snow on Today Dec–Feb + hidden easter eggs (never reveal).
+- Removed on purpose (don't bring back): Map tab, drops/cosmetics, streaks/badges, Free/Competitive Play, Fortnite stats, teaser.
 
-- Reply in **German**, short and clear, critical and helpful (no cheering). App, website, posts: **English**, Apple-style.
-- **Black and white only.** No blue/cyan/purple. Accent `--blue` is white `#f5f5f7` with black text; set types `--c1..--c5` grey. Allowed: gold/silver/bronze on the podium, green = done, red = danger, orange only inside the Mind focus games. **Glass** style only for the "now" step on Today and the key buttons (`#plan-start`, `#co-build`, `#co-start`, `#wu-go`, Today step button).
-- **No slogan filler** anywhere (app, bots, posts). Plain facts or nothing.
-- **Nothing that costs money** without asking first (hosting, storage, paid APIs, credits).
-- **Hosting only on Cloudflare** (Pages + R2). GitHub only stores code. No code signing for Windows.
-- **Preview first** (an Artifact) before building a bigger new feature; build after the owner approves.
-- **Never ask for tokens or secrets in chat.** Keep the owner's email and personal details private.
-- **After every release:** (1) Discord post in #announcements, ping the Updates role `<@&1570387326834581535>`, short English, always with images (Playwright demo screenshots or a small graphic, multipart `files[0]`); (2) one `news_posts` row (image ~25 KB in `daily-pro-routine/news/`, deploy the image first); (3) update the bot FAQ (`supabase/functions/ask/index.ts`) and `supabase/functions/ai/knowledge.ts`, then deploy them.
-- **Fix what is stale on your own** (texts, bots, scheduled tasks, prices, perks, notes) and tell the owner what changed. Check consequences.
-- **Git:** work on the session branch, commit and push; when a task is live, open a PR into `main` and merge it (standing OK). No model names in commits.
+## Plans and Free Pro
+Free / Standard €3.99 (€29.99/yr) / Pro €6.99 (€49.99/yr). **Payments not live.** Free Pro for everyone signed in until **13 Feb 2027 00:00 Berlin** (`LAUNCH_END` in index.html, `effective_plan()`, migration 049). Overlay free signed in (Chime, Wave/Minimal); Standard all sounds/animations; Pro own sound.
 
-## Stack
+## Tech
+- `daily-pro-routine/index.html` = whole app (single file). Render player text with `esc()`. Separate script blocks: ReplineFX, Mind, Warm, Cue, Head, Keys, Music, Snow.
+- Build `python3 tools/build_app.py` → `app/` + `desktop/app/` (+ SEO pages). Local: `python3 -m http.server 8765 -d daily-pro-routine/app`; Playwright: `serviceWorkers:'block'`, abort `/supabase/`, set localStorage `rl.account` for signed-in demo.
+- Deploy `bash tools/deploy.sh preview|production` (Cloudflare Pages, one worker file, ~5.3 MB raw / ~3.3 MB gzipped; still deploys, keep it small).
+- Windows: `desktop/` (Electron, `main.js`, overlay, tunnel). Version in `desktop/package.json` + `SITE.download.version`. Before raising: `git fetch origin main`, compare version (other sessions release too). Push → `.github/workflows/windows-build.yml` builds → download artifact `windows-installer` → `python3 tools/publish_windows.py <dir>` (R2 + release.json). Only when app code changed.
+- Supabase `wjwjvwjwlipjxsgufffj`: migrations `daily-pro-routine/supabase/0NN_*.sql` in order (latest 049; MCP `apply_migration`, keep the file). RLS everywhere; helpers not callable via API.
+- Edge functions (`supabase/functions/*`, MCP `deploy_edge_function`, full file, `verify_jwt:false` except `join`; background calls use `private.cron_headers()` + check `x-cron-key`):
+  - `ai`: Gemini free tier (no billing). Modes ask/plan/chat. Facts in `ai/knowledge.ts`.
+  - `ask`: #ask-a-question bot (every minute): AI answer first, then FAQ, else DM devs; also welcome/day-3/comeback DMs.
+  - `discord`: Interactions endpoint: bug reports (#report-a-bug, `/bug`, threads, dev status buttons), ideas (#suggest-a-feature, `/idea`, upvotes), giveaway buttons.
+  - `cups`: Cito sync every 2 h (free plan 500 calls/mo, never more often) + due DMs (cup 45 min, `pc:*`, `next:plan`).
+  - `remind`: daily reminders (Discord DM / web push) every 5 min, gift DMs.
+  - `join`: adds player to the Discord server on sign-in (scope `guilds.join`), welcome DM.
+- pg_cron: concurrency (1 min), questions (1 min), cup-reminders (5 min), remind (5 min), giveaway (5 min, old, can go), cups (2 h), reclamp (hourly), events-cleanup (daily).
+- Key tables: profiles, routine_runs, training_days, routine_catalog, custom_routines, coach_use, ai_use, next_plans, cups, cup_reminders, teams*, remote, news_posts, notices (personal in-app messages, kind 'message'), bug_reports (+ideas), aim_scores, rewards, events/visit_counts.
+- Secrets live in Supabase / env network secrets (Cloudflare, Discord: send `Authorization: Bot x`, proxy fills it).
 
-- Website https://repline.pages.dev (Cloudflare Pages, one worker file, must stay under 3 MB gzipped). Windows app: Electron (`daily-pro-routine/desktop/`, version in `package.json`), auto-updates from R2.
-- `daily-pro-routine/index.html` is the whole app (single file). Render player text with `esc()`.
-- Supabase project `wjwjvwjwlipjxsgufffj`, Discord sign-in. Migrations `daily-pro-routine/supabase/0NN_*.sql` in order (apply with MCP `apply_migration`, keep the file). Edge functions in `supabase/functions/*` (deploy with MCP `deploy_edge_function`, full file contents, `verify_jwt: false` except `join`). Background calls use `private.cron_headers()` and check `x-cron-key`.
-- AI: edge function `ai`, Google Gemini free tier (no billing account). Cups: Cito API free plan (500 calls/month).
-- Plans: Free / Standard €3.99 (€29.99/yr) / Pro €6.99 (€49.99/yr). **Payments not live.** Free Pro (extended 11 Dec 2026, 049): Pro free for everyone signed in until 13 Feb 2027 00:00 Berlin (`LAUNCH_END`, `effective_plan()`, `grant_plan_later()`); task `trig_01Sk5ecjDTpg1mFZYAbPasRc` posts the end on 13 Feb 2027. Open: owner sets up tax/payments; Founding Player (gold name for sign-ups before the end) is a preview, not built.
-- Overlay: free for everyone signed in (Chime, Wave/Minimal); Standard adds every sound and animation, Pro own sound (1.43.0). Phone remote for console. Personal Plan: Free 1/week, Standard 1/day, Pro 3/day (`coach_use`); the after-routine "next session" plan is free. Invite: 7 days Standard for both per friend after their first routine (`claim_rewards`, 046).
+## Discord
+Server `1570385914096783381`, bot/app `1570194691465420870`, invite https://discord.gg/3WeFB27Nk9. Channels: #announcements `1570387421269467186`, #download `1570387423895224410`, #report-a-bug `1572181354353926165`, #suggest-a-feature `1572183657177940049`, #ask-a-question `1572188220970635324`, partners `1570387452609433690`; plus welcome, rules, general, clips, find-a-duo, my-routines, voice rooms, private team-chat/dev-log. Roles: Founder, Mod, Dev, Partner, Pro, Standard, App updates, Updates `<@&1570387326834581535>`, Cup player, Grinder. Bot can only DM members (that's why `join`).
 
-## Tools and release
+## After every release
+1. Discord post in #announcements, ping `<@&1570387326834581535>`, short English, with an image (multipart `files[0]`).
+2. One `news_posts` row (image ~25 KB in `daily-pro-routine/news/`, deploy first).
+3. Update + deploy `ask/index.ts` FAQ and `ai/knowledge.ts`.
+4. One line in "Status" below.
 
-- `tools/build_app.py` builds `app/` and `desktop/app/` (+ SEO pages via `build_seo.py`). Local test: `python3 -m http.server 8765 -d daily-pro-routine/app`; demo signed-in mode in Playwright: block `/supabase/` routes and set localStorage `rl.account`.
-- **Before raising the version:** `git fetch origin main` and compare `desktop/package.json` there; other sessions release too (9 Dec 2026 two sessions both shipped "1.42.0").
-- Release: build → (Windows only when app code changed: raise `desktop/package.json` version and `SITE.download.version` in `index.html`, push; the installer builds on `.github/workflows/windows-build.yml`; download the `windows-installer` artifact, then `tools/publish_windows.py <dist>`) → `bash tools/deploy.sh preview` / `production` → commit, push, PR, merge → Discord + news + FAQ/knowledge.
-- Cloudflare and Discord bot tokens are network secrets on this environment (send `Authorization: Bot x`, the proxy fills it in).
-- Discord: server `1570385914096783381`, bot/app `1570194691465420870`, #announcements `1570387421269467186`, #report-a-bug `1572181354353926165`, #suggest-a-feature `1572183657177940049`, #ask-a-question `1572188220970635324`, #download `1570387423895224410`, invite https://discord.gg/3WeFB27Nk9.
-- Routines: change them in the Routine Studio (`#studio`, table `routine_catalog`), not in `index.html` (only the fallback).
+## Scheduled tasks
+- `trig_017XkBUkkCRqC5X7QgaBbwBm` daily 20:42 Berlin: numbers + new bugs/ideas → DM devs (fires into the old session).
+- `trig_01Sk5ecjDTpg1mFZYAbPasRc` 13 Feb 2027 09:00Z: "Free Pro ended" Discord post (checks LAUNCH_END first).
 
-## Marketing
-
-- TikTok via the vidIQ connector; **only drafts, never publish**; the owner approves every post. Daily TikTok task and the 3-a-day rule: see `NOTES.md` ("TikTok"). Storyboard Artifact first for every video. **Before every storyboard, run the self-review in `marketing/learnings.md` (hook, purpose in 2 s, Fortnite in frame 1, ≤15 s) and fix it yourself; the owner will not catch it for you.** Every finished video comes with its caption in one code block (hook + short line + "save it" + question + hashtags, English).
-- Outreach to creators/coaches must say plainly that Repline earns nothing yet, so creator codes only pay out later.
-
-## Other docs
-
-`daily-pro-routine/BACKLOG.md` (done/open), `DISCORD.md` (server setup), `COACH.md` (owner's coaching rules), `APPS.md` (older app overview, partly outdated).
+## Status (12 Dec 2026)
+- Live: website + Windows **1.45.1** (Free Pro until 12 Feb 2027). 1.45.0 = music, keybinds, performance.
+- Numbers 11 Dec: 178 players, +14 in 24 h, +141 in 7 days, 80 active in 7 days, 19 started / 7 counted a routine in 24 h, 1089 min, referrals 0.
+- **Next: build Founding Player, variant B** (owner picked 12 Dec): gold metal gradient with a moving light sweep on the name (`marketing/founding-player/preview.html`), for every account with `profiles.created_at` < 13 Feb 2027 00:00 Berlin, forever; on all leaderboards, profile card, Teams; tooltip "Founding Player · joined <month>"; pause with reduced motion; announce in the Free Pro bar/Plans. Discord role: not decided.
+- Open (owner): which of the 20 ideas to build (`marketing/feature-ideas/preview.html`); tax/payments setup (suggested Paddle or Lemon Squeezy); Microsoft Store account.
+- Outreach to creators must say Repline earns nothing yet (creator codes pay out later).
