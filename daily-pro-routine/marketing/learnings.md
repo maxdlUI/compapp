@@ -66,6 +66,9 @@ Before the storyboard goes to the owner, check the whole video against this list
 
 | Date | Video | Length | Views | Likes | Saves | Notes |
 |---|---|---|---|---|---|---|
+| 13 Dec | Going pro v2 (owner: v1 opening unclear). "Let me guess. You want to grind every day…" → "What you actually do: 6 h Creative. No plan." hours counter → grey freeze "Still stuck.", then plan, overlay timer, 7 days, leaderboard; end "What day do you quit?" | 15.1 s | – | – | – | c5 1.0, c3 12.0, freeze, c3 25.0 blur, c5 24.0, c5 28.0 blur, c3 14.0 blur, c5 31.0; voice Liam, new intro take 1.35x |
+| 13 Dec | Going pro. Attempt #47 (irony: Day 1, fails Day 2–4, reset to attempt #48 in grey, then Personal Plan typing, overlay timer over game, 7 days ticked, weekly leaderboard climb; end "What attempt are you on?" = easy personal number to comment; `going-pro/`) | 14.8 s | – | – | – | c5 1.0, c3 12.0, c5 17.0 (lobby), c3 20.0 (freeze), c3 25.0 blur, c5 24.0, c5 28.0 blur, c3 14.0 blur, c5 31.0; voice Liam one take 1.32x |
+| 12 Dec | My pro cup warm-up (irony: 5 bad habits with checks + clock 5:45→6:00, "Placed 87th." freeze in grey, then "What works · 15 min" 3 rows, "Be honest. What's yours?"; `pro-warmup/`, overlay Playwright over ffmpeg cuts) | 15.0 s | – | – | – | c7 16.0, c6 1.0/7.0/10.0/18.0, c6 26.0 (queue screen), c1 30.0 + 0.2, c4 22.0, c7 25.0; voice Liam one take, 1.2x |
 | 11 Dec | Lost the fight? Breathe like this (one cyclic sigh as a follow-along: fight hook full screen, gameplay blurs and slows, orb 2 s in / 1 s in again / 6 s out with count and ring, "Cyclic sigh · Stanford study, 2023", end "Did it work?" + save line + small Repline chip; `lost-fight/`, overlay rendered in Playwright over ffmpeg-cut clips) | 13.7 s | – | – | – | c2 35.55–37.65 (stop before the kill feed name at 37.75), c1 21.6–23.85 at 0.25x blurred, c2 32.0–34.6; voice Liam one take; beat only in hook and end, pad + breath noise in the middle |
 | 9 Dec | Your plan in 10 seconds (pure motion graphics of the Personal Plan: hook + stopwatch, request types itself, 5 sets fly in with colored map pictures, stopwatch stops at 7.1 s, then Repline Bot tips and a question with a real answer; HTML rendered frame by frame at 60 fps, `plan10/`, `out/2026-12-09-plan-10s.mp4`) | 19 s | – | – | – | first motion-graphics video (owner's wish); voice Liam one take (only the headlines), own 128 bpm beat + kit SFX |
 | 8 Dec | Cup day minute by minute (6:00 PM hook, 5:15 hands, 5:20 edits + 1v1s, 5:55 same settings, 5:59 one breath, 6:00 queue, "What time is your cup?"; full-screen gameplay, big clock top left; `out/2026-12-08-cup-day.mp4`) | 15.6 s | 5,806 | 218 | 95 | new Drive clips (folder `fortnitre`, 2 + 4 Dec): c5 20.0, c7 9.0 + 1.0, c4 3.0, c3 0.3; voice Liam one take |
@@ -77,6 +80,8 @@ Before the storyboard goes to the owner, check the whole video against this list
 | 26 Nov | The right order (white style) | 40 s | ~250 | – | – | edit wall 16.3–21.3 (g3), freebuild 32.8–38 (g2), fights g1 12/20/27/15/31 |
 
 ## Clip windows already used
+
+- 12 Dec (Pro warm-up): c7 16.0–17.3, c6 1.0–2.2, 7.0–8.7, 10.0–10.9, 18.0–19.8, 26.0–27.8, c1 30.0–31.1, 0.2–2.0, c4 22.0–23.2, c7 25.0–26.1. c6 21–22 shows "ELIMINATED BY <name>": never use.
 
 - 11 Dec (Lost the fight): c2 35.55–37.65, c2 32.0–34.6, c1 21.6–23.85. c2 37.75+ shows "KNOCKED DOWN <name>" in the middle: never use.
 - New Drive clips (subfolder `fortnitre`, c1–c7 = files in list order, 2 Dec 18.50 … 4 Dec 19.14): 8 Dec used c5 20.0–22.4 (build battle), c7 9.0–10.4 (edits), c7 1.0–2.3 (1v1, opponent close), c4 3.0–5.9 (piece control), c3 0.3–2.95 (realistics fight). c2 8–13 / c3 35–40 show the scoreboard with player names: never use. c5 10–11, 36–37 and c6 22–24, 35–36 are black screens.
