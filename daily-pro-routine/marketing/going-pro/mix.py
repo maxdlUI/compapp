@@ -3,17 +3,17 @@ P=json.load(open('plan.json'));T=P['T'];segs=P['segs']
 SR=44100; TT=T['end']; n=int(SR*TT); rng=np.random.default_rng(5)
 def rd(f):
     w=wave.open(f); return np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(float)/32768
-vo=rd('vo.wav'); S={k:rd(k+'.wav') for k in ['whoosh','impact','ding','tick']}
+V={'A':rd('voA.wav'),'B':rd('voB.wav')}; S={k:rd(k+'.wav') for k in ['whoosh','impact','ding','tick']}
 voice=np.zeros(n); fx=np.zeros(n); mus=np.zeros(n)
 def put(buf,x,at,g=1):
     i=int(at*SR); j=min(n,i+len(x))
     if 0<=i<n: buf[i:j]+=x[:j-i]*g
-for a,b,at in segs:
-    seg=vo[int(a*SR):int(b*SR)].copy(); f=int(.01*SR); seg[:f]*=np.linspace(0,1,f); seg[-f:]*=np.linspace(1,0,f); put(voice,seg,at)
+for k,a,b,at in segs:
+    vo=V[k]; seg=vo[int(a*SR):int(b*SR)].copy(); f=int(.01*SR); seg[:f]*=np.linspace(0,1,f); seg[-f:]*=np.linspace(1,0,f); put(voice,seg,at)
 put(fx,S['impact'],0,.45)
 put(fx,S['tick'],T['a2'],.25)
 put(fx,S['impact'],T['rs'],.7)
-for x in T['f']: put(fx,S['tick'],x,.25)
+put(fx,S['whoosh'],T['f'][0]-.15,.3)
 put(fx,S['whoosh'],T['p']-.2,.35)
 for x in (T['o'],T['d'],T['l']): put(fx,S['tick'],x,.22)
 
