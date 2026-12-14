@@ -66,6 +66,7 @@ Before the storyboard goes to the owner, check the whole video against this list
 
 | Date | Video | Length | Views | Likes | Saves | Notes |
 |---|---|---|---|---|---|---|
+| 14 Dec | Hot take (ragebait): "If your warm-up is longer than 15 min, you're throwing." → 3 h box fights counter → grey freeze "Cooked before game 1." → real Cup warm-up Short (5 × 3 min, ticks) → "Agree or cope?"; `hot-take/` | 15.0 s | – | – | – | c1 5.0, c4 11.0, freeze c4 12.96, c4 25.0 blur, c1 13.0 blur; voice Liam one take 1.32x |
 | 13 Dec | Going pro v2 (owner: v1 opening unclear). "Let me guess. You want to grind every day…" → "What you actually do: 6 h Creative. No plan." hours counter → grey freeze "Still stuck.", then plan, overlay timer, 7 days, leaderboard; end "What day do you quit?" | 15.1 s | – | – | – | c5 1.0, c3 12.0, freeze, c3 25.0 blur, c5 24.0, c5 28.0 blur, c3 14.0 blur, c5 31.0; voice Liam, new intro take 1.35x |
 | 13 Dec | Going pro. Attempt #47 (irony: Day 1, fails Day 2–4, reset to attempt #48 in grey, then Personal Plan typing, overlay timer over game, 7 days ticked, weekly leaderboard climb; end "What attempt are you on?" = easy personal number to comment; `going-pro/`) | 14.8 s | – | – | – | c5 1.0, c3 12.0, c5 17.0 (lobby), c3 20.0 (freeze), c3 25.0 blur, c5 24.0, c5 28.0 blur, c3 14.0 blur, c5 31.0; voice Liam one take 1.32x |
 | 12 Dec | My pro cup warm-up (irony: 5 bad habits with checks + clock 5:45→6:00, "Placed 87th." freeze in grey, then "What works · 15 min" 3 rows, "Be honest. What's yours?"; `pro-warmup/`, overlay Playwright over ffmpeg cuts) | 15.0 s | – | – | – | c7 16.0, c6 1.0/7.0/10.0/18.0, c6 26.0 (queue screen), c1 30.0 + 0.2, c4 22.0, c7 25.0; voice Liam one take, 1.2x |
@@ -81,6 +82,7 @@ Before the storyboard goes to the owner, check the whole video against this list
 
 ## Clip windows already used
 
+- 14 Dec (Hot take): c1 5.0–8.9, c4 11.0–13.0, c4 12.96 (freeze), c4 25.0–30.6, c1 13.0–15.2. c1 33–34 shows an elimination popup: avoid.
 - 12 Dec (Pro warm-up): c7 16.0–17.3, c6 1.0–2.2, 7.0–8.7, 10.0–10.9, 18.0–19.8, 26.0–27.8, c1 30.0–31.1, 0.2–2.0, c4 22.0–23.2, c7 25.0–26.1. c6 21–22 shows "ELIMINATED BY <name>": never use.
 
 - 11 Dec (Lost the fight): c2 35.55–37.65, c2 32.0–34.6, c1 21.6–23.85. c2 37.75+ shows "KNOCKED DOWN <name>" in the middle: never use.
