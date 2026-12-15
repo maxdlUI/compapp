@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mehrwochen-Pläne</title>
+<meta name="claude:search" content="Konzept für Trainingspläne über eine oder vier Wochen in einer Trainings-App. Zeigt App-Mockups in Schwarz-Weiß, den Wochenaufbau als Balken, die Anpassungsregeln und einen Bauplan in Phasen. Auch: Trainingsblock, Periodisierung, Mehrwochenprogramm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#f5f5f7;--mute:#a1a1a6;--dim:#6e6e73;--c1:#111;--c2:#1c1c1e;--c3:#2c2c2e;--line:#2c2c2e;--gold:#f5c451;--green:#30d158}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 14px;font-weight:700;letter-spacing:-.5px}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.1;margin:0 0 12px;font-weight:700}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:19px;color:var(--mute);max-width:60ch}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px 0 0}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:15px}
+.scroll a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.tag{display:inline-block;background:var(--ink);color:#000;font-weight:700;font-size:14px;padding:4px 12px;border-radius:99px;margin-bottom:16px}
+.pts{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.pts li{padding-left:22px;position:relative;color:var(--ink)}
+.pts li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+/* app mockup */
+.app{background:var(--c1);border:1px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:14px;box-shadow:0 30px 80px rgba(255,255,255,.04)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.muted{color:var(--mute)}.sm{font-size:14px}
+.card{background:var(--c2);border-radius:16px;padding:16px}
+.now{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px)}
+.weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0 4px}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.d{height:22px;border-radius:5px;background:#3a3a3c}
+.d.done{background:var(--green)}.d.today{background:var(--ink)}.d.rest{background:transparent;border:1px dashed #48484a}.d.miss{background:var(--c3);opacity:.45}
+.wl{font-size:13px;color:var(--mute);margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:99px;background:var(--ink);color:#000;font:600 16px Barlow,sans-serif;border:0}
+.btn.glass{background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,.75))}
+.sets{display:grid;gap:6px;margin-top:10px}
+.set{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:8px 10px;background:var(--c3);border-radius:10px}
+.set b{font-weight:600}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--c3);border-radius:12px;padding:4px;gap:4px}
+.seg span{text-align:center;padding:10px 4px;border-radius:9px;font-weight:600;font-size:15px;color:var(--mute)}
+.seg span.on{background:var(--ink);color:#000}
+/* sections */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+@media(max-width:860px){.grid3,.grid2{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--c1);border:1px solid var(--line);border-radius:18px;padding:20px}
+.box p{color:var(--mute);margin:0}
+.alt{background:#0b0b0c;border-block:1px solid var(--line)}
+/* phase bars */
+.phases{display:grid;gap:10px;margin-top:22px}
+.ph{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center}
+@media(max-width:600px){.ph{grid-template-columns:minmax(0,1fr)}}
+.ph .lab b{display:block;font-size:17px}.ph .lab span{font-size:14px;color:var(--mute)}
+.bar{display:flex;height:46px;border-radius:12px;overflow:hidden;background:var(--c2)}
+.bar i{display:flex;align-items:center;padding:0 10px;font-style:normal;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden}
+.ph .note{grid-column:2;color:var(--mute);font-size:15px;margin-top:-2px}
+@media(max-width:600px){.ph .note{grid-column:1}}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;font-size:14px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+table{border-collapse:collapse;width:100%;margin-top:18px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td:first-child{font-weight:600}
+.steps{display:grid;gap:12px;margin-top:20px}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;background:var(--c1);border:1px solid var(--line);border-radius:18px;padding:18px}
+.step .v{font-weight:700;font-size:18px}
+.step p{color:var(--mute);margin:0}
+.q{display:grid;gap:10px;margin-top:18px}
+.q div{background:var(--c1);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.q b{display:block}
+.q span{color:var(--mute)}
+footer{color:var(--dim);font-size:14px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band">
+<div class="wrap hero">
+  <div>
+    <span class="tag">Konzept · Vorschau</span>
+    <h1>Mehrwochen-Pläne ohne neuen Tab</h1>
+    <p class="lead">Kein neues Feature daneben, sondern eine <b style="color:var(--ink)">Länge</b> für das, was es schon gibt: Personal Plan und jede Routine bekommen „Heute · 1 Woche · 4 Wochen“. Gewählt wird ein Ziel, jeder Trainingstag wird dann vom bestehenden Coach gebaut und nach jeder Session angepasst.</p>
+    <ul class="pts">
+      <li>Nutzt die vorhandene Schleife „Your next session“ (2 Fragen, nächster Plan, Discord-DM) und gibt ihr ein Ziel und einen Wochenaufbau.</li>
+      <li>Wird über die Wochen <b>schwerer statt länger</b> (Owner-Regel, im Coach schon angelegt).</li>
+      <li>Auf Today ist der Plan der „Now“-Schritt mit Wochenleiste. Sonst ändert sich in der Navigation nichts.</li>
+      <li>Empfehlung: 1 Woche und 4 Wochen. Keine 3 Monate, stattdessen danach „Nächster Block“.</li>
+    </ul>
+    <nav class="scroll" aria-label="Abschnitte">
+      <a href="#einstieg">Einstieg</a><a href="#aufbau">Wochenaufbau</a><a href="#anpassung">Anpassung</a><a href="#ende">Ende</a><a href="#technik">Technik</a><a href="#phasen">Phasen</a><a href="#fragen">Offene Fragen</a>
+    </nav>
+  </div>
+
+  <div class="app" aria-label="Mockup: Today mit 4-Wochen-Plan">
+    <div class="row" style="justify-content:space-between"><b style="font-size:22px">Today</b><span class="muted sm">Tue 15 Dec</span></div>
+    <div class="card now">
+      <div class="row" style="justify-content:space-between"><span class="sm muted">4-week plan · Edits under pressure</span><span class="sm muted">Week 2 of 4</span></div>
+      <div class="weeks" id="weeks"></div>
+      <div class="row sm muted" style="justify-content:space-between"><span>5 of 16 sessions done</span><span>Build week: faster edits</span></div>
+      <div class="sets">
+        <div class="set"><span>Edit wall</span><b>10 min · 110%</b></div>
+        <div class="set"><span>Freebuild 90%</span><b>10 min</b></div>
+        <div class="set"><span>Turtle Fights</span><b>15 min</b></div>
+        <div class="set"><span>Ranked with one focus: edits</span><b>15 min</b></div>
+      </div>
+      <p class="sm muted" style="margin:10px 0 12px">Edit wall moves from 100% to 110%: last two sessions felt easy.</p>
+      <button class="btn glass" type="button">Start session 6 · 50 min</button>
+    </div>
+    <div class="card">
+      <span class="sm muted">Personal Plan</span>
+      <p style="margin:6px 0 10px;font-weight:600">How long?</p>
+      <div class="seg"><span>Today</span><span>1 week</span><span class="on">4 weeks</span></div>
+      <div class="row sm muted" style="margin-top:10px;gap:16px"><span>4 days a week</span><span>45–60 min</span><span>Cup on Sun 3 Jan</span></div>
+    </div>
+    <p class="sm" style="color:var(--dim);margin:0">Beispieldaten, kein echter Spieler.</p>
+  </div>
+</div>
+</section>
+
+<section class="band alt" id="einstieg">
+<div class="wrap">
+  <h2>Drei Einstiege, ein Plan</h2>
+  <p class="lead">Überall dieselbe Auswahl, damit es nicht wie ein neuer Bereich wirkt.</p>
+  <div class="grid3">
+    <div class="box"><h3>Personal Plan (#ai)</h3><p>Neue Zeile „How long? Today · 1 week · 4 weeks“, dazu Tage pro Woche (3–6) und Minuten pro Tag. Der Freitext bleibt wie jetzt („edits are bad, cup in 3 weeks“). Gemini liest daraus Ziel und Cup-Datum.</p></div>
+    <div class="box"><h3>Jede Routine</h3><p>Auf der Detailseite z. B. von Daily Pro Routine: „Train this for 4 weeks“. Dann wird genau diese Routine Woche für Woche gesteigert (Tempo, Länge der Fights, mehr Live-Anteil) statt frei zusammengesetzt.</p></div>
+    <div class="box"><h3>Done-Seite</h3><p>Nach den 2 Fragen: „Make this a 1-week plan“. Aus der einzelnen nächsten Session wird ein Plan mit demselben Fokus. Das ist der natürlichste Einstieg, weil der Spieler gerade trainiert hat.</p></div>
+  </div>
+</div>
+</section>
+
+<section class="band" id="aufbau">
+<div class="wrap">
+  <h2>Wochenaufbau: schwerer, nicht länger</h2>
+  <p class="lead">Jede Woche hat eine Aufgabe. Die Minuten pro Tag bleiben, was der Spieler gewählt hat. Verändert werden Mischung, Tempo und Druck.</p>
+  <div class="phases" id="phases"></div>
+  <div class="legend">
+    <span style="--c:#f5f5f7">Aim</span><span style="--c:#a1a1a6">Mechanics</span><span style="--c:#6e6e73">Fights</span><span style="--c:#3a3a3c">Live (Ranked/Realistics)</span><span style="--c:#1c1c1e;outline:1px solid #3a3a3c">Review</span>
+  </div>
+  <div class="grid2" style="margin-top:28px">
+    <div class="box"><h3>1-Woche-Plan</h3><p>5 Sessions + 2 Ruhetage. Tag 1 ruhig und sauber (Freebuild 90%, Edit wall langsam). Tag 2–4 steigt das Tempo beim Fokus. Tag 5 ist der Test: dieselben Drills wie Tag 1, dann Live mit einem Fokus. Ein Cup in dieser Woche macht den Cup-Tag zum reinen Warm-up (≤ 60 min).</p></div>
+    <div class="box"><h3>Cup im Plan</h3><p>Steht ein Cup im Kalender (Cito) oder im Text, endet die letzte Woche auf ihm: zwei Tage vorher kürzer, Cup-Tag nur Cup warm-up + Mental warm-up. Der Cup-Reminder (45 min) wird automatisch gesetzt.</p></div>
+  </div>
+</div>
+</section>
+
+<section class="band alt" id="anpassung">
+<div class="wrap">
+  <h2>Was den Plan verändert</h2>
+  <p class="lead">Jeder Tag wird erst gebaut, wenn er dran ist. So passt er sich an, ohne dass der Spieler etwas neu einstellt. Die Regeln kommen aus dem, was der Coach schon kann.</p>
+  <table class="stack">
+    <thead><tr><th>Signal</th><th>Woher</th><th>Folge für die nächsten Tage</th></tr></thead>
+    <tbody id="rules"></tbody>
+  </table>
+  <p class="sm muted" style="margin-top:14px">Ehrlich messbar sind nur KovaaK's-Scores (Windows-App), gespielte Minuten und die Selbsteinschätzung. Fortnite-Ergebnisse sieht Repline nicht und behauptet auch nichts dazu.</p>
+</div>
+</section>
+
+<section class="band" id="ende">
+<div class="wrap">
+  <h2>Ende des Plans</h2>
+  <div class="grid2">
+    <div class="app">
+      <span class="sm muted">4-week plan done</span>
+      <b style="font-size:26px;line-height:1.1">Edits under pressure</b>
+      <div class="grid2" style="margin-top:0;gap:10px">
+        <div class="card"><b style="font-size:28px">15 / 16</b><div class="sm muted">sessions</div></div>
+        <div class="card"><b style="font-size:28px">12 h 40</b><div class="sm muted">played</div></div>
+        <div class="card"><b style="font-size:28px">Easy → OK</b><div class="sm muted">how edits felt, week 1 vs 4</div></div>
+        <div class="card"><b style="font-size:28px">+8%</b><div class="sm muted">Tjino Tracking (KovaaK's)</div></div>
+      </div>
+      <div class="row"><button class="btn" type="button">Next block: Box fights</button><span class="sm muted">or a lighter week</span></div>
+      <p class="sm" style="color:var(--dim);margin:0">Beispieldaten.</p>
+    </div>
+    <div>
+      <p>Zusammenfassung nur aus echten Daten: Sessions, Minuten, Verlauf der Selbsteinschätzung, KovaaK's-Veränderung, falls vorhanden. Daraus folgt der Vorschlag für den nächsten Block: der Bereich, der am häufigsten bei „what cost you the most“ genannt wurde.</p>
+      <p>Statt 3 Monaten reiht man Blöcke aneinander. Nach 2 Blöcken kommt automatisch eine leichtere Woche (Coach-Regel: 5 min Pause pro Stunde, Easy-Day nach 7 Tagen am Stück).</p>
+      <p>Auf Wunsch eine Discord-DM mit der Zusammenfassung und ein teilbares Bild (wie „Share my card“).</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band alt" id="technik">
+<div class="wrap">
+  <h2>Technik: klein, baut auf Bestehendem auf</h2>
+  <div class="grid3">
+    <div class="box"><h3>Eine Tabelle</h3><p><code>training_plans</code>: user_id, goal (Fokus, Cup-Datum, Quelle), weeks 1|4, days_per_week, minutes, start_day, state jsonb (Level je Fokus, erledigte Tage, Feedback). RLS wie <code>next_plans</code>, schreiben nur per RPC <code>plan_start / plan_day_done / plan_end</code>.</p></div>
+    <div class="box"><h3>Coach bleibt auf dem Gerät</h3><p><code>COACH</code> bekommt nur neue Eingaben: <code>phase</code> (base/build/push/test) und <code>level</code> je Fokus. <code>prof.weeks</code> und der Tempo-Schritt (110/120/130%) gibt es schon. Gemini nur beim Start (Freitext lesen), also keine zusätzlichen AI-Aufrufe pro Tag.</p></div>
+    <div class="box"><h3>DMs und Today</h3><p>Der heutige Tag wird wie jetzt in <code>next_plans</code> gelegt, also funktionieren „Start my plan“-DM, Reminder und Phone remote ohne Änderung. Today zeigt die Wochenleiste im „Now“-Schritt. Gäste: nur 1 Woche, lokal gespeichert.</p></div>
+  </div>
+</div>
+</section>
+
+<section class="band" id="phasen">
+<div class="wrap">
+  <h2>In drei Schritten bauen</h2>
+  <div class="steps" id="steps"></div>
+</div>
+</section>
+
+<section class="band alt" id="fragen">
+<div class="wrap">
+  <h2>Offene Fragen an dich</h2>
+  <div class="q" id="qs"></div>
+</div>
+</section>
+
+<footer class="band"><div class="wrap">Repline · Konzept-Vorschau, 15 Dec 2026. Nichts davon ist gebaut.</div></footer>
+
+<script>
+{
+  const pat=["x","x","rest","x","rest","x","rest"],cur=[pat.map(c=>c=="x"?"done":c),["done","today","rest","","rest","","rest"],pat.map(c=>c=="x"?"":c),pat.map(c=>c=="x"?"":c)];
+  document.getElementById("weeks").innerHTML=cur.map((w,i)=>`<div><div class="wk">${w.map(c=>`<span class="d ${c}"></span>`).join("")}</div><div class="wl">Week ${i+1}</div></div>`).join("");
+
+  const C={a:"#f5f5f7",m:"#a1a1a6",f:"#6e6e73",l:"#3a3a3c",r:"#1c1c1e"},T={a:"#000",m:"#000",f:"#f5f5f7",l:"#f5f5f7",r:"#a1a1a6"};
+  const P=[
+    ["Week 1","Base",[["a",20],["m",40],["f",25],["l",0],["r",15]],"Sauber statt schnell: Freebuild 90%, Edit wall 100%, kurze Fights. Tag 1 ist der Ausgangstest."],
+    ["Week 2","Build",[["a",15],["m",35],["f",30],["l",10],["r",10]],"Mehr Wiederholungen beim Fokus, Tempo 110%, erste Live-Minuten mit einem Fokus."],
+    ["Week 3","Push",[["a",15],["m",25],["f",30],["l",25],["r",5]],"Härtere Varianten (Turtle statt 1v1, Clutch statt Pro Realistics), Drills gemischt statt geblockt, Tempo 120%."],
+    ["Week 4","Test",[["a",15],["m",25],["f",20],["l",30],["r",10]],"Zwei Tage kürzer, dann derselbe Test wie Tag 1 und mehr Live. Mit Cup: endet auf dem Cup-Tag."]
+  ];
+  const N={a:"Aim",m:"Mech",f:"Fights",l:"Live",r:"Review"};
+  document.getElementById("phases").innerHTML=P.map(([w,n,parts,note])=>`<div class="ph"><div class="lab"><b>${w}</b><span>${n}</span></div><div class="bar">${parts.filter(p=>p[1]).map(([k,v])=>`<i style="width:${v}%;background:${C[k]};color:${T[k]}">${v>=15?N[k]:""}</i>`).join("")}</div><div class="note">${note}</div></div>`).join("");
+
+  const R=[
+    ["Zu leicht (2× in Folge)","2 Fragen nach jeder Session","Fokus-Drill eine Stufe härter (Tempo +10%, härtere Map-Variante), nicht mehr Minuten."],
+    ["Zu schwer","2 Fragen","Stufe bleibt, ein Live-Block wird zum Drill. Zweimal zu schwer: Stufe zurück."],
+    ["Gleiche Schwäche 3× pro Woche","„What cost you the most“","Wird Zweit-Fokus für den Rest des Plans (bestehende 3×-Regel)."],
+    ["Tag verpasst","Kein Lauf an einem Plantag","Plan rückt nach, höchstens 1 Nachholtag pro Woche, nie zwei Tage stapeln. 3 Tage weg: Woche wird wiederholt statt übersprungen."],
+    ["7 Tage am Stück","Trainingstage","Easy Day: kürzer, ruhiger (gibt es schon)."],
+    ["Cup taucht auf","Cito-Kalender / Text","Letzte Tage davor werden Cup-Woche, Cup-Tag nur Warm-up."],
+    ["KovaaK's-Score steigt/fällt","Windows-App, Aim-Seite","Aim-Anteil runter, wenn er steigt; bleibt, wenn er stagniert."],
+    ["Coach im Team","Focus of the week","Überschreibt den Zweit-Fokus der Woche."]
+  ];
+  document.getElementById("rules").innerHTML=R.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
+
+  const S=[
+    ["1.47","1 Woche + 4 Wochen im Personal Plan, Wochenleiste auf Today, Anpassungsregeln, Tabelle + RPCs. Text in Bots/FAQ."],
+    ["1.48","„Train this for 4 weeks“ auf Routinen, „Make this a 1-week plan“ auf der Done-Seite, Abschluss-Karte + DM, Nächster Block."],
+    ["1.49","Teams: Coach gibt dem ganzen Team einen Plan, sieht Fortschritt pro Spieler."]
+  ];
+  document.getElementById("steps").innerHTML=S.map(([v,t])=>`<div class="step"><div class="v">${v}</div><p>${t}</p></div>`).join("");
+
+  const Q=[
+    ["Name in der App","„4-week plan“ (mein Vorschlag, schlicht) oder „Block“ / „Program“?"],
+    ["Plan-Stufen nach Free Pro","Vorschlag: 1 Woche für alle, 4 Wochen ab Standard. Oder 4 Wochen zählt als 1 Personal Plan?"],
+    ["Ruhetage","Feste Ruhetage (Spieler wählt Tage) oder nur „X Tage pro Woche“, egal welche?"],
+    ["Start mit Schritt 1.47","Passt der Umfang, oder gleich die Routinen-Variante mit rein?"]
+  ];
+  document.getElementById("qs").innerHTML=Q.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("");
+}
+</script>
+</body>
+</html>
