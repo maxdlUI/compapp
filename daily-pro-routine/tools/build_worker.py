@@ -64,6 +64,17 @@ export default {
       }
       return new Response(obj.body, { headers: { ...head, "content-length": String(obj.size), etag: obj.httpEtag } });
     }
+    // /api/pulse: public numbers for the owner's iPhone widget (RPC public_pulse, 051), cached 60 s at the edge
+    if (path === "/api/pulse") {
+      const ck = new Request("https://repline.pages.dev/api/pulse");
+      let cache = null;
+      try { cache = caches.default; const hit = await cache.match(ck); if (hit) return hit; } catch (e) { cache = null; }
+      const r = await fetch("https://wjwjvwjwlipjxsgufffj.supabase.co/rest/v1/rpc/public_pulse", { method: "POST", headers: { apikey: "sb_publishable_xA1CO4em6oz2mocDqBC5jg_4WhlX13q", "content-type": "application/json" }, body: "{}" });
+      if (!r.ok) return new Response(JSON.stringify({ error: "upstream" }), { status: 502, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+      const res = new Response(await r.text(), { headers: { "content-type": "application/json", "cache-control": "public, max-age=60", "access-control-allow-origin": "*" } });
+      if (cache && ctx && ctx.waitUntil) ctx.waitUntil(cache.put(ck, res.clone()));
+      return res;
+    }
     if (path.indexOf("/download/") === 0 && path !== "/download/windows.json") return new Response("Not found", { status: 404, headers: { "content-type": "text/plain" } });
     if (path === "/download/windows.json") return new Response(JSON.stringify({ version: RELEASE.version, url: "/download/windows", bytes: RELEASE.windows.bytes }), { headers: { "content-type": "application/json", "cache-control": "no-cache" } });
     if (path === "/" || path === "") path = "/index.html";
