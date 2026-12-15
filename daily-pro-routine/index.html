@@ -870,6 +870,14 @@ html.anim .pro-row { animation: proShine 5s linear infinite; }
 .g-my { --bg: radial-gradient(90% 90% at 100% 0%, color-mix(in srgb, var(--mc, #c1c1c1) 55%, #000), #0a0a0c 62%, #000); }
 /* Routines saved from the Personal Plan: white keyline + chip, so they stand out in My routines */
 .g-coach { box-shadow: inset 0 0 0 1.5px rgba(245,245,247,.55), 0 0 0 1px rgba(0,0,0,.4), 0 18px 40px -22px rgba(245,245,247,.35); }
+.pg-row { display: grid; gap: 8px; }
+.pg-row .seg { border-radius: 18px; flex-wrap: wrap; }
+.pg-bar { display: flex; gap: 3px; height: 8px; }
+.pg-bar i { flex: 1; border-radius: 3px; background: rgba(255,255,255,.14); }
+.pg-bar i.on { background: #30d158; }
+.pg-bar i.wk { margin-left: 5px; }
+.pg-offer { grid-template-columns: auto minmax(0, 1fr); }
+.pg-offer-b { display: flex; flex-wrap: wrap; gap: 8px; grid-column: 1 / -1; }
 .pp-chip { justify-self: start; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: #000; background: #f5f5f7; padding: 4px 10px; border-radius: 999px; }
 .co-save { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 20px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); margin-top: 4px; }
 .co-save > span { display: grid; gap: 2px; }
@@ -2065,6 +2073,7 @@ html.anim .fp { animation: fpSweep 3.6s linear infinite; }
   <div class="stepper" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><span class="tiny">Step 2 of 3 · <span id="len-goal"></span></span></div>
   <h1 class="d-l">How much time do you have?</h1>
   <div class="lens" id="pick-len"></div>
+  <div id="len-prog"></div>
 </main>
 
 <!-- Step 3: plan -->
@@ -4268,7 +4277,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.46.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.47.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -4461,7 +4470,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   let quickCache = null;
   const quickGoal = () => quickCache || (quickCache = { id: "quick", name: "Quick Start", text: "15 min on one map: edits, building, piece control.", icon: "i-mech", custom: true,
     lengths: [L("15", "15 min", [["editWall", 5], ["fast", 5, { name: "Freebuild · 110%" }], ["piece", 5]].filter(([k]) => SETS[k]))] });
-  const goal = (id) => (id === "coach" ? coachGoal() : id === "next" ? nextGoal() : id === "quick" ? quickGoal() : typeof id === "string" && id.indexOf("my-") === 0 ? customGoal(id.slice(3)) : GOALS.find((z) => z.id === id));
+  const goal = (id) => (id === "coach" ? coachGoal() : id === "next" ? nextGoal() : id === "quick" ? quickGoal() : typeof id === "string" && id.indexOf("prog-") === 0 ? progGoal(id.slice(5)) : typeof id === "string" && id.indexOf("my-") === 0 ? customGoal(id.slice(3)) : GOALS.find((z) => z.id === id));
   const lengthLocked = (g, l) => planId() === "free" && !g.custom && !g.dev && l.id !== "short";
   const length = (gid, lid) => { const g = goal(gid); return g && g.lengths.find((l) => l.id === lid); };
   function blocksFor(gid, lid) { const l = length(gid, lid); return l ? l.sets : []; }
@@ -4653,7 +4662,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     const box = $("my-routines"); if (!box) return;
     const rs = myRoutines(), lim = routineLimit();
     $("my-limit").textContent = `${rs.length} of ${lim === Infinity ? "unlimited" : lim} · ${planName()}${devMode() ? " (dev)" : viewAs() ? " (view as)" : ""}`;
-    box.innerHTML = "";
+    box.innerHTML = progCardsHTML(); bindProgCards(box);
     rs.forEach((r) => {
       const g = customGoal(r.id), bl = g ? g.lengths[0].sets : [], t = totalMin(bl);
       const c = document.createElement("div");
@@ -4695,6 +4704,12 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       b.addEventListener("click", () => { if (locked) { toast("Standard unlocks every length."); go("plans"); return; } if (S.len !== l.id) { S.len = l.id; resetRun(); } save(); go("plan"); });
       box.appendChild(b);
     });
+    const pgb = $("len-prog");
+    if (pgb) {
+      const z = goal(S.goal);
+      pgb.innerHTML = PROG_SRC.includes(S.goal) ? progLenHTML(z) : "";
+      pgb.querySelectorAll("[data-pg-d]").forEach((b) => b.addEventListener("click", () => { const d = +b.dataset.pgD; if (progLocked(d)) { toast("Standard unlocks 2- and 4-week plans."); go("plans"); return; } progAsk({ name: z.name, src: z.id, goal: z, lens: z.lengths }, d); }));
+    }
   }
   function startTimes() {
     const bl = list(), t = totalMin(bl), m = /^(\d{1,2}):(\d{2})$/.exec(S.cup || "");
@@ -5833,7 +5848,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       <div class="sbar" aria-hidden="true">${c.sets.map((x) => SETS[x.k] ? `<i style="flex:${x.min};background:${tcol(SETS[x.k])}"></i>` : "").join("")}</div>
       ${c.note ? `<p class="small" style="margin:0;color:var(--c1)">${esc(c.note)}</p>` : ""}
       <ol class="co-sets">${c.sets.filter((x) => SETS[x.k]).map((x, i) => `<li>${SETS[x.k].img ? `<img src="${esc(thumbOf(SETS[x.k].img))}" alt="" loading="lazy" decoding="async">` : `<span class="co-ph" style="background:${tcol(SETS[x.k])}"></span>`}<span style="min-width:0"><b>${i + 1} · ${esc(x.label || SETS[x.k].name)}</b><span class="small">${esc(x.why || "")}</span></span><span class="co-m">${x.min} min</span></li>`).join("")}</ol>
-      <div class="hero-cta" style="margin:0"><button class="pill big" type="button" id="co-start">Start this routine</button><button class="pill big out" type="button" id="co-new">Write a new one</button></div>${coachSaveHTML(c)}${botHTML()}`;
+      <div class="hero-cta" style="margin:0"><button class="pill big" type="button" id="co-start">Start this routine</button><button class="pill big out" type="button" id="co-new">Write a new one</button></div>${coachSaveHTML(c)}${progOfferHTML(c)}${botHTML()}`;
   }
   // Save a Personal Plan routine to My routines, so it can be played again any day.
   const coachSavedId = (c) => c && c.savedId && myRoutines().some((r) => r.id === c.savedId) ? c.savedId : null;
@@ -5914,6 +5929,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     });
     const nw = $("co-new"); if (nw) nw.addEventListener("click", () => { const m = $("co-msg"); if (m) { m.focus(); m.select(); } });
     bindCoachSave($("co-out"));
+    bindProgOffer($("co-out"));
     bindBot();
   }
   // The AI reads the free text (Google Gemini free tier via edge function `ai`). 6 s at most, otherwise the old reading.
@@ -6090,6 +6106,226 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     const sets = p.sets.filter((x) => SETS[x.k]).map((x) => [x.k, x.min, Object.assign(x.label ? { name: x.label } : {}, { tip: (x.why || "") + (SETS[x.k].tip ? " " + SETS[x.k].tip : "") })]);
     return { id: "next", name: "Your plan", text: p.why || "Made for you.", icon: "i-ki", custom: true, lengths: [L("today", "Today", sets)] };
   }
+  /* ---------- 1.47.0 · Training plans over 7 days, 2 weeks or 4 weeks (settings.programs, synced with the account) ----------
+     A plan = the sets of a routine (or a Personal Plan) played as numbered sessions. Every session is built when it is due:
+     the same time each day, harder instead of longer (owner rule). Phases: base -> build -> push -> test; the last session
+     repeats session 1 so the player can compare. "Too easy" twice in a row = one level up, "Too hard" = one level down. */
+  const PROG_LENS = [
+    { d: 7, name: "7 days", unit: "7-day plan", sub: "One week. A little faster every session, the last one is a test." },
+    { d: 14, name: "2 weeks", unit: "2-week plan", sub: "Base week, then harder versions of the same sets." },
+    { d: 28, name: "4 weeks", unit: "4-week plan", sub: "Base, build, push, test. Changes the most.", rec: true }
+  ];
+  const PROG_PHASE = { base: "Base", build: "Build", push: "Push", test: "Test" };
+  const PROG_TIP = { base: "Base: clean before fast.", build: "Build: the same sets, faster.", push: "Push: harder versions and more pressure.", test: "Test week: shorter drills, more real fights." };
+  const PROG_SPEED = { base: 100, build: 110, push: 120, test: 110 };
+  const PROG_HARD = { box: "turtle", real: "clutch", piece: "box", v5Flick: "v5Bounce", kovaaks: "tjUpd" }; // harder or mixed versions
+  const PROG_SRC = ["aim", "mechanics", "better"];
+  const progLocked = (d) => planId() === "free" && d > 7;
+  const progs = () => (Array.isArray(settings.programs) ? settings.programs : []).filter((p) => p && p.id && Array.isArray(p.base) && p.base.length && [7, 14, 28].includes(+p.days));
+  const progActive = () => progs().filter((p) => !p.end);
+  const progTotal = (p) => Math.max(2, Math.round(p.days / 7 * p.per));
+  const progN = (p) => (Array.isArray(p.done) ? p.done.length : 0);
+  const progWeeks = (p) => Math.max(1, Math.round(p.days / 7));
+  const progUnit = (p) => (PROG_LENS.find((x) => x.d === +p.days) || PROG_LENS[2]).unit;
+  function progSave(list) { settings.programs = list.slice(-10); saveSettings(); }
+  function progPhase(p, n) {
+    const T = progTotal(p), w = Math.floor(n / p.per), W = progWeeks(p);
+    if (n >= T - 1) return "test";
+    if (W === 1) return n === 0 ? "base" : "build";
+    if (W === 2) return w === 0 ? (n < Math.ceil(p.per / 2) ? "base" : "build") : "push";
+    return ["base", "build", "push", "test"][Math.min(3, w)];
+  }
+  function progSets(p, n) {
+    const ph = progPhase(p, n), last = n >= progTotal(p) - 1, lvl = Math.max(-1, Math.min(2, +p.lvl || 0));
+    const sp = last ? PROG_SPEED.base : Math.max(90, Math.min(140, PROG_SPEED[ph] + lvl * 10));
+    let sets = p.base.map((x) => ({ k: setKey(x.k), min: Math.max(1, Math.min(240, +x.min || 5)), label: String(x.label || "").slice(0, 60), why: String(x.why || "").slice(0, 300) })).filter((x) => SETS[x.k]);
+    if (!last) {
+      // push (and every second build session): harder or mixed versions of the same kind of set
+      if (ph === "push" || ph === "test" || (ph === "build" && n % 2)) sets = sets.map((x) => { const h = PROG_HARD[x.k]; return h && SETS[h] && !sets.some((y) => y.k === h) ? Object.assign({}, x, { k: h, label: "" }) : x; });
+      // build and later: drills of the same kind swap places every second session (mixed practice sticks better)
+      if (ph !== "base" && n % 2) for (let i = 0; i + 1 < sets.length; i++) if (SETS[sets[i].k].type === SETS[sets[i + 1].k].type && SETS[sets[i].k].type !== "live") { const t = sets[i]; sets[i] = sets[i + 1]; sets[i + 1] = t; i++; }
+      // push and test week: some drill minutes move to real fights or live games (total time stays the same)
+      if (ph === "push" || ph === "test") {
+        const tgt = sets.find((x) => SETS[x.k].type === "live") || sets.slice().reverse().find((x) => SETS[x.k].type === "fight");
+        if (tgt) sets.filter((x) => (SETS[x.k].type === "mech" || SETS[x.k].type === "aim") && x.min >= 5).forEach((x) => { const m = Math.max(1, Math.round(x.min * (ph === "test" ? .3 : .2))); x.min -= m; tgt.min += m; });
+      }
+    }
+    sets.forEach((x) => { if (x.k === "fast") x.label = `Freebuild · ${sp}%`; });
+    return { ph, sp, sets };
+  }
+  const progCache = {};
+  function progGoal(id) {
+    const p = progs().find((x) => x.id === id); if (!p) return null;
+    const key = JSON.stringify(p);
+    if (progCache[id] && progCache[id].key === key) return progCache[id].goal;
+    const T = progTotal(p), lengths = [];
+    for (let n = 0; n < T; n++) {
+      const s = progSets(p, n), last = n === T - 1;
+      const head = last ? "Test: the same sets as session 1. Compare how it feels." : PROG_TIP[s.ph];
+      lengths.push(L("s" + n, `Session ${n + 1} of ${T}`, s.sets.map((x, i) => [x.k, x.min, Object.assign(x.label ? { name: x.label } : {}, { tip: [i === 0 ? head : "", x.why, SETS[x.k].tip || ""].filter(Boolean).join(" ") })])));
+    }
+    const g = { id: "prog-" + p.id, name: p.name, text: progUnit(p), icon: "i-up", custom: true, prog: p.id, lengths };
+    progCache[id] = { key, goal: g };
+    return g;
+  }
+  function progLine(p) {
+    const T = progTotal(p), n = Math.min(progN(p), T - 1);
+    if (p.end) return `Done · ${progN(p)} of ${T} sessions`;
+    return `Week ${Math.min(progWeeks(p), Math.floor(n / p.per) + 1)} of ${progWeeks(p)} · Session ${n + 1} of ${T} · ${PROG_PHASE[progPhase(p, n)]}`;
+  }
+  function progBehind(p) { // sessions behind the schedule (start day + sessions a week)
+    if (p.end) return 0;
+    const days = Math.floor((Date.parse(today() + "T12:00") - Date.parse(p.start + "T12:00")) / 864e5);
+    return Math.max(0, Math.min(progTotal(p), Math.floor(days / 7 * p.per)) - progN(p));
+  }
+  function progStart(id) {
+    const p = progs().find((x) => x.id === id); if (!p) return;
+    const gid = "prog-" + id, lid = "s" + Math.min(progN(p), progTotal(p) - 1);
+    if (S.active && S.b > 0 && S.goal !== gid) { toast("Finish or end your current routine first"); go("training"); return; }
+    if (S.goal !== gid || S.len !== lid) { S.goal = gid; S.len = lid; resetRun(); }
+    save(); go("plan");
+  }
+  function progCreate(o, d, per) {
+    if (progActive().length >= 3) { toast("You can run 3 plans at once. End one in My routines first."); return null; }
+    const p = { id: Date.now().toString(36), name: `${o.name} · ${(PROG_LENS.find((x) => x.d === d) || PROG_LENS[2]).name}`.slice(0, 60), src: String(o.src || "").slice(0, 40), base: o.base.slice(0, 20), days: d, per, start: today(), done: [], lvl: 0 };
+    progSave(progs().concat([p]));
+    try { RT.ev("click", { label: "plan " + d + " days" }); } catch (e) {}
+    return p;
+  }
+  // The sheet: plan length, sessions a week and (for catalog routines) the time per session.
+  function progAsk(o, d0) {
+    let d = d0 || 28, per = d === 7 ? 5 : 4;
+    const ls = (o.lens || []).filter((l) => totalMin(l.sets) != null && totalMin(l.sets) <= 120);
+    // default: the unlocked length closest to 30 minutes (a plan is played many times)
+    let li = ls.length ? ls.reduce((bi, l, i) => (lengthLocked(o.goal || {}, l) ? bi : bi < 0 || Math.abs(totalMin(l.sets) - 30) < Math.abs(totalMin(ls[bi].sets) - 30) ? i : bi), -1) : -1;
+    if (ls.length && li < 0) li = 0;
+    const seg = (id, opts, val) => `<div class="seg co-seg" role="group" id="${id}">${opts.map(([v, t, dis]) => `<button type="button" data-v="${v}" aria-pressed="${String(v) === String(val)}"${dis ? ' aria-disabled="true"' : ""}>${t}</button>`).join("")}</div>`;
+    const draw = (sh) => {
+      const min = ls.length ? totalMin(ls[li].sets) : totalMin(o.base.map((x) => ({ min: x.min }))) || 0;
+      const T = Math.max(2, Math.round(d / 7 * per)), end = new Date(Date.parse(today() + "T12:00") + (d - 1) * 864e5);
+      sh.querySelector("#pg-body").innerHTML = `
+        <div class="pg-row"><span class="small">How long</span>${seg("pg-d", PROG_LENS.map((x) => [x.d, x.name + (x.rec ? " · Recommended" : "") + (progLocked(x.d) ? " 🔒" : ""), progLocked(x.d)]), d)}</div>
+        <div class="pg-row"><span class="small">Sessions a week</span>${seg("pg-per", [3, 4, 5, 6].map((x) => [x, String(x)]), per)}</div>
+        ${ls.length ? `<div class="pg-row"><span class="small">Each session</span>${seg("pg-len", ls.map((l, i) => [i, `${l.name} · ${fmtMin(totalMin(l.sets))}`, lengthLocked(o.goal || {}, l)]), li)}</div>` : ""}
+        <p class="small" style="margin:0"><b>${T} sessions · ${fmtMin(min)} each</b> · until ${end.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })}. ${esc((PROG_LENS.find((x) => x.d === d) || {}).sub || "")} It's saved in My routines: tap Continue any day.</p>`;
+      sh.querySelectorAll("#pg-d [data-v]").forEach((b) => b.addEventListener("click", () => { if (progLocked(+b.dataset.v)) { toast("Standard unlocks 2- and 4-week plans."); return; } d = +b.dataset.v; draw(sh); }));
+      sh.querySelectorAll("#pg-per [data-v]").forEach((b) => b.addEventListener("click", () => { per = +b.dataset.v; draw(sh); }));
+      sh.querySelectorAll("#pg-len [data-v]").forEach((b) => b.addEventListener("click", () => { if (b.getAttribute("aria-disabled") === "true") { toast("Standard unlocks every length."); return; } li = +b.dataset.v; draw(sh); }));
+    };
+    if (progLocked(d)) d = 7;
+    openModal(`<h2 id="sheet-t">Train it over time</h2><p class="small" style="margin:0">${esc(o.name)}: the same time every session, a little harder every week. Your feedback after each session adjusts the next one.</p><div id="pg-body" style="display:grid;gap:12px"></div><div class="acts"><button class="pill out" type="button" data-close>Cancel</button><button class="pill" type="button" id="pg-go">Create plan and start</button></div>`, (sh, close) => {
+      draw(sh);
+      sh.querySelector("#pg-go").addEventListener("click", () => {
+        const base = ls.length ? ls[li].sets.map((b) => ({ k: b.key, min: b.min })) : o.base;
+        const p = progCreate(Object.assign({}, o, { base }), d, per); if (!p) return;
+        if (o.onMade) o.onMade(p);
+        close(); toast(`“${p.name}” saved to My routines`); progStart(p.id);
+      });
+    });
+  }
+  // after a session: count it (10+ minutes or the whole session) and remember how it felt
+  function progMark(id, lid, min, early, total) {
+    const list = progs(), p = list.find((x) => x.id === id); if (!p || p.end) return null;
+    const n = +String(lid || "").slice(1), T = progTotal(p);
+    if (!(n === progN(p))) return { p, n, counted: false, dup: true };
+    const ok = !early || min >= Math.min(10, Math.max(1, Math.round((total || 0) * .5)));
+    if (ok) { p.done = (p.done || []).concat([{ day: today(), min }]); if (progN(p) >= T) p.end = today(); progSave(list); }
+    return { p, n, counted: ok, complete: !!p.end };
+  }
+  function progFeel(id, v) {
+    const list = progs(), p = list.find((x) => x.id === id); if (!p || !p.done || !p.done.length) return;
+    p.done[p.done.length - 1].f = v;
+    const fs = p.done.map((x) => x.f).filter(Boolean);
+    if (v === "hard") p.lvl = Math.max(-1, (+p.lvl || 0) - 1);
+    else if (v === "easy" && fs.length >= 2 && fs[fs.length - 2] === "easy" && (!p.up || p.up < p.done.length - 1)) { p.lvl = Math.min(2, (+p.lvl || 0) + 1); p.up = p.done.length; }
+    progSave(list);
+  }
+  function progDoneCard(r) {
+    const el = $("done-next"); if (!el) return;
+    const p = r.p, T = progTotal(p);
+    if (!r.counted) { el.innerHTML = `<section class="nx" aria-label="Your plan"><div class="nx-h"><b>${esc(p.name)}</b><span class="small">${r.dup ? "This session already counts for your plan." : "Not counted for your plan: play at least 10 minutes or the whole session."} ${esc(progLine(p))}.</span></div><div class="nx-acts"><button class="pill" type="button" data-pg-mine>Open My routines</button></div></section>`; bindPgMine(el); return; }
+    if (r.complete) {
+      const mins = p.done.reduce((a, x) => a + (+x.min || 0), 0), f = (v) => p.done.filter((x) => x.f === v).length;
+      const f1 = (p.done[0] || {}).f, fl = (p.done[p.done.length - 1] || {}).f, FN = { easy: "Too easy", ok: "Just right", hard: "Too hard" };
+      el.innerHTML = `<section class="nx" aria-label="Plan done"><div class="nx-h"><span class="tiny">${esc(progUnit(p))} done</span><b>${esc(p.name)}</b><span class="small">${T} sessions · ${esc(fmtMin(mins))} played${f("easy") + f("hard") ? ` · ${f("easy")}× too easy, ${f("hard")}× too hard` : ""}${f1 && fl ? ` · first session: ${FN[f1]}, last: ${FN[fl]}` : ""}.</span></div>
+        <div class="row"><span class="small">How was the test?</span><div class="seg co-seg" role="group" id="pg-f">${[["easy", "Too easy"], ["ok", "Just right"], ["hard", "Too hard"]].map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="false">${t}</button>`).join("")}</div></div>
+        <div class="nx-acts"><button class="pill" type="button" id="pg-again">Next block: same sets, harder</button><button class="lnk" type="button" data-pg-mine>My routines</button></div></section>`;
+      el.querySelectorAll("#pg-f [data-v]").forEach((b) => b.addEventListener("click", () => { progFeel(p.id, b.dataset.v); el.querySelectorAll("#pg-f [data-v]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); }));
+      $("pg-again").addEventListener("click", () => progAgain(p.id));
+      bindPgMine(el); return;
+    }
+    const nx = progSets(p, progN(p)), np = progN(p);
+    const draw = (msg) => {
+      el.innerHTML = `<section class="nx" aria-label="Your plan"><div class="nx-h"><span class="tiny">Session ${r.n + 1} of ${T} done</span><b>${esc(p.name)}</b><span class="small">Next: ${esc(progLine(p))}. ${esc(msg || PROG_TIP[nx.ph])}</span></div>
+        <div class="sbar" aria-hidden="true">${Array.from({ length: T }, (_, i) => `<i style="flex:1;background:${i < np ? "var(--done, #30d158)" : "rgba(255,255,255,.14)"}"></i>`).join("")}</div>
+        <div class="row"><span class="small">How was it?</span><div class="seg co-seg" role="group" id="pg-f">${[["easy", "Too easy"], ["ok", "Just right"], ["hard", "Too hard"]].map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${(p.done[p.done.length - 1] || {}).f === v}">${t}</button>`).join("")}</div></div>
+        <div class="nx-acts"><button class="lnk" type="button" data-pg-mine>It waits in My routines and on Today</button></div></section>`;
+      el.querySelectorAll("#pg-f [data-v]").forEach((b) => b.addEventListener("click", () => {
+        const before = +p.lvl || 0; progFeel(p.id, b.dataset.v);
+        const q = progs().find((x) => x.id === p.id) || p; Object.assign(p, q);
+        const lv = +q.lvl || 0;
+        draw(lv > before ? "Two sessions too easy: the next ones get faster." : lv < before ? "Too hard: the next session is calmer." : b.dataset.v === "easy" ? "Once more too easy and the plan gets faster." : "Noted. The plan stays on track.");
+      }));
+      bindPgMine(el);
+    };
+    draw();
+  }
+  function bindPgMine(el) { el.querySelectorAll("[data-pg-mine]").forEach((b) => b.addEventListener("click", () => { go("goal"); setTimeout(() => { const e = $("h-my"); if (e) e.scrollIntoView({ behavior: anim() ? "smooth" : "auto", block: "start" }); }, 80); })); }
+  function progAgain(id) {
+    const p = progs().find((x) => x.id === id); if (!p) return;
+    const n = progCreate({ name: p.name.replace(/ · (7 days|2 weeks|4 weeks)$/, ""), src: p.src, base: p.base }, +p.days, +p.per); if (!n) return;
+    const list = progs(), q = list.find((x) => x.id === n.id); if (q) { q.lvl = Math.min(2, (+p.lvl || 0) + 1); progSave(list); }
+    toast(`“${n.name}” started`); progStart(n.id);
+  }
+  function progEnd(id) {
+    const p = progs().find((x) => x.id === id); if (!p) return;
+    openModal(`<h2 id="sheet-t">${p.end ? "Remove this plan?" : "End this plan?"}</h2><p class="small">${esc(p.name)} · ${esc(progLine(p))}. Your minutes stay on the leaderboard and in your stats.</p><div class="acts"><button class="pill out" type="button" data-close>Keep it</button><button class="pill" type="button" id="pg-end">${p.end ? "Remove" : "End plan"}</button></div>`, (sh, close) => {
+      sh.querySelector("#pg-end").addEventListener("click", () => { progSave(progs().filter((x) => x.id !== id)); if (S.goal === "prog-" + id && !(S.active && S.b > 0)) { S.goal = null; S.len = null; resetRun(); save(); } close(); buildMy(); toast("Plan removed"); });
+    });
+  }
+  function progCardsHTML() {
+    return progs().slice().sort((a, b) => (!!a.end - !!b.end)).map((p) => {
+      const T = progTotal(p), n = progN(p), beh = progBehind(p);
+      const bar = `<span class="pg-bar" aria-hidden="true">${Array.from({ length: T }, (_, i) => `<i class="${i < n ? "on" : ""}${i % p.per === 0 && i ? " wk" : ""}"></i>`).join("")}</span>`;
+      const nxt = !p.end ? (progGoal(p.id) || {}).lengths : null, l = nxt ? nxt[Math.min(n, T - 1)] : null;
+      return `<div class="goal g-my g-prog"><svg class="gi" aria-hidden="true"><use href="#i-up"/></svg><span style="display:grid;gap:10px"><span class="pp-chip">${esc(progUnit(p))}</span><span class="gt">${esc(p.name)}</span><span class="gd">${esc(progLine(p))}${l ? ` · ${esc(fmtMin(totalMin(l.sets) || 0))}` : ""}</span>${bar}${beh >= 2 ? `<span class="small">${beh} sessions behind. No catch-up needed: just play the next one.</span>` : ""}<span class="my-card-acts">${p.end ? `<button class="pill sm" type="button" data-pg-again="${esc(p.id)}">Next block</button><button class="pill sm out" type="button" data-pg-end="${esc(p.id)}">Remove</button>` : `<button class="pill sm" type="button" data-pg-go="${esc(p.id)}">${n ? "Continue" : "Start"}</button><button class="pill sm out" type="button" data-pg-end="${esc(p.id)}">End plan</button>`}</span></span></div>`;
+    }).join("");
+  }
+  function bindProgCards(box) {
+    box.querySelectorAll("[data-pg-go]").forEach((b) => b.addEventListener("click", () => progStart(b.dataset.pgGo)));
+    box.querySelectorAll("[data-pg-end]").forEach((b) => b.addEventListener("click", () => progEnd(b.dataset.pgEnd)));
+    box.querySelectorAll("[data-pg-again]").forEach((b) => b.addEventListener("click", () => progAgain(b.dataset.pgAgain)));
+  }
+  // routine length page: "Or train it over time"
+  function progLenHTML(z) {
+    return `<h2 class="d-m" style="margin:56px 0 6px">Or train it over time.</h2><p class="small" style="margin:0 0 20px">The same routine as a plan: a little harder every week, saved in My routines.</p>
+      <div class="lens">${PROG_LENS.map((x) => `<button type="button" class="len pg-len${progLocked(x.d) ? " locked" : ""}" data-pg-d="${x.d}"><span class="small">${esc(x.name)}${progLocked(x.d) ? ' <span class="lock">🔒 <b>Standard</b></span>' : ""}</span><span><span class="stat">${esc(x.name === "7 days" ? "1 week" : x.name)}</span><br><span class="small">${esc(x.sub)}</span>${x.rec ? '<span class="len-tag">Recommended</span>' : ""}</span></button>`).join("")}</div>`;
+  }
+  // Personal Plan result: recommend 4 weeks
+  function progOfferHTML(c) {
+    if (!c || !Array.isArray(c.sets) || !c.sets.length || c.title === "Cup warm-up") return "";
+    const made = c.progId && progs().some((p) => p.id === c.progId);
+    if (made) return `<div class="co-save saved pg-offer"><svg class="gi" aria-hidden="true"><use href="#i-up"/></svg><span><b>Plan created</b><span class="tiny">It waits in My routines. Tap Continue any day.</span></span><button class="pill sm out" type="button" data-pg-mine>Open My routines</button></div>`;
+    return `<div class="co-save pg-offer"><svg class="gi" aria-hidden="true"><use href="#i-up"/></svg><span><b>Recommended: train this for 4 weeks</b><span class="tiny">Same focus, a little harder every week. Saved in My routines.</span></span><span class="pg-offer-b"><button class="pill sm" type="button" data-pg-coach="28">4 weeks</button><button class="pill sm out" type="button" data-pg-coach="14">2 weeks</button><button class="pill sm out" type="button" data-pg-coach="7">7 days</button></span></div>`;
+  }
+  function bindProgOffer(root) {
+    if (!root) return;
+    bindPgMine(root);
+    root.querySelectorAll("[data-pg-coach]").forEach((b) => b.addEventListener("click", () => {
+      const c = store.get(COACH_KEY, null); if (!c || !Array.isArray(c.sets)) return;
+      if (progLocked(+b.dataset.pgCoach)) { toast("Standard unlocks 2- and 4-week plans."); go("plans"); return; }
+      const name = c.title && c.title !== "Your routine" ? c.title : "Personal Plan";
+      progAsk({ name, src: "coach", base: c.sets.filter((x) => SETS[x.k]).map((x) => ({ k: x.k, min: x.min, label: x.label || "", why: x.why || "" })), onMade: (p) => { const cur = store.get(COACH_KEY, null); if (cur) { cur.progId = p.id; store.set(COACH_KEY, cur); } } }, +b.dataset.pgCoach);
+    }));
+  }
+  // Today: the next session of the newest running plan
+  function progToday() {
+    const a = progActive(); if (!a.length) return null;
+    const p = a[a.length - 1], g = progGoal(p.id); if (!g) return null;
+    const l = g.lengths[Math.min(progN(p), progTotal(p) - 1)];
+    const doneToday = (p.done || []).some((x) => x.day === today());
+    return { p, l, doneToday };
+  }
   function nextBuild(fb, min) {
     const died = fb.died && fb.died !== "none" ? fb.died : "", N = COACH.NICE;
     const hist = store.get(NEXT_HIST, []).filter((h) => h.day >= nxDay(-7) && h.day !== today());
@@ -6226,13 +6462,14 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     shareLast = { name: z.name, sets: bl0.length, done: Math.max(doneN, 1), min: realMin, counted: false };
     rmDone = { at: Date.now(), name: z.name, min: realMin, counted: false };
     if ($("done-share")) $("done-share").innerHTML = "";
+    const pg = /^prog-/.test(playedGoal) && !empty ? progMark(playedGoal.slice(5), S.len, realMin, early, totalMin(bl0)) : null;
     const keep = { goal: S.goal, len: S.len, cup: S.cup };
     S = Object.assign(fresh(), keep); store.del(KEY);
     pushOverlay(true); watchGames();
     cloudPush();
     go("done");
     const ctx = { min: realMin, full: !early, sets: doneN, hr, firstToday };
-    nextCard(empty ? null : { min: realMin, coach: playedGoal === "coach" });
+    if (pg) progDoneCard(pg); else nextCard(empty || /^prog-/.test(playedGoal) ? null : { min: realMin, coach: playedGoal === "coach" });
     if (guest) {
       $("done-check").innerHTML = `<div class="vcheck"><span class="vc-tag wait">Played as guest</span><b>${realMin >= 1 ? esc(fmtMin(realMin)) + " played" : "Nice start"}</b><span class="small">Sign in with Discord to count your next routine on the leaderboard, get your Elo and keep your stats on every device. Free.</span><button class="pill" type="button" id="guest-in" style="margin-top:12px">Sign in with Discord</button></div>`;
       const gi = $("guest-in"); if (gi) gi.addEventListener("click", () => askSignIn("home"));
@@ -8550,11 +8787,13 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     else { rName = "Pick today's routine"; rSub = "From 15 minutes. Quick Start is a good first step."; rBtn = "Choose a routine"; rAct = "pick"; }
     // "Your next session": the plan built after the last routine waits here (not while another routine runs)
     const nxp = !(S.active && l) ? nextDue() : null;
+    const pgt = !(S.active && l) && !nxp ? progToday() : null;
+    if (pgt) { rName = pgt.p.name; rSub = pgt.doneToday ? `Done today. Next: ${progLine(pgt.p)}` : progLine(pgt.p); rBtn = progN(pgt.p) ? "Continue plan" : "Start plan"; rAct = "prog"; rSets = pgt.l.sets; }
     if (nxp) { rName = "Your plan for today"; rSub = nxp.why || "Built after your last session."; rBtn = "Start my plan"; rAct = "next"; rSets = nxp.sets.filter((x) => SETS[x.k]).map((x) => ({ name: nxSetName(x), min: x.min })); }
     const wm = window.ReplineWarm ? ReplineWarm.quickMinutes() : 3;
     const steps = [
       { k: "warm", c: "var(--warmc)", name: "Warm up your hands", len: wm + " min", sub: "Fingers, wrists, shoulders. Cold hands miss edits.", fin: ds.warm, skip: ds.warmSkip, btn: "Start warm-up", alt: '<button class="lnk" type="button" data-day="warmskip">Skip today</button>' },
-      { k: "routine", c: "var(--c1)", name: rName, len: rSets.length && totalMin(rSets) != null ? fmtMin(totalMin(rSets)) : "", sub: rSub, fin: t && !nxp, btn: rBtn, act: rAct, sets: rSets, alt: '<button class="lnk" type="button" data-day="pick">' + (rAct === "pick" ? "Quick Start · 15 min" : "Change routine") + "</button>" },
+      { k: "routine", c: "var(--c1)", name: rName, len: rSets.length && totalMin(rSets) != null ? fmtMin(totalMin(rSets)) : "", sub: rSub, fin: t && !nxp && !(pgt && !pgt.doneToday), btn: rBtn, act: rAct, sets: rSets, alt: '<button class="lnk" type="button" data-day="pick">' + (rAct === "pick" ? "Quick Start · 15 min" : "Change routine") + "</button>" },
       { k: "cool", c: "var(--calmc)", name: "Cool down", len: "1–2 min", sub: "Cyclic sighing after you play. Brings your heart rate down.", fin: ds.cool, btn: "Start breathing" }
     ];
     if (cupToday) {
@@ -8584,6 +8823,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       else if (a === "continue") go("training");
       else if (a === "cupwarm") cupWarm();
       else if (a === "next") nextStart();
+      else if (a === "prog" && pgt) progStart(pgt.p.id);
       else if (a === "again") { if (S.goal !== last.goal || S.len !== last.len) { S.goal = last.goal; S.len = last.len; resetRun(); } save(); go("plan"); }
       else if (a === "pick") go(rAct === "pick" && b.classList.contains("lnk") ? "quick" : "goal");
       else if (a === "cool") { store.set("rl.cool", today()); try { sessionStorage.setItem("rl.mindPick", "sigh"); } catch (e) {} go("mind"); }
