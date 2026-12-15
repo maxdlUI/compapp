@@ -2,6 +2,31 @@
 
 Running log for the daily TikTok task. Read it before each new video, add what you learn after each analysis. Newest on top.
 
+## Self-review before every video (owner's rule, 10 Dec 2026)
+
+Before the storyboard goes to the owner, check the whole video against this list. Fix each failed point first, and put the check in the storyboard. A video the owner calls flat has failed this check.
+
+1. **Frame 1 with sound off:** would a Fortnite player who has never heard of Repline understand, in under 1 s, what this is for and why it concerns them? They need to see Fortnite (gameplay, a map, a known moment) and read a hook of 7 words or fewer that names their problem or a payoff ("Cold hands = lost first fight", "Stop freebuilding for hours", "Cup tonight?").
+2. **Purpose in the first 2 s:** say plainly what the thing is ("a training plan for your weak spot"), never a bare feature name ("Your plan", "Personal Plan").
+3. **Repline is the answer, not the topic.** The video starts with the player's problem, then the app solves it. No brand opening and no logo outro.
+4. **Payoff before the middle.** At most 15 s and one idea. The end loops back to the start.
+5. **The voice says the hook in the first second**, the same words as the text.
+6. **A reason to save and a reason to comment**, both tied to the content (a number, a choice, "what's your weak spot?").
+7. **Compare with the 3 best videos in this log** (views, saves): what do they do in frames 0–1 that this one doesn't?
+
+## 10 Dec 2026: why "Your plan in 10 seconds" did not work (owner's feedback)
+
+- The hook "Your plan in 10 seconds" does not say what the plan is for or why a Fortnite player needs it. The first frame shows a stopwatch and text, no Fortnite. Fails points 1–3.
+- 19 s with the payoff (the finished routine) only at about 7 s. Fails point 4.
+- Better version: frame 1 = Fortnite clip + "Your edits are slow? Type it." Then the routine builds itself on that weak spot, then "Save it for tonight" plus "What's your weak spot?". 12–14 s.
+- The "Repline on Windows" spec ad (`flow/`, 10 Dec) has the same weakness: it opens on the app window with "Today". As it is, it suits a paid ad or a Discord/website post, not an organic TikTok. For TikTok, open with the overlay over the game plus a hook.
+
+## 9 Dec 2026: "Cup tonight? Your last hour" (cup day minute by minute)
+
+- After ~31 h (owner's screenshot): **5,806 views, 218 likes, 95 saves (1.6 %), 73 shares (1.3 %), 7 comments, 11 new followers**, avg watch 10.9 s of 15.6 s (70 %), **36.6 % to the end** (best so far; box breathing 20.7 %). One spike of ~2.6K/h early.
+- Why it worked: a timeline with a big clock gives a reason to keep watching ("what happens at 6:00?"), full-screen gameplay the whole time, 15.6 s. Shares are our highest: people send it to their cup duo.
+- Saves are lower than the follow-along tools (4-5 %). Next: keep the clock/timeline format and add a part people want to come back to (a list or a tool), keep ≤ 16 s, and a question that is easy to answer ("What time is your cup?" got 7 comments).
+
 ## 8 Dec 2026: "Cold hands = lost first fight" (30 s hand warm-up)
 
 - After ~44 h (owner's screenshot): **1,414 views, 84 likes, 73 saves (5.2 %), 23 shares, 4 comments, 4 new followers**, avg watch 8.7 s of 18.8 s (46 %), 17.4 % to the end. One spike around hour 9 (~300/h).
@@ -41,7 +66,13 @@ Running log for the daily TikTok task. Read it before each new video, add what y
 
 | Date | Video | Length | Views | Likes | Saves | Notes |
 |---|---|---|---|---|---|---|
-| 8 Dec | Cup day minute by minute (6:00 PM hook, 5:15 hands, 5:20 edits + 1v1s, 5:55 same settings, 5:59 one breath, 6:00 queue, "What time is your cup?"; full-screen gameplay, big clock top left; `out/2026-12-08-cup-day.mp4`) | 15.6 s | – | – | – | new Drive clips (folder `fortnitre`, 2 + 4 Dec): c5 20.0, c7 9.0 + 1.0, c4 3.0, c3 0.3; voice Liam one take |
+| 14 Dec | Hot take (ragebait): "If your warm-up is longer than 15 min, you're throwing." → 3 h box fights counter → grey freeze "Cooked before game 1." → real Cup warm-up Short (5 × 3 min, ticks) → "Agree or cope?"; `hot-take/` | 15.0 s | – | – | – | c1 5.0, c4 11.0, freeze c4 12.96, c4 25.0 blur, c1 13.0 blur; voice Liam one take 1.32x |
+| 13 Dec | Going pro v2 (owner: v1 opening unclear). "Let me guess. You want to grind every day…" → "What you actually do: 6 h Creative. No plan." hours counter → grey freeze "Still stuck.", then plan, overlay timer, 7 days, leaderboard; end "What day do you quit?" | 15.1 s | – | – | – | c5 1.0, c3 12.0, freeze, c3 25.0 blur, c5 24.0, c5 28.0 blur, c3 14.0 blur, c5 31.0; voice Liam, new intro take 1.35x |
+| 13 Dec | Going pro. Attempt #47 (irony: Day 1, fails Day 2–4, reset to attempt #48 in grey, then Personal Plan typing, overlay timer over game, 7 days ticked, weekly leaderboard climb; end "What attempt are you on?" = easy personal number to comment; `going-pro/`) | 14.8 s | – | – | – | c5 1.0, c3 12.0, c5 17.0 (lobby), c3 20.0 (freeze), c3 25.0 blur, c5 24.0, c5 28.0 blur, c3 14.0 blur, c5 31.0; voice Liam one take 1.32x |
+| 12 Dec | My pro cup warm-up (irony: 5 bad habits with checks + clock 5:45→6:00, "Placed 87th." freeze in grey, then "What works · 15 min" 3 rows, "Be honest. What's yours?"; `pro-warmup/`, overlay Playwright over ffmpeg cuts) | 15.0 s | – | – | – | c7 16.0, c6 1.0/7.0/10.0/18.0, c6 26.0 (queue screen), c1 30.0 + 0.2, c4 22.0, c7 25.0; voice Liam one take, 1.2x |
+| 11 Dec | Lost the fight? Breathe like this (one cyclic sigh as a follow-along: fight hook full screen, gameplay blurs and slows, orb 2 s in / 1 s in again / 6 s out with count and ring, "Cyclic sigh · Stanford study, 2023", end "Did it work?" + save line + small Repline chip; `lost-fight/`, overlay rendered in Playwright over ffmpeg-cut clips) | 13.7 s | – | – | – | c2 35.55–37.65 (stop before the kill feed name at 37.75), c1 21.6–23.85 at 0.25x blurred, c2 32.0–34.6; voice Liam one take; beat only in hook and end, pad + breath noise in the middle |
+| 9 Dec | Your plan in 10 seconds (pure motion graphics of the Personal Plan: hook + stopwatch, request types itself, 5 sets fly in with colored map pictures, stopwatch stops at 7.1 s, then Repline Bot tips and a question with a real answer; HTML rendered frame by frame at 60 fps, `plan10/`, `out/2026-12-09-plan-10s.mp4`) | 19 s | – | – | – | first motion-graphics video (owner's wish); voice Liam one take (only the headlines), own 128 bpm beat + kit SFX |
+| 8 Dec | Cup day minute by minute (6:00 PM hook, 5:15 hands, 5:20 edits + 1v1s, 5:55 same settings, 5:59 one breath, 6:00 queue, "What time is your cup?"; full-screen gameplay, big clock top left; `out/2026-12-08-cup-day.mp4`) | 15.6 s | 5,806 | 218 | 95 | new Drive clips (folder `fortnitre`, 2 + 4 Dec): c5 20.0, c7 9.0 + 1.0, c4 3.0, c3 0.3; voice Liam one take |
 | 6 Dec | 30 s hand warm-up (follow-along like box breathing: dark screen, the Repline 3D hand doing 4 moves × 3.5 s, countdown, "Save this", loops; `hand-warmup/`) | 18.8 s | 1,414 | 84 | 73 | hook "Cold hands = lost first fight" in frame 1, voice Liam |
 | 30 Nov | Rate these edits 1–10 (Edits Part 3) | 13.7 s | – | – | – | g3 28.6/30.9/9.0, g2 35.3, g1 0.6/30.0 |
 | 28 Nov | Focus Cue (fight makes you forget, Repline calls it out; cursor + camera, real in-game cue clip; `gen_cue.py`) | 17 s | – | – | – | g1 14.0 / 0.2 / 26.0 (3x replay) / 27.6 / 28.65 half speed |
@@ -51,6 +82,10 @@ Running log for the daily TikTok task. Read it before each new video, add what y
 
 ## Clip windows already used
 
+- 14 Dec (Hot take): c1 5.0–8.9, c4 11.0–13.0, c4 12.96 (freeze), c4 25.0–30.6, c1 13.0–15.2. c1 33–34 shows an elimination popup: avoid.
+- 12 Dec (Pro warm-up): c7 16.0–17.3, c6 1.0–2.2, 7.0–8.7, 10.0–10.9, 18.0–19.8, 26.0–27.8, c1 30.0–31.1, 0.2–2.0, c4 22.0–23.2, c7 25.0–26.1. c6 21–22 shows "ELIMINATED BY <name>": never use.
+
+- 11 Dec (Lost the fight): c2 35.55–37.65, c2 32.0–34.6, c1 21.6–23.85. c2 37.75+ shows "KNOCKED DOWN <name>" in the middle: never use.
 - New Drive clips (subfolder `fortnitre`, c1–c7 = files in list order, 2 Dec 18.50 … 4 Dec 19.14): 8 Dec used c5 20.0–22.4 (build battle), c7 9.0–10.4 (edits), c7 1.0–2.3 (1v1, opponent close), c4 3.0–5.9 (piece control), c3 0.3–2.95 (realistics fight). c2 8–13 / c3 35–40 show the scoreboard with player names: never use. c5 10–11, 36–37 and c6 22–24, 35–36 are black screens.
 
 - g3 (edit wall, "Fortnite 2026.11.26 - 20.50.18.04.DVR.mp4"): 16.3–21.3

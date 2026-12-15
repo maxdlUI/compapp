@@ -94,11 +94,16 @@ function createMain() {
   win.loadFile(path.join(__dirname, "app", "index.html"));
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/.test(url)) shell.openExternal(url); return { action: "deny" }; });
   win.webContents.on("will-navigate", (e, url) => { if (/^https?:/.test(url)) { e.preventDefault(); shell.openExternal(url); } else if (!/^file:/.test(url)) e.preventDefault(); }); // never javascript:, data: or other schemes
+  // 1.45.0: tell the page when nobody can see it (minimized, hidden, or in the background), so decoration can rest.
+  // backgroundThrottling is off for the timer, which also keeps the page's own "hidden" state from changing.
+  const sendWin = () => { if (win) win.webContents.send("win:state", { min: win.isMinimized() || !win.isVisible(), focus: win.isFocused() }); };
+  ["minimize", "restore", "hide", "show", "blur", "focus"].forEach((ev) => win.on(ev, sendWin));
   win.on("closed", () => { win = null; app.quit(); });
 }
 
 /* ---------- Overlay window ---------- */
-function overlaySize() { const k = SIZES[overlaySettings.size] || 1; return { w: Math.round(BASE.w * k), h: Math.round(BASE.h * k), k }; }
+let musicRow = false; // 1.45.0: the overlay grows by one line while it shows the song
+function overlaySize() { const k = SIZES[overlaySettings.size] || 1; return { w: Math.round(BASE.w * k), h: Math.round((BASE.h + (musicRow ? 30 : 0)) * k), k }; }
 function presetPoint(pos, w, h) {
   const a = screen.getPrimaryDisplay().workArea;
   const col = pos[1] === "l" ? 0 : pos[1] === "c" ? 1 : 2;
@@ -307,23 +312,108 @@ function setMoving(on) {
   if (moving) overlay.showInactive();
 }
 
-/* ---------- Hotkeys that work while the game is in front ---------- */
-const HOTKEYS = { "CommandOrControl+Shift+B": "breath", "CommandOrControl+Shift+H": "head", "CommandOrControl+Shift+Space": "toggle", "CommandOrControl+Shift+N": "next", "CommandOrControl+Shift+R": "restart", "CommandOrControl+Shift+O": "overlay", "CommandOrControl+Shift+E": "end", "CommandOrControl+Shift+1": "cueYes", "CommandOrControl+Shift+2": "cueNo" };
+/* ---------- Hotkeys that work while the game is in front ----------
+   1.45.0: every key can be changed in Settings → Keybinds (saved in keys.json). An empty key means off. */
+const KEY_DEFAULTS = {
+  toggle: "CommandOrControl+Shift+Space", next: "CommandOrControl+Shift+N", restart: "CommandOrControl+Shift+R", end: "CommandOrControl+Shift+E",
+  overlay: "CommandOrControl+Shift+O", breath: "CommandOrControl+Shift+B", head: "CommandOrControl+Shift+H",
+  cueYes: "CommandOrControl+Shift+1", cueNo: "CommandOrControl+Shift+2",
+  mPlay: "CommandOrControl+Shift+M", mNext: "CommandOrControl+Shift+.", mPrev: "CommandOrControl+Shift+,", mUp: "CommandOrControl+Shift+Up", mDown: "CommandOrControl+Shift+Down"
+};
+let keyMap = { ...KEY_DEFAULTS }, keyFile = null, keyFailed = [];
+const ACCEL = /^((CommandOrControl|Alt|Shift)\+){1,3}([A-Z0-9]|F([1-9]|1[0-9]|2[0-4])|Up|Down|Left|Right|Space|Tab|Home|End|PageUp|PageDown|Insert|Delete|Backspace|Enter|Plus|[,.\/;'\[\]\\`=-]|num[0-9])$/;
+const validAccel = (a) => typeof a === "string" && ACCEL.test(a) && /(CommandOrControl|Alt)\+/.test(a) && new Set(a.split("+").slice(0, -1)).size === a.split("+").length - 1;
+function keysLoad() {
+  keyFile = path.join(app.getPath("userData"), "keys.json");
+  try { const k = JSON.parse(fs.readFileSync(keyFile, "utf8")); for (const n of Object.keys(KEY_DEFAULTS)) if (n in k && (k[n] === "" || validAccel(k[n]))) keyMap[n] = k[n]; } catch (e) {}
+}
 function registerHotkeys() {
   globalShortcut.unregisterAll();
+  keyFailed = [];
   if (!overlaySettings.hotkeys) return;
-  for (const [accel, name] of Object.entries(HOTKEYS)) {
+  const used = new Set();
+  for (const [name, accel] of Object.entries(keyMap)) {
+    if (!accel || used.has(accel)) continue;
+    used.add(accel);
     try {
-      globalShortcut.register(accel, () => {
+      const ok = globalShortcut.register(accel, () => {
         if (name === "breath") { toggleBreath(); return; }
         if (name === "head") { toggleBreath("between"); return; }
         if (name === "overlay") { overlaySettings.enabled = !overlaySettings.enabled; saveSettings(); updateOverlayVisibility(); if (win) win.webContents.send("overlay:settings", overlaySettings); return; }
         if (name === "end" && win) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); }
         if (win) win.webContents.send("hotkey", name);
       });
-    } catch (e) {}
+      if (!ok) keyFailed.push(name);
+    } catch (e) { keyFailed.push(name); }
   }
 }
+ipcMain.handle("keys:get", () => ({ keys: { ...keyMap }, defaults: { ...KEY_DEFAULTS }, failed: keyFailed.slice(), on: !!overlaySettings.hotkeys }));
+ipcMain.handle("keys:set", (_e, m) => {
+  if (m && typeof m === "object") for (const n of Object.keys(KEY_DEFAULTS)) if (n in m && (m[n] === "" || validAccel(m[n]))) keyMap[n] = m[n];
+  try { fs.writeFileSync(keyFile, JSON.stringify(keyMap, null, 2)); } catch (e) {}
+  registerHotkeys();
+  return { keys: { ...keyMap }, defaults: { ...KEY_DEFAULTS }, failed: keyFailed.slice(), on: !!overlaySettings.hotkeys };
+});
+// While the player records a new key in Settings, the old global keys must not fire.
+ipcMain.on("keys:pause", (_e, on) => { if (on) globalShortcut.unregisterAll(); else registerHotkeys(); });
+
+/* ---------- Music (1.45.0) ----------
+   The player picks one folder; Repline lists the MP3 files in it (subfolders included) and plays them in the app.
+   Only that folder is read, nothing is uploaded. The folder is saved in music.json. */
+const { pathToFileURL } = require("url");
+let musicFile = null, music = { root: "" };
+function musicLoad() { musicFile = path.join(app.getPath("userData"), "music.json"); try { music = { root: "", ...JSON.parse(fs.readFileSync(musicFile, "utf8")) }; } catch (e) {} }
+function musicSave() { try { fs.writeFileSync(musicFile, JSON.stringify(music)); } catch (e) {} }
+function musicScan() {
+  const root = music.root, out = [];
+  if (!root) return { root: "", files: [] };
+  try { if (!fs.statSync(root).isDirectory()) return { root, files: [], missing: true }; } catch (e) { return { root, files: [], missing: true }; }
+  const walk = (dir, depth) => {
+    if (depth > 8 || out.length >= 5000) return;
+    let ents = [];
+    try { ents = fs.readdirSync(dir, { withFileTypes: true }); } catch (e) { return; }
+    for (const d of ents) {
+      if (out.length >= 5000) return;
+      if (d.name.startsWith(".")) continue;
+      const full = path.join(dir, d.name);
+      if (d.isDirectory()) walk(full, depth + 1);
+      else if (d.isFile() && /\.mp3$/i.test(d.name)) {
+        try { const st = fs.statSync(full); out.push({ rel: path.relative(root, full).split(path.sep).join("/"), size: st.size, mtime: Math.round(st.mtimeMs), url: pathToFileURL(full).href }); } catch (e) {}
+      }
+    }
+  };
+  walk(root, 0);
+  return { root, files: out };
+}
+function musicPath(rel) {
+  if (!music.root || typeof rel !== "string") return null;
+  const full = path.resolve(music.root, rel);
+  const r = path.relative(music.root, full);
+  if (!r || r.startsWith("..") || path.isAbsolute(r) || !/\.mp3$/i.test(full)) return null;
+  return full;
+}
+ipcMain.handle("music:get", () => ({ root: music.root, name: music.root ? path.basename(music.root) : "" }));
+ipcMain.handle("music:pick", async () => {
+  const r = await dialog.showOpenDialog(win, { title: "Choose your music folder", properties: ["openDirectory"] });
+  if (r.canceled || !r.filePaths[0]) return null;
+  music = { root: r.filePaths[0] }; musicSave();
+  return musicScan();
+});
+ipcMain.handle("music:scan", () => { try { return musicScan(); } catch (e) { ulog("music scan failed", e); return { root: music.root, files: [] }; } });
+ipcMain.handle("music:forget", () => { music = { root: "" }; try { fs.unlinkSync(musicFile); } catch (e) {} return true; });
+// Start and end of one file, for the title, artist and length (ID3 tags). Read-only, inside the chosen folder only.
+ipcMain.handle("music:head", (_e, rel) => {
+  const full = musicPath(rel); if (!full) return null;
+  let fd = null;
+  const part = (pos, n) => { const b = Buffer.alloc(Math.max(0, n)); const got = n > 0 ? fs.readSync(fd, b, 0, n, pos) : 0; return new Uint8Array(b.subarray(0, got)); };
+  try {
+    fd = fs.openSync(full, "r");
+    const size = fs.fstatSync(fd).size, first = part(0, Math.min(10, size));
+    const ss = (i) => ((first[i] & 127) << 21) | ((first[i + 1] & 127) << 14) | ((first[i + 2] & 127) << 7) | (first[i + 3] & 127);
+    const audioAt = first.length === 10 && first[0] === 73 && first[1] === 68 && first[2] === 51 ? 10 + ss(6) + (first[5] & 16 ? 10 : 0) : 0;
+    return { size, audioAt, tag: audioAt ? part(0, Math.min(audioAt, 65536, size)) : first, frame: part(audioAt, Math.min(4096, size - audioAt)), tail: size >= 128 ? part(size - 128, 128) : null };
+  } catch (e) { return null; } finally { try { if (fd != null) fs.closeSync(fd); } catch (e) {} }
+});
 
 /* ---------- IPC ---------- */
 ipcMain.handle("overlay:get", () => ({ ...overlaySettings, displays: screen.getAllDisplays().length }));
@@ -386,6 +476,8 @@ ipcMain.handle("auth:discord", (_e, url) => new Promise((resolve) => {
 
 ipcMain.on("overlay:state", (_e, state) => {
   lastState = state && typeof state === "object" ? state : { active: false };
+  const mr = !!(lastState.music && lastState.music.show);
+  if (mr !== musicRow) { musicRow = mr; applyOverlayLook(); }
   sendOverlay();
   updateOverlayVisibility();
   updateRpc();
@@ -598,6 +690,7 @@ app.on("second-instance", () => { if (win) { if (win.isMinimized()) win.restore(
 app.whenReady().then(() => {
   Menu.setApplicationMenu(null);
   loadSettings();
+  keysLoad(); musicLoad();
   app.setAppUserModelId("gg.repline.app");
   remLoad(); setInterval(remTick, 30000);
   kvLoad();

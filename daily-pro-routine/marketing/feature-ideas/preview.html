@@ -1,0 +1,156 @@
+<title>20 new features</title>
+<meta name="claude:search" content="Twenty new feature drafts for Repline, a Fortnite training app: readiness check, pulse check with the phone camera, auto warm-up when Fortnite starts, focus lock, PC check, speedrun splits for Creative maps, Game IQ quiz, pledges, season goal path, training load, cool-down, body log, patch drills, coach link, weekly bounty, posture check, aim fingerprint, cup countdown, adaptive routine, chat picks the drill.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday product catalogue for the owner
+   IDEA a wall of app screens: each idea is shown as the screen the player would see, then how it works
+   PICTURE every card opens with a small live mock of the feature's key screen
+   COLOUR black ground, #f5f5f7 ink, greys; green only for "done/good", red only for warnings
+   TYPE Barlow 800 + Barlow, JetBrains Mono for numbers in mocks
+   LAYOUT laptop: top-3 strip, filter row, 3-column grid; phone: one column */
+:root{color-scheme:dark;--bg:#000;--ink:#f5f5f7;--mut:#8e8e93;--line:#232326;--card:#0e0e10;--mock:#18181b;--ok:#30d158;--bad:#ff453a}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{max-width:1240px;margin:0 auto;padding-block:32px 60px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font-weight:800;font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 24px;max-width:72ch}
+.top3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:26px}
+@media(max-width:820px){.top3{grid-template-columns:minmax(0,1fr)}}
+.t{border:1px solid #3a3a3e;border-radius:16px;padding:14px 16px;background:linear-gradient(160deg,#1a1a1d,#0b0b0c)}
+.t small{color:var(--mut);font-weight:600}.t b{display:block;font-size:20px;margin:2px 0}.t span{color:#c7c7cc;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips button{font:600 14px Barlow,sans-serif;color:var(--ink);background:#1c1c1e;border:1px solid #2c2c2e;border-radius:99px;padding:7px 14px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:#000;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{background:var(--mock);border-radius:12px;padding:14px;min-height:118px;display:flex;flex-direction:column;justify-content:center;gap:6px;border:1px solid #26262a}
+.m .big{font:700 34px/1 'JetBrains Mono',monospace;letter-spacing:-.03em}
+.m .lbl{color:var(--mut);font-size:13px}
+.m .ln{display:flex;justify-content:space-between;gap:10px;font:500 14px 'JetBrains Mono',monospace}
+.m .btn{align-self:flex-start;background:var(--ink);color:#000;font-weight:700;font-size:13px;border-radius:99px;padding:5px 12px}
+.bar{height:8px;border-radius:9px;background:#2c2c2e;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.hd h3{margin:0;font-size:20px;letter-spacing:-.01em}.no{color:var(--mut);font:700 13px 'JetBrains Mono',monospace}
+.one{margin:0;color:#e5e5ea}
+.c ul{margin:0;padding-left:18px;color:#c7c7cc;font-size:15px}.c li{margin:3px 0}
+.why{font-size:14px;color:var(--mut);margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tags span{font-size:12px;font-weight:600;border:1px solid #2c2c2e;border-radius:99px;padding:2px 9px;color:#c7c7cc}
+.foot{color:var(--mut);font-size:14px;margin-top:28px;max-width:80ch}
+</style>
+
+<div class="band">
+<h1>20 new features</h1>
+<p class="sub">Each one is something Repline does not have yet and that was not suggested before. The grey box shows what the player would see. Effort: S = a day, M = a few days, L = a week or more. All run on what we already have (Supabase, Gemini free tier, desktop app), so nothing costs money unless a card says so.</p>
+
+<div class="top3">
+ <div class="t"><small>My pick 1</small><b>03 · Launch detect</b><span>Fortnite starts, Repline offers the warm-up. Turns the routine into a habit without the player remembering it.</span></div>
+ <div class="t"><small>My pick 2</small><b>01 · Readiness check</b><span>30 seconds tell you if today is a hard or a light day. No other Fortnite tool does this.</span></div>
+ <div class="t"><small>My pick 3</small><b>20 · Chat picks the drill</b><span>Streamers use Repline live, viewers see it. Growth through every stream.</span></div>
+</div>
+
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+
+<p class="foot">Not in this list on purpose (already suggested, in the backlog or already built): edit stopwatch, stop signal, pressure mode, best hour, training CV, settings vault, eye break, beat and queue drills, sleep wind-down, Daily, Death Log, training block, Combine, Sens Finder, Setup Card, sound and keybind trainer, skill tree, duels, training buddy, lobbies, clipping, 1v1 ranked, match planner, replay analysis, music, cup info, mind games, focus cue, teams, phone remote, next session, personal plan.</p>
+</div>
+
+<script>
+{
+const F=[
+{n:"Readiness check",g:"Body",e:"M",one:"A 30-second test before training says how sharp you are today.",
+ mock:`<span class="lbl">Today</span><span class="big">82<small style="font-size:16px"> / 100</small></span><div class="bar"><i style="width:82%"></i></div><span class="lbl">Reaction 214 ms · 6 ms slower than your average → normal routine</span>`,
+ how:["Tap when the screen flashes (5 rounds), plus one question: how did you sleep?","Score compared with your own last 14 days","Low score: shorter, lighter routine; high score: hard drills first"],
+ why:"Whoop and Oura do this for athletes. No Fortnite tool measures the player before training."},
+{n:"Pulse check",g:"Body",e:"M",one:"Finger on the phone camera, 20 seconds, and you see your heart rate before a cup.",
+ mock:`<span class="lbl">Resting pulse</span><span class="big">94 <small style="font-size:16px">bpm</small></span><span class="lbl">Higher than your normal 72 → 2 minutes of breathing first</span><span class="btn">Breathe</span>`,
+ how:["Runs on the phone remote page: camera + flash read the pulse from the fingertip","Before and after the breathing exercise, so the effect is visible","Kept on the device; only the number is saved"],
+ why:"Shows nerves as a number. Accuracy is not medical; we would say so on screen."},
+{n:"Launch detect",g:"Desktop",e:"S",one:"When Fortnite starts, Repline pops up and offers the warm-up.",
+ mock:`<span class="lbl">Fortnite is starting</span><span style="font-size:20px;font-weight:700">Warm up first? 12 min</span><div style="display:flex;gap:8px"><span class="btn">Start</span><span class="btn" style="background:#2c2c2e;color:#f5f5f7">Not now</span></div>`,
+ how:["Desktop app checks every 10 s if FortniteClient-Win64-Shipping.exe runs","Small window in the corner, one click starts the routine","Off switch in Settings; at most once a day"],
+ why:"The routine happens at the moment the player sits down, not when they remember the app."},
+{n:"Focus lock",g:"Desktop",e:"M",one:"During the routine, Repline turns off Windows notifications and tells you when you tab out.",
+ mock:`<span class="lbl">Focus lock on</span><div class="ln"><span>Notifications</span><span class="ok">off</span></div><div class="ln"><span>Tabbed out</span><span>2× · 41 s</span></div><div class="ln"><span>Focus score</span><span>94 %</span></div>`,
+ how:["Uses Windows Focus Assist while a routine runs","Counts time spent outside Fortnite or Repline","Focus score in the session summary"],
+ why:"Phones and Discord pings break a drill. Forest-style focus apps exist, not for gaming."},
+{n:"PC check",g:"Desktop",e:"M",one:"One button checks the PC before a session: power plan, Game Mode, apps eating CPU.",
+ mock:`<div class="ln"><span>Power plan</span><span class="bad">Balanced</span></div><div class="ln"><span>Game Mode</span><span class="ok">on</span></div><div class="ln"><span>Chrome</span><span class="bad">31 % CPU</span></div><span class="btn">Fix power plan</span>`,
+ how:["Reads Windows settings and running processes","Shows what to change; changes only after a click","Before cups automatically"],
+ why:"Fixes FPS drops the player blames on themselves."},
+{n:"Splits",g:"Skill",e:"M",one:"Speedrun splits for Creative courses: every section timed, compared with your best.",
+ mock:`<div class="ln"><span>Edit course · 1</span><span>0:08.4 <span class="ok">−0.6</span></span></div><div class="ln"><span>2</span><span>0:17.9 <span class="ok">−0.2</span></span></div><div class="ln"><span>3</span><span>0:29.1 <span class="bad">+1.1</span></span></div><div class="ln"><span>Finish</span><span>0:41.7</span></div>`,
+ how:["One key (or phone tap) per section, like LiveSplit","Overlay shows green or red against your best run","Personal bests per map, also on the profile"],
+ why:"Turns a boring course into a race against yourself. Speedrunners have done this for years."},
+{n:"Game IQ",g:"Skill",e:"L",one:"A 2-minute quiz: a picture of a fight, you pick the right play.",
+ mock:`<span class="lbl">Enemy takes your wall. You have 2 mats.</span><div class="ln"><span>A · Re-take the wall</span></div><div class="ln"><span>B · Cone + edit out</span></div><div class="ln"><span>C · Box up</span></div>`,
+ how:["30 scenes at the start, written with a coach","Answer explained in one line","Score over time; wrong answers come back later"],
+ why:"Decisions decide fights more than aim. Chess apps train this with puzzles; Fortnite has none."},
+{n:"Pledge",g:"Social",e:"S",one:"You promise a number of routines this week; the Discord bot posts if you kept it.",
+ mock:`<span class="lbl">This week</span><span style="font-size:20px;font-weight:700">5 routines</span><div class="bar"><i style="width:60%"></i></div><span class="lbl">3 of 5 · 3 days left · posted in #pledges on Sunday</span>`,
+ how:["Set on Monday, visible to friends","Sunday: bot posts kept / not kept","Kept 4 weeks in a row: small badge"],
+ why:"Public promises are kept more often. Cheap to build, uses the bot we have."},
+{n:"Goal path",g:"Skill",e:"M",one:"Enter a goal like Unreal by season end; Repline works out the weekly hours.",
+ mock:`<span class="lbl">Goal: Unreal by 7 Mar</span><span class="big">6 h<small style="font-size:16px"> / week</small></span><span class="lbl">On track: this week 4 h 10 · 1 h 50 to go</span>`,
+ how:["Goal + date + current rank","Weekly target shown on Today","Adjusts if you fall behind or get ahead"],
+ why:"A long goal becomes this week's number."},
+{n:"Training load",g:"Body",e:"S",one:"Warns before you overdo it: this week's minutes against your last 4 weeks.",
+ mock:`<span class="lbl">Load this week</span><span class="big bad">1.6×</span><span class="lbl">More than 1.5× your normal week → plan a rest day</span>`,
+ how:["Uses the routine minutes we already save","Acute vs chronic load, the method sport science uses","Shown on Today only when it matters"],
+ why:"Wrist pain and burnout come from sudden jumps, not from training itself."},
+{n:"Cool-down",g:"Body",e:"S",one:"The hand warm-up's other half: 3 minutes of stretches after a long session.",
+ mock:`<span class="lbl">You played 3 h 20</span><span style="font-size:20px;font-weight:700">Cool down · 3 min</span><span class="lbl">Wrist flexor stretch · 30 s</span><span class="btn">Start</span>`,
+ how:["Offered after a routine or 2 h of play (with Launch detect)","Animated like the warm-up","Counts play minutes per day for the hands"],
+ why:"Fits next to the hand warm-up players already use."},
+{n:"Body log",g:"Body",e:"M",one:"Log sleep, energy drinks and food with one tap; Repline shows what changes your scores.",
+ mock:`<span class="lbl">After 30 days</span><div class="ln"><span>Under 7 h sleep</span><span class="bad">−9 % drills</span></div><div class="ln"><span>Energy drink</span><span>±0 %</span></div><div class="ln"><span>Played before 18:00</span><span class="ok">+4 %</span></div>`,
+ how:["3 taps at the start of a routine","After 2 weeks: what goes with your good and bad days","Your data only, no comparison with others"],
+ why:"Gives players proof about their own habits instead of advice."},
+{n:"Patch drills",g:"Skill",e:"M",one:"New Fortnite update: Repline sums up what changed for fights and adds a drill for it.",
+ mock:`<span class="lbl">Update 33.10</span><span style="font-size:18px;font-weight:700">Shotgun damage changed</span><span class="lbl">Add 5 min of close-range drill to this week?</span><span class="btn">Add</span>`,
+ how:["Written by Gemini from the official patch notes, checked by you before it goes out","One drill per change, with a map code","News post + Discord at the same time"],
+ why:"Players learn the change before their lobby does."},
+{n:"Coach link",g:"Social",e:"S",one:"A private link for a coach or parent that shows your training, read only.",
+ mock:`<span class="lbl">Shared with: coach</span><div class="ln"><span>This week</span><span>5 routines · 4 h 40</span></div><div class="ln"><span>Elo</span><span>2,140 <span class="ok">+65</span></span></div><span class="lbl">Link stops working when you turn it off</span>`,
+ how:["One link, turn it off any time","Shows minutes, routines, Elo, notes","No sign-in needed for the viewer"],
+ why:"Coaches ask players for screenshots today. This replaces that."},
+{n:"Weekly bounty",g:"Social",e:"S",one:"One drill target per week for everyone; who beats it gets a Discord role for the week.",
+ mock:`<span class="lbl">Bounty · this week</span><span style="font-size:20px;font-weight:700">Edit course under 40 s</span><span class="lbl">23 players tried · 4 made it</span>`,
+ how:["Set in the Routine Studio","Proof: time from Splits (feature 6) or a screenshot","Role is removed next Monday"],
+ why:"A reason to open Repline in the middle of the week."},
+{n:"Posture check",g:"Body",e:"M",one:"The webcam checks every 10 minutes if you lean in or hunch.",
+ mock:`<span class="lbl">Posture · last hour</span><span class="big">71 %</span><span class="lbl">Leaning in since 14 min → sit back</span>`,
+ how:["Runs locally in the app with a pose model, no video leaves the PC","Small nudge, no sound during fights","Off by default"],
+ why:"Neck and back pain hit long sessions. Some players will not want a camera on; that is why it is off by default."},
+{n:"Aim fingerprint",g:"Desktop",e:"L",one:"The desktop app reads mouse movement during aim drills and shows how you miss.",
+ mock:`<span class="lbl">Flicks · 120</span><div class="ln"><span>Overshoot</span><span class="bad">62 %</span></div><div class="ln"><span>Undershoot</span><span>38 %</span></div><span class="lbl">You overshoot to the right → lower sens 5 % or slow the stop</span>`,
+ how:["Mouse movement only, during a drill you start","Finds overshoot, undershoot, shaky stop","Weekly compare"],
+ why:"Aim trainers show hits. This shows why you miss. Mouse only; does not work for controller."},
+{n:"Cup countdown",g:"Skill",e:"S",one:"Pick a cup and Repline runs the hour before it: food, warm-up, breathing, water.",
+ mock:`<span class="lbl">Cup in</span><span class="big">0:45:00</span><div class="ln"><span>−45 min</span><span>Eat, water</span></div><div class="ln"><span>−30 min</span><span>Warm-up</span></div><div class="ln"><span>−5 min</span><span>Breathing</span></div>`,
+ how:["Uses the cup times we already load","Each step pops up at its time","Between games: 60 s reset in the overlay"],
+ why:"Most players start a cup cold or tired. This fixes the hour that matters most."},
+{n:"Adaptive routine",g:"Skill",e:"M",one:"After each drill you rate it (too easy / right / too hard) and the next one adjusts.",
+ mock:`<span class="lbl">Step 3 was too easy</span><span style="font-size:20px;font-weight:700">Next: 4 min instead of 3, harder map</span><div style="display:flex;gap:6px"><span class="btn">Easy</span><span class="btn">Right</span><span class="btn">Hard</span></div>`,
+ how:["One tap after each step","Changes length and map of the next step","Learns your level per drill type"],
+ why:"Every routine fits the player after a week, without the Personal Plan."},
+{n:"Chat picks the drill",g:"Social",e:"M",one:"On stream, viewers vote on the next drill; the overlay shows the vote.",
+ mock:`<span class="lbl">Chat votes · 0:22</span><div class="ln"><span>Box fights</span><span>48 %</span></div><div class="bar"><i style="width:48%"></i></div><div class="ln"><span>Edit course</span><span>31 %</span></div><div class="ln"><span>Aim</span><span>21 %</span></div>`,
+ how:["Reads Twitch chat (!1 !2 !3) without a login","Vote shown in the stream overlay with repline.pages.dev","Winner becomes the next step"],
+ why:"Every stream shows Repline to the viewers. Twitch chat can be read for free; TikTok Live would need checking."}
+];
+const groups=["All","Body","Skill","Social","Desktop"];
+const chips=document.getElementById("chips"),grid=document.getElementById("grid");
+let cur="All";try{cur=localStorage.getItem("f20")||"All"}catch(e){}
+function draw(){
+ chips.innerHTML=groups.map(g=>`<button type="button" aria-pressed="${g===cur}" data-g="${g}">${g}${g==="All"?" · 20":" · "+F.filter(f=>f.g===g).length}</button>`).join("");
+ grid.innerHTML=F.map((f,i)=>({f,i})).filter(({f})=>cur==="All"||f.g===cur).map(({f,i})=>`<article class="c"><div class="m">${f.mock}</div><div class="hd"><h3>${f.n}</h3><span class="no">${String(i+1).padStart(2,"0")}</span></div><p class="one">${f.one}</p><ul>${f.how.map(h=>`<li>${h}</li>`).join("")}</ul><p class="why">${f.why}</p><div class="tags"><span>${f.g}</span><span>Effort ${f.e}</span></div></article>`).join("");
+}
+chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.g;try{localStorage.setItem("f20",cur)}catch(_){}draw()});
+draw();
+}
+</script>

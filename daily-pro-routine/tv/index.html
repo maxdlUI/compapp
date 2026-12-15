@@ -136,7 +136,7 @@ main>section{min-height:0}
 <script>
 (function () {
   var SB_URL = "https://wjwjvwjwlipjxsgufffj.supabase.co", SB_KEY = "sb_publishable_xA1CO4em6oz2mocDqBC5jg_4WhlX13q";
-  var LAUNCH_END = new Date("2026-12-13T00:00:00+01:00"), GOAL = 100;
+  var LAUNCH_END = new Date("2027-02-13T00:00:00+01:00"), GOAL = 100;
   var $ = function (id) { return document.getElementById(id); };
   // key: from #k=... once, then remembered on this TV; the hash is removed from the address bar
   var key = null;
@@ -282,7 +282,7 @@ main>section{min-height:0}
   // Honest forecast for the €100 goal (Monte Carlo, 2000 runs, one year ahead). Assumptions, all from real Repline data or common SaaS numbers:
   //  - sign-ups today: last 14 days, one spike day counted as at most 5
   //  - posting a TikTok every day grows sign-ups by 15-70 % a month (random per run, most runs in the middle)
-  //  - payments switch on when the launch month ends (13 Dec); until then nobody can pay
+  //  - payments switch on when free Pro ends (13 Feb 2027); until then nobody can pay
   //  - 1-5 % of players ever buy (free-to-paid for small consumer apps); older players a bit less
   //  - 70 % pick Standard €3.99, 30 % Pro €6.99, monthly; 35 % cancel each month
   var fcKey = "";
@@ -319,7 +319,7 @@ main>section{min-height:0}
     $("o2").textContent = pc(by(h2)); $("o2l").textContent = "CHANCE BY " + date(h2).toUpperCase();
     var med = hits[Math.floor(runs / 2)];
     $("o3").textContent = need <= 0 ? "Done 🏆" : med === Infinity ? "> 1 year" : new Date(day0.getTime() + med * 864e5).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
-    $("how").textContent = "Posting daily · " + r0.toFixed(1) + " sign-ups/day now · payments from 13 Dec · 1–5 % buy · 2,000 simulated futures";
+    $("how").textContent = "Posting daily · " + r0.toFixed(1) + " sign-ups/day now · payments from 13 Feb · 1–5 % buy · 2,000 simulated futures";
   }
   var fails = 0;
   function load() {
@@ -338,8 +338,8 @@ main>section{min-height:0}
     var h = n.getHours(), hi = h < 5 ? "Late night grind" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
     $("date").textContent = hi + " · " + n.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
     var left = LAUNCH_END - n;
-    if (left > 0) { var d = Math.floor(left / 864e5), hh = Math.floor(left % 864e5 / 36e5), mm = Math.floor(left % 36e5 / 6e4); $("launch").innerHTML = "Launch month ends in <b>" + d + "d " + hh + "h " + mm + "m</b>"; }
-    else $("launch").innerHTML = "Launch month is over · <b>time to sell</b>";
+    if (left > 0) { var d = Math.floor(left / 864e5), hh = Math.floor(left % 864e5 / 36e5), mm = Math.floor(left % 36e5 / 6e4); $("launch").innerHTML = "Free Pro ends in <b>" + d + "d " + hh + "h " + mm + "m</b>"; }
+    else $("launch").innerHTML = "Free Pro is over · <b>time to sell</b>";
   }
 
   var qHour = -1;

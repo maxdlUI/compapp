@@ -29,7 +29,10 @@ HEAD_TOP = """<!doctype html>
 <meta property="og:title" content="Repline · Fortnite practice routines with timers and map codes">
 <meta property="og:description" content="Daily pro routines set by set, training map codes, KovaaK's playlists, streaks and an in-game overlay.">
 <meta property="og:url" content="https://repline.pages.dev/">
-<meta property="og:image" content="https://repline.pages.dev/icons/icon-1024.png">
+<meta property="og:image" content="https://repline.pages.dev/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">

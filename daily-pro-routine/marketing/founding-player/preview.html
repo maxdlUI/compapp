@@ -1,0 +1,87 @@
+<title>Founding Player preview</title>
+<meta name="claude:search" content="Preview of the Repline Founding Player mark: players who sign up before free Pro ends get a glowing gold name on the leaderboards. Three glow styles on a dark leaderboard list, plus the profile card and the rules. Like a founder badge or early supporter flair.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, an app screen preview for the owner
+   IDEA the real Repline leaderboard, with the founding players' names cast in gold
+   PICTURE three live leaderboard lists side by side, one per glow style
+   COLOUR black ground, #f5f5f7 ink, greys; gold #f5c451 -> #ffe39a only on founding names
+   TYPE Barlow 800 + Barlow (the app's own face)
+   LAYOUT laptop: 3 boards in a row, card + rules below; phone: stacked */
+:root{color-scheme:dark;--bg:#000;--ink:#f5f5f7;--mut:#8e8e93;--line:#1f1f22;--card:#0f0f11;--g1:#c9932e;--g2:#f5c451;--g3:#fff0b8}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{max-width:1240px;margin:0 auto;padding-block:32px 56px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font-weight:800;font-size:clamp(32px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 28px;max-width:70ch}
+.boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.boards{grid-template-columns:minmax(0,1fr)}}
+.bd{background:var(--card);border:1px solid #222226;border-radius:18px;padding:16px 16px 8px}
+.bd h3{margin:0 0 2px;font-size:18px}.bd p{margin:0 0 10px;color:var(--mut);font-size:14px}
+.row{display:grid;grid-template-columns:28px 36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 2px;border-top:1px solid var(--line)}
+.rk{color:var(--mut);font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#2c2c2e;color:var(--ink)}
+.nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sm{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.elo{font-weight:800;font-variant-numeric:tabular-nums;font-size:18px;text-align:right}
+.elo small{display:block;font-size:12px;color:var(--mut);font-weight:500}
+/* A: steady gold with a soft breathing glow */
+.fA{color:var(--g2);text-shadow:0 0 10px rgba(245,196,81,.45);animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{text-shadow:0 0 16px rgba(245,196,81,.75),0 0 2px rgba(255,240,184,.8)}}
+/* B: gold metal with a light sweep through the letters */
+.fB{background:linear-gradient(100deg,var(--g1) 0%,var(--g2) 35%,var(--g3) 50%,var(--g2) 65%,var(--g1) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 6px rgba(245,196,81,.4));animation:sweep 3.6s linear infinite}
+@keyframes sweep{from{background-position:100% 0}to{background-position:-150% 0}}
+/* C: B plus a gold ring on the avatar and a small seal */
+.ring{box-shadow:0 0 0 2px var(--g2),0 0 12px rgba(245,196,81,.5)}
+.seal{display:inline-grid;place-items:center;width:16px;height:16px;margin-left:6px;vertical-align:-2px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--g3),var(--g1));color:#3a2600;font-size:10px;font-weight:800}
+@media(prefers-reduced-motion:reduce){.fA,.fB{animation:none}}
+h2{font-size:22px;margin:44px 0 12px;letter-spacing:-.01em}
+.two{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.pc{background:linear-gradient(160deg,#17140c,#0b0b0c 60%);border:1px solid #3a3220;border-radius:20px;padding:22px}
+.pc .top{display:flex;gap:14px;align-items:center}
+.pc .av{width:56px;height:56px;font-size:22px}
+.pc .nm{font-size:26px;line-height:1.1}
+.pill{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;color:#2a1c00;background:linear-gradient(90deg,var(--g2),var(--g3))}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.stats b{display:block;font-size:22px;font-weight:800}.stats span{font-size:13px;color:var(--mut)}
+.box{background:var(--card);border:1px solid #222226;border-radius:14px;padding:16px 18px;color:#d1d1d6}
+.box ul{margin:0;padding-left:18px}.box li{margin:6px 0}.box b{color:var(--ink)}
+.note{color:var(--mut);font-size:14px;margin-top:10px}
+</style>
+
+<div class="band">
+<h1>Founding Player</h1>
+<p class="sub">Everyone who signs up before free Pro ends (12 February 2027) keeps a gold name on every leaderboard, for good. Three ways the gold can look; names in white are players who joined later. Names and numbers are examples.</p>
+
+<div class="boards" id="boards"></div>
+
+<h2>On the profile card</h2>
+<div class="two">
+ <div class="pc">
+  <div class="top"><div class="av ring">N</div><div><div class="nm fB">nova</div><span class="pill">Founding Player · joined Dec 2026</span></div></div>
+  <div class="stats"><div><b>2,412</b><span>Elo · Contender</span></div><div><b>6 h 40</b><span>this week</span></div><div><b>#14</b><span>weekly rank</span></div></div>
+ </div>
+ <div class="box">
+  <ul>
+   <li><b>Who gets it:</b> every account created before 13 Feb 2027, 00:00 Berlin. That includes everyone who is signed up today. No routine needed.</li>
+   <li><b>Where it shows:</b> Elo, This week, This month and Friends leaderboards, the profile card, Teams. Hover or tap the name: "Founding Player · joined Dec 2026".</li>
+   <li><b>Forever:</b> it stays after free Pro ends and does not depend on a plan.</li>
+   <li><b>Podium:</b> places 1–3 keep their gold, silver and bronze ring; the gold name sits next to it.</li>
+   <li><b>Where it's announced:</b> the Free Pro bar ("Sign up before 12 Feb and keep a gold name"), Plans, the news post and Discord.</li>
+   <li><b>Optional, needs your OK:</b> a "Founding Player" role in Discord with the same gold.</li>
+  </ul>
+  <p class="note">Built on the existing profiles.created_at, so no new data is collected. The glow pauses with "Reduce motion".</p>
+ </div>
+</div>
+</div>
+
+<script>
+{
+const P=[["nova",2412,"Contender",1],["Kaze",2198,"Grinder",1],["Lumi",2050,"Grinder",0],["ezra.fn",1987,"Grinder",1],["Tobi",1840,"Grinder",0],["sxlty",1702,"Grinder",1],["Remy",1566,"Grinder",0]];
+const S=[["A · Glow","Steady gold, soft breathing glow.","fA",0],["B · Shine","Gold metal, a light runs through the name.","fB",0],["C · Shine + ring","B, plus a gold ring on the avatar and a small seal.","fB",1]];
+const el=document.getElementById("boards");
+el.innerHTML=S.map(([t,d,cls,ring])=>`<div class="bd"><h3>${t}</h3><p>${d}</p>`+P.map(([n,e,r,f],i)=>`<div class="row"><span class="rk">${i+1}</span><span class="av${f&&ring?" ring":""}">${n[0].toUpperCase()}</span><span class="nm"><span class="${f?cls:""}">${n}</span>${f&&ring?'<span class="seal" aria-hidden="true">F</span>':""}<span class="sm">${r}</span></span><span class="elo">${e.toLocaleString("en-US")}<small>Elo</small></span></div>`).join("")+`</div>`).join("");
+}
+</script>

@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Barlow;font-weight:400;src:url(../../vendor/barlow-400.woff2)}
+@font-face{font-family:Barlow;font-weight:500;src:url(../../vendor/barlow-500.woff2)}
+@font-face{font-family:Barlow;font-weight:600;src:url(../../vendor/barlow-600.woff2)}
+@font-face{font-family:Barlow;font-weight:700;src:url(../../vendor/barlow-700.woff2)}
+@font-face{font-family:Barlow;font-weight:800;src:url(../../vendor/barlow-800.woff2)}
+*{box-sizing:border-box;margin:0}
+html,body{width:1500px;height:500px;background:#000;overflow:hidden;font-family:Barlow,sans-serif;color:#f5f5f7}
+.bg{position:absolute;inset:0;background:radial-gradient(520px 420px at 1250px 250px,#2a2a2e 0%,#0b0b0c 55%,#000 75%),#000}
+.grain{position:absolute;inset:0;opacity:.08;background-image:repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px 6px)}
+svg.ring{position:absolute;left:930px;top:-90px;width:680px;height:680px}
+.txt{position:absolute;left:300px;top:92px;width:620px}
+.k{font-size:20px;font-weight:600;color:#a1a1a6;letter-spacing:.2px;margin-bottom:14px}
+h1{font-size:84px;line-height:.98;font-weight:800;letter-spacing:-2px}
+.sub{font-size:24px;max-width:540px;color:#c7c7cc;margin-top:18px;line-height:1.3}
+.row{display:flex;gap:12px;align-items:center;margin-top:28px}
+.url{background:#f5f5f7;color:#000;font-weight:700;font-size:22px;padding:12px 22px;border-radius:999px}
+.tag{border:1.5px solid #3a3a3e;color:#d1d1d6;font-size:18px;font-weight:500;padding:10px 16px;border-radius:999px}
+.ov{position:absolute;left:1010px;top:318px;display:flex;align-items:center;gap:16px;padding:14px 20px 14px 14px;border-radius:22px;background:rgba(20,20,22,.82);border:1px solid #3a3a3e;backdrop-filter:blur(8px);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.ov .r{width:62px;height:62px;position:relative}
+.ov .r b{position:absolute;inset:0;display:flex;align-items:baseline;justify-content:center;padding-top:19px;font-size:20px;font-weight:800}
+.ov .r b small{font-size:12px;color:#8e8e93;font-weight:600}
+.ov .m{display:grid;gap:1px}
+.ov .chip{font-size:13px;color:#a1a1a6;font-weight:600}
+.ov .n{font-size:19px;font-weight:700}
+.ov .nx{font-size:13px;color:#8e8e93}
+.ov .t{margin-left:14px;text-align:right}
+.ov .t b{display:block;font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.ov .t span{font-size:13px;color:#8e8e93}
+</style></head><body>
+<div class="bg"></div><div class="grain"></div>
+<svg class="ring" viewBox="0 0 680 680" id="ring"></svg>
+<div class="txt">
+  <div class="k">Repline · Fortnite training</div>
+  <h1>Train like<br>the pros.</h1>
+  <p class="sub">Daily routines set by set, with map codes and a timer over your game.</p>
+  <div class="row"><span class="url">repline.pages.dev</span><span class="tag">Free</span><span class="tag">PC · Console · Phone</span></div>
+</div>
+<div class="ov">
+  <div class="r"><svg viewBox="0 0 62 62" width="62" height="62"><circle cx="31" cy="31" r="26" fill="none" stroke="#2c2c2e" stroke-width="6"/><circle cx="31" cy="31" r="26" fill="none" stroke="#f5f5f7" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="70" transform="rotate(-90 31 31)"/></svg><b>2<small>/4</small></b></div>
+  <div class="m"><span class="chip">● Mechanics</span><span class="n">Freebuild · 110%</span><span class="nx">Next · Piece control</span></div>
+  <div class="t"><b>3:42</b><span>left</span></div>
+</div>
+<script>
+const s=document.getElementById('ring'),C=340,R=260,W=40,G=5.5;
+const sh=['#f5f5f7','#d6d6da','#b2b2b8','#8c8c92','#68686e'];
+const p=(a,r)=>{a=(a-90)*Math.PI/180;return [C+r*Math.cos(a),C+r*Math.sin(a)]};
+let h='';
+for(let i=0;i<5;i++){const a0=i*72+G/2,a1=(i+1)*72-G/2,[x0,y0]=p(a0,R),[x1,y1]=p(a1,R);
+ h+=`<path d="M${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1}" fill="none" stroke="${sh[i]}" stroke-width="${W}"/>`;}
+for(let k=0;k<12;k++){const r0=R-W/2-34,r1=r0-(k%3?18:30),[a,b]=p(k*30,r0),[c,d]=p(k*30,r1);
+ h+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#e5e5ea" stroke-width="${k%3?4:6}" opacity=".85"/>`;}
+s.innerHTML=h;
+</script></body></html>

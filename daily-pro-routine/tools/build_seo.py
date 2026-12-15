@@ -111,7 +111,7 @@ COPY_JS = """<script>document.addEventListener("click",function(e){var b=e.targe
 e = lambda s: html.escape(str(s or ""), quote=True)
 
 
-def page(path, title, desc, body, ld=None, img="/icons/icon-1024.png"):
+def page(path, title, desc, body, ld=None, img="/img/og.jpg"):
     url = SITE + path
     lds = "".join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in (ld or []))
     return """<!doctype html>
@@ -213,7 +213,7 @@ def build():
         desc = (c["lead"][:150].rsplit(" ", 1)[0] + "…") if len(c["lead"]) > 155 else c["lead"]
         write(path, page(path, c["title"] + " · Repline", desc, body,
                          [crumbs(("Repline", "/"), ("Routines", "/routines/"), (g["name"], path)), faq(qa)],
-                         img="/" + first_img if first_img else "/icons/icon-1024.png"))
+                         img="/" + first_img if first_img else "/img/og.jpg"))
         routes.append(path)
 
     # Hub: all routines
