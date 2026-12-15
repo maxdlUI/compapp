@@ -70,6 +70,6 @@ Server `1570385914096783381`, bot/app `1570194691465420870`, invite https://disc
 - Live: website + Windows **1.47.0** (Free Pro until 12 Feb 2027). 1.45.0 = music, keybinds, performance.
 - Numbers 11 Dec: 178 players, +14 in 24 h, +141 in 7 days, 80 active in 7 days, 19 started / 7 counted a routine in 24 h, 1089 min, referrals 0.
 - 1.46.0 Founding Player (variant B): gold sweep name for accounts created before 13 Feb 2027 00:00 Berlin, forever. Server: `founded_month()`, `leaderboard.founded` (replaced unused name_color), `team_view` members `founded` (migration 050). Client: `fpName()`/`foundedOf()`, leaderboard, profile card pill, Teams, Free Pro bar + Plans text. Released 12 Dec (site, Windows, bots, news #31, #announcements). Discord role Founding Player: 130 members backfilled 12 Dec, new ones via `join`.
-- 1.47.0 Training plans (15 Dec): see Product. Concept page `marketing/multi-week/preview.html`.
+- 1.47.0 Training plans (15 Dec): see Product. Released 15 Dec (site, Windows, bots, news #32, #announcements). Concept page `marketing/multi-week/preview.html`.
 - Open (owner): which of the 20 ideas to build (`marketing/feature-ideas/preview.html`); tax/payments setup (suggested Paddle or Lemon Squeezy); Microsoft Store account.
 - Outreach to creators must say Repline earns nothing yet (creator codes pay out later).
