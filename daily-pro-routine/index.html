@@ -1642,19 +1642,99 @@ body.signed #v-home > section:not(#home-me) { display: none; }
 .dstep.cupstep .dacts .go { background: #000; color: #f5f5f7; }
 .dacts .go { border: 0; background: var(--sc); color: #121212; font-weight: 700; padding: 12px 24px; border-radius: 999px; font-size: 16px; cursor: pointer; }
 .dacts .lnk, .dbox .lnk { border: 0; background: none; color: var(--ash); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 0; }
-.more-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-bottom: 48px; }
-.more-tiles a { display: grid; gap: 6px; align-content: start; background: var(--graphite); border-radius: 20px; box-shadow: inset 0 0 0 1px var(--keyline); padding: 18px; color: var(--porcelain); }
-.more-tiles a:hover { background: var(--carbon); }
-.more-tiles b { font-size: 17px; font-weight: 600; }
-.more-tiles span { font-size: 14px; color: var(--ash); }
-.more-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 48px; }
-.more-row > div { background: var(--graphite); border-radius: 20px; box-shadow: inset 0 0 0 1px var(--keyline); padding: 22px; display: grid; gap: 12px; align-content: start; }
-.more-row h2 { margin: 0; font-size: 21px; letter-spacing: -.3px; }
+/* 1.48.0 More: live tiles, each shows its tool working (owner, 16 Dec 2026). Black and white only. */
+.mo-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+.mo-t { position: relative; overflow: hidden; min-height: 230px; display: flex; flex-direction: column; justify-content: flex-end; padding: 18px; border-radius: 22px; background: #111113; box-shadow: inset 0 0 0 1px var(--keyline); color: var(--porcelain); text-decoration: none; transition: transform .2s var(--ease); }
+.mo-t:hover { text-decoration: none; transform: translateY(-2px); }
+.mo-t > b { position: relative; z-index: 2; font-size: 21px; font-weight: 700; line-height: 1.15; }
+.mo-t > span:not(.mo-art):not(.mo-np) { position: relative; z-index: 2; font-size: 14px; color: var(--ash); margin-top: 3px; }
+.mo-art { position: absolute; inset: 0; z-index: 1; }
+.mo-art i { font-style: normal; }
+.mo-w3 { grid-column: span 3; } .mo-w2 { grid-column: span 2; } .mo-tall { grid-row: span 2; min-height: 472px; }
+.mo-t .mo-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.mo-chips em { font-style: normal; font-size: 12px; padding: 4px 10px; border-radius: 99px; background: rgba(255,255,255,.09); color: var(--porcelain); }
+.mo-mind .mo-art { display: grid; place-items: center; padding-bottom: 110px; }
+.mo-orb { width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #bdbdc2 45%, #5a5a60 100%); animation: moBreathe 10s ease-in-out infinite; }
+.mo-ring { position: absolute; border-radius: 50%; border: 1px solid #3a3a3e; width: 220px; height: 220px; top: calc(50% - 165px); left: calc(50% - 110px); }
+.mo-ring.mo-r2 { width: 300px; height: 300px; top: calc(50% - 205px); left: calc(50% - 150px); border-color: #232326; }
+.mo-cue { position: absolute; top: calc(50% + 45px); left: 0; right: 0; text-align: center; font-size: 13px; color: var(--ash); }
+.mo-cue i:nth-child(1) { animation: moIn 10s infinite; } .mo-cue i:nth-child(2) { position: absolute; left: 0; right: 0; opacity: 0; animation: moOut 10s infinite; }
+@keyframes moBreathe { 0%, 100% { transform: scale(.72); } 45%, 55% { transform: scale(1); } }
+@keyframes moIn { 0%, 45% { opacity: 1; } 50%, 95% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes moOut { 0%, 45% { opacity: 0; } 50%, 95% { opacity: 1; } 100% { opacity: 0; } }
+.mo-tools .mo-art, .mo-screen { background: linear-gradient(180deg, #2a2a2e, #101012); }
+.mo-hill { position: absolute; bottom: 38%; left: -10%; width: 70%; height: 30%; background: #1f1f22; border-radius: 50% 50% 0 0; }
+.mo-hill.mo-h2 { left: 40%; width: 80%; height: 22%; background: #18181a; }
+.mo-ground { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: #0d0d0f; }
+.mo-wall { position: absolute; bottom: 36%; left: 44%; width: 16%; height: 26%; border: 2px solid #4a4a4f; border-bottom: 0; background: linear-gradient(135deg, transparent 48%, #4a4a4f 49% 51%, transparent 52%); }
+.mo-tun { position: absolute; inset: 0; background: radial-gradient(ellipse 46% 42% at 50% 45%, transparent 60%, rgba(0,0,0,.92) 100%); animation: moTun 6s ease-in-out infinite; }
+.mo-cross { position: absolute; left: 50%; top: 45%; width: 16px; height: 16px; margin: -8px; border-radius: 50%; border: 2px solid var(--porcelain); }
+.mo-word { position: absolute; left: 0; right: 0; top: 16%; text-align: center; font-weight: 700; letter-spacing: 2px; font-size: 22px; animation: moWord 6s ease-in-out infinite; }
+@keyframes moTun { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes moWord { 0%, 20% { opacity: 0; transform: translateY(6px); } 30%, 60% { opacity: 1; transform: none; } 75%, 100% { opacity: 0; } }
+.mo-np { position: absolute; top: 16px; left: 18px; right: 18px; z-index: 2; display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--ash); }
+.mo-np span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mo-eq { display: flex; align-items: flex-end; gap: 5px; padding: 40px 22px 96px; }
+.mo-eq u { flex: 1; height: 100%; background: var(--porcelain); border-radius: 4px 4px 1px 1px; transform-origin: bottom; transform: scaleY(.3); animation: moEq 1.2s ease-in-out infinite alternate; }
+.mo-music:not(.on) .mo-eq u { animation-play-state: paused; opacity: .55; }
+@keyframes moEq { from { transform: scaleY(.12); } to { transform: scaleY(.9); } }
+.mo-plan .mo-art { padding: 20px 18px 96px; display: flex; flex-direction: column; gap: 8px; }
+.mo-prompt { font-size: 14px; background: #1c1c1e; border-radius: 12px; padding: 9px 12px; white-space: nowrap; overflow: hidden; width: 0; animation: moType 7s steps(30) infinite; }
+@keyframes moType { 0% { width: 0; } 35%, 100% { width: 100%; } }
+.mo-sets { display: flex; flex-direction: column; gap: 5px; }
+.mo-sets i { display: flex; justify-content: space-between; font-size: 12px; background: #1a1a1c; border-radius: 8px; padding: 6px 10px; opacity: 0; animation: moPop 7s infinite; }
+.mo-sets i:nth-child(2) { animation-delay: .25s; } .mo-sets i:nth-child(3) { animation-delay: .5s; } .mo-sets i:nth-child(4) { animation-delay: .75s; }
+.mo-sets b { font-size: 12px; font-weight: 500; color: var(--ash); }
+@keyframes moPop { 0%, 40% { opacity: 0; transform: translateX(-6px); } 48%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.mo-card { position: absolute; left: 18px; right: 18px; height: 110px; border-radius: 14px; background: #1a1a1c; box-shadow: inset 0 0 0 1px var(--keyline); padding: 12px 14px; }
+.mo-card.mo-c1 { top: 18px; z-index: 3; display: grid; align-content: start; gap: 6px; } .mo-card.mo-c2 { top: 30px; left: 30px; right: 30px; opacity: .6; z-index: 2; } .mo-card.mo-c3 { top: 42px; left: 42px; right: 42px; opacity: .3; z-index: 1; }
+.mo-card small { justify-self: start; background: var(--porcelain); color: #000; font-weight: 700; font-size: 11px; padding: 2px 8px; border-radius: 99px; }
+.mo-card span { font-weight: 700; font-size: 17px; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.mo-plans .mo-art { display: flex; align-items: flex-end; gap: 8px; padding: 20px 18px 96px; }
+.mo-plans .mo-art i { flex: 1; border-radius: 10px 10px 4px 4px; background: #2c2c2e; display: flex; justify-content: center; padding-top: 8px; font-size: 12px; color: var(--ash); }
+.mo-plans .mo-art i:nth-child(1) { height: 30%; } .mo-plans .mo-art i:nth-child(2) { height: 55%; background: #48484c; color: var(--porcelain); } .mo-plans .mo-art i:nth-child(3) { height: 85%; background: var(--porcelain); color: #000; font-weight: 700; }
+.mo-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 48px; }
+.mo-dc, .mo-wn { position: relative; overflow: hidden; border-radius: 24px; padding: 22px; background: #0c0c0e; box-shadow: inset 0 0 0 1px var(--keyline); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; min-height: 300px; }
+.mo-l { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.mo-l h2 { margin: 0; font-size: 21px; letter-spacing: -.3px; }
+.mo-l > span[data-discord], .mo-l > span[data-download] { margin-top: auto; }
+.mo-ic { width: 44px; height: 44px; border-radius: 14px; background: var(--porcelain); display: grid; place-items: center; }
+.mo-ic svg { width: 24px; height: 24px; }
+.mo-n b { display: block; font: 700 56px/1 var(--text); letter-spacing: -1px; }
+.mo-n small { display: block; font-size: 14px; color: var(--ash); margin-top: 6px; }
+.mo-on { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+.mo-on i { width: 8px; height: 8px; border-radius: 50%; background: var(--porcelain); animation: moPing 2s infinite; }
+@keyframes moPing { 0% { box-shadow: 0 0 0 0 rgba(245,245,247,.5); } 80%, 100% { box-shadow: 0 0 0 8px rgba(245,245,247,0); } }
+.mo-chans { display: flex; gap: 6px; flex-wrap: wrap; } .mo-chans em { font-style: normal; font-size: 12px; color: var(--ash); background: #1c1c1e; padding: 3px 9px; border-radius: 99px; }
+.mo-feed { display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.mo-msg { display: flex; gap: 10px; align-items: flex-start; background: #1c1c1e; border-radius: 14px; padding: 10px 12px; opacity: 0; animation: moFeed 12s infinite; }
+.mo-msg:nth-child(2) { animation-delay: .4s; } .mo-msg:nth-child(3) { animation-delay: .8s; } .mo-msg:nth-child(4) { animation-delay: 1.2s; }
+.mo-msg > i { width: 28px; height: 28px; border-radius: 50%; flex: none; background: #2c2c2e; display: block; text-align: center; font: 700 12px/28px var(--text); font-style: normal; padding: 0; }
+.mo-msg > i.bot { background: var(--porcelain); color: #000; }
+.mo-msg b { display: block; font-size: 12px; color: var(--ash); font-weight: 500; } .mo-msg span { font-size: 14px; line-height: 1.35; }
+.mo-ex { font-size: 12px; color: var(--steel, #6e6e73); align-self: flex-end; }
+@keyframes moFeed { 0% { opacity: 0; transform: translateY(8px); } 6%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
+.mo-wn ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; color: var(--ash); }
+.mo-wn li::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--porcelain); margin-right: 8px; vertical-align: middle; }
+.mo-screen { position: relative; border-radius: 14px; overflow: hidden; min-height: 220px; background: linear-gradient(180deg, #3a3a3e, #151517 62%, #0b0b0c 62%); box-shadow: inset 0 0 0 1px #3a3a3e; }
+.mo-ramp { position: absolute; bottom: 38%; left: 50%; width: 26%; height: 34%; border-right: 2px solid #55555a; background: linear-gradient(135deg, transparent 49%, #55555a 50% 54%, transparent 55%); }
+.mo-ov { position: absolute; top: 10px; left: 10px; min-width: 128px; padding: 8px 10px; border-radius: 12px; background: rgba(0,0,0,.72); display: grid; }
+.mo-ov b { font: 600 11px var(--text); color: var(--ash); } .mo-ov span { font: 600 22px/1.1 var(--mono); }
+.mo-ov u { display: block; height: 3px; border-radius: 2px; background: #2c2c2e; margin-top: 6px; position: relative; overflow: hidden; }
+.mo-ov u::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: var(--porcelain); transform-origin: left; animation: moFill 8s linear infinite; }
+@keyframes moFill { from { transform: scaleX(.2); } to { transform: scaleX(.95); } }
+.mo-hk { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 4px; }
+.mo-hk kbd { font: 600 11px var(--text); background: rgba(0,0,0,.6); border: 1px solid #48484c; border-bottom-width: 2px; border-radius: 6px; padding: 2px 6px; color: var(--porcelain); }
+#v-more[hidden] * { animation-play-state: paused; }
+html:not(.anim) .mo-t *, html:not(.anim) .mo-dc *, html:not(.anim) .mo-wn * { animation: none !important; }
+html:not(.anim) .mo-prompt { width: 100%; } html:not(.anim) .mo-sets i, html:not(.anim) .mo-msg { opacity: 1; } html:not(.anim) .mo-cue i:nth-child(2) { display: none; }
+@media (max-width: 1320px) { .mo-cards { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .mo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mo-w3, .mo-w2 { grid-column: span 1; } .mo-mind { grid-column: span 2; } .mo-tall { grid-row: auto; min-height: 440px; } .mo-cards { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .mo-grid { grid-template-columns: minmax(0, 1fr); } .mo-mind { grid-column: auto; } .mo-t { min-height: 210px; } .mo-t.mo-tall { min-height: 440px; } .mo-orb { width: 120px; height: 120px; } .mo-dc, .mo-wn { grid-template-columns: minmax(0, 1fr); } }
 #v-goal .maps-sec { margin-top: 56px; }
 @media (max-width: 900px) {
   .me-tgrid { grid-template-columns: minmax(0, 1fr); }
   #me-cards.me-grid { position: static; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
-  .more-row { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 700px) {
   body { padding-left: 0; }
@@ -1879,14 +1959,52 @@ html.anim .fp { animation: fpSweep 3.6s linear infinite; }
 @media (max-width: 520px) { .rm-pair { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; } }
 .rm-ph { display: flex; gap: 12px; align-items: center; color: var(--porcelain); text-decoration: none; background: var(--graphite); border-radius: 12px; padding: 13px 14px; box-shadow: inset 0 0 0 1px var(--keyline); margin: 0 0 14px; }
 .rm-ph svg { width: 24px; height: 24px; flex: none; } .rm-ph small { display: block; color: var(--ash); font-size: 13px; }
+
+/* 1.48.0 One button style (owner, 16 Dec 2026): solid fills, no rims, no gradients, no glass.
+   Primary = white with black text, secondary = dark grey, text buttons = grey text. Danger stays red. */
+.pill { font-weight: 600; }
+.pill.sm { font-size: 13px; padding: 7px 14px; }
+.pill.out, .st-btn.ghost { background: #2c2c2e; box-shadow: none; color: var(--porcelain); }
+.pill.out:hover, .st-btn.ghost:hover { background: #3a3a3e; box-shadow: none; color: var(--porcelain); }
+.pill.out[disabled]:hover { background: #2c2c2e; }
+.dc-btn, .dc-btn:hover { background: var(--blue); }
+.dstep.now .dacts .go, .dacts .go, .dstep.cupstep .dacts .go, #plan-start, #co-build, #co-start, #wu-go, .pill.gw-btn, .pill.glass, .tm-glass, .cuph-acts .go {
+  color: #000; font-weight: 600; background: #f5f5f7; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border: 0; border-radius: 999px; }
+.dstep.now .dacts .go:hover, .dacts .go:hover, #plan-start:hover, #co-build:hover, #co-start:hover, #wu-go:hover, .pill.gw-btn:hover, .pill.glass:hover, .tm-glass:hover, .cuph-acts .go:hover { color: #000; background: #fff; }
+.dacts .go, .cuph-acts .go, #plan-start, #co-start, #co-build { display: inline-flex; align-items: center; gap: 8px; }
+.dacts .go::after, .cuph-acts .go::after, #plan-start::after, #co-start::after, #co-build::after { content: ""; width: 16px; height: 16px; flex: none; background: currentColor; transition: transform .2s;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4'/%3E%3C/svg%3E") center / contain no-repeat; }
+.dacts .go:hover::after, .cuph-acts .go:hover::after, #plan-start:hover::after, #co-start:hover::after, #co-build:hover::after { transform: translateX(3px); }
+.lnk, .dacts .lnk, .dbox .lnk, .cuph-acts .lnk, .nx .lnk, .tm-box .lnk, .tm-detail .lnk, .tm-note .lnk { text-decoration: none; color: var(--ash); font-weight: 500; }
+.lnk:hover, .dacts .lnk:hover, .dbox .lnk:hover, .cuph-acts .lnk:hover { color: var(--porcelain); }
+/* The step that is "now" on Today looks like the cup card (owner, 16 Dec 2026): dark grey light from the top right, no glass, no sweep. */
+.dstep.now .dbox { background: radial-gradient(120% 90% at 85% 0%, #3a3a3e, #121214 60%); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), 0 30px 60px -30px #000; }
+.dstep.now .dbox::after { content: none; display: none; }
+.dstep.now::before { content: none; }
+.phs-go { background: #f5f5f7; color: #000; box-shadow: none; } .phs-go span { color: #3a3a3e; } .phs-go::after { content: none; display: none; }
+/* 1.48.0 Windows app: own black title bar with the logo; Windows draws minimize / maximize / close on top (titleBarOverlay). */
+#tbar { position: fixed; top: 0; left: 0; right: 0; height: 38px; z-index: 120; background: #000; display: flex; align-items: center; padding-left: 14px; -webkit-app-region: drag; app-region: drag; }
+#tbar[hidden] { display: none; }
+#tbar .tb-l { width: 20px; height: 20px; }
+#tb-full { position: absolute; right: 138px; top: 0; width: 46px; height: 38px; border: 0; padding: 0; background: none; color: var(--ash); cursor: pointer; display: grid; place-items: center; -webkit-app-region: no-drag; app-region: no-drag; }
+#tb-full:hover { background: #1c1c1e; color: var(--porcelain); }
+#tb-full svg { width: 12px; height: 12px; }
+html.tb body { padding-top: 38px; }
+html.tb .spine { top: 38px; }
+html.tb-full #tbar { display: none; } html.tb-full body { padding-top: 0; } html.tb-full .spine { top: 0; }
 </style>
+<div id="tbar" hidden><svg class="tb-l" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="none" stroke="#2a2a2e" stroke-width="5"/><circle cx="24" cy="24" r="19" fill="none" stroke="#f5f5f7" stroke-width="5" stroke-linecap="round" transform="rotate(-90 24 24)" stroke-dasharray="80 120"/></svg>
+  <button id="tb-full" type="button" aria-label="Full screen (F11)" title="Full screen (F11)"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 4V1h3M8 1h3v3M11 8v3H8M4 11H1V8"/></svg></button></div>
+<script>(function () { var D = window.replineDesktop; if (!D || !D.titleBar) return; document.documentElement.classList.add("tb"); document.getElementById("tbar").hidden = false;
+  document.getElementById("tb-full").addEventListener("click", function () { D.fullScreen(); });
+  D.onWindow(function (w) { document.documentElement.classList.toggle("tb-full", !!(w && w.full)); }); })();</script>
 <nav class="spine" id="spine" aria-label="Main">
   <a class="sp-lg" href="#" aria-label="Today, your day so far"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="none" stroke="#2a2a2e" stroke-width="4"/><circle class="sp-prog" cx="24" cy="24" r="19" fill="none" stroke="var(--c1)" stroke-width="4" stroke-linecap="round" transform="rotate(-90 24 24)" stroke-dasharray="0 120"/></svg><span class="sp-n">0/3</span></a>
   <a class="sp-it" href="#" data-sec="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a8 8 0 1 1-8 8M12 8v4l3 2M4 12a8 8 0 0 1 4-6.9"/></svg>Today</a>
   <a class="sp-it" href="#goal" data-sec="train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg>Train</a>
   <a class="sp-it" href="#stats" data-sec="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-5M10 20v-8M15 20v-11M20 20V4"/></svg>Progress</a>
   <a class="sp-it" href="#teams" data-sec="teams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10c-4-2-7-5.5-7-10V6zM12 8v8"/></svg>Teams</a>
-  <a class="sp-it" href="#music" data-sec="music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>Music</a>
   <a class="sp-it" href="#more" data-sec="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>More<span class="sp-badge" hidden></span></a>
   <div class="sp-wk" id="sp-wk" aria-label="This week"></div>
   <button class="sp-me out" type="button" id="sp-me" aria-haspopup="dialog" aria-controls="drawer">Sign in</button>
@@ -2460,17 +2578,66 @@ html.anim .fp { animation: fpSweep 3.6s linear infinite; }
   <div id="mu-body"></div>
 </main>
 <main class="view wrap flowv" data-view="more" id="v-more" hidden>
-  <div class="vhead"><div><h1 class="d-l">More.</h1><p class="lead">News, Mind &amp; Body, in-game tools, plans and help.</p></div></div>
-  <div class="more-tiles">
-    <a href="#mind"><b>Mind &amp; Body</b><span>Hand warm-up, breathing and focus games.</span></a>
-    <a href="#cue"><b>In-game Tools</b><span>Focus Cue, Focus Tunnel, Look Around.</span></a>
-    <a href="#ai"><b>Personal Plan</b><span>Tell it what to fix. It builds today's routine.</span></a>
-    <a href="#news"><b>News</b><span>What's new in each update.</span></a>
-    <a href="#plans"><b>Plans</b><span>Free, Standard and Pro.</span></a>
+  <div class="vhead"><div><h1 class="d-l">More.</h1><p class="lead">Mind &amp; Body, in-game tools, music, news and plans.</p></div></div>
+  <div class="mo-grid">
+    <a class="mo-t mo-mind mo-w3 mo-tall" href="#mind">
+      <span class="mo-art" aria-hidden="true"><i class="mo-ring mo-r2"></i><i class="mo-ring"></i><i class="mo-orb"></i><span class="mo-cue"><i>Breathe in</i><i>Long breath out</i></span></span>
+      <b>Mind &amp; Body</b><span>Calm your head before a cup, warm up your hands, train focus.</span>
+      <span class="mo-chips"><em>Cup head · 5 min</em><em>Hand warm-up · 3 min</em><em>8 breathing</em><em>4 focus games</em></span>
+    </a>
+    <a class="mo-t mo-tools mo-w3" href="#cue">
+      <span class="mo-art" aria-hidden="true"><i class="mo-hill"></i><i class="mo-hill mo-h2"></i><i class="mo-ground"></i><i class="mo-wall"></i><i class="mo-tun"></i><i class="mo-cross"></i><i class="mo-word">SLOW</i></span>
+      <b>In-game Tools</b><span>Focus Cue, Focus Tunnel, Look Around.</span>
+    </a>
+    <a class="mo-t mo-music mo-w3" href="#music">
+      <span class="mo-np"><span id="mo-song">Your MP3s</span><span id="mo-songb"></span></span>
+      <span class="mo-art mo-eq" id="mo-eq" aria-hidden="true"></span>
+      <b>Music</b><span>Your MP3s while you train. Quieter when a cue speaks.</span>
+    </a>
+    <a class="mo-t mo-plan mo-w2" href="#ai">
+      <span class="mo-art" aria-hidden="true"><i class="mo-prompt">my edits are bad, cup on friday</i>
+        <span class="mo-sets"><i>Edit wall<b>10 min</b></i><i>Freebuild 90%<b>10 min</b></i><i>Piece control<b>10 min</b></i><i>Ranked · one focus<b>15 min</b></i></span></span>
+      <b>Personal Plan</b><span>Say what to fix. Get a routine.</span>
+    </a>
+    <a class="mo-t mo-news mo-w2" href="#news">
+      <span class="mo-art" aria-hidden="true"><i class="mo-card mo-c3"></i><i class="mo-card mo-c2"></i><span class="mo-card mo-c1"><small id="mo-nv">News</small><span id="mo-nt">What changed</span></span></span>
+      <b>News</b><span>What changed in each update.</span>
+    </a>
+    <a class="mo-t mo-plans mo-w2" href="#plans">
+      <span class="mo-art" aria-hidden="true"><i>Free</i><i>Standard</i><i>Pro</i></span>
+      <b>Plans</b><span id="mo-pl">Free, Standard and Pro.</span>
+    </a>
   </div>
-  <div class="more-row">
-    <div><h2>Repline for Windows</h2><p class="small">Your routine as an overlay over the game, hotkeys, game detection for Verified runs and KovaaK's tracking. Never touches Fortnite.</p><span data-download="lg"></span></div>
-    <div><h2>Repline Discord</h2><p class="small">Bug reports, ideas, team partners and new routines first.</p><span data-discord="lg"></span></div>
+  <div class="mo-cards">
+    <div class="mo-dc">
+      <div class="mo-l">
+        <span class="mo-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#000"><path d="M19.6 5.3A16.6 16.6 0 0 0 15.5 4l-.5 1.1a15.4 15.4 0 0 0-6 0L8.5 4a16.6 16.6 0 0 0-4.1 1.3C1.8 9.2 1.1 13 1.4 16.7a16.7 16.7 0 0 0 5 2.5l1.1-1.7a10.7 10.7 0 0 1-1.7-.8l.4-.3a11.9 11.9 0 0 0 11.6 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7a16.6 16.6 0 0 0 5-2.5c.4-4.3-.7-8.1-3-11.4ZM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg></span>
+        <h2>Repline Discord</h2>
+        <div class="mo-n" id="mo-dn" hidden><b id="mo-dm"></b><small>players in the server</small></div>
+        <p class="small" id="mo-dtxt">Ask questions, find a duo, report bugs, suggest ideas.</p>
+        <span class="mo-on" id="mo-don" hidden><i></i><span id="mo-dol"></span></span>
+        <span class="mo-chans"><em>#ask-a-question</em><em>#find-a-duo</em><em>#report-a-bug</em></span>
+        <span data-discord="lg"></span>
+      </div>
+      <div class="mo-feed" aria-hidden="true">
+        <div class="mo-msg"><i>K</i><div><b>#find-a-duo</b><span>EU, Contender, looking for a duo for Friday's cup</span></div></div>
+        <div class="mo-msg"><i class="bot">R</i><div><b>Repline bot · #ask-a-question</b><span>Pick the routine, then "Or train it over time" under the lengths.</span></div></div>
+        <div class="mo-msg"><i>M</i><div><b>#suggest-a-feature</b><span>Training plan for piece control please</span></div></div>
+        <div class="mo-msg"><i>J</i><div><b>#clips</b><span>first 1v1 win after the 2-week plan</span></div></div>
+        <small class="mo-ex">Example messages</small>
+      </div>
+    </div>
+    <div class="mo-wn">
+      <div class="mo-l">
+        <span class="mo-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#000"><path d="M3 5.5l7.5-1v7H3zM11.5 4.3L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg></span>
+        <h2>Repline for Windows</h2>
+        <ul><li>Your timer over the game</li><li>Hotkeys in game, no alt-tab</li><li>Verified runs and KovaaK's progress</li><li>Never touches Fortnite</li></ul>
+        <span data-download="lg"></span>
+      </div>
+      <div class="mo-screen" aria-hidden="true"><i class="mo-hill"></i><i class="mo-hill mo-h2"></i><i class="mo-ramp"></i>
+        <span class="mo-ov"><b>Freebuild 90% · 2 of 4</b><span>06:12</span><u></u></span>
+        <span class="mo-hk"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>N</kbd></span></div>
+    </div>
   </div>
 </main>
 
@@ -4266,7 +4433,7 @@ body.mu-on { padding-bottom: 104px; }
     init();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
-  window.ReplineMusic = { open, key, duck, ovInfo, drawerHTML, bindDrawer, routineEnd: () => { if (cfg().pauseEnd && cur && !audio.paused) audio.pause(); }, playing: () => !!cur && !audio.paused };
+  window.ReplineMusic = { open, key, duck, ovInfo, drawerHTML, bindDrawer, routineEnd: () => { if (cfg().pauseEnd && cur && !audio.paused) audio.pause(); }, playing: () => !!cur && !audio.paused, now: () => { if (!cur) return null; const i = info(cur); return { t: i.t, a: i.a, on: !audio.paused }; } };
 })();
 </script>
 <script>
@@ -4277,7 +4444,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.47.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.48.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -8146,9 +8313,9 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   const SECTIONS = {
     train: [["goal", "Routines"], ["ai", "Personal Plan"]],
     progress: [["stats", "Stats"], ["aim", "Aim"], ["board", "Leaderboard"], ["friends", "Friends"]],
-    more: [["more", "Overview"], ["news", "News"], ["mind", "Mind & Body"], ["cue", "In-game Tools"], ["plans", "Plans"]]
+    more: [["more", "Overview"], ["news", "News"], ["mind", "Mind & Body"], ["cue", "In-game Tools"], ["music", "Music"], ["plans", "Plans"]]
   };
-  const SEC_OF = { home: "home", goal: "train", length: "train", plan: "train", training: "train", done: "train", builder: "train", ai: "train", studio: "train", insights: "more", stats: "progress", aim: "progress", badges: "progress", board: "progress", friends: "progress", teams: "teams", music: "music", more: "more", mind: "more", cue: "more", plans: "more", partners: "more", news: "more", remote: "home", get: "more" };
+  const SEC_OF = { home: "home", goal: "train", length: "train", plan: "train", training: "train", done: "train", builder: "train", ai: "train", studio: "train", insights: "more", stats: "progress", aim: "progress", badges: "progress", board: "progress", friends: "progress", teams: "teams", music: "more", more: "more", mind: "more", cue: "more", plans: "more", partners: "more", news: "more", remote: "home", get: "more" };
   const SEC_TITLE = { home: "Today", train: "Train", progress: "Progress", community: "Community", teams: "Teams", music: "Music", news: "News", more: "More" };
   /* News tab (1.29.0): one post per release with a screenshot (table news_posts, 027_news.sql).
      settings.newsSeen = highest post id the player has seen (synced), settings.newsToast = last post shown as the small card. */
@@ -9285,6 +9452,33 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     const doIt = () => $(id).scrollIntoView({ behavior: anim() ? "smooth" : "auto", block: "start" });
     if (view !== "home") { go(""); setTimeout(doIt, 60); } else doIt();
   }));
+  /* 1.48.0 More: live tiles. Music shows the song, News the latest post, Plans the Free Pro days left,
+     Discord the member count from Discord's public invite (no key needed). */
+  let dcAt = 0;
+  function buildMore() {
+    const eq = $("mo-eq");
+    if (eq && !eq.children.length) eq.innerHTML = Array.from({ length: 18 }, (_, i) => `<u style="animation-delay:-${((i * 0.37) % 1.2).toFixed(2)}s;animation-duration:${(0.8 + (i * 0.13) % 0.7).toFixed(2)}s"></u>`).join("");
+    const m = window.ReplineMusic && ReplineMusic.now ? ReplineMusic.now() : null;
+    const mt = document.querySelector(".mo-music");
+    if (mt) mt.classList.toggle("on", !!(m && m.on));
+    $("mo-song").textContent = m ? (m.on ? "Playing · " : "Paused · ") + m.t : "Your MP3s";
+    $("mo-songb").textContent = m && m.a ? m.a : "";
+    const n = newsPosts[0];
+    $("mo-nv").textContent = n && n.version ? n.version : "News";
+    $("mo-nt").textContent = n ? n.title : "What changed in each update";
+    const left = Math.ceil((LAUNCH_END - Date.now()) / 864e5);
+    $("mo-pl").textContent = left > 0 ? `Pro is free for ${left} more ${left === 1 ? "day" : "days"}.` : "Free, Standard and Pro.";
+    const code = (String(SITE.discordUrl || "").match(/discord\.gg\/([\w-]+)/) || [])[1];
+    if (code && Date.now() - dcAt > 600000) {
+      dcAt = Date.now();
+      fetch(`https://discord.com/api/v10/invites/${code}?with_counts=true`).then((r) => r.ok ? r.json() : null).then((d) => {
+        if (!d || !d.approximate_member_count) return;
+        $("mo-dm").textContent = String(d.approximate_member_count);
+        $("mo-dn").hidden = false; $("mo-dtxt").hidden = true;
+        if (d.approximate_presence_count) { $("mo-dol").textContent = `${d.approximate_presence_count} online now`; $("mo-don").hidden = false; }
+      }).catch(() => {});
+    }
+  }
   function go(name) { if (("#" + name) === location.hash || (!name && !location.hash)) route(); else location.hash = name ? name : ""; }
 
   /* ---------- Insights (dev page, 042_insights.sql) ----------
@@ -9483,6 +9677,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (id === "studio") buildStudio();
     if (id === "insights") buildInsights();
     if (id === "news") buildNews();
+    if (id === "more") buildMore();
     if (id === "get") buildGet();
     if (id === "remote") buildRemote(); else stopRemote();
     newsToast();
