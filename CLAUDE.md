@@ -4,7 +4,7 @@ Repo = **Repline**, all code in `daily-pro-routine/`. Never mix with the old KRE
 
 ## Owner rules
 - Reply in **German, very short**: result + open questions only. Critical, no cheering. App/site/posts in **English**, Apple-style, plain facts, **no slogans**. Never invent facts.
-- **Black and white only.** Accent `--blue` = white `#f5f5f7` with black text; `--c1..--c5` grey. Allowed colours: gold/silver/bronze (podium, Founding Player), green = done, red = danger, orange only in Mind focus games. Glass only on the Today "now" step and key buttons (`#plan-start`, `#co-build`, `#co-start`, `#wu-go`).
+- **Black and white only.** Accent `--blue` = white `#f5f5f7` with black text; `--c1..--c5` grey. Allowed colours: gold/silver/bronze (podium, Founding Player), green = done, red = danger, orange only in Mind focus games. **One button style** (1.48.0): primary = solid white `#f5f5f7` with black text (one per card, start buttons get the arrow), secondary = solid `#2c2c2e`, text buttons = grey text without underline, danger red. No rims, gradients or glass on buttons. Today "now" step looks like the cup card (dark radial gradient, no glass).
 - **Nothing that costs money** without asking. Hosting only Cloudflare (Pages + R2). No Windows code signing.
 - **Preview first** (Artifact) for bigger features; build after OK.
 - Never ask for tokens/secrets in chat. Keep the owner's email/personal data private.
@@ -26,7 +26,8 @@ Daily Fortnite training: pick a routine, play set by set with timers, map codes 
 - **In-game Tools** (`#cue`): Focus Cue (voice cue word), Focus Tunnel (Windows, darkens edges; Pump Mode), Look Around (voice callouts). Voices in `voice/`.
 - **Teams** (`#teams`): Duo/Trio, ≤2 coaches, free; coach sees stats, notes, assigns routines, focus of the week, team cup, post-cup review. RPCs `team_*`.
 - **Profile**: player card + Account, Training (reminders, breaks, region, tracking), Overlay & sound, Friends & codes (invite, creator code), Keybinds (all hotkeys, synced `settings.keys`), Help (bug, idea, privacy, version).
-- **Music** (`#music`, free): MP3 folder on PC, own playlists, player bar, ducking; overlay song line; hotkeys. Web: Chrome/Edge only.
+- **More** (`#more`, 1.48.0): live tiles (breathing orb, tunnel, equalizer, plan, news, plans), Discord card with live member count (public invite API), Windows card with overlay mock. Tabs: News, Mind & Body, In-game Tools, Music, Plans.
+- **Music** (`#music`, free, tab in More since 1.48.0, not in the sidebar): MP3 folder on PC, own playlists, player bar, ducking; overlay song line; hotkeys. Web: Chrome/Edge only.
 - **Phone remote** (`#remote`, free): control a PC routine from the phone (6-digit code/QR, `remote_*`).
 - **Stats, Aim** (`#aim`, KovaaK's results from Windows app), **Friends**, **News** (`#news`, `news_posts`), **Get the app** (`#get`, "Send it to my PC"), **Plans**, **Insights** (`#insights`, dev only: funnel, events, verdicts), **TV** (`/tv/`, owner only, key in `private.app_keys`, never share).
 - **Invite**: friend signs up via link + first routine → 7 days Standard for both; 3 friends on 3 days → +1 month Standard.
@@ -40,7 +41,7 @@ Free / Standard €3.99 (€29.99/yr) / Pro €6.99 (€49.99/yr). **Payments no
 - `daily-pro-routine/index.html` = whole app (single file). Render player text with `esc()`. Separate script blocks: ReplineFX, Mind, Warm, Cue, Head, Keys, Music, Snow.
 - Build `python3 tools/build_app.py` → `app/` + `desktop/app/` (+ SEO pages). Local: `python3 -m http.server 8765 -d daily-pro-routine/app`; Playwright: `serviceWorkers:'block'`, abort `/supabase/`, set localStorage `rl.account` for signed-in demo.
 - Deploy `bash tools/deploy.sh preview|production` (Cloudflare Pages, one worker file, ~5.3 MB raw / ~3.3 MB gzipped; still deploys, keep it small).
-- Windows: `desktop/` (Electron, `main.js`, overlay, tunnel). Version in `desktop/package.json` + `SITE.download.version`. Before raising: `git fetch origin main`, compare version (other sessions release too). Push → `.github/workflows/windows-build.yml` builds → download artifact `windows-installer` → `python3 tools/publish_windows.py <dir>` (R2 + release.json). Only when app code changed.
+- Windows: `desktop/` (Electron, `main.js`, overlay, tunnel). Own black title bar since 1.48.0 (`titleBarStyle: hidden` + `titleBarOverlay`, page bar `#tbar` with logo and full screen button, F11). Version in `desktop/package.json` + `SITE.download.version`. Before raising: `git fetch origin main`, compare version (other sessions release too). Push → `.github/workflows/windows-build.yml` builds → download artifact `windows-installer` → `python3 tools/publish_windows.py <dir>` (R2 + release.json). Only when app code changed.
 - Supabase `wjwjvwjwlipjxsgufffj`: migrations `daily-pro-routine/supabase/0NN_*.sql` in order (latest 050; MCP `apply_migration`, keep the file). RLS everywhere; helpers not callable via API.
 - Edge functions (`supabase/functions/*`, MCP `deploy_edge_function`, full file, `verify_jwt:false` except `join`; background calls use `private.cron_headers()` + check `x-cron-key`):
   - `ai`: Gemini free tier (no billing). Modes ask/plan/chat. Facts in `ai/knowledge.ts`.
@@ -67,9 +68,10 @@ Server `1570385914096783381`, bot/app `1570194691465420870`, invite https://disc
 - `trig_01Sk5ecjDTpg1mFZYAbPasRc` 13 Feb 2027 09:00Z: "Free Pro ended" Discord post (checks LAUNCH_END first).
 
 ## Status (12 Dec 2026)
-- Live: website + Windows **1.47.0** (Free Pro until 12 Feb 2027). 1.45.0 = music, keybinds, performance.
+- Live: website + Windows **1.48.0** (Free Pro until 12 Feb 2027). 1.45.0 = music, keybinds, performance.
 - Numbers 11 Dec: 178 players, +14 in 24 h, +141 in 7 days, 80 active in 7 days, 19 started / 7 counted a routine in 24 h, 1089 min, referrals 0.
 - 1.46.0 Founding Player (variant B): gold sweep name for accounts created before 13 Feb 2027 00:00 Berlin, forever. Server: `founded_month()`, `leaderboard.founded` (replaced unused name_color), `team_view` members `founded` (migration 050). Client: `fpName()`/`foundedOf()`, leaderboard, profile card pill, Teams, Free Pro bar + Plans text. Released 12 Dec (site, Windows, bots, news #31, #announcements). Discord role Founding Player: 130 members backfilled 12 Dec, new ones via `join`.
 - 1.47.0 Training plans (15 Dec): see Product. Released 15 Dec (site, Windows, bots, news #32, #announcements). Concept page `marketing/multi-week/preview.html`.
+- 1.48.0 Design (16 Dec): one button style, Today now step like cup card, More redesign with live tiles + new Discord/Windows cards, Music moved into More, Windows black title bar. Previews `marketing/more-redesign/`, `marketing/buttons/` (8 new ideas listed there, owner to pick).
 - Open (owner): which of the 20 ideas to build (`marketing/feature-ideas/preview.html`); tax/payments setup (suggested Paddle or Lemon Squeezy); Microsoft Store account.
 - Outreach to creators must say Repline earns nothing yet (creator codes pay out later).

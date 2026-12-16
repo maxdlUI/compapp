@@ -73,6 +73,10 @@ function createMain() {
     minHeight: 640,
     title: "Repline",
     backgroundColor: "#000000",
+    // 1.48.0: no grey Windows bar. The page draws a black bar with the logo; Windows keeps its own
+    // minimize / maximize / close buttons on top of it (so snap layouts keep working).
+    titleBarStyle: "hidden",
+    titleBarOverlay: { color: "#000000", symbolColor: "#f5f5f7", height: 38 },
     icon: path.join(__dirname, "app", "icons", "icon-window-256.png"),
     autoHideMenuBar: true,
     show: false,
@@ -96,8 +100,9 @@ function createMain() {
   win.webContents.on("will-navigate", (e, url) => { if (/^https?:/.test(url)) { e.preventDefault(); shell.openExternal(url); } else if (!/^file:/.test(url)) e.preventDefault(); }); // never javascript:, data: or other schemes
   // 1.45.0: tell the page when nobody can see it (minimized, hidden, or in the background), so decoration can rest.
   // backgroundThrottling is off for the timer, which also keeps the page's own "hidden" state from changing.
-  const sendWin = () => { if (win) win.webContents.send("win:state", { min: win.isMinimized() || !win.isVisible(), focus: win.isFocused() }); };
-  ["minimize", "restore", "hide", "show", "blur", "focus"].forEach((ev) => win.on(ev, sendWin));
+  const sendWin = () => { if (win) win.webContents.send("win:state", { min: win.isMinimized() || !win.isVisible(), focus: win.isFocused(), full: win.isFullScreen() }); };
+  ["minimize", "restore", "hide", "show", "blur", "focus", "enter-full-screen", "leave-full-screen"].forEach((ev) => win.on(ev, sendWin));
+  win.webContents.on("before-input-event", (e, i) => { if (i.type === "keyDown" && i.key === "F11" && !i.control && !i.alt && !i.shift) { e.preventDefault(); win.setFullScreen(!win.isFullScreen()); } });
   win.on("closed", () => { win = null; app.quit(); });
 }
 
@@ -355,6 +360,7 @@ ipcMain.handle("keys:set", (_e, m) => {
   return { keys: { ...keyMap }, defaults: { ...KEY_DEFAULTS }, failed: keyFailed.slice(), on: !!overlaySettings.hotkeys };
 });
 // While the player records a new key in Settings, the old global keys must not fire.
+ipcMain.on("win:full", () => { if (win) win.setFullScreen(!win.isFullScreen()); });
 ipcMain.on("keys:pause", (_e, on) => { if (on) globalShortcut.unregisterAll(); else registerHotkeys(); });
 
 /* ---------- Music (1.45.0) ----------
