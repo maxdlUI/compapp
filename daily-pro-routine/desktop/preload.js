@@ -14,7 +14,7 @@ contextBridge.exposeInMainWorld("replineDesktop", {
   },
   onHotkey: (cb) => ipcRenderer.on("hotkey", (_e, name) => cb(name)),
   onWindow: (cb) => ipcRenderer.on("win:state", (_e, s) => cb(s)),
-  titleBar: true, // 1.48.0: the page draws the title bar
+  titleBar: false, // 1.48.2: Windows draws the (dark) title bar again
   fullScreen: () => ipcRenderer.send("win:full"),
   keys: {
     get: () => ipcRenderer.invoke("keys:get"),
