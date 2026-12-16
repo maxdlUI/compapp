@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:B;src:url(/home/user/compapp/daily-pro-routine/vendor/barlow-800.woff2);font-weight:800}
+@font-face{font-family:B;src:url(/home/user/compapp/daily-pro-routine/vendor/barlow-600.woff2);font-weight:600}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:B,sans-serif;color:#f5f5f7}
+.L{position:absolute;inset:0;display:none}
+#A::before,#B::before,#C::before,#E::before{content:'';position:absolute;left:0;right:0;top:0;height:1500px;background:linear-gradient(rgba(0,0,0,.55) 0%,rgba(0,0,0,.4) 60%,rgba(0,0,0,0))}
+.t{position:absolute;left:70px;right:90px;top:420px;font-weight:800;font-size:128px;line-height:.98;letter-spacing:-.02em;text-transform:uppercase;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.t span{background:#f5f5f7;color:#000;padding:0 18px;text-shadow:none;display:inline-block;margin-top:12px}
+.s{position:absolute;left:74px;right:90px;top:820px;font-weight:800;font-size:76px;line-height:1.05;background:rgba(0,0,0,.72);padding:20px 30px;border-radius:24px}
+.red{position:absolute;left:70px;right:90px;top:960px;font-weight:800;font-size:96px;line-height:1;color:#ff453a;background:rgba(0,0,0,.78);padding:20px 30px;border-radius:24px;text-transform:uppercase}
+.card{position:absolute;left:70px;right:70px;top:400px;background:rgba(12,12,14,.9);border:2px solid rgba(255,255,255,.14);border-radius:40px;padding:38px 44px}
+.lbl{font-weight:600;font-size:40px;color:#a1a1a6}
+.h{font-weight:800;font-size:80px;margin:4px 0 18px}
+.row{padding:18px 0;border-top:2px solid #2c2c2e;opacity:0}
+.row .top{display:flex;justify-content:space-between;font-weight:800;font-size:54px}
+.row .top span{color:#a1a1a6;font-weight:600;font-size:44px}
+.row small{display:block;font-weight:600;font-size:34px;color:#8e8e93;margin-top:2px}
+.bar{height:16px;background:#2c2c2e;border-radius:9px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:#f5f5f7;width:0}
+.row.cr .bar i{background:#8e8e93}
+.chip{position:absolute;left:74px;top:1140px;font-weight:600;font-size:40px;padding:14px 28px;border-radius:99px;background:rgba(0,0,0,.6);border:2px solid rgba(255,255,255,.25)}
+</style></head><body>
+<div class="L" id="A"><div class="t" id="a1">Creative<br>warriors<br><span>are not good</span><br><span>at Fortnite.</span></div></div>
+<div class="L" id="B"><div class="t" id="b1" style="font-size:112px">Perfect edits<br>in creative.</div><div class="red" id="b2">Dies to the first third party.</div></div>
+<div class="L" id="C"><div class="t" id="c1">Creative is<br>a warm-up.<br><span>Not the game.</span></div></div>
+<div class="L" id="H"><div class="card"><div class="lbl">Repline · Daily Pro Routine · 60 min</div><div class="h">My hour</div><div id="rows"></div></div></div>
+<div class="L" id="E"><div class="t" style="top:480px;font-size:124px">Creative<br>warrior<br><span>or real player?</span></div><div class="chip" id="e2">Comment. I'll read every one.</div></div>
+<script>
+const $=id=>document.getElementById(id);let T={};
+const R=[["Aim","8 min","KovaaK's",8,''],["Creative","22 min","Edit wall · Freebuild · Piece control",22,'cr'],["Ranked","20 min","One focus",20,''],["Review","10 min","VOD · Fix drill",10,'']];
+$('rows').innerHTML=R.map(r=>`<div class="row ${r[4]}"><div class="top">${r[0]}<span>${r[1]}</span></div><small>${r[2]}</small><div class="bar"><i data-w="${r[3]/22*100}"></i></div></div>`).join('');
+function pop(el,t0,t){const p=Math.min(1,Math.max(0,(t-t0)/.16));el.style.opacity=p;el.style.transform=`scale(${.85+.15*(1-Math.pow(1-p,3))})`;el.style.transformOrigin='left center'}
+function show(id,on){$(id).style.display=on?'block':'none'}
+function render(t){
+ const k=['A','B','C','H','E'],s=[0,T.b,T.c,T.h,T.e,1e9];k.forEach((id,i)=>show(id,t>=s[i]&&t<s[i+1]));
+ if(t<T.b){$('a1').style.opacity=1;$('a1').style.transform='none'}
+ else if(t<T.c){pop($('b1'),T.b,t);if(t>=T.dies)pop($('b2'),T.dies,t);else $('b2').style.opacity=0}
+ else if(t<T.h)pop($('c1'),T.c,t);
+ else if(t<T.e){document.querySelectorAll('.row').forEach((el,i)=>{pop(el,T.rows[i],t);const p=Math.min(1,Math.max(0,(t-T.rows[i]-.1)/.4));const i2=el.querySelector('.bar i');i2.style.width=(i2.dataset.w*(1-Math.pow(1-p,3)))+'%'})}
+ else{pop($('E').querySelector('.t'),T.e,t);pop($('e2'),T.e+.8,t)}
+}
+</script></body></html>

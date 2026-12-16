@@ -66,6 +66,7 @@ Before the storyboard goes to the owner, check the whole video against this list
 
 | Date | Video | Length | Views | Likes | Saves | Notes |
 |---|---|---|---|---|---|---|
+| 16 Dec | Creative warriors (ragebait): "Creative warriors are not good at Fortnite." → "Perfect edits in creative." grey freeze "Dies to the first third party." → "Creative is a warm-up. Not the game." → real Daily Pro Routine Normal split (Aim 8, Creative 22, Ranked 20, Review 10) → "Creative warrior or real player?"; dark gradient behind top text, hook visible at frame 1; `creative-warriors/` | 15.0 s | – | – | – | c2 22.0, c7 10.0, freeze c7 11.93, c7 20.0, c7 26.0 blur, c4 30.0 blur; voice Liam one take 1.38x |
 | 14 Dec | Hot take (ragebait): "If your warm-up is longer than 15 min, you're throwing." → 3 h box fights counter → grey freeze "Cooked before game 1." → real Cup warm-up Short (5 × 3 min, ticks) → "Agree or cope?"; `hot-take/` | 15.0 s | – | – | – | c1 5.0, c4 11.0, freeze c4 12.96, c4 25.0 blur, c1 13.0 blur; voice Liam one take 1.32x |
 | 13 Dec | Going pro v2 (owner: v1 opening unclear). "Let me guess. You want to grind every day…" → "What you actually do: 6 h Creative. No plan." hours counter → grey freeze "Still stuck.", then plan, overlay timer, 7 days, leaderboard; end "What day do you quit?" | 15.1 s | – | – | – | c5 1.0, c3 12.0, freeze, c3 25.0 blur, c5 24.0, c5 28.0 blur, c3 14.0 blur, c5 31.0; voice Liam, new intro take 1.35x |
 | 13 Dec | Going pro. Attempt #47 (irony: Day 1, fails Day 2–4, reset to attempt #48 in grey, then Personal Plan typing, overlay timer over game, 7 days ticked, weekly leaderboard climb; end "What attempt are you on?" = easy personal number to comment; `going-pro/`) | 14.8 s | – | – | – | c5 1.0, c3 12.0, c5 17.0 (lobby), c3 20.0 (freeze), c3 25.0 blur, c5 24.0, c5 28.0 blur, c3 14.0 blur, c5 31.0; voice Liam one take 1.32x |
@@ -82,6 +83,7 @@ Before the storyboard goes to the owner, check the whole video against this list
 
 ## Clip windows already used
 
+- 16 Dec (Creative warriors): c2 22.0–24.6, c7 10.0–11.9, 20.0–21.7, 26.0–31.1, c4 30.0–32.1. c2 8–14 shows a scoreboard with names, c2 15–21 barrier countdown: never use.
 - 14 Dec (Hot take): c1 5.0–8.9, c4 11.0–13.0, c4 12.96 (freeze), c4 25.0–30.6, c1 13.0–15.2. c1 33–34 shows an elimination popup: avoid.
 - 12 Dec (Pro warm-up): c7 16.0–17.3, c6 1.0–2.2, 7.0–8.7, 10.0–10.9, 18.0–19.8, 26.0–27.8, c1 30.0–31.1, 0.2–2.0, c4 22.0–23.2, c7 25.0–26.1. c6 21–22 shows "ELIMINATED BY <name>": never use.
 
