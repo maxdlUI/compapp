@@ -90,11 +90,19 @@ function createMain() {
       autoplayPolicy: "no-user-gesture-required"
     }
   });
-  win.once("ready-to-show", () => {
+  // 1.48.1: show the window once it has painted, and in any case after 5 s (a window that never shows looked like
+  // "Repline runs but does not open"). Every step goes to updates.log.
+  let shown = false;
+  const reveal = (why) => {
+    if (shown || !win) return; shown = true; ulog("window", why, app.getVersion());
     if (!startedByWindows) { win.show(); return; }
     win.minimize(); // started by Windows: wait in the taskbar
     if (!win.isVisible()) { win.showInactive(); win.minimize(); }
-  });
+  };
+  win.once("ready-to-show", () => reveal("ready"));
+  setTimeout(() => reveal("timeout"), 5000);
+  win.webContents.on("render-process-gone", (_e, d) => { ulog("renderer gone", d && d.reason); reveal("renderer gone"); try { win.reload(); } catch (e) {} });
+  win.webContents.on("did-fail-load", (_e, code, desc) => { ulog("load failed", code, desc); reveal("load failed"); });
   win.loadFile(path.join(__dirname, "app", "index.html"));
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/.test(url)) shell.openExternal(url); return { action: "deny" }; });
   win.webContents.on("will-navigate", (e, url) => { if (/^https?:/.test(url)) { e.preventDefault(); shell.openExternal(url); } else if (!/^file:/.test(url)) e.preventDefault(); }); // never javascript:, data: or other schemes
@@ -692,8 +700,18 @@ function installPing() {
   fetch("https://wjwjvwjwlipjxsgufffj.supabase.co/rest/v1/rpc/app_ping", { method: "POST", headers: { apikey: key, "Content-Type": "application/json" }, body: JSON.stringify({ p_id: id, p_ver: app.getVersion() }) }).catch(() => {});
 }
 
-app.on("second-instance", () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
+// 1.48.1: a second start always brings the window up (also when it was hidden), or makes a new one.
+app.on("second-instance", () => {
+  ulog("second start");
+  if (!win || win.isDestroyed()) { if (app.isReady() && !quitting) createMain(); return; }
+  if (win.isMinimized()) win.restore();
+  win.show(); win.focus();
+});
+// 1.48.1: never stay running without a window after quitting (a hanging process blocked every new start).
+let quitting = false;
+app.on("before-quit", () => { quitting = true; setTimeout(() => { ulog("quit took too long, exiting"); app.exit(0); }, 6000).unref(); });
 app.whenReady().then(() => {
+  ulog("start", app.getVersion(), startedByWindows ? "autostart" : "");
   Menu.setApplicationMenu(null);
   loadSettings();
   keysLoad(); musicLoad();
