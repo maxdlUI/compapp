@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repline buttons and cards</title>
+<meta name="claude:search" content="Design preview for the Repline training app: one clean button style for the whole app in black and white, shown before and after on the Today step and a cup card, plus new designs for the Discord and Windows app cards. Also called a button system, UI kit or component sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--g1:#111113;--g2:#1c1c1e;--g3:#2c2c2e;--line:#2a2a2e;--ink:#f5f5f7;--ash:#a1a1a6;--dim:#6e6e73}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#000;color:var(--ink)}
+body{font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 10px;font-weight:700}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 6px;font-weight:700}
+h3{font-size:20px;margin:0}
+p{margin:0}.lead{color:var(--ash);font-size:18px;max-width:64ch}.small{color:var(--dim);font-size:13px}
+
+/* ===== the new button system ===== */
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;font:600 16px/1 Barlow,sans-serif;min-height:44px;padding:0 20px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .15s,transform .15s,color .15s}
+.b:active{transform:scale(.97)}
+.b:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.b svg{width:16px;height:16px;flex:none}
+.b .ar{transition:transform .2s}.b:hover .ar{transform:translateX(3px)}
+.p{background:var(--ink);color:#000}.p:hover{background:#fff}
+.s{background:var(--g3);color:var(--ink)}.s:hover{background:#3a3a3e}
+.t{background:none;color:var(--ash);padding:0 4px;font-weight:500}.t:hover{color:var(--ink)}
+.d{background:#ff453a;color:#fff}
+.lg{min-height:52px;font-size:17px;padding:0 26px}
+.sm{min-height:34px;font-size:14px;padding:0 14px}
+
+/* old styles for comparison */
+.o-glass{display:inline-flex;align-items:center;border:0;border-radius:999px;font:600 17px Barlow,sans-serif;color:#fff;padding:12px 22px;background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,.10));box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),inset 0 1px 0 rgba(255,255,255,.8)}
+.o-out{display:inline-flex;align-items:center;border:0;border-radius:999px;font:400 15px Barlow,sans-serif;color:var(--ink);background:none;padding:8px 14px;box-shadow:inset 0 0 0 1px #8e8e93}
+.o-grey{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;font:400 19px Barlow,sans-serif;color:#000;background:#b2b2b2;padding:15px 30px}
+.o-wht{display:inline-flex;border:0;border-radius:999px;font:400 13px Barlow,sans-serif;color:#000;background:var(--ink);padding:7px 12px}
+
+/* sheet */
+.sheet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.cell{background:var(--g1);border-radius:20px;padding:18px;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:14px}
+.cell .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cell b{font-size:16px}.cell p{color:var(--ash);font-size:14px}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.cmp>div{border-radius:20px;padding:18px;background:var(--g1);box-shadow:inset 0 0 0 1px var(--line)}
+.cmp h3{font-size:14px;color:var(--ash);font-weight:500;margin-bottom:14px}
+
+/* today step mock */
+.step{position:relative;border-radius:20px;padding:20px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.step .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.step h4{margin:0;font-size:24px}.step h4 small{font:400 14px ui-monospace,monospace;color:var(--ash);margin-left:6px}
+.step p{color:var(--ash);margin:8px 0 16px}
+.step .acts{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.step .u{color:var(--ash);text-decoration:underline;font-size:14px}
+
+/* cup card mock */
+.cup{border-radius:22px;overflow:hidden;position:relative;padding:22px;background:radial-gradient(120% 90% at 85% 0%,#3a3a3e,#121214 60%);box-shadow:inset 0 0 0 1px var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;margin-top:12px}
+.cup .tags{display:flex;gap:6px;flex-wrap:wrap}
+.cup .tags span{font:600 11px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--ink);color:#000}
+.cup .tags span.x{background:rgba(0,0,0,.35);color:#e5e5ea;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.cup h4{font-size:30px;margin:10px 0 2px;line-height:1.1}
+.cup .w{color:#d1d1d6;font-size:15px}
+.cup .cd{align-self:start;padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.cup .cd b{display:block;font:600 34px/1 ui-monospace,monospace}.cup .cd span{font-size:12px;color:#c7c7cc}
+.cup .acts{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* ===== Discord card ===== */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.dc{position:relative;overflow:hidden;border-radius:24px;padding:22px;background:#0c0c0e;box-shadow:inset 0 0 0 1px var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;min-height:300px}
+.dc .l{display:flex;flex-direction:column;gap:10px;position:relative;z-index:2}
+.dc .lg-ic{width:44px;height:44px;border-radius:14px;background:var(--ink);display:grid;place-items:center}
+.dc .lg-ic svg{width:26px;height:26px}
+.dc .n{font:700 56px/1 Barlow,sans-serif;letter-spacing:-1px;margin-top:6px}
+.dc .n small{display:block;font:500 14px Barlow,sans-serif;color:var(--ash);letter-spacing:0;margin-top:6px}
+.dc .on{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink)}
+.dc .on i{width:8px;height:8px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 0 rgba(245,245,247,.6);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(245,245,247,.5)}80%,100%{box-shadow:0 0 0 8px rgba(245,245,247,0)}}
+.dc .l .b{align-self:flex-start;margin-top:auto}
+.feed{position:relative;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.msg{display:flex;gap:10px;align-items:flex-start;background:var(--g2);border-radius:14px;padding:10px 12px;opacity:0;animation:feed 12s infinite}
+.msg:nth-child(2){animation-delay:.4s}.msg:nth-child(3){animation-delay:.8s}.msg:nth-child(4){animation-delay:1.2s}
+.msg .av{width:28px;height:28px;border-radius:50%;flex:none;background:var(--g3);display:grid;place-items:center;font-size:12px;font-weight:700}
+.msg .av.bot{background:var(--ink);color:#000}
+.msg b{display:block;font-size:12px;color:var(--ash);font-weight:500}
+.msg span{font-size:14px;line-height:1.35}
+@keyframes feed{0%{opacity:0;transform:translateY(8px)}6%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
+.chans{display:flex;gap:6px;flex-wrap:wrap}
+.chans em{font-style:normal;font-size:12px;color:var(--ash);background:var(--g2);padding:3px 9px;border-radius:99px}
+
+/* ===== Windows card ===== */
+.wn{position:relative;overflow:hidden;border-radius:24px;padding:22px;background:#0c0c0e;box-shadow:inset 0 0 0 1px var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;min-height:300px}
+.wn .l{display:flex;flex-direction:column;gap:10px;position:relative;z-index:2}
+.wn .l .b{align-self:flex-start;margin-top:auto}
+.wn ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px;color:var(--ash)}
+.wn li:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ink);margin-right:8px;vertical-align:middle}
+.screen{position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#3a3a3e,#151517 62%,#0b0b0c 62%);box-shadow:inset 0 0 0 1px #3a3a3e;min-height:200px}
+.screen .hill{position:absolute;bottom:38%;left:-8%;width:64%;height:28%;background:#242427;border-radius:50% 50% 0 0}
+.screen .hill.h2{left:42%;width:70%;height:20%;background:#1c1c1f}
+.screen .ramp{position:absolute;bottom:38%;left:50%;width:26%;height:34%;background:linear-gradient(135deg,transparent 49%,#55555a 50% 54%,transparent 55%);border-right:2px solid #55555a}
+.ov{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.72);border-radius:12px;padding:8px 10px;min-width:128px}
+.ov b{display:block;font:600 11px Barlow,sans-serif;color:var(--ash)}
+.ov div{font:600 22px/1.1 ui-monospace,monospace}
+.ov u{display:block;height:3px;border-radius:2px;background:var(--g3);margin-top:6px;position:relative;overflow:hidden;text-decoration:none}
+.ov u:after{content:"";position:absolute;left:0;top:0;bottom:0;width:62%;background:var(--ink);animation:fill 8s linear infinite}
+@keyframes fill{from{width:20%}to{width:95%}}
+.hk{position:absolute;right:10px;bottom:10px;display:flex;gap:4px}
+.hk kbd{font:600 11px Barlow,sans-serif;background:rgba(0,0,0,.6);border:1px solid #48484c;border-bottom-width:2px;border-radius:6px;padding:2px 6px;color:var(--ink)}
+.ver{font-size:13px;color:var(--dim)}
+
+@media(max-width:1000px){.sheet{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:1fr}}
+@media(max-width:640px){.sheet,.cmp{grid-template-columns:1fr}.dc,.wn{grid-template-columns:1fr}.cup{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.msg{opacity:1}}
+</style>
+</head>
+<body>
+<section class="band"><div class="in">
+  <h1>One button style.</h1>
+  <p class="lead">Today the app mixes glass buttons with a white rim, outlined buttons, a grey Discord button and small white ones. New: one shape, one weight, solid fills, no rims, no gradients. Three kinds, three sizes, used the same way everywhere.</p>
+
+  <div class="sheet">
+    <div class="cell"><b>Primary</b><p>The one thing to do on a card. White, black text. At most one per card.</p><div class="row"><button class="b p" type="button">Start warm-up <svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div></div>
+    <div class="cell"><b>Secondary</b><p>Other actions. Dark grey fill, white text, no rim.</p><div class="row"><button class="b s" type="button">Remind me</button><button class="b s" type="button">Next</button></div></div>
+    <div class="cell"><b>Text</b><p>Skip, Not now, Cancel. Grey text, no underline, white on hover.</p><div class="row"><button class="b t" type="button">Skip today</button><button class="b t" type="button">Not now</button></div></div>
+    <div class="cell"><b>Sizes</b><p>Small in lists, normal on cards, large for the main start.</p><div class="row"><button class="b p sm" type="button">Copy</button><button class="b p" type="button">Start</button><button class="b p lg" type="button">Start routine</button></div></div>
+  </div>
+  <p class="small" style="margin-top:10px">Danger stays red (End routine, Delete). Primary buttons that start something get the small arrow, which moves on hover.</p>
+
+  <h2 style="margin-top:44px">Before and after.</h2>
+  <div class="cmp">
+    <div><h3>Today</h3>
+      <div class="step"><div class="hd"><h4>Warm up your hands<small>3 min</small></h4><b style="font-size:14px">Now</b></div><p>Fingers, wrists, shoulders. Cold hands miss edits.</p><div class="acts"><span class="o-glass">Start warm-up</span><span class="u">Skip today</span></div></div>
+      <div class="step" style="margin-top:12px"><div class="hd"><h4>Warm up your hands<small>3 min</small></h4><b style="font-size:14px">Now</b></div><p>Fingers, wrists, shoulders. Cold hands miss edits.</p><div class="acts"><button class="b p" type="button">Start warm-up <svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><button class="b t" type="button">Skip today</button></div></div>
+      <p class="small" style="margin-top:8px">Top: now. Bottom: new. The glass card stays, only the button changes.</p>
+    </div>
+    <div><h3>Cup card</h3>
+      <div class="cup"><div><div class="tags"><span>Cup today</span><span class="x">EU ▾</span></div><h4>Performance Cup</h4><div class="w">Starts 18:00 · Duos · Ranked</div></div><div class="cd"><b>02:41</b><span>until start</span></div>
+        <div class="acts"><span class="o-glass">Start cup warm-up</span><span class="o-out">Remind me 45 min before</span></div></div>
+      <div class="cup"><div><div class="tags"><span>Cup today</span><span class="x">EU ▾</span></div><h4>Performance Cup</h4><div class="w">Starts 18:00 · Duos · Ranked</div></div><div class="cd"><b>02:41</b><span>until start</span></div>
+        <div class="acts"><button class="b p" type="button">Start cup warm-up <svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><button class="b s" type="button">Remind me 45 min before</button></div></div>
+      <p class="small" style="margin-top:8px">Sample cup. Colours of the card stay as they are.</p>
+    </div>
+  </div>
+  <div class="cmp">
+    <div><h3>Side cards, now</h3><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="o-wht">Get the app</span><span class="o-out">Not now</span><span class="o-out">Set a reminder</span><span class="o-grey">Join Discord</span></div></div>
+    <div><h3>Side cards, new</h3><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="b p sm" type="button">Get the app</button><button class="b t sm" type="button">Not now</button><button class="b s sm" type="button">Set a reminder</button><button class="b p" type="button">Join Discord</button></div></div>
+  </div>
+</div></section>
+
+<section class="band" style="background:#070708"><div class="in">
+  <h2>Discord and Windows, new cards.</h2>
+  <p class="lead">Both show what you get instead of describing it. Discord: the real member count and who is online, and a few typical messages passing by. Windows: the overlay over a game, with the hotkeys.</p>
+  <div class="cards">
+    <div class="dc">
+      <div class="l">
+        <div class="lg-ic"><svg viewBox="0 0 24 24" fill="#000"><path d="M19.6 5.3A16.6 16.6 0 0 0 15.5 4l-.5 1.1a15.4 15.4 0 0 0-6 0L8.5 4a16.6 16.6 0 0 0-4.1 1.3C1.8 9.2 1.1 13 1.4 16.7a16.7 16.7 0 0 0 5 2.5l1.1-1.7a10.7 10.7 0 0 1-1.7-.8l.4-.3a11.9 11.9 0 0 0 11.6 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7a16.6 16.6 0 0 0 5-2.5c.4-4.3-.7-8.1-3-11.4ZM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg></div>
+        <h3>Repline Discord</h3>
+        <div class="n">153<small>players in the server</small></div>
+        <span class="on"><i></i>39 online now</span>
+        <div class="chans"><em>#ask-a-question</em><em>#find-a-duo</em><em>#report-a-bug</em></div>
+        <a class="b p" href="#">Join Discord <svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+      <div class="feed">
+        <div class="msg"><div class="av">K</div><div><b>#find-a-duo</b><span>EU, Contender, looking for a duo for Friday's cup</span></div></div>
+        <div class="msg"><div class="av bot">R</div><div><b>Repline bot · #ask-a-question</b><span>Pick the routine, then "Or train it over time" under the lengths.</span></div></div>
+        <div class="msg"><div class="av">M</div><div><b>#suggest-a-feature</b><span>Training plan for piece control please</span></div></div>
+        <div class="msg"><div class="av">J</div><div><b>#clips</b><span>first 1v1 win after the 2-week plan</span></div></div>
+      </div>
+    </div>
+    <div class="wn">
+      <div class="l">
+        <div class="lg-ic" style="width:44px;height:44px;border-radius:14px;background:var(--ink);display:grid;place-items:center"><svg viewBox="0 0 24 24" fill="#000" style="width:22px;height:22px"><path d="M3 5.5l7.5-1v7H3zM11.5 4.3L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg></div>
+        <h3>Repline for Windows</h3>
+        <ul><li>Your timer over the game</li><li>Hotkeys in game, no alt-tab</li><li>Verified runs and KovaaK's progress</li><li>Never touches Fortnite</li></ul>
+        <a class="b p" href="#">Download <svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v8M4 8l4 4 4-4M3 14h10"/></svg></a>
+        <span class="ver">Version 1.47.0 · 80 MB · Windows 10 and 11</span>
+      </div>
+      <div class="screen"><div class="hill"></div><div class="hill h2"></div><div class="ramp"></div>
+        <div class="ov"><b>Freebuild 90% · 2 of 4</b><div>06:12</div><u></u></div>
+        <div class="hk"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>N</kbd></div></div>
+    </div>
+  </div>
+  <p class="small" style="margin-top:10px">153 members and 39 online read from Discord on 16 Dec; in the app the numbers load live. The messages are examples.</p>
+</div></section>
+</body>
+</html>
