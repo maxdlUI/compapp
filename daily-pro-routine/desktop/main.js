@@ -1,5 +1,5 @@
 // Repline for Windows: the main app window plus an optional in-game overlay.
-const { app, BrowserWindow, shell, Menu, ipcMain, screen, globalShortcut, Notification, dialog } = require("electron");
+const { app, BrowserWindow, shell, Menu, ipcMain, screen, globalShortcut, Notification, dialog, nativeTheme } = require("electron");
 const path = require("path");
 const fs = require("fs");
 const { execFile } = require("child_process");
@@ -73,10 +73,8 @@ function createMain() {
     minHeight: 640,
     title: "Repline",
     backgroundColor: "#000000",
-    // 1.48.0: no grey Windows bar. The page draws a black bar with the logo; Windows keeps its own
-    // minimize / maximize / close buttons on top of it (so snap layouts keep working).
-    titleBarStyle: "hidden",
-    titleBarOverlay: { color: "#000000", symbolColor: "#f5f5f7", height: 38 },
+    // 1.48.2: the hidden title bar of 1.48.0 (titleBarStyle "hidden" + titleBarOverlay) kept the window from opening on
+    // Windows. Back to the normal Windows bar, dark (nativeTheme) and titled just "Repline".
     icon: path.join(__dirname, "app", "icons", "icon-window-256.png"),
     autoHideMenuBar: true,
     show: false,
@@ -103,6 +101,7 @@ function createMain() {
   setTimeout(() => reveal("timeout"), 5000);
   win.webContents.on("render-process-gone", (_e, d) => { ulog("renderer gone", d && d.reason); reveal("renderer gone"); try { win.reload(); } catch (e) {} });
   win.webContents.on("did-fail-load", (_e, code, desc) => { ulog("load failed", code, desc); reveal("load failed"); });
+  win.on("page-title-updated", (e) => e.preventDefault()); // the bar says "Repline", not the page title
   win.loadFile(path.join(__dirname, "app", "index.html"));
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/.test(url)) shell.openExternal(url); return { action: "deny" }; });
   win.webContents.on("will-navigate", (e, url) => { if (/^https?:/.test(url)) { e.preventDefault(); shell.openExternal(url); } else if (!/^file:/.test(url)) e.preventDefault(); }); // never javascript:, data: or other schemes
@@ -712,6 +711,7 @@ let quitting = false;
 app.on("before-quit", () => { quitting = true; setTimeout(() => { ulog("quit took too long, exiting"); app.exit(0); }, 6000).unref(); });
 app.whenReady().then(() => {
   ulog("start", app.getVersion(), startedByWindows ? "autostart" : "");
+  try { nativeTheme.themeSource = "dark"; } catch (e) {} // dark Windows title bar
   Menu.setApplicationMenu(null);
   loadSettings();
   keysLoad(); musicLoad();
