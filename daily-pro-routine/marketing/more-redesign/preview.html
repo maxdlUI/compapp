@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repline More redesign</title>
+<meta name="claude:search" content="Preview of a redesigned More page and a black custom title bar for the Windows app for the Repline training app: a black and white grid of living tiles where each tile shows a small working picture of its tool, such as a breathing orb, a darkened game screen, an equalizer and a plan being built. Music moves from the sidebar into More. Below it, a list of new feature ideas to discuss. Also called a bento grid, app hub or launcher page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--g1:#111113;--g2:#1c1c1e;--g3:#2c2c2e;--line:#2a2a2e;--ink:#f5f5f7;--ash:#a1a1a6;--dim:#6e6e73;--ok:#30d158}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 10px;font-weight:700;letter-spacing:-.5px}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 8px;font-weight:700}
+p{margin:0}.lead{color:var(--ash);font-size:18px;max-width:62ch}
+.small{color:var(--dim);font-size:13px}
+
+/* app frame */
+.win{border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:28px;background:#000}
+.tb{height:38px;display:flex;align-items:center;gap:10px;padding-left:16px;background:#000}
+.tb svg.lg{width:20px;height:20px}
+.tb .sp{flex:1}
+.tb .ctl{display:flex;height:100%}
+.tb .ctl i{width:46px;display:grid;place-items:center;color:var(--ash)}
+.tb .ctl i svg{width:11px;height:11px}
+.tb .ctl i:last-child:hover{background:#c42b1c;color:#fff}
+.tb .ctl i:hover{background:var(--g2);color:var(--ink)}
+.app{display:grid;grid-template-columns:76px minmax(0,1fr);background:#000}
+.old{display:flex;align-items:center;height:32px;background:#dcdcdc;color:#222;font:12px "Segoe UI",system-ui,sans-serif;padding-left:10px;border-radius:10px 10px 0 0;margin-top:14px;max-width:640px}
+.old span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.old i{width:40px;text-align:center;font-style:normal}
+.spine{border-right:1px solid var(--line);padding:18px 0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.spine a{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--ash);text-decoration:none}
+.spine i{width:36px;height:36px;border-radius:11px;background:var(--g2);display:grid;place-items:center}
+.spine i svg{width:18px;height:18px}
+.spine a.on{color:var(--ink);font-weight:600}.spine a.on i{background:var(--ink);color:#000}
+.spine .gone{opacity:.35;text-decoration:line-through}
+.main{padding:22px clamp(14px,3vw,34px) 30px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tabs span{font-size:13px;padding:7px 14px;border-radius:99px;border:1px solid var(--line);color:var(--ash)}
+.tabs span.on{background:var(--ink);color:#000;border-color:var(--ink);font-weight:600}
+.tabs span.new{border-color:var(--ink);color:var(--ink)}
+
+/* bento */
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.t{position:relative;background:var(--g1);border-radius:22px;overflow:hidden;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;text-decoration:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);transition:transform .2s}
+.t:hover{transform:translateY(-2px)}
+.t b{font-size:21px;font-weight:700;line-height:1.15;position:relative;z-index:2}
+.t span{font-size:14px;color:var(--ash);position:relative;z-index:2;margin-top:3px}
+.t .art{position:absolute;inset:0;z-index:1}
+.w3{grid-column:span 3}.w2{grid-column:span 2}.w4{grid-column:span 4}.tall{grid-row:span 2;min-height:472px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;position:relative;z-index:2}
+.chips em{font-style:normal;font-size:12px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.09);color:var(--ink)}
+
+/* Mind: breathing orb with rings */
+.mind .art{display:grid;place-items:center;padding-bottom:110px}
+.orb{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#bdbdc2 45%,#5a5a60 100%);animation:breathe 10s ease-in-out infinite}
+.ring{position:absolute;border-radius:50%;border:1px solid #3a3a3e;width:220px;height:220px;top:calc(50% - 165px);left:calc(50% - 110px)}
+.ring.r2{width:300px;height:300px;top:calc(50% - 205px);left:calc(50% - 150px);border-color:#232326}
+.cue{position:absolute;top:calc(50% - 60px - 55px + 160px);left:0;right:0;text-align:center;font-size:13px;color:var(--ash)}
+.cue i{font-style:normal}.cue i:nth-child(2){position:absolute;left:0;right:0;opacity:0}
+.cue i:nth-child(1){animation:in 10s infinite}.cue i:nth-child(2){animation:out 10s infinite}
+@keyframes breathe{0%,100%{transform:scale(.72)}45%,55%{transform:scale(1)}}
+@keyframes in{0%,45%{opacity:1}50%,95%{opacity:0}100%{opacity:1}}
+@keyframes out{0%,45%{opacity:0}50%,95%{opacity:1}100%{opacity:0}}
+
+/* Tools: game screen with tunnel + cue word */
+.tools .art{background:linear-gradient(180deg,#2a2a2e,#101012)}
+.scene{position:absolute;inset:0}
+.scene .hill{position:absolute;bottom:38%;left:-10%;width:70%;height:30%;background:#1f1f22;border-radius:50% 50% 0 0}
+.scene .hill.h2{left:40%;width:80%;height:22%;background:#18181a}
+.scene .ground{position:absolute;left:0;right:0;bottom:0;height:40%;background:#0d0d0f}
+.scene .wall{position:absolute;bottom:36%;left:44%;width:16%;height:26%;border:2px solid #4a4a4f;border-bottom:0}
+.scene .wall:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 48%,#4a4a4f 49% 51%,transparent 52%)}
+.tunnel{position:absolute;inset:0;background:radial-gradient(ellipse 46% 42% at 50% 45%,transparent 60%,rgba(0,0,0,.92) 100%);animation:tun 6s ease-in-out infinite}
+.cross{position:absolute;left:50%;top:45%;width:16px;height:16px;margin:-8px;border-radius:50%;border:2px solid var(--ink)}
+.word{position:absolute;left:0;right:0;top:16%;text-align:center;font-weight:700;letter-spacing:2px;font-size:22px;animation:word 6s ease-in-out infinite}
+@keyframes tun{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes word{0%,20%{opacity:0;transform:translateY(6px)}30%,60%{opacity:1;transform:none}75%,100%{opacity:0}}
+
+/* Music: equalizer */
+.music .art{display:flex;align-items:flex-end;gap:5px;padding:24px 22px 96px}
+.music .art u{flex:1;background:var(--ink);border-radius:4px 4px 1px 1px;transform-origin:bottom;animation:eq 1.2s ease-in-out infinite alternate;height:100%}
+@keyframes eq{from{transform:scaleY(.12)}to{transform:scaleY(.9)}}
+.np{position:absolute;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;font-size:12px;color:var(--ash);z-index:2}
+
+/* Personal Plan: words become sets */
+.plan .art{padding:20px 18px 96px;display:flex;flex-direction:column;gap:8px}
+.prompt{font-size:14px;background:var(--g2);border-radius:12px;padding:9px 12px;color:var(--ink);white-space:nowrap;overflow:hidden;width:0;animation:type 7s steps(30) infinite}
+@keyframes type{0%{width:0}35%,100%{width:100%}}
+.sets{display:flex;flex-direction:column;gap:5px}
+.sets i{display:flex;justify-content:space-between;font-style:normal;font-size:12px;background:#1a1a1c;border-radius:8px;padding:6px 10px;opacity:0;animation:pop 7s infinite}
+.sets i:nth-child(2){animation-delay:.25s}.sets i:nth-child(3){animation-delay:.5s}.sets i:nth-child(4){animation-delay:.75s}
+.sets i b{font-size:12px;font-weight:500;color:var(--ash)}
+@keyframes pop{0%,40%{opacity:0;transform:translateX(-6px)}48%,92%{opacity:1;transform:none}100%{opacity:0}}
+
+/* News: release stack */
+.news .art{padding:18px}
+.card{position:absolute;left:18px;right:18px;height:110px;border-radius:14px;background:#1a1a1c;box-shadow:inset 0 0 0 1px var(--line);padding:12px 14px}
+.card.c1{top:18px;z-index:3}.card.c2{top:30px;left:30px;right:30px;opacity:.6;z-index:2}.card.c3{top:42px;left:42px;right:42px;opacity:.3;z-index:1}
+.card small{display:inline-block;background:var(--ink);color:#000;font-weight:700;font-size:11px;padding:2px 8px;border-radius:99px}
+.card div{font-weight:700;font-size:17px;margin-top:6px}
+.card .bar{display:flex;gap:3px;margin-top:10px}.card .bar u{flex:1;height:6px;border-radius:3px;background:var(--g3)}.card .bar u.on{background:var(--ok)}
+
+/* Plans: three tiers */
+.plans .art{display:flex;align-items:flex-end;gap:8px;padding:20px 18px 96px}
+.plans .art u{flex:1;border-radius:10px 10px 4px 4px;background:var(--g3);display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-size:12px;text-decoration:none;color:var(--ash)}
+.plans .art u:nth-child(1){height:30%}.plans .art u:nth-child(2){height:55%;background:#48484c;color:var(--ink)}.plans .art u:nth-child(3){height:85%;background:var(--ink);color:#000;font-weight:700}
+
+/* Windows + Discord strip */
+.strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.row{display:flex;gap:14px;align-items:center;background:var(--g1);border-radius:18px;padding:14px 16px;box-shadow:inset 0 0 0 1px var(--line)}
+.row svg{width:34px;height:34px;flex:none}
+.row b{display:block;font-size:16px}.row span{font-size:13px;color:var(--ash)}
+.row .go{margin-left:auto;background:var(--ink);color:#000;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+
+/* notes + ideas */
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.notes div{border-top:1px solid var(--line);padding-top:12px}
+.notes b{display:block;margin-bottom:4px}
+.notes p{color:var(--ash);font-size:15px}
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.idea{background:var(--g1);border-radius:18px;padding:18px;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:6px}
+.idea b{font-size:19px}.idea p{color:var(--ash);font-size:15px}
+.idea .m{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.idea .m em{font-style:normal;font-size:12px;padding:3px 9px;border-radius:99px;background:var(--g2);color:var(--ash)}
+.idea .m em.free{color:var(--ink)}
+
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.w3,.w2,.w4{grid-column:span 1}.mind{grid-column:span 2}.tall{grid-row:auto;min-height:440px}.notes{grid-template-columns:1fr}}
+@media(max-width:600px){.app{grid-template-columns:1fr}.spine{flex-direction:row;justify-content:space-around;border-right:0;border-bottom:1px solid var(--line);padding:10px 4px;overflow-x:auto}.grid{grid-template-columns:1fr}.mind{grid-column:auto;min-height:440px}.orb{width:120px;height:120px}.strip,.ideas{grid-template-columns:1fr}.t{min-height:210px}.t.mind{min-height:440px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.prompt{width:100%}.sets i{opacity:1}.cue i:nth-child(2){display:none}}
+</style>
+</head>
+<body>
+<section class="band"><div class="in">
+  <h1>More, redesigned.</h1>
+  <p class="lead">Every tile shows its tool working: the orb breathes, the tunnel darkens the screen, the bars play. Music moves out of the sidebar and into More. In the Windows app the grey title bar goes.</p>
+
+  <div class="win">
+  <div class="tb"><svg class="lg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke="#2a2a2e" stroke-width="5"/><circle cx="24" cy="24" r="19" fill="none" stroke="#f5f5f7" stroke-width="5" stroke-linecap="round" transform="rotate(-90 24 24)" stroke-dasharray="80 120"/></svg><div class="sp"></div>
+    <div class="ctl"><i title="Full screen"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 4V1h3M8 1h3v3M11 8v3H8M4 11H1V8"/></svg></i><i title="Minimize"><svg viewBox="0 0 12 12" stroke="currentColor"><path d="M1 6h10"/></svg></i><i title="Maximize"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor"><rect x="1.5" y="1.5" width="9" height="9" rx="1.5"/></svg></i><i title="Close"><svg viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.2"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9"/></svg></i></div></div>
+  <div class="app">
+    <nav class="spine" aria-label="Sidebar preview">
+      <a><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 4a8 8 0 1 1-8 8M12 8v4l3 2"/></svg></i>Today</a>
+      <a><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg></i>Train</a>
+      <a><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 20v-5M10 20v-8M15 20v-11M20 20V4"/></svg></i>Progress</a>
+      <a><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v5c0 4.5-3 8-7 10c-4-2-7-5.5-7-10V6z"/></svg></i>Teams</a>
+      <a class="gone"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></i>Music</a>
+      <a class="on"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></i>More</a>
+    </nav>
+    <div class="main">
+      <div class="tabs"><span class="on">Overview</span><span>News</span><span>Mind &amp; Body</span><span>In-game Tools</span><span class="new">Music</span><span>Plans</span></div>
+      <div class="grid">
+        <a class="t mind w3 tall" href="#">
+          <div class="art"><div class="ring r2"></div><div class="ring"></div><div class="orb"></div><div class="cue"><i>Breathe in</i><i>Long breath out</i></div></div>
+          <b>Mind &amp; Body</b><span>Calm your head before a cup, warm up your hands, train focus.</span>
+          <div class="chips"><em>Cup head · 5 min</em><em>Hand warm-up · 3 min</em><em>8 breathing</em><em>4 focus games</em></div>
+        </a>
+        <a class="t tools w3" href="#">
+          <div class="art"><div class="scene"><div class="hill"></div><div class="hill h2"></div><div class="ground"></div><div class="wall"></div></div><div class="tunnel"></div><div class="cross"></div><div class="word">SLOW</div></div>
+          <b>In-game Tools</b><span>Focus Cue, Focus Tunnel, Look Around.</span>
+        </a>
+        <a class="t music w3" href="#">
+          <div class="np"><span>Your folder · 42 songs</span><span>2:14</span></div>
+          <div class="art" id="eq"></div>
+          <b>Music</b><span>Your MP3s while you train. Quieter when a cue speaks.</span>
+        </a>
+        <a class="t plan w2" href="#">
+          <div class="art"><div class="prompt">my edits are bad, cup on friday</div>
+            <div class="sets"><i>Edit wall<b>10 min</b></i><i>Freebuild 90%<b>10 min</b></i><i>Piece control<b>10 min</b></i><i>Ranked · one focus<b>15 min</b></i></div></div>
+          <b>Personal Plan</b><span>Say what to fix. Get a routine.</span>
+        </a>
+        <a class="t news w2" href="#">
+          <div class="art"><div class="card c3"></div><div class="card c2"></div><div class="card c1"><small>1.47.0</small><div>Training plans</div><div class="bar"><u class="on"></u><u class="on"></u><u class="on"></u><u></u><u></u><u></u><u></u><u></u></div></div></div>
+          <b>News</b><span>What changed in each update.</span>
+        </a>
+        <a class="t plans w2" href="#">
+          <div class="art"><u>Free</u><u>Standard</u><u>Pro</u></div>
+          <b>Plans</b><span>Pro is free until 13 Feb 2027.</span>
+        </a>
+      </div>
+      <div class="strip">
+        <div class="row"><svg viewBox="0 0 24 24" fill="var(--ink)"><path d="M3 5.5l7.5-1v7H3zM11.5 4.3L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg><div><b>Repline for Windows</b><span>Overlay, hotkeys, Verified runs. 1.47.0</span></div><span class="go">Download</span></div>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.6"><path d="M7 7.5c3-1.4 7-1.4 10 0c1.6 2.6 2.4 5.4 2.2 8.5c-1.4 1.1-2.8 1.8-4.3 2.2l-1-1.7M7 7.5C5.4 10.1 4.6 12.9 4.8 16c1.4 1.1 2.8 1.8 4.3 2.2l1-1.7"/><circle cx="9.5" cy="13" r="1.2"/><circle cx="14.5" cy="13" r="1.2"/></svg><div><b>Repline Discord</b><span>Bugs, ideas, find a duo.</span></div><span class="go">Join</span></div>
+      </div>
+    </div>
+  </div>
+  </div>
+  <p class="small" style="margin-top:10px">Mock-up with sample text. Song count and time are examples.</p>
+
+  <h2 style="margin-top:40px">Windows app: own title bar.</h2>
+  <p class="lead">Today the window has the grey Windows bar with the page title. New: the bar is black like the app, only the Repline ring on the left, own buttons for full screen, minimize, maximize and close. Drag the window by the bar, double-click to maximize, F11 for full screen. Snap layouts keep working.</p>
+  <div class="old"><span>Repline · Fortnite Practice Routines, Map Codes and In-Game Overlay</span><i>─</i><i>▢</i><i>✕</i></div>
+  <p class="small" style="margin-top:6px">Today (roughly). The window above shows the new bar.</p>
+  <div class="notes">
+    <div><b>Music in More</b><p>The sidebar loses Music: five items instead of six. Music becomes a tab in More. The player bar at the bottom and all music hotkeys stay as they are.</p></div>
+    <div><b>Live tiles</b><p>Each tile shows real data where there is some: News shows the latest version, Music the song playing, Mind &amp; Body the last exercise, Plans the days of Free Pro left.</p></div>
+    <div><b>Calm by default</b><p>Black and white, no new colours. Animations stop when Animations are off in Profile or the system asks for reduced motion. Questions and answers stay below.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="background:#0a0a0b"><div class="in">
+  <h2>New ideas to talk about.</h2>
+  <p class="lead">Not in the earlier list of 20. Effort is a rough guess.</p>
+  <div class="ideas" id="ideas"></div>
+</div></section>
+
+<script>
+{
+  const eq = document.getElementById('eq');
+  eq.innerHTML = Array.from({length: 18}, (_, i) => `<u style="animation-delay:-${(i * 0.37) % 1.2}s;animation-duration:${0.8 + (i * 0.13) % 0.7}s"></u>`).join('');
+  const ideas = [
+    ['Mark a moment', 'During Ranked, one hotkey in the Windows app saves the time. After the game the VOD review set lists every mark: "4:12, died in box fight". Your review starts where it hurt.', 'Windows app', 'Medium'],
+    ['Train together', 'Start the same routine with your duo. Both see where the other is, sets start together, the break waits for both. Works for Teams and friends.', 'Free', 'Large'],
+    ['Creator routines', 'A creator publishes a routine with their code. Players train it, the creator sees how many minutes were trained with it. Gives creators a reason to share Repline.', 'Free', 'Medium'],
+    ['Weekly report', 'Sunday evening one DM: minutes, sessions, which sets you skipped, where your training plan stands, one thing to change next week.', 'Free', 'Small'],
+    ['Settings card', 'Write down your sensitivity, keybinds and graphics once. Share it as a card, compare with friends. Typed in by hand, never read from Fortnite.', 'Free', 'Small'],
+    ['Best time of day', 'After 3 weeks Repline shows when you finish routines and when you skip. "You end 80% of evening sessions, 30% of late night ones." Reminder moves there.', 'Standard', 'Small'],
+    ['Voice coach', 'A short spoken tip at the start of each set and at halftime, with the voices Repline already has. Off by default.', 'Pro', 'Medium'],
+    ['Duo cup day', 'Pick a cup with your duo: same warm-up start for both, Between games after each match, one shared review after.', 'Free', 'Medium']
+  ];
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('ideas').innerHTML = ideas.map(([n, d, p, e]) => `<div class="idea"><b>${esc(n)}</b><p>${esc(d)}</p><div class="m"><em class="free">${esc(p)}</em><em>Effort: ${esc(e)}</em></div></div>`).join('');
+}
+</script>
+</body>
+</html>
