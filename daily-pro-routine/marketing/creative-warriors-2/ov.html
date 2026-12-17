@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:B;src:url(/home/user/compapp/daily-pro-routine/vendor/barlow-800.woff2);font-weight:800}
+@font-face{font-family:B;src:url(/home/user/compapp/daily-pro-routine/vendor/barlow-600.woff2);font-weight:600}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:B,sans-serif;color:#f5f5f7}
+.L{position:absolute;inset:0;display:none}
+#A::before,#B::before,#C::before,#D::before,#F::before{content:'';position:absolute;left:0;right:0;top:0;height:1500px;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.4) 60%,rgba(0,0,0,0))}
+.t{position:absolute;left:70px;right:90px;top:420px;font-weight:800;font-size:132px;line-height:.98;letter-spacing:-.02em;text-transform:uppercase;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.t span{background:#f5f5f7;color:#000;padding:0 18px;text-shadow:none;display:inline-block;margin-top:12px}
+.s{position:absolute;left:74px;right:90px;top:860px;font-weight:800;font-size:72px;line-height:1.06;background:rgba(0,0,0,.72);padding:20px 30px;border-radius:24px}
+.tag{position:absolute;left:70px;top:400px;font-weight:800;font-size:64px;background:#f5f5f7;color:#000;padding:6px 24px;border-radius:14px;text-transform:uppercase}
+.chips{position:absolute;left:70px;right:70px;top:540px;display:grid;gap:22px}
+.chip2{font-weight:800;font-size:96px;line-height:1;background:rgba(0,0,0,.72);padding:22px 32px;border-radius:26px;justify-self:start;opacity:0}
+.bad{position:absolute;left:70px;top:560px;font-weight:800;font-size:220px;line-height:1;color:#ff453a;text-transform:uppercase;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.card{position:absolute;left:70px;right:70px;top:400px;background:rgba(12,12,14,.9);border:2px solid rgba(255,255,255,.14);border-radius:40px;padding:38px 44px}
+.lbl{font-weight:600;font-size:40px;color:#a1a1a6}
+.h{font-weight:800;font-size:84px;margin:4px 0 14px}
+.fx{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:22px;font-weight:800;font-size:64px;padding:24px 0;border-top:2px solid #2c2c2e}
+.ck{width:60px;height:60px;border-radius:50%;border:4px solid #3a3a3e;display:grid;place-items:center;font-size:38px;color:#000}
+.ck.on{background:#30d158;border-color:#30d158}
+.fx small{display:block;font-weight:600;font-size:38px;color:#8e8e93}
+.ph{position:absolute;left:90px;right:90px;top:330px;border-radius:44px;overflow:hidden;border:3px solid rgba(255,255,255,.18);box-shadow:0 30px 80px rgba(0,0,0,.6);background:#000}
+.ph img{display:block;width:100%}
+.cap{position:absolute;left:70px;right:70px;top:150px;font-weight:800;font-size:64px;line-height:1.05;text-transform:uppercase;text-shadow:0 6px 30px rgba(0,0,0,.7)}
+.pill{position:absolute;left:74px;top:1180px;font-weight:600;font-size:42px;padding:16px 30px;border-radius:99px;background:#f5f5f7;color:#000}
+</style></head><body>
+<div class="L" id="A"><div class="t" id="a1">Creative<br><span>warrior?</span></div><div class="s" id="a2">Here's why you choke in real games.</div></div>
+<div class="L" id="B"><div class="tag">In creative</div><div class="chips"><div class="chip2" id="b1">Perfect FPS</div><div class="chip2" id="b2">No ping</div></div></div>
+<div class="L" id="C"><div class="tag">In real games</div><div class="bad" id="c2">Not.</div></div>
+<div class="L" id="D"><div class="card"><div class="lbl">Make creative feel like a real match</div><div class="h">The fix</div>
+ <div class="fx"><span class="ck" id="k1">✓</span><span>Cap FPS at 60<small>Frame rate limit in your settings</small></span></div>
+ <div class="fx"><span class="ck" id="k2">✓</span><span>Worse subregion<small>Higher ping, like a real match</small></span></div></div></div>
+<div class="L" id="E"><div class="cap" id="ecap">I typed my problem into Repline</div><div class="ph"><img id="im1" src="shots/c_typed.png"><img id="im2" src="shots/c_out.png" style="display:none"></div></div>
+<div class="L" id="F"><div class="t" style="top:440px;font-size:120px">Comment<br>your<br><span>weak spot.</span></div><div class="s" id="f2" style="top:960px">I'll reply with your routine.</div><div class="pill" id="f3" style="top:1190px">Free · repline.pages.dev · link in bio</div></div>
+<script>
+const $=id=>document.getElementById(id);let T={};
+function pop(el,t0,t){const p=Math.min(1,Math.max(0,(t-t0)/.16));el.style.opacity=p;el.style.transform=`scale(${.85+.15*(1-Math.pow(1-p,3))})`;el.style.transformOrigin='left center'}
+function show(id,on){$(id).style.display=on?'block':'none'}
+function render(t){
+ const k=['A','B','C','D','E','F'],s=[0,T.b,T.c,T.d,T.e,T.f,1e9];k.forEach((id,i)=>show(id,t>=s[i]&&t<s[i+1]));
+ if(t<T.b){$('a1').style.opacity=1;pop($('a2'),T.a2,t)}
+ else if(t<T.c){pop($('b1'),T.b1,t);pop($('b2'),T.b2,t);if(t<T.b1)$('b1').style.opacity=0;if(t<T.b2)$('b2').style.opacity=0}
+ else if(t<T.d){if(t>=T.c2)pop($('c2'),T.c2,t);else $('c2').style.opacity=0}
+ else if(t<T.e){$('k1').classList.toggle('on',t>=T.d1);$('k2').classList.toggle('on',t>=T.d2)}
+ else if(t<T.f){const two=t>=T.e2;$('im1').style.display=two?'none':'block';$('im2').style.display=two?'block':'none';$('ecap').textContent=two?'It built my routine':'I typed my problem into Repline';
+   const ph=document.querySelector('.ph');const p=Math.min(1,(t-(two?T.e2:T.e))/.25);ph.style.transform=`translateY(${(1-p)*40}px)`;ph.style.opacity=p;
+   const img=two?$('im2'):$('im1');const sc=Math.max(0,(t-(two?T.e2:T.e)-.4));img.style.transform=`translateY(${-Math.min(two?260:0,sc*160)}px)`}
+ else{pop($('F').querySelector('.t'),T.f,t);pop($('f2'),T.f+.6,t);pop($('f3'),T.f+1.2,t)}
+}
+</script></body></html>
