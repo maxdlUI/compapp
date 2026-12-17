@@ -66,6 +66,7 @@ Before the storyboard goes to the owner, check the whole video against this list
 
 | Date | Video | Length | Views | Likes | Saves | Notes |
 |---|---|---|---|---|---|---|
+| 17 Dec | Creative warriors 2: same hook word, then a real tip (cap FPS 60 + worse subregion, from the Personal Plan bot), then REAL app screens (Personal Plan typed "good in creative, bad in real games" → routine), CTA "Comment your weak spot. I'll reply with your routine." + pill "Free · repline.pages.dev · link in bio"; `creative-warriors-2/` | 15.0 s | – | – | – | c1 25.0, c7 33.0, freeze c2 26.0, c7 36.0 blur, c1 10.0 blur, c7 3.0 blur; voice Liam 1.28x |
 | 16 Dec | Creative warriors (ragebait): "Creative warriors are not good at Fortnite." → "Perfect edits in creative." grey freeze "Dies to the first third party." → "Creative is a warm-up. Not the game." → real Daily Pro Routine Normal split (Aim 8, Creative 22, Ranked 20, Review 10) → "Creative warrior or real player?"; dark gradient behind top text, hook visible at frame 1; `creative-warriors/` | 15.0 s | – | – | – | c2 22.0, c7 10.0, freeze c7 11.93, c7 20.0, c7 26.0 blur, c4 30.0 blur; voice Liam one take 1.38x |
 | 14 Dec | Hot take (ragebait): "If your warm-up is longer than 15 min, you're throwing." → 3 h box fights counter → grey freeze "Cooked before game 1." → real Cup warm-up Short (5 × 3 min, ticks) → "Agree or cope?"; `hot-take/` | 15.0 s | – | – | – | c1 5.0, c4 11.0, freeze c4 12.96, c4 25.0 blur, c1 13.0 blur; voice Liam one take 1.32x |
 | 13 Dec | Going pro v2 (owner: v1 opening unclear). "Let me guess. You want to grind every day…" → "What you actually do: 6 h Creative. No plan." hours counter → grey freeze "Still stuck.", then plan, overlay timer, 7 days, leaderboard; end "What day do you quit?" | 15.1 s | – | – | – | c5 1.0, c3 12.0, freeze, c3 25.0 blur, c5 24.0, c5 28.0 blur, c3 14.0 blur, c5 31.0; voice Liam, new intro take 1.35x |
@@ -83,6 +84,7 @@ Before the storyboard goes to the owner, check the whole video against this list
 
 ## Clip windows already used
 
+- Result Creative warriors (owner, 17 Dec): ~6000 views, ~200 likes, good saves, only 2 comments, fewer than 2 sign-ups. Lesson: ragebait topic gets reach, but the app was barely visible and there was no reason to visit the site; the either/or question got no comments. Next: show the real app, give one concrete reason to visit, ask for a comment the owner can answer personally.
 - 16 Dec (Creative warriors): c2 22.0–24.6, c7 10.0–11.9, 20.0–21.7, 26.0–31.1, c4 30.0–32.1. c2 8–14 shows a scoreboard with names, c2 15–21 barrier countdown: never use.
 - 14 Dec (Hot take): c1 5.0–8.9, c4 11.0–13.0, c4 12.96 (freeze), c4 25.0–30.6, c1 13.0–15.2. c1 33–34 shows an elimination popup: avoid.
 - 12 Dec (Pro warm-up): c7 16.0–17.3, c6 1.0–2.2, 7.0–8.7, 10.0–10.9, 18.0–19.8, 26.0–27.8, c1 30.0–31.1, 0.2–2.0, c4 22.0–23.2, c7 25.0–26.1. c6 21–22 shows "ELIMINATED BY <name>": never use.
