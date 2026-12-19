@@ -21,7 +21,7 @@ Sign in with Discord (free). Repline is an independent service, not affiliated w
 - After sign-in a "Choose your routine" popup starts a routine in one tap.
 
 ## Repline 1.48.0 (16 Dec 2026): design
-- One button style everywhere: white = main action, dark grey = other actions, grey text = Skip / Not now.
+- One button style everywhere: one main action per card (its colour follows the chosen look since 1.49.0), dark = other actions, grey text = Skip / Not now.
 - More page redesigned: tiles for Mind & Body, In-game Tools, Music, Personal Plan, News, Plans; Discord card with the live member count; Windows card.
 - Music is a tab in More (no longer in the left menu). Player bar and music hotkeys unchanged.
 - Windows app: normal Windows title bar in dark (1.48.2 removed the custom bar of 1.48.0). F11 = full screen.
@@ -60,7 +60,7 @@ Music (1.45.0, 11 Dec 2026, free): since 1.48.0 a tab in More (More → Music), 
 New look (1.44.0, 10 Dec 2026): the home page shows the real overlay over Fortnite and the app; new players see one card "Your first routine" (Quick Start, 15 min) on Today; cleaner icons and cards in the whole app.
 
 ## Menu
-Menu icons sit in tiles; the selected one is white.
+The selected menu item is highlighted.
 Menu (1.38.0; Music moved into More in 1.48.0): Today, Train (Routines, Personal Plan), Progress (Stats, Aim, Leaderboard, Friends), Teams, More (News, Mind & Body, In-game Tools, Music, Plans).
 Map tab: removed on 8 Dec 2026 (owner: Repline is an improvement tool, not an analysis tool). There is no island map, drawing board or ruler any more.
 Console players on a phone: the phone start page has "I play on console", which starts Quick Start on the phone; keep it next to the TV.
