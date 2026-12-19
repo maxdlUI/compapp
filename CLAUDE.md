@@ -4,7 +4,7 @@ Repo = **Repline**, all code in `daily-pro-routine/`. Never mix with the old KRE
 
 ## Owner rules
 - Reply in **German, very short**: result + open questions only. Critical, no cheering. App/site/posts in **English**, Apple-style, plain facts, **no slogans**. Never invent facts.
-- **Black and white only.** Accent `--blue` = white `#f5f5f7` with black text; `--c1..--c5` grey. Allowed colours: gold/silver/bronze (podium, Founding Player), green = done, red = danger, orange only in Mind focus games. **One button style** (1.48.0): primary = solid white `#f5f5f7` with black text (one per card, start buttons get the arrow), secondary = solid `#2c2c2e`, text buttons = grey text without underline, danger red. No rims, gradients or glass on buttons. Today "now" step looks like the cup card (dark radial gradient, no glass).
+- **Design since 1.49.0 (owner 19 Dec): Codex looks Smoked Glass (default) / Obsidian Gold in Profile → Appearance; keep them.** Older rule: Accent `--blue` = white `#f5f5f7` with black text; `--c1..--c5` grey. Allowed colours: gold/silver/bronze (podium, Founding Player), green = done, red = danger, orange only in Mind focus games. **One button style** (1.48.0): primary = solid white `#f5f5f7` with black text (one per card, start buttons get the arrow), secondary = solid `#2c2c2e`, text buttons = grey text without underline, danger red. No rims, gradients or glass on buttons. Today "now" step looks like the cup card (dark radial gradient, no glass).
 - **Nothing that costs money** without asking. Hosting only Cloudflare (Pages + R2). No Windows code signing.
 - **Preview first** (Artifact) for bigger features; build after OK.
 - Never ask for tokens/secrets in chat. Keep the owner's email/personal data private.
