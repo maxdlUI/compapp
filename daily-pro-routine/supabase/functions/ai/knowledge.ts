@@ -1,7 +1,6 @@
 // Repline knowledge for the AI answers (bot + Personal Plan). Public facts only, no secrets, no player data.
 // Update this with every release, like the FAQ in functions/ask/index.ts.
 export const KNOWLEDGE = `
-In 1.49.0, open Profile (top right, Sign in for guests) → Appearance to switch between Smoked Glass (default) and Obsidian Gold on web and Windows. This preference stays in the current browser or app installation.
 # Repline (repline.pages.dev), daily Fortnite training
 Repline is daily Fortnite training like pros do it: pick a routine, train set by set with timers, map codes and KovaaK's playlists.
 Website: https://repline.pages.dev (works on PC, Mac, phone, next to a console). Windows app (Windows 10/11): https://repline.pages.dev/download/windows, free, updates itself, has the in-game overlay. No Mac app. The in-game overlay only works when Fortnite runs on the same Windows PC; console players (PS5, Xbox, Switch) use the website on a phone, tablet or second screen next to the console.
@@ -59,8 +58,7 @@ In-game Tools: Focus Cue (a cue word by voice), Focus Tunnel (Windows only, dark
 Music (1.45.0, 11 Dec 2026, free): since 1.48.0 a tab in More (More → Music), no longer in the left menu. Pick a folder on your PC; Repline plays its MP3 files (subfolders too), title/artist/length from the tags, file name if none. "All" = the folder; own playlists only (+ New playlist, + on a song). Player bar on every page, media keys work, music quieter during Focus Cue voice lines and set alerts, option to pause it when a routine ends. Windows app: song line in the overlay (Always / Only in breaks / Off), Ctrl+Shift+M play/pause, Ctrl+Shift+. next, Ctrl+Shift+, previous, Ctrl+Shift+Up/Down volume. Website: Chrome or Edge on a computer only. Nothing is uploaded. Keybinds (1.45.0): every hotkey can be changed in Profile → Keybinds; in-game keys need Ctrl or Alt; synced with the account.
 New look (1.44.0, 10 Dec 2026): the home page shows the real overlay over Fortnite and the app; new players see one card "Your first routine" (Quick Start, 15 min) on Today; cleaner icons and cards in the whole app.
 
-## Winter (Christmas update 1.34.0)
-December to February snow falls on the Today page (it settles on the cards; move the mouse to blow it). Turn it off in Profile, Overlay & sound, Motion, "Winter snow on Today". There are a few hidden surprises; don't reveal them, just say there are some to find.
+## Menu
 Menu icons sit in tiles; the selected one is white.
 Menu (1.38.0; Music moved into More in 1.48.0): Today, Train (Routines, Personal Plan), Progress (Stats, Aim, Leaderboard, Friends), Teams, More (News, Mind & Body, In-game Tools, Music, Plans).
 Map tab: removed on 8 Dec 2026 (owner: Repline is an improvement tool, not an analysis tool). There is no island map, drawing board or ruler any more.

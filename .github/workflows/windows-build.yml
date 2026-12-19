@@ -5,7 +5,7 @@ name: Windows build
 on:
   workflow_dispatch:
   push:
-    branches: [claude/nifty-cannon-p4pndg, codex/winter-themes]
+    branches: [claude/nifty-cannon-p4pndg]
     paths: [".github/workflows/windows-build.yml", "daily-pro-routine/desktop/package.json"]
 jobs:
   build:
