@@ -31,14 +31,13 @@ Daily Fortnite training: pick a routine, play set by set with timers, map codes 
 - **Phone remote** (`#remote`, free): control a PC routine from the phone (6-digit code/QR, `remote_*`).
 - **Stats, Aim** (`#aim`, KovaaK's results from Windows app), **Friends**, **News** (`#news`, `news_posts`), **Get the app** (`#get`, "Send it to my PC"), **Plans**, **Insights** (`#insights`, dev only: funnel, events, verdicts), **TV** (`/tv/`, owner only, key in `private.app_keys`, never share).
 - **Invite**: friend signs up via link + first routine → 7 days Standard for both; 3 friends on 3 days → +1 month Standard.
-- **Winter**: snow on Today Dec–Feb + hidden easter eggs (never reveal).
-- Removed on purpose (don't bring back): Map tab, drops/cosmetics, streaks/badges, Free/Competitive Play, Fortnite stats, teaser.
+- Removed on purpose (don't bring back): Map tab, drops/cosmetics, streaks/badges, Free/Competitive Play, Fortnite stats, teaser, winter snow/snowman/easter eggs (owner 19 Dec 2026).
 
 ## Plans and Free Pro
 Free / Standard €3.99 (€29.99/yr) / Pro €6.99 (€49.99/yr). **Payments not live.** Free Pro for everyone signed in until **13 Feb 2027 00:00 Berlin** (`LAUNCH_END` in index.html, `effective_plan()`, migration 049). Overlay free signed in (Chime, Wave/Minimal); Standard all sounds/animations; Pro own sound.
 
 ## Tech
-- `daily-pro-routine/index.html` = whole app (single file). Render player text with `esc()`. Separate script blocks: ReplineFX, Mind, Warm, Cue, Head, Keys, Music, Snow.
+- `daily-pro-routine/index.html` = whole app (single file). Render player text with `esc()`. Separate script blocks: ReplineFX, Mind, Warm, Cue, Head, Keys, Music.
 - Build `python3 tools/build_app.py` → `app/` + `desktop/app/` (+ SEO pages). Local: `python3 -m http.server 8765 -d daily-pro-routine/app`; Playwright: `serviceWorkers:'block'`, abort `/supabase/`, set localStorage `rl.account` for signed-in demo.
 - Deploy `bash tools/deploy.sh preview|production` (Cloudflare Pages, one worker file, ~5.3 MB raw / ~3.3 MB gzipped; still deploys, keep it small).
 - Windows: `desktop/` (Electron, `main.js`, overlay, tunnel). Normal Windows title bar, dark (`nativeTheme`); the hidden bar of 1.48.0 (`titleBarStyle: hidden`) kept the window from opening on Windows, never again. F11 full screen. Version in `desktop/package.json` + `SITE.download.version`. Before raising: `git fetch origin main`, compare version (other sessions release too). Push → `.github/workflows/windows-build.yml` builds → download artifact `windows-installer` → `python3 tools/publish_windows.py <dir>` (R2 + release.json). Only when app code changed.
@@ -69,8 +68,8 @@ Server `1570385914096783381`, bot/app `1570194691465420870`, invite https://disc
 - `trig_01Sk5ecjDTpg1mFZYAbPasRc` 13 Feb 2027 09:00Z: "Free Pro ended" Discord post (checks LAUNCH_END first).
 
 ## Status
-- 1.49.0 (pending release): Winter design, Profile → Appearance (Smoked Glass / Obsidian Gold). Local preference per browser or Windows installation.
-- Live: website + Windows **1.48.2** (Free Pro until 12 Feb 2027). 1.45.0 = music, keybinds, performance.
+- 1.49.0 (Codex PR #103, 19 Dec): new design, Profile → Appearance with Smoked Glass (default, aurora + winter forest background) and Obsidian Gold (gold accents), local per browser/install. Owner wants this look (it replaces black-and-white). 1.49.1 (19 Dec): our old snow, snowman and easter eggs (1.34.0) removed. Released 19 Dec (site, Windows, bots, news, #announcements).
+- Live: website + Windows **1.49.1** (Free Pro until 12 Feb 2027). 1.45.0 = music, keybinds, performance.
 - Numbers 11 Dec: 178 players, +14 in 24 h, +141 in 7 days, 80 active in 7 days, 19 started / 7 counted a routine in 24 h, 1089 min, referrals 0.
 - 1.46.0 Founding Player (variant B): gold sweep name for accounts created before 13 Feb 2027 00:00 Berlin, forever. Server: `founded_month()`, `leaderboard.founded` (replaced unused name_color), `team_view` members `founded` (migration 050). Client: `fpName()`/`foundedOf()`, leaderboard, profile card pill, Teams, Free Pro bar + Plans text. Released 12 Dec (site, Windows, bots, news #31, #announcements). Discord role Founding Player: 130 members backfilled 12 Dec, new ones via `join`.
 - 1.47.0 Training plans (15 Dec): see Product. Released 15 Dec (site, Windows, bots, news #32, #announcements). Concept page `marketing/multi-week/preview.html`.
