@@ -68,7 +68,8 @@ Server `1570385914096783381`, bot/app `1570194691465420870`, invite https://disc
 - `trig_017XkBUkkCRqC5X7QgaBbwBm` daily 20:42 Berlin: numbers + new bugs/ideas → DM devs (fires into the old session).
 - `trig_01Sk5ecjDTpg1mFZYAbPasRc` 13 Feb 2027 09:00Z: "Free Pro ended" Discord post (checks LAUNCH_END first).
 
-## Status (12 Dec 2026)
+## Status
+- 1.49.0 (pending release): Winter design, Profile → Appearance (Smoked Glass / Obsidian Gold). Local preference per browser or Windows installation.
 - Live: website + Windows **1.48.2** (Free Pro until 12 Feb 2027). 1.45.0 = music, keybinds, performance.
 - Numbers 11 Dec: 178 players, +14 in 24 h, +141 in 7 days, 80 active in 7 days, 19 started / 7 counted a routine in 24 h, 1089 min, referrals 0.
 - 1.46.0 Founding Player (variant B): gold sweep name for accounts created before 13 Feb 2027 00:00 Berlin, forever. Server: `founded_month()`, `leaderboard.founded` (replaced unused name_color), `team_view` members `founded` (migration 050). Client: `fpName()`/`foundedOf()`, leaderboard, profile card pill, Teams, Free Pro bar + Plans text. Released 12 Dec (site, Windows, bots, news #31, #announcements). Discord role Founding Player: 130 members backfilled 12 Dec, new ones via `join`.

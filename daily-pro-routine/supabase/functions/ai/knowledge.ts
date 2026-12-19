@@ -1,6 +1,7 @@
 // Repline knowledge for the AI answers (bot + Personal Plan). Public facts only, no secrets, no player data.
 // Update this with every release, like the FAQ in functions/ask/index.ts.
 export const KNOWLEDGE = `
+In 1.49.0, open Profile (top right, Sign in for guests) → Appearance to switch between Smoked Glass (default) and Obsidian Gold on web and Windows. This preference stays in the current browser or app installation.
 # Repline (repline.pages.dev), daily Fortnite training
 Repline is daily Fortnite training like pros do it: pick a routine, train set by set with timers, map codes and KovaaK's playlists.
 Website: https://repline.pages.dev (works on PC, Mac, phone, next to a console). Windows app (Windows 10/11): https://repline.pages.dev/download/windows, free, updates itself, has the in-game overlay. No Mac app. The in-game overlay only works when Fortnite runs on the same Windows PC; console players (PS5, Xbox, Switch) use the website on a phone, tablet or second screen next to the console.
