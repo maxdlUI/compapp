@@ -1,0 +1,207 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:B;src:url(a/barlow-500.woff2);font-weight:500}
+@font-face{font-family:B;src:url(a/barlow-600.woff2);font-weight:600}
+@font-face{font-family:B;src:url(a/barlow-700.woff2);font-weight:700}
+@font-face{font-family:B;src:url(a/barlow-800.woff2);font-weight:800}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#05070d;font-family:B,sans-serif;color:#f5f5f7}
+.L{position:absolute;inset:0;will-change:transform,opacity}
+#aur{position:absolute;left:-40px;top:-40px;width:1160px;height:2000px;background:url(a/aurora.jpg) 37% 50%/auto 100% no-repeat}
+#aurdim{background:linear-gradient(180deg,#02040b55,#02040b00 30%,#02040b66 70%,#02040bdd)}
+.gp{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+#card3{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:50% 50%;box-shadow:0 60px 140px #000c}
+#card3 .rim{position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 2px #ffffff50,inset 0 0 0 2px #ffffff22}
+.shade{background:linear-gradient(180deg,#000d 0%,#0008 38%,#0000 58%,#0000 72%,#000b 100%)}
+.h{position:absolute;left:72px;right:72px;font-weight:800;letter-spacing:-.025em;line-height:.98;text-shadow:0 6px 40px #0009}
+.w{display:inline-block;opacity:0;transform:translateY(40px) scale(.96);will-change:transform,opacity}
+.gold{color:#ffc54b}
+.grey{color:#9aa0ab}
+.chip{display:inline-flex;align-items:center;gap:14px;padding:14px 24px;border-radius:999px;background:linear-gradient(122deg,#282a30c0,#12141bd0);box-shadow:inset 0 1px #ffffff47,inset 0 0 0 1px #ffffff21;backdrop-filter:blur(20px);font:600 30px B;color:#e9eaee}
+.mono{font-family:B;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.dot{width:14px;height:14px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 14px #ff4d4d}
+.glass{position:absolute;border-radius:44px;background:linear-gradient(122deg,#282a30a8,#12141bc0 52%,#0b0e16cc);box-shadow:inset 0 2px #ffffff47,inset 0 0 0 2px #ffffff1f,0 40px 120px #000a;backdrop-filter:blur(30px) saturate(.7);overflow:hidden}
+.lbl{font:600 32px B;color:#a8adb8}
+.ta{margin-top:18px;border-radius:26px;background:#17191fcc;border:2px solid #ffc54b;box-shadow:0 0 0 6px #ffc54b22;padding:30px 32px;font:500 46px/1.32 B;min-height:200px;color:#f5f5f7}
+.caret{display:inline-block;width:4px;height:44px;background:#ffc54b;vertical-align:-8px;margin-left:2px}
+.pill{display:inline-flex;align-items:center;gap:14px;background:#ffc54b;color:#111;font:700 42px B;padding:28px 50px;border-radius:999px;box-shadow:0 12px 40px #ffc54b40}
+.tag{display:inline-block;padding:12px 22px;border-radius:999px;background:#ffffff14;font:600 32px B;color:#e8e9ec;margin-right:12px;opacity:0}
+.tag.hi{background:#f5f5f7;color:#111}
+.row{display:flex;align-items:center;gap:26px;padding:20px 22px;border-radius:26px;background:#30323bb0;margin-top:16px;opacity:0}
+.row img{width:176px;height:112px;object-fit:cover;border-radius:16px}
+.row b{display:block;font:700 42px B}
+.row small{display:block;font:500 30px B;color:#a8adb8;margin-top:4px}
+.row .m{margin-left:auto;font:700 42px B;white-space:nowrap}
+.bars{display:flex;gap:10px;margin-top:22px}.bars i{flex:1;height:10px;border-radius:9px;background:#ffffff22;overflow:hidden}.bars i u{display:block;height:100%;width:0;background:#ffc54b}
+#grain{position:absolute;inset:-50px;background-image:url(a/grain.png);opacity:.10;mix-blend-mode:overlay}
+#vig{background:radial-gradient(ellipse 80% 70% at 50% 50%,#0000 60%,#0007 100%)}
+#flash{background:#fff;opacity:0}
+</style></head><body>
+<!-- aurora world -->
+<div id="world" class="L"><div id="aur"></div><div id="aurdim" class="L"></div></div>
+
+<!-- gameplay full layer (A, D, F) -->
+<div id="gpL" class="L"><img id="gp" class="gp"><div class="L shade" id="gpShade"></div></div>
+
+<!-- B: gameplay card -->
+<div id="card3"><img id="gp3" class="gp"><div class="rim"></div></div>
+
+<!-- A text -->
+<div id="A" class="L">
+  <div style="position:absolute;left:72px;top:250px" id="clockChip" class="chip"><span class="dot"></span><span class="mono" id="clock" style="font-size:32px">5:59:57</span><span style="color:#a8adb8">in Creative</span></div>
+  <div class="h" style="top:360px;font-size:150px;line-height:.95"><span class="w" id="a1">6 hours</span><br><span class="w" id="a2">in</span> <span class="w" id="a3">Creative.</span></div>
+  <div class="h" style="top:700px;font-size:150px;line-height:.95"><span class="w" id="a4">Still</span> <span class="w" id="a5">losing</span><br><span class="w gold" id="a6">fights?</span></div>
+</div>
+
+<!-- B text -->
+<div id="B" class="L">
+  <div class="h" style="top:250px;font-size:112px"><span class="w" id="b1">You don't need</span><br><span class="w" id="b2" style="position:relative">more hours.<i id="strike" style="position:absolute;left:-6px;top:52%;height:12px;width:0;background:#ffc54b;border-radius:8px;display:block"></i></span></div>
+  <div class="h" style="top:510px;font-size:112px"><span class="w" id="b3">You need</span> <span class="w gold" id="b4">a plan.</span></div>
+</div>
+
+<!-- C: personal plan -->
+<div id="C" class="L">
+  <div class="h" style="top:210px;font-size:96px" id="c1h"><span class="w" id="c1">Type your weak spot.</span></div>
+  <div class="h" style="top:210px;font-size:96px" id="c2h"><span class="w" id="c2a">Repline builds</span><br><span class="w gold" id="c2b">your routine.</span></div>
+  <div class="glass" id="pp" style="left:60px;top:500px;width:960px;height:1080px;padding:48px">
+    <div id="ppIn">
+      <div class="lbl" style="display:flex;align-items:center;gap:14px"><img src="a/icon-192.png" style="width:44px;height:44px;border-radius:12px">Personal Plan</div>
+      <div class="lbl" style="margin-top:30px">What do you want to train today?</div>
+      <div class="ta" id="ta"><span id="typed"></span><span class="caret" id="caret"></span></div>
+      <div style="margin-top:34px;display:flex;align-items:center;gap:26px"><span class="pill" id="build">Build my routine <span>→</span></span><span class="lbl">3 of 3 left today</span></div>
+    </div>
+    <div id="ppOut" style="position:absolute;left:44px;right:44px;top:44px;opacity:0">
+      <div class="lbl">What I understood</div>
+      <div style="margin-top:16px"><span class="tag" id="t1">20 min</span><span class="tag" id="t2">edits</span><span class="tag hi" id="t3">weak: box fights</span></div>
+      <div style="display:flex;align-items:baseline;margin-top:40px"><div style="font:800 58px B;letter-spacing:-.02em" id="yr">Your routine</div><div class="lbl" style="margin-left:auto">3 sets · 20 min</div></div>
+      <div class="bars" style="margin-top:20px"><i><u id="u1"></u></i><i><u id="u2"></u></i><i><u id="u3"></u></i></div>
+      <div class="row" id="r1"><img src="a/map-v5.webp"><div><b>1 · Edit wall</b><small>You asked for edits.</small></div><div class="m">5 min</div></div>
+      <div class="row" id="r2"><img src="a/art-build.webp"><div><b>2 · Freebuild · 90%</b><small>You asked for edits.</small></div><div class="m">5 min</div></div>
+      <div class="row" id="r3"><img src="a/map-turtle.webp"><div><b>3 · Turtle Fights</b><small>Your box fights need work.</small></div><div class="m">10 min</div></div>
+      <div style="margin-top:40px;text-align:center"><span class="pill" id="startB" style="opacity:0">Start this routine <span>→</span></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- D: overlay timer over game -->
+<div id="D" class="L">
+  <div class="h" style="top:240px;font-size:104px"><span class="w" id="d1">Set by set.</span></div>
+  <div class="h" style="top:360px;font-size:104px"><span class="w" id="d2">Timer over</span> <span class="w gold" id="d3">your game.</span></div>
+  <div class="glass" id="tm" style="left:60px;top:660px;width:760px;height:auto;padding:40px;border-radius:40px">
+    <div style="display:flex;gap:30px;align-items:center">
+      <svg width="210" height="210" viewBox="0 0 170 170"><circle cx="85" cy="85" r="74" fill="none" stroke="#ffffff1f" stroke-width="12"/><circle id="ring" cx="85" cy="85" r="74" fill="none" stroke="#ffc54b" stroke-width="12" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="0" transform="rotate(-90 85 85)"/></svg>
+      <div><div class="lbl">Set 1 of 3 · Mechanics</div><div style="font:700 54px B;margin-top:6px">Edit wall</div><div class="mono" id="tmt" style="font-size:96px;margin-top:6px">5:00</div></div>
+    </div>
+  </div>
+  <div class="chip" id="nxt" style="position:absolute;left:60px;top:1040px"><span style="color:#a8adb8">Next</span> Freebuild · 90%</div>
+</div>
+
+<!-- E: Elo -->
+<div id="E" class="L">
+  <div class="h" style="top:240px;font-size:104px"><span class="w" id="e1">Every minute</span><br><span class="w" id="e2">counts.</span></div>
+  <div class="glass" id="elo" style="left:60px;top:600px;width:960px;height:auto;padding:56px">
+    <div class="lbl">Elo · your first day</div>
+    <div class="mono" id="eloN" style="font-size:230px;font-weight:800;letter-spacing:-.03em;margin-top:6px;line-height:1">1000</div>
+    <div id="eL" style="margin-top:26px;font:600 44px B;min-height:330px"></div>
+    <div style="margin-top:36px;display:flex;justify-content:space-between" class="lbl"><span>Rookie</span><span>Grinder · 1300</span></div>
+    <div style="margin-top:14px;height:16px;border-radius:9px;background:#ffffff1c;overflow:hidden"><div id="rk" style="height:100%;width:0;background:linear-gradient(90deg,#c9963a,#ffc54b)"></div></div>
+  </div>
+</div>
+
+<!-- F: end -->
+<div id="F" class="L">
+  <div class="h" style="top:620px;font-size:150px;text-align:left"><span class="w" id="f1">What's</span> <span class="w" id="f2">your</span><br><span class="w gold" id="f3">weak</span> <span class="w gold" id="f4">spot?</span></div>
+  <div style="position:absolute;left:72px;top:1010px;opacity:0;font-size:38px;padding:18px 30px" id="fp" class="chip"><img src="a/icon-192.png" style="width:54px;height:54px;border-radius:13px">Free · repline.pages.dev</div>
+</div>
+
+<div id="flash" class="L"></div>
+<div id="vig" class="L"></div>
+<div id="grain"></div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const P=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,4), ei=x=>x*x*x, eio=x=>x<.5?8*x*x*x*x:1-Math.pow(-2*x+2,4)/2;
+const back=x=>{const c=1.5;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+function word(id,t,at,dur=.28){const e=$(id),p=P(t,at-.05,at-.05+dur),q=eo(p);e.style.opacity=cl(p*2.2);e.style.transform=`translateY(${(1-q)*46}px) scale(${lerp(.94,1,back(p))})`;e.style.filter=p<1?`blur(${(1-q)*8}px)`:'none'}
+function show(id,o,tr){const e=$(id);e.style.opacity=o;e.style.display=o<=0.001?'none':'block';if(tr!==undefined)e.style.transform=tr}
+const G={g1:[0,96],g2:[1.55,78],g3:[2.78,162],g4:[7.95,150],g5:[12.2,138]};
+function fr(k,t,rate=1){const [s,n]=G[k];let i=Math.floor((t-s)*60*rate)+1;i=cl(i,1,n);return `f/${k}/${String(i).padStart(4,'0')}.jpg`}
+async function setImg(el,src){if(el.dataset.s!==src){el.dataset.s=src;el.src=src;await el.decode().catch(()=>{})}}
+const TYPED="20 min. My edits are slow and I lose box fights.";
+async function render(t){
+  // ---------- global grain jitter
+  $('grain').style.transform=`translate(${(t*997%50)-25}px,${(t*613%50)-25}px)`;
+  // ---------- gameplay full layer
+  let gk=null,gtr='',gfil='';
+  if(t<1.55){gk=fr('g1',t,1);const p=P(t,0,1.55);gtr=`scale(${1.12-0.06*eo(p)})`;}
+  else if(t<2.78){gk=fr('g2',t,1);const p=P(t,1.55,1.75);gtr=`scale(${1.10-0.06*eo(p)+0.02*P(t,1.75,2.78)})`;}
+  else if(t>=7.95&&t<10.45){gk=fr('g4',t,1);const z=P(t,7.95,8.35);gtr=`scale(${lerp(1.35,1.04,eo(z))+0.03*P(t,8.35,10.45)}) translateX(${-(P(t,10.2,10.45)**2)*900}px)`;gfil=`blur(${(1-eo(z))*14+P(t,10.2,10.45)*18}px)`}
+  else if(t>=12.2){gk=fr('g5',t,1);const z=P(t,12.2,12.55);gtr=`scale(${lerp(1.18,1.04,eo(z))+0.025*P(t,12.55,14.4)})`;gfil=`blur(${(1-eo(z))*12}px) brightness(${lerp(1,.62,eo(P(t,12.3,12.9)))})`}
+  if(gk){$('gpL').style.display='block';await setImg($('gp'),gk);$('gp').style.transform=gtr;$('gp').style.filter=gfil||'none';$('gpShade').style.opacity=t>=12.2?1:.85}else $('gpL').style.display='none';
+  // flash punches on hard cuts
+  let fl=0;for(const c of [1.55,7.95,12.2]){const d=t-c;if(d>=0&&d<.16)fl=Math.max(fl,(1-d/.16)*.55)}$('flash').style.opacity=fl;
+  // ---------- aurora world (B,C,E)
+  const inWorld=(t>=2.78&&t<7.95)||(t>=10.2&&t<12.3);
+  $('world').style.display=inWorld?'block':'none';
+  if(inWorld){const base=t<8?P(t,2.78,7.95):P(t,10.2,12.3);$('aur').style.transform=`scale(${1.04+base*.06}) translateY(${-base*30}px)`;}
+  // ---------- A text
+  show('A',t<2.85?1-P(t,2.7,2.85):0);
+  if(t<2.9){[['a1',-.3],['a2',-.3],['a3',-.3],['a4',-.3],['a5',-.3],['a6',-.3]].forEach(([i,a])=>word(i,t,a,.18));[['a1',.16],['a3',1.04],['a5',1.84],['a6',2.16]].forEach(([i,a])=>{const d=t-a;if(d>0&&d<.3){const k=Math.sin(d/.3*Math.PI);$(i).style.transform=`scale(${1+k*.06})`}});
+    const s=5*3600+59*60+57+Math.min(3,Math.floor(cl(t-0.05,0,1.2)/0.4));const hh=Math.floor(s/3600),mm=Math.floor(s%3600/60),ss=s%60;$('clock').textContent=`${hh}:${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')}`;
+    const cp=1;$('clockChip').style.opacity=cp;$('clockChip').style.transform=`translateY(${(1-eo(cp))*-20}px)`;
+    $('a6').style.textShadow=t>2.16?`0 0 ${30+20*Math.sin(t*20)}px #ffc54b55, 0 6px 40px #0009`:'';}
+  // ---------- B: gameplay card
+  if(t>=2.78&&t<5.22){$('card3').style.display='block';await setImg($('gp3'),fr('g3',t,1));
+    const p=eio(P(t,2.78,3.42));const out=ei(P(t,4.92,5.22));
+    const sc=lerp(1,.5,p)*lerp(1,.86,out), ty=lerp(0,330,p)+out*1100, rx=lerp(0,12,p)+out*18, ry=lerp(0,-14,p), r=lerp(0,70,p);
+    $('card3').style.transform=`perspective(2200px) translateY(${ty}px) rotateX(${rx+Math.sin(t*1.3)*1.2}deg) rotateY(${ry+Math.sin(t*.9)*1.5}deg) scale(${sc})`;
+    $('card3').style.borderRadius=r/sc+'px';$('card3').style.filter=`blur(${out*14}px)`;$('card3').style.opacity=1-out*.6;
+  } else $('card3').style.display='none';
+  show('B',t>=2.75&&t<5.5?1-P(t,4.98,5.16):0);
+  if(t>=2.75&&t<5.5){[['b1',2.84],['b2',3.32],['b3',4.08],['b4',4.48]].forEach(([i,a])=>word(i,t,a));
+    $('strike').style.width=(eo(P(t,3.86,4.1))*102)+'%';$('b2').style.color=t>3.95?'#7d828c':'';}
+  // ---------- C: personal plan
+  const cOn=t>=5.2&&t<8.1;show('C',cOn?1:0);
+  if(cOn){
+    const pin=eo(P(t,5.2,5.65)), pout=P(t,7.82,8.05);
+    $('pp').style.transform=`perspective(2400px) translateY(${(1-pin)*420}px) rotateX(${(1-pin)*16}deg) scale(${lerp(.94,1,pin)*lerp(1,2.6,ei(pout))})`;
+    $('pp').style.opacity=cl(pin*1.4)*(1-ei(pout));$('pp').style.filter=`blur(${ei(pout)*10}px)`;
+    // headlines
+    word('c1',t,5.36);const sw=P(t,6.42,6.6);$('c1h').style.opacity=1-sw;$('c1h').style.transform=`translateY(${-sw*40}px)`;
+    $('c2h').style.opacity=t>6.42?1:0;word('c2a',t,6.5);word('c2b',t,7.0);
+    $('C').querySelectorAll('.h').forEach(h=>h.style.filter=`blur(${ei(pout)*10}px)`);
+    // typing
+    const n=Math.floor(cl((t-5.38)/(6.3-5.38))*TYPED.length);$('typed').textContent=TYPED.slice(0,n);
+    $('caret').style.opacity=(t<6.35?(Math.floor(t*4)%2||n<TYPED.length?1:0):0);
+    const bp=P(t,6.3,6.5);$('build').style.transform=`scale(${1-Math.sin(bp*Math.PI)*.08})`;$('build').style.boxShadow=`0 12px ${40+bp*40}px #ffc54b${bp>0&&bp<1?'80':'40'}`;
+    // swap in result
+    const sw2=eio(P(t,6.5,6.78));$('pp').style.height=lerp(640,1080,eio(P(t,6.5,6.9)))+'px';$('ppIn').style.opacity=1-sw2;$('ppIn').style.transform=`translateY(${-sw2*60}px)`;$('ppOut').style.opacity=sw2;$('ppOut').style.transform=`translateY(${(1-sw2)*60}px)`;
+    [['t1',6.62],['t2',6.7],['t3',6.78]].forEach(([i,a])=>{const p=P(t,a,a+.22);$(i).style.opacity=cl(p*2);$(i).style.transform=`scale(${lerp(.7,1,back(p))})`});
+    [['r1',6.98],['r2',7.18],['r3',7.38]].forEach(([i,a],k)=>{const p=P(t,a,a+.32);$(i).style.opacity=cl(p*2);$(i).style.transform=`translateX(${(1-eo(p))*140}px)`;$('u'+(k+1)).style.width=eo(p)*100+'%'});
+    const sp=P(t,7.55,7.8);$('startB').style.opacity=cl(sp*2);$('startB').style.transform=`scale(${lerp(.8,1,back(sp))-(t>7.78?Math.sin(P(t,7.78,7.92)*Math.PI)*.07:0)})`;
+  }
+  // ---------- D: timer over game
+  const dOn=t>=7.95&&t<10.5;show('D',dOn?1-P(t,10.2,10.4):0);
+  if(dOn){word('d1',t,8.0);word('d2',t,8.72);word('d3',t,9.17);
+    const tp=back(P(t,8.25,8.6));$('tm').style.transform=`translateX(${(1-eo(P(t,8.25,8.6)))*-700}px) scale(${lerp(.9,1,tp)})`;$('tm').style.opacity=cl(P(t,8.25,8.45)*1.5);
+    const el=Math.max(0,(t-8.45)*1);const rem=300-Math.floor(el*14);$('tmt').textContent=`${Math.floor(rem/60)}:${String(rem%60).padStart(2,'0')}`;$('ring').setAttribute('stroke-dashoffset',465*(1-rem/300));
+    const np=P(t,9.5,9.8);$('nxt').style.opacity=cl(np*2);$('nxt').style.transform=`translateY(${(1-eo(np))*30}px)`;
+    $('D').style.transform=`translateX(${-(P(t,10.2,10.45)**2)*900}px)`;}
+  // ---------- E: Elo
+  const eOn=t>=10.3&&t<12.4;show('E',eOn&&t<12.2?1-P(t,12.02,12.2):0);
+  if(eOn){const ip=eo(P(t,10.3,10.6));$('E').style.transform=`translateX(${(1-ip)*700}px)`;
+    word('e1',t,10.45);word('e2',t,10.9);
+    const items=[[20,'20 minutes played',10.62],[10,'Full routine',10.98],[5,'Training day',11.3],[30,'First routine (once)',11.6]];
+    let tot=0,html='';items.forEach(([v,l,a])=>{const p=P(t,a,a+.25);if(p>0){tot+=v*eo(P(t,a,a+.3));html+=`<div style="display:flex;gap:24px;margin-top:14px;opacity:${cl(p*2)};transform:translateY(${(1-eo(p))*24}px)"><span class="gold mono" style="width:110px">+${v}</span><span>${l}</span></div>`}});
+    $('eL').innerHTML=html;$('eloN').textContent=Math.round(1000+tot);$('rk').style.width=(tot/300*100)+'%';
+    $('elo').style.transform=`scale(${1+P(t,10.6,12.4)*.03})`;
+    $('E').style.filter=`blur(${ei(P(t,12.02,12.2))*10}px)`;}
+  // ---------- F
+  const fOn=t>=12.3;show('F',fOn?1:0);
+  if(fOn){[['f1',12.56],['f2',12.8],['f3',12.96],['f4',13.2]].forEach(([i,a])=>word(i,t,a,.32));
+    const p=P(t,13.5,13.8);$('fp').style.opacity=cl(p*2);$('fp').style.transform=`translateY(${(1-eo(p))*30}px)`;}
+}
+window.render=render;
+</script></body></html>
