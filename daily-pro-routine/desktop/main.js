@@ -542,7 +542,11 @@ function updateRpc() {
   const p = act ? rpc.user && rpc.user.setActivity(act) : rpc.user && rpc.user.clearActivity();
   if (p && p.catch) p.catch(() => {});
 }
-ipcMain.on("rpc:set", (_e, v) => { rpcSettings = { on: !(v && v.on === false), name: !(v && v.name === false) }; rpcKey = ""; updateRpc(); });
+ipcMain.on("rpc:set", (_e, v) => {
+  rpcSettings = { on: !(v && v.on === false), name: !(v && v.name === false) }; rpcKey = "";
+  if (!rpcSettings.on && rpc) { try { rpc.destroy(); } catch (e) {} rpc = null; rpcReady = false; rpcConnecting = false; return; } // Tweaks: off = no Discord connection at all
+  updateRpc();
+});
 
 /* ---------- Training reminder as a Windows notification (while Repline is open) ---------- */
 let remCfg = null, remFile = null, remSent = { day: "", danger: "" };
