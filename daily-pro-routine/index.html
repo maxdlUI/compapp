@@ -1196,35 +1196,35 @@ textarea.st-in { resize: vertical; min-height: 64px; }
 .mind .bars div:nth-child(1) span{background:var(--m-out)}
 
 /* ---------- Crosshair + Game Mode (1.50.0) ---------- */
-#v-cue .xh { grid-column: 1 / -1; gap: 14px; }
-#v-cue .xh-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-#v-cue .xh-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; }
-@media (max-width: 820px) { #v-cue .xh-grid { grid-template-columns: minmax(0, 1fr); } }
-#v-cue .xh-stagebox, #v-cue .xh-ed { display: grid; gap: 10px; align-content: start; min-width: 0; }
-#v-cue .xh-stage { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: radial-gradient(120% 80% at 50% 115%, #3d4a33 0 38%, transparent 39%), linear-gradient(180deg, #5d7891 0%, #8fa7b9 52%, #6f7f5f 53%, #46523d 100%); }
-#v-cue .xh-stage::before { content: ""; position: absolute; left: 58%; top: 30%; width: 16%; height: 38%; background: linear-gradient(90deg, #8a6d4f, #6d553d); box-shadow: -170px 34px 0 -6px #74624f; border-radius: 2px; }
-#v-cue .xh-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-#v-cue .xh-hud { position: absolute; left: 10px; bottom: 10px; display: flex; gap: 6px; }
-#v-cue .xh-hud span { font-size: 12px; font-weight: 600; background: rgba(0,0,0,.55); color: #f5f5f7; padding: 4px 9px; border-radius: 999px; }
-#v-cue .xh-presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
-#v-cue .xh-pr { border: 0; background: var(--graphite); color: var(--porcelain); border-radius: 12px; padding: 6px 4px 8px; display: grid; gap: 4px; justify-items: center; font-size: 12px; cursor: pointer; }
-#v-cue .xh-pr canvas { width: 46px; height: 46px; }
-#v-cue .xh-pr:hover { box-shadow: inset 0 0 0 1px var(--slate); }
-#v-cue .xh-colors { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-#v-cue .xh-sw { width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
-#v-cue .xh-sw[aria-pressed="true"] { outline: 2px solid var(--porcelain); outline-offset: 2px; }
-#v-cue .xh-colors input { width: 44px; height: 34px; border: 0; background: none; padding: 0; cursor: pointer; }
-#v-cue .xh-sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 10px 16px; }
-#v-cue .xh-sub { font-size: 17px; margin-top: 6px; }
-#v-cue .xh-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-#v-cue .xh-slot { background: var(--graphite); border-radius: 14px; padding: 10px; display: grid; grid-template-columns: auto 40px; justify-content: space-between; gap: 8px; align-items: center; }
-#v-cue .xh-slot select { grid-column: 1 / -1; }
-#v-cue .xh-slot.on { box-shadow: inset 0 0 0 2px var(--porcelain); }
-#v-cue .xh-slot .fc-chip { min-height: 34px; padding: 0 11px; font-weight: 700; }
-#v-cue .xh-slot select { min-width: 0; width: 100%; font: inherit; font-size: 14px; color: var(--porcelain); background: var(--steel); border: 0; border-radius: 10px; padding: 7px 8px; }
-#v-cue .xh-slot canvas { width: 40px; height: 40px; }
-#v-cue .xh-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px; align-items: end; }
-#v-cue .xh-hide { display: grid; gap: 6px; justify-items: start; }
+:is(#v-cue,#v-crosshair) .xh { grid-column: 1 / -1; gap: 14px; }
+:is(#v-cue,#v-crosshair) .xh-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+:is(#v-cue,#v-crosshair) .xh-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; }
+@media (max-width: 820px) { :is(#v-cue,#v-crosshair) .xh-grid { grid-template-columns: minmax(0, 1fr); } }
+:is(#v-cue,#v-crosshair) .xh-stagebox, :is(#v-cue,#v-crosshair) .xh-ed { display: grid; gap: 10px; align-content: start; min-width: 0; }
+:is(#v-cue,#v-crosshair) .xh-stage { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: radial-gradient(120% 80% at 50% 115%, #3d4a33 0 38%, transparent 39%), linear-gradient(180deg, #5d7891 0%, #8fa7b9 52%, #6f7f5f 53%, #46523d 100%); }
+:is(#v-cue,#v-crosshair) .xh-stage::before { content: ""; position: absolute; left: 58%; top: 30%; width: 16%; height: 38%; background: linear-gradient(90deg, #8a6d4f, #6d553d); box-shadow: -170px 34px 0 -6px #74624f; border-radius: 2px; }
+:is(#v-cue,#v-crosshair) .xh-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+:is(#v-cue,#v-crosshair) .xh-hud { position: absolute; left: 10px; bottom: 10px; display: flex; gap: 6px; }
+:is(#v-cue,#v-crosshair) .xh-hud span { font-size: 12px; font-weight: 600; background: rgba(0,0,0,.55); color: #f5f5f7; padding: 4px 9px; border-radius: 999px; }
+:is(#v-cue,#v-crosshair) .xh-presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
+:is(#v-cue,#v-crosshair) .xh-pr { border: 0; background: var(--graphite); color: var(--porcelain); border-radius: 12px; padding: 6px 4px 8px; display: grid; gap: 4px; justify-items: center; font-size: 12px; cursor: pointer; }
+:is(#v-cue,#v-crosshair) .xh-pr canvas { width: 46px; height: 46px; }
+:is(#v-cue,#v-crosshair) .xh-pr:hover { box-shadow: inset 0 0 0 1px var(--slate); }
+:is(#v-cue,#v-crosshair) .xh-colors { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+:is(#v-cue,#v-crosshair) .xh-sw { width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+:is(#v-cue,#v-crosshair) .xh-sw[aria-pressed="true"] { outline: 2px solid var(--porcelain); outline-offset: 2px; }
+:is(#v-cue,#v-crosshair) .xh-colors input { width: 44px; height: 34px; border: 0; background: none; padding: 0; cursor: pointer; }
+:is(#v-cue,#v-crosshair) .xh-sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 10px 16px; }
+:is(#v-cue,#v-crosshair) .xh-sub { font-size: 17px; margin-top: 6px; }
+:is(#v-cue,#v-crosshair) .xh-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+:is(#v-cue,#v-crosshair) .xh-slot { background: var(--graphite); border-radius: 14px; padding: 10px; display: grid; grid-template-columns: auto 40px; justify-content: space-between; gap: 8px; align-items: center; }
+:is(#v-cue,#v-crosshair) .xh-slot select { grid-column: 1 / -1; }
+:is(#v-cue,#v-crosshair) .xh-slot.on { box-shadow: inset 0 0 0 2px var(--porcelain); }
+:is(#v-cue,#v-crosshair) .xh-slot .fc-chip { min-height: 34px; padding: 0 11px; font-weight: 700; }
+:is(#v-cue,#v-crosshair) .xh-slot select { min-width: 0; width: 100%; font: inherit; font-size: 14px; color: var(--porcelain); background: var(--steel); border: 0; border-radius: 10px; padding: 7px 8px; }
+:is(#v-cue,#v-crosshair) .xh-slot canvas { width: 40px; height: 40px; }
+:is(#v-cue,#v-crosshair) .xh-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px; align-items: end; }
+:is(#v-cue,#v-crosshair) .xh-hide { display: grid; gap: 6px; justify-items: start; }
 #v-cue .gm { grid-column: 1 / -1; gap: 12px; }
 #v-cue .gm-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 8px; }
 #v-cue .gm-list li { background: var(--graphite); border-radius: 12px; padding: 12px 14px; display: grid; gap: 2px; }
@@ -1232,71 +1232,71 @@ textarea.st-in { resize: vertical; min-height: 64px; }
 
 /* ---------- Focus Cue (#cue) ---------- */
 #v-cue .fc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px; }
-#v-cue .fc-hub { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
-#v-cue .fc-tool { background: var(--carbon); border-radius: 20px; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
-#v-cue .fc-tool b { display: block; font-size: 18px; letter-spacing: -.2px; }
-#v-cue .fc-sw { position: relative; flex: 0 0 auto; width: 52px; height: 32px; border-radius: 999px; border: 0; background: var(--steel); cursor: pointer; transition: background .2s; }
-#v-cue .fc-sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: transform .25s var(--ease); }
-#v-cue .fc-sw[aria-checked="true"] { background: var(--green); }
-#v-cue .fc-sw[aria-checked="true"]::after { transform: translateX(20px); }
-#v-cue .fc-sw:disabled { opacity: .35; cursor: default; }
-#v-cue .fc-sw:focus-visible { outline: 2px solid var(--c1); outline-offset: 2px; }
-#v-cue .fc-sl { display: grid; gap: 4px; }
-#v-cue .fc-pump { display: grid; gap: 8px; background: var(--graphite); border-radius: 20px; padding: 14px 16px; }
-#v-cue .fc-pump[hidden] { display: none; }
-#v-cue .fc-pump-what { margin: 0; color: #c7c7cc; }
-#v-cue .fc-pump-row { display: grid; gap: 6px; }
-#v-cue .fc-need { color: #f5f5f7; font-weight: 600; margin-left: 6px; }
-#v-cue .fc-need[hidden] { display: none; }
-#v-cue .fc-sl label { display: flex; justify-content: space-between; font-size: 13px; color: var(--ash); }
-#v-cue .fc-sl label b { color: var(--porcelain); font-variant-numeric: tabular-nums; }
-#v-cue .fc-sl input { width: 100%; accent-color: var(--c1); }
-#v-cue .fc-tprev { position: relative; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 12px; overflow: hidden; container-type: inline-size; background: linear-gradient(180deg, #555555 0%, #6b8aa6 45%, #9fb3a0 46%, #4b5d47 100%); }
-#v-cue .fc-tprev i { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
-#v-cue .fc-tprev b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #fff; font-size: 22px; font-weight: 400; }
-#v-cue .fc-live { grid-column: 1 / -1; gap: 16px; }
-#v-cue .fc-h { font-size: 21px; letter-spacing: -.3px; }
-#v-cue .fc-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-#v-cue .fc-flash { display: flex; align-items: center; justify-content: center; gap: 16px; min-height: 130px; border-radius: 20px; background: var(--graphite); box-shadow: inset 0 0 0 1px var(--keyline); transition: box-shadow .3s, background .3s; }
-#v-cue .fc-flash i { width: 16px; height: 16px; border-radius: 50%; background: var(--dim); }
-#v-cue .fc-flash b { font-size: clamp(40px, 8vw, 72px); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); transition: color .3s; }
-#v-cue .fc-flash.run i { background: var(--c1); }
-#v-cue .fc-flash.run b { color: var(--porcelain); }
-#v-cue .fc-flash.on { box-shadow: inset 0 0 0 2px var(--c1), 0 0 40px -8px rgba(216,216,216,.6); }
-#v-cue .fc-flash.on b { color: var(--c1); }
-#v-cue .fc-flash.on i { animation: fcPing 1.1s ease-out infinite; }
-#v-cue .fc-flash.ok { box-shadow: inset 0 0 0 2px var(--green); } #v-cue .fc-flash.ok i { background: var(--green); }
-#v-cue .fc-flash.miss { box-shadow: inset 0 0 0 2px #8e8e93; } #v-cue .fc-flash.miss i { background: #8e8e93; }
+:is(#v-cue,#v-crosshair) .fc-hub { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+:is(#v-cue,#v-crosshair) .fc-tool { background: var(--carbon); border-radius: 20px; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+:is(#v-cue,#v-crosshair) .fc-tool b { display: block; font-size: 18px; letter-spacing: -.2px; }
+:is(#v-cue,#v-crosshair) .fc-sw { position: relative; flex: 0 0 auto; width: 52px; height: 32px; border-radius: 999px; border: 0; background: var(--steel); cursor: pointer; transition: background .2s; }
+:is(#v-cue,#v-crosshair) .fc-sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: transform .25s var(--ease); }
+:is(#v-cue,#v-crosshair) .fc-sw[aria-checked="true"] { background: var(--green); }
+:is(#v-cue,#v-crosshair) .fc-sw[aria-checked="true"]::after { transform: translateX(20px); }
+:is(#v-cue,#v-crosshair) .fc-sw:disabled { opacity: .35; cursor: default; }
+:is(#v-cue,#v-crosshair) .fc-sw:focus-visible { outline: 2px solid var(--c1); outline-offset: 2px; }
+:is(#v-cue,#v-crosshair) .fc-sl { display: grid; gap: 4px; }
+:is(#v-cue,#v-crosshair) .fc-pump { display: grid; gap: 8px; background: var(--graphite); border-radius: 20px; padding: 14px 16px; }
+:is(#v-cue,#v-crosshair) .fc-pump[hidden] { display: none; }
+:is(#v-cue,#v-crosshair) .fc-pump-what { margin: 0; color: #c7c7cc; }
+:is(#v-cue,#v-crosshair) .fc-pump-row { display: grid; gap: 6px; }
+:is(#v-cue,#v-crosshair) .fc-need { color: #f5f5f7; font-weight: 600; margin-left: 6px; }
+:is(#v-cue,#v-crosshair) .fc-need[hidden] { display: none; }
+:is(#v-cue,#v-crosshair) .fc-sl label { display: flex; justify-content: space-between; font-size: 13px; color: var(--ash); }
+:is(#v-cue,#v-crosshair) .fc-sl label b { color: var(--porcelain); font-variant-numeric: tabular-nums; }
+:is(#v-cue,#v-crosshair) .fc-sl input { width: 100%; accent-color: var(--c1); }
+:is(#v-cue,#v-crosshair) .fc-tprev { position: relative; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 12px; overflow: hidden; container-type: inline-size; background: linear-gradient(180deg, #555555 0%, #6b8aa6 45%, #9fb3a0 46%, #4b5d47 100%); }
+:is(#v-cue,#v-crosshair) .fc-tprev i { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+:is(#v-cue,#v-crosshair) .fc-tprev b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #fff; font-size: 22px; font-weight: 400; }
+:is(#v-cue,#v-crosshair) .fc-live { grid-column: 1 / -1; gap: 16px; }
+:is(#v-cue,#v-crosshair) .fc-h { font-size: 21px; letter-spacing: -.3px; }
+:is(#v-cue,#v-crosshair) .fc-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+:is(#v-cue,#v-crosshair) .fc-flash { display: flex; align-items: center; justify-content: center; gap: 16px; min-height: 130px; border-radius: 20px; background: var(--graphite); box-shadow: inset 0 0 0 1px var(--keyline); transition: box-shadow .3s, background .3s; }
+:is(#v-cue,#v-crosshair) .fc-flash i { width: 16px; height: 16px; border-radius: 50%; background: var(--dim); }
+:is(#v-cue,#v-crosshair) .fc-flash b { font-size: clamp(40px, 8vw, 72px); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); transition: color .3s; }
+:is(#v-cue,#v-crosshair) .fc-flash.run i { background: var(--c1); }
+:is(#v-cue,#v-crosshair) .fc-flash.run b { color: var(--porcelain); }
+:is(#v-cue,#v-crosshair) .fc-flash.on { box-shadow: inset 0 0 0 2px var(--c1), 0 0 40px -8px rgba(216,216,216,.6); }
+:is(#v-cue,#v-crosshair) .fc-flash.on b { color: var(--c1); }
+:is(#v-cue,#v-crosshair) .fc-flash.on i { animation: fcPing 1.1s ease-out infinite; }
+:is(#v-cue,#v-crosshair) .fc-flash.ok { box-shadow: inset 0 0 0 2px var(--green); } :is(#v-cue,#v-crosshair) .fc-flash.ok i { background: var(--green); }
+:is(#v-cue,#v-crosshair) .fc-flash.miss { box-shadow: inset 0 0 0 2px #8e8e93; } :is(#v-cue,#v-crosshair) .fc-flash.miss i { background: #8e8e93; }
 @keyframes fcPing { from { box-shadow: 0 0 0 0 rgba(216,216,216,.75); } to { box-shadow: 0 0 0 18px rgba(216,216,216,0); } }
-#v-cue .fc-plan { text-align: center; color: #c7c7cc; margin: 0; }
-#v-cue .fc-acts { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-#v-cue .fc-yes { background: var(--green); color: #000; }
-#v-cue .fc-no { background: #3a3a3c; color: #f5f5f7; }
-#v-cue .fc-yes:disabled, #v-cue .fc-no:disabled { opacity: .35; cursor: default; }
-#v-cue .fc-keys, #v-cue #fc-keys { text-align: center; }
-#v-cue .fc-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-#v-cue .fc-stats div { background: var(--graphite); border-radius: 12px; padding: 14px; display: grid; gap: 2px; }
-#v-cue .fc-stats b { font-size: clamp(19px, 5vw, 26px); font-variant-numeric: tabular-nums; letter-spacing: -.5px; }
-#v-cue .fc-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-#v-cue .fc-chip { border: 0; background: var(--steel); color: var(--porcelain); border-radius: 999px; padding: 0 15px; min-height: 40px; font-size: 14px; cursor: pointer; }
-#v-cue .fc-chip[aria-pressed="true"] { background: var(--porcelain); color: #000; }
-#v-cue .fc-chip.locked::after { content: " ✓"; color: var(--green); }
-#v-cue .fc-chip[aria-pressed="true"].locked::after { color: #0a7a3a; }
-#v-cue .fc-planbox { background: var(--graphite); border-radius: 20px; padding: 14px 16px; display: grid; gap: 6px; }
-#v-cue .fc-planbox b { font-size: 17px; line-height: 1.35; }
-#v-cue .fc-in, #v-cue #fc-own { width: 100%; box-sizing: border-box; font: inherit; font-size: 17px; color: var(--porcelain); background: var(--graphite); border: 0; border-radius: 12px; padding: 12px 14px; box-shadow: inset 0 0 0 1px var(--keyline); }
-#v-cue .fc-in:focus-visible, #v-cue #fc-own:focus-visible, #v-cue .fc-chip:focus-visible { outline: 2px solid var(--c1); outline-offset: 2px; }
-#v-cue .fc-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; align-items: end; height: 120px; }
-#v-cue .fc-week div { display: grid; gap: 6px; justify-items: center; align-self: stretch; grid-template-rows: 1fr auto; }
-#v-cue .fc-week .bar { width: 100%; max-width: 34px; align-self: end; border-radius: 6px; background: var(--steel); min-height: 4px; }
-#v-cue .fc-week .bar.good { background: var(--green); } #v-cue .fc-week .bar.mid { background: var(--c1); }
-#v-cue .fc-week span { font-size: 11px; color: var(--ash); }
-#v-cue .fc-days { display: flex; gap: 8px; }
-#v-cue .fc-days i { width: 30px; height: 30px; border-radius: 50%; background: var(--steel); }
-#v-cue .fc-days i.ok { background: var(--green); }
-#v-cue .fc-how ol { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: #c7c7cc; font-size: 15px; }
-#v-cue .fc-how ol b { color: var(--porcelain); }
-@media (prefers-reduced-motion: reduce) { :root:not(.anim) #v-cue .fc-flash.on i { animation: none; } }
+:is(#v-cue,#v-crosshair) .fc-plan { text-align: center; color: #c7c7cc; margin: 0; }
+:is(#v-cue,#v-crosshair) .fc-acts { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+:is(#v-cue,#v-crosshair) .fc-yes { background: var(--green); color: #000; }
+:is(#v-cue,#v-crosshair) .fc-no { background: #3a3a3c; color: #f5f5f7; }
+:is(#v-cue,#v-crosshair) .fc-yes:disabled, :is(#v-cue,#v-crosshair) .fc-no:disabled { opacity: .35; cursor: default; }
+:is(#v-cue,#v-crosshair) .fc-keys, #v-cue #fc-keys { text-align: center; }
+:is(#v-cue,#v-crosshair) .fc-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+:is(#v-cue,#v-crosshair) .fc-stats div { background: var(--graphite); border-radius: 12px; padding: 14px; display: grid; gap: 2px; }
+:is(#v-cue,#v-crosshair) .fc-stats b { font-size: clamp(19px, 5vw, 26px); font-variant-numeric: tabular-nums; letter-spacing: -.5px; }
+:is(#v-cue,#v-crosshair) .fc-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+:is(#v-cue,#v-crosshair) .fc-chip { border: 0; background: var(--steel); color: var(--porcelain); border-radius: 999px; padding: 0 15px; min-height: 40px; font-size: 14px; cursor: pointer; }
+:is(#v-cue,#v-crosshair) .fc-chip[aria-pressed="true"] { background: var(--porcelain); color: #000; }
+:is(#v-cue,#v-crosshair) .fc-chip.locked::after { content: " ✓"; color: var(--green); }
+:is(#v-cue,#v-crosshair) .fc-chip[aria-pressed="true"].locked::after { color: #0a7a3a; }
+:is(#v-cue,#v-crosshair) .fc-planbox { background: var(--graphite); border-radius: 20px; padding: 14px 16px; display: grid; gap: 6px; }
+:is(#v-cue,#v-crosshair) .fc-planbox b { font-size: 17px; line-height: 1.35; }
+:is(#v-cue,#v-crosshair) .fc-in, #v-cue #fc-own { width: 100%; box-sizing: border-box; font: inherit; font-size: 17px; color: var(--porcelain); background: var(--graphite); border: 0; border-radius: 12px; padding: 12px 14px; box-shadow: inset 0 0 0 1px var(--keyline); }
+:is(#v-cue,#v-crosshair) .fc-in:focus-visible, #v-cue #fc-own:focus-visible, :is(#v-cue,#v-crosshair) .fc-chip:focus-visible { outline: 2px solid var(--c1); outline-offset: 2px; }
+:is(#v-cue,#v-crosshair) .fc-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; align-items: end; height: 120px; }
+:is(#v-cue,#v-crosshair) .fc-week div { display: grid; gap: 6px; justify-items: center; align-self: stretch; grid-template-rows: 1fr auto; }
+:is(#v-cue,#v-crosshair) .fc-week .bar { width: 100%; max-width: 34px; align-self: end; border-radius: 6px; background: var(--steel); min-height: 4px; }
+:is(#v-cue,#v-crosshair) .fc-week .bar.good { background: var(--green); } :is(#v-cue,#v-crosshair) .fc-week .bar.mid { background: var(--c1); }
+:is(#v-cue,#v-crosshair) .fc-week span { font-size: 11px; color: var(--ash); }
+:is(#v-cue,#v-crosshair) .fc-days { display: flex; gap: 8px; }
+:is(#v-cue,#v-crosshair) .fc-days i { width: 30px; height: 30px; border-radius: 50%; background: var(--steel); }
+:is(#v-cue,#v-crosshair) .fc-days i.ok { background: var(--green); }
+:is(#v-cue,#v-crosshair) .fc-how ol { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: #c7c7cc; font-size: 15px; }
+:is(#v-cue,#v-crosshair) .fc-how ol b { color: var(--porcelain); }
+@media (prefers-reduced-motion: reduce) { :root:not(.anim) :is(#v-cue,#v-crosshair) .fc-flash.on i { animation: none; } }
 /* ---------- Cup head (in #v-mind, 1.41.0): Mental warm-up, Calm hands, Between games ---------- */
 #v-mind .ch { background: var(--carbon); border-radius: 20px; padding: clamp(18px, 3vw, 28px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-bottom: 28px; }
 #v-mind .ch > *, #v-mind .ch-head > * { min-width: 0; }
@@ -1572,16 +1572,20 @@ html.anim .rp-c { animation: rpDeal .5s cubic-bezier(.2,.8,.2,1) both; animation
   <symbol id="i-ki" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
 </svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 100 100"><defs><linearGradient id="lg-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdf7b"/><stop offset=".5" stop-color="#ffc33b"/><stop offset="1" stop-color="#e8a51a"/></linearGradient><linearGradient id="lg-t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#232a3b"/><stop offset="1" stop-color="#0a0c12"/></linearGradient><linearGradient id="lg-r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff55"/><stop offset=".4" stop-color="#ffffff10"/><stop offset="1" stop-color="#ffffff08"/></linearGradient></defs><rect width="100" height="100" rx="23" fill="url(#lg-t)"/><rect x="1" y="1" width="98" height="98" rx="22" fill="none" stroke="url(#lg-r)" stroke-width="2"/><circle cx="50" cy="50" r="29" fill="none" stroke="#ffffff22" stroke-width="10" stroke-dasharray="31.6 4.84" transform="rotate(-87 50 50)"/><circle cx="50" cy="50" r="29" fill="none" stroke="url(#lg-g)" stroke-width="10" stroke-dasharray="31.6 4.84 31.6 4.84 31.6 200" transform="rotate(-87 50 50)"/><circle cx="50" cy="50" r="6" fill="url(#lg-g)"/></symbol>
   <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M19.3 5.3A16.7 16.7 0 0 0 15.2 4l-.5 1a15.5 15.5 0 0 0-5.4 0l-.5-1a16.6 16.6 0 0 0-4.1 1.3C2.1 9.2 1.4 13 1.7 16.7a16.8 16.8 0 0 0 5.1 2.6l1.1-1.8a10.8 10.8 0 0 1-1.7-.8l.4-.3a11.9 11.9 0 0 0 10.8 0l.4.3a10.8 10.8 0 0 1-1.7.8l1.1 1.8a16.8 16.8 0 0 0 5.1-2.6c.4-4.3-.7-8-3-11.4zM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></symbol>
   <symbol id="i-windows" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.2l7.4-1v7.2H3zm8.4-1.2L21 2.7v8.7h-9.6zM3 12.5h7.4v7.3L3 18.8zm8.4 0H21v8.8l-9.6-1.4z"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
 </svg>
 
+<style id="rl-boot">body{visibility:hidden}</style>
+<script>setTimeout(function(){var b=document.getElementById("rl-boot");if(b)b.remove()},4000)</script>
 <script>
   try {
     var pm = localStorage.getItem("rl.motion"); try { pm = JSON.parse(pm); } catch (e) {}
     var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (pm === "off" || (pm !== "on" && reduce)) {} else document.documentElement.classList.add("anim");
+    var lite = localStorage.getItem("rl.lite") === "true"; if (lite) document.documentElement.classList.add("lite");
+    if (lite || pm === "off" || (pm !== "on" && reduce)) {} else document.documentElement.classList.add("anim");
   } catch (e) { document.documentElement.classList.add("anim"); }
 </script>
 
@@ -1777,8 +1781,8 @@ html:not(.anim) .mo-prompt { width: 100%; } html:not(.anim) .mo-sets i, html:not
   .spine.open { transform: none; }
   .sp-scrim { position: fixed; inset: 0; z-index: 69; background: rgba(0,0,0,.5); }
   .mtop { display: flex; align-items: center; gap: 12px; padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
-  .mtop .sp-lg { margin: 0; width: 42px; height: 42px; border: 1px solid var(--keyline); border-radius: 12px; background: var(--graphite); cursor: pointer; padding: 0; }
-  .mtop .sp-lg svg { width: 34px; height: 34px; }
+  .mtop .sp-lg { margin: 0; width: 42px; height: 42px; border: 0; border-radius: 12px; background: none; cursor: pointer; padding: 0; }
+  .mtop .sp-lg svg { width: 40px; height: 40px; }
   .mtop b { font-size: 17px; flex: 1; }
   .mtop .sp-me { width: 36px; height: 36px; }
   .mtop .sp-me.out { width: auto; padding: 8px 14px; }
@@ -2036,21 +2040,31 @@ html.tb-full #tbar { display: none; } html.tb-full body { padding-top: 0; } html
   D.onWindow(function (w) { document.documentElement.classList.toggle("tb-full", !!(w && w.full)); }); })();</script>
 <canvas id="polar" aria-hidden="true"></canvas><div class="rlhead"><div class="rlsearch"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="rlfind" placeholder="Search Repline" aria-label="Search Repline" autocomplete="off"><div id="rlresults" hidden></div></div><a class="rljump" href="#quick">▷ &nbsp; Quick Start</a><a href="#plans" class="rlgold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 22 8 12 13.2 2 8Z" fill="currentColor" fill-opacity=".12"/><path d="M2.5 12.2 12 17.1 21.5 12.2M2.5 16.3 12 21.2 21.5 16.3"/></svg>Plans</a><span style="flex:1"></span><a href="#" class="rlscore">Today <strong id="rlday"></strong></a><a href="#news" aria-label="News" class="rlbell"><svg viewBox="0 0 24 24"><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4zM10 20q2 3 4 0"/></svg></a><button id="rlprofile"><i></i><b></b>⌄</button></div>
 <nav class="spine" id="spine" aria-label="Main">
-  <a class="sp-lg" href="#" aria-label="Today, your day so far"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="none" stroke="#2a2a2e" stroke-width="4"/><circle class="sp-prog" cx="24" cy="24" r="19" fill="none" stroke="var(--c1)" stroke-width="4" stroke-linecap="round" transform="rotate(-90 24 24)" stroke-dasharray="0 120"/></svg><span class="sp-n">0/3</span></a>
-  <small class="rlcap">Training</small><a class="sp-it" href="#" data-sec="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a8 8 0 1 1-8 8M12 8v4l3 2M4 12a8 8 0 0 1 4-6.9"/></svg>Today</a>
-  <a class="sp-it" href="#goal" data-sec="train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg>Train</a>
-  <a class="sp-it" href="#stats" data-sec="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-5M10 20v-8M15 20v-11M20 20V4"/></svg>Progress</a>
-  <small class="rlcap">Community</small><a class="sp-it" href="#teams" data-sec="teams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10c-4-2-7-5.5-7-10V6zM12 8v8"/></svg>Teams</a>
-  <a class="sp-it" href="#more" data-sec="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>More<span class="sp-badge" hidden></span></a>
-  <small class="rlcap">Shortcuts</small><div class="rlshort"><a href="#mind">Mind &amp; Body</a><a href="#cue">In-game Tools</a><a href="#music">Music</a></div><div class="sp-wk" id="sp-wk" aria-label="This week"></div>
+  <a class="sp-lg" href="#" aria-label="Repline, Today"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-logo"/></svg></a>
+  <small class="rlcap">Training</small><a class="sp-it" href="#" data-sec="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a8 8 0 1 1-8 8M12 8v4l3 2M4 12a8 8 0 0 1 4-6.9"/></svg><span>Today</span></a>
+  <a class="sp-it" href="#goal" data-sec="train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg><span>Routines</span></a>
+  <a class="sp-it" href="#ai" data-sec="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.3L20 9l-4.4 3.9L17 19l-5-3-5 3 1.4-6.1L4 9l5.8-.7z"/></svg><span>Personal Plan</span></a>
+  <a class="sp-it" href="#mind" data-sec="mind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20c-4-2.5-7-5.5-7-9.5a4.5 4.5 0 0 1 7-3.7a4.5 4.5 0 0 1 7 3.7c0 4-3 7-7 9.5z"/></svg><span>Mentality</span></a>
+  <a class="sp-it" href="#hands" data-sec="hands"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v7c0 4-2.5 7-6 7c-2.5 0-4-1.3-5.5-3.5L4 13.5a1.5 1.5 0 0 1 2.4-1.8L8 13"/></svg><span>Hand warm-up</span></a>
+  <a class="sp-it" href="#stats" data-sec="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-5M10 20v-8M15 20v-11M20 20V4"/></svg><span>Progress</span></a>
+  <small class="rlcap">In game</small><a class="sp-it" href="#crosshair" data-sec="crosshair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 1-14 0a7 7 0 1 1 14 0M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span>Crosshair</span><em class="sp-new">NEW</em></a>
+  <a class="sp-it" href="#cue" data-sec="cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM7 15l3-3l2 2l5-5"/></svg><span>In-game Tools</span></a>
+  <a class="sp-it" href="#music" data-sec="music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l11-2v12M9 18a3 3 0 1 1-6 0a3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0a3 3 0 0 1 6 0z"/></svg><span>Music</span></a>
+  <small class="rlcap">Squad</small><a class="sp-it" href="#teams" data-sec="teams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10c-4-2-7-5.5-7-10V6zM12 8v8"/></svg><span>Teams</span></a>
+  <a class="sp-it" href="#friends" data-sec="friends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 8a3.5 3.5 0 1 1-7 0a3.5 3.5 0 0 1 7 0M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg><span>Friends</span></a>
+  <small class="rlcap">Repline</small><a class="sp-it" href="#news" data-sec="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg><span>News</span><span class="sp-badge" hidden></span></a>
+  <a class="sp-it" href="#tweaks" data-sec="tweaks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M18 6a2 2 0 1 1-4 0a2 2 0 0 1 4 0M12 12a2 2 0 1 1-4 0a2 2 0 0 1 4 0M20 18a2 2 0 1 1-4 0a2 2 0 0 1 4 0"/></svg><span>Tweaks</span><em class="sp-tw" id="sp-tw"></em></a>
+  <div class="sp-grow"></div>
+  <a class="sp-dc" id="sp-dc" href="https://discord.gg/3WeFB27Nk9" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-discord"/></svg><b>Discord</b><span class="sp-dcj">Join</span><small id="sp-dcn">Find a duo, ask</small></a>
+  <a class="sp-plans" href="#plans" data-sec="plans"><b>Plans</b><small id="sp-plans-t">Free, Standard and Pro</small></a>
   <a class="rldownload" href="#get">↧ &nbsp; Windows app</a><button class="sp-me out" type="button" id="sp-me" aria-haspopup="dialog" aria-controls="drawer">Sign in</button>
 </nav>
 <div class="sp-scrim" id="sp-scrim" hidden></div>
-<div class="wrap mtop" id="mtop"><button class="sp-lg" type="button" id="sp-open" aria-label="Open menu" aria-controls="spine"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="none" stroke="#2a2a2e" stroke-width="4"/><circle class="sp-prog" cx="24" cy="24" r="19" fill="none" stroke="var(--c1)" stroke-width="4" stroke-linecap="round" transform="rotate(-90 24 24)" stroke-dasharray="0 120"/></svg></button><b id="mt-title">Repline</b><button class="sp-me out" type="button" id="mt-me" aria-haspopup="dialog" aria-controls="drawer">Sign in</button></div>
+<div class="wrap mtop" id="mtop"><button class="sp-lg" type="button" id="sp-open" aria-label="Open menu" aria-controls="spine"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-logo"/></svg></button><b id="mt-title">Repline</b><button class="sp-me out" type="button" id="mt-me" aria-haspopup="dialog" aria-controls="drawer">Sign in</button></div>
 <header class="top">
   <div class="top-in">
     <a class="brand" href="#" aria-label="Repline, home">Repline</a>
-    <nav aria-label="Main"><a href="#goal">Routines</a><a href="#board">Leaderboards</a><a href="#plans">Plans</a><a href="#ai">Personal Plan</a><a href="#mind">Mind &amp; Body</a><a href="#cue">In-game Tools</a><a href="#" data-scroll="faq">FAQ</a></nav>
+    <nav aria-label="Main"><a href="#goal">Routines</a><a href="#board">Leaderboards</a><a href="#plans">Plans</a><a href="#ai">Personal Plan</a><a href="#mind">Mentality</a><a href="#cue">In-game Tools</a><a href="#" data-scroll="faq">FAQ</a></nav>
     <button class="pill sm out" type="button" id="acct-open-out" aria-haspopup="dialog" aria-controls="drawer">Sign in</button>
     <button class="acct-btn" type="button" id="acct-open-in" aria-haspopup="dialog" aria-controls="drawer" aria-label="Account" hidden></button>
   </div>
@@ -2387,7 +2401,8 @@ html.tb-full #tbar { display: none; } html.tb-full body { padding-top: 0; } html
 
 <main class="view wrap flowv" data-view="mind" id="v-mind" hidden>
   <button class="back" type="button" data-go="">Home</button>
-  <div class="vhead"><div><h1 class="d-l">Mind &amp; Body.</h1><p class="lead">Your head and hands before a cup, then breathing and focus games. Before a cup, between games or after a bad one.</p></div></div>
+  <div class="vhead mi-mental"><div><h1 class="d-l">Mentality.</h1><p class="lead">Your head before a cup and between games: cup head, breathing and focus games.</p></div></div>
+  <div class="vhead mi-hands"><div><h1 class="d-l">Hand warm-up.</h1><p class="lead">Hands, wrists, forearms and shoulders before you play. A 3D hand shows each move.</p></div></div>
   <section class="ch" id="ch" aria-labelledby="ch-h">
     <div class="ch-head">
       <div><b id="ch-h" class="ch-t">Cup head</b><span class="tiny" id="ch-for"></span></div>
@@ -2469,58 +2484,16 @@ html.tb-full #tbar { display: none; } html.tb-full body { padding-top: 0; } html
 
 <main class="view wrap flowv" data-view="cue" id="v-cue" hidden>
   <button class="back" type="button" data-go="">Home</button>
-  <div class="vhead"><div><h1 class="d-l">In-game Tools.</h1><p class="lead">Your crosshair, Game Mode and three tools against tunnel vision. Crosshair and Game Mode run whenever they are on. The focus tools run with your routine, or in a session for free play.</p></div></div>
+  <div class="vhead"><div><h1 class="d-l">In-game Tools.</h1><p class="lead">Game Mode and three tools against tunnel vision. Game Mode runs whenever it is on. The focus tools run with your routine, or in a session for free play.</p></div></div>
   <div class="fc">
     <section class="fc-hub" aria-label="Tools">
       <div class="fc-tool"><div><b>Focus Cue</b><span class="tiny">One focus, called out in game</span></div><button class="fc-sw" type="button" role="switch" id="fc-sw-cue" aria-label="Focus Cue"></button></div>
       <div class="fc-tool"><div><b>Focus Tunnel</b><span class="tiny" id="fc-tu-sub">Darker edges, eyes on the crosshair</span></div><button class="fc-sw" type="button" role="switch" id="fc-sw-tunnel" aria-label="Focus Tunnel"></button></div>
       <div class="fc-tool"><div><b>Look Around</b><span class="tiny">“Check left”, “Behind you”, “Minimap”</span></div><button class="fc-sw" type="button" role="switch" id="fc-sw-look" aria-label="Look Around"></button></div>
-      <div class="fc-tool"><div><b>Crosshair</b><span class="tiny" id="xh-sub">Your crosshair per weapon slot</span></div><button class="fc-sw" type="button" role="switch" id="fc-sw-xh" aria-label="Crosshair"></button></div>
       <div class="fc-tool"><div><b>Game Mode</b><span class="tiny" id="gm-sub">No more tabbing out by accident</span></div><button class="fc-sw" type="button" role="switch" id="fc-sw-gm" aria-label="Game Mode"></button></div>
     </section>
 
-    <section class="c-card xh" aria-labelledby="xh-h" id="crosshair">
-      <div class="xh-head"><b id="xh-h" class="fc-h">Crosshair</b><span class="tiny" id="xh-state"></span></div>
-      <p class="small" style="margin:0;color:#c7c7cc">Your own crosshair on top of Fortnite, a different one per weapon slot. Free for everyone, also after Free Pro.</p>
-      <div class="xh-grid">
-        <div class="xh-stagebox">
-          <div class="xh-stage" id="xh-stage"><canvas id="xh-cv" aria-label="Crosshair preview"></canvas>
-            <div class="xh-hud"><span id="xh-hud-slot">Slot 1</span><span id="xh-hud-name"></span></div></div>
-          <div class="fc-chips">
-            <button class="fc-chip" type="button" id="xh-zoom" aria-pressed="false">Zoom 4×</button>
-            <button class="fc-chip" type="button" id="xh-undo">Undo</button>
-            <button class="fc-chip" type="button" id="xh-test" hidden>Show on my screen</button>
-          </div>
-          <span class="tiny">Preview at 1080p size. Sizes are screen pixels.</span>
-        </div>
-        <div class="xh-ed">
-          <span class="tiny">My crosshairs</span>
-          <div class="fc-chips" id="xh-mine" role="group" aria-label="My crosshairs"></div>
-          <label class="tiny" for="xh-name">Name</label>
-          <input id="xh-name" type="text" maxlength="20" class="fc-in">
-          <span class="tiny">Start from a preset</span>
-          <div class="xh-presets" id="xh-presets"></div>
-          <span class="tiny">Style</span>
-          <div class="fc-chips" id="xh-styles" role="group" aria-label="Style"></div>
-          <span class="tiny">Colour</span>
-          <div class="xh-colors" id="xh-colors"></div>
-          <div id="xh-sliders" class="xh-sliders"></div>
-          <div class="fc-chips"><button class="fc-chip" type="button" id="xh-ol" aria-pressed="true">Black outline</button></div>
-        </div>
-      </div>
-      <b class="xh-sub">Weapon slots</b>
-      <p class="small" style="margin:0;color:#c7c7cc">Press a slot key in game and its crosshair shows. Pick “No crosshair” to hide it on that slot, for example on your pickaxe or building.</p>
-      <div class="xh-slots" id="xh-slots"></div>
-      <div class="xh-row">
-        <div class="xh-hide"><span class="tiny">Hide or show all</span><button class="fc-chip" type="button" id="xh-hidekey"></button></div>
-        <div class="fc-sl"><label for="xh-x">Move left / right <b id="xh-x-v"></b></label><input id="xh-x" type="range" min="-40" max="40"></div>
-        <div class="fc-sl"><label for="xh-y">Move up / down <b id="xh-y-v"></b></label><input id="xh-y" type="range" min="-40" max="40"></div>
-      </div>
-      <span class="tiny" id="xh-msg" aria-live="polite"></span>
-      <span class="tiny">Shows only while Fortnite is in front, in Windowed Fullscreen (not in Fullscreen). Repline draws on top of your screen and never touches the game. Check your tournament's rules before you use it there.</span>
-    </section>
-
-    <section class="c-card gm" aria-labelledby="gm-h">
+    <section class="c-card gm" aria-labelledby="gm-h" id="gm-card">
       <div class="xh-head"><b id="gm-h" class="fc-h">Game Mode</b><span class="tiny" id="gm-state"></span></div>
       <p class="small" style="margin:0;color:#c7c7cc">Stops the keys that throw you out of the game by accident. Only while Fortnite is in front.</p>
       <ul class="gm-list">
@@ -2579,6 +2552,7 @@ html.tb-full #tbar { display: none; } html.tb-full body { padding-top: 0; } html
     <section class="c-card" aria-labelledby="fc-h5">
       <b id="fc-h5" class="fc-h">Focus Tunnel</b>
       <p class="small" style="margin:0;color:#c7c7cc">Darkens the edges of your screen so your eyes stay on the crosshair. For learning crosshair placement in Creative.</p>
+      <div class="fc-tprev" aria-hidden="true"><i id="fc-tu-prev"></i><b>+</b></div>
       <div class="fc-sl"><label for="fc-tu-size">Clear area <b id="fc-tu-size-v"></b></label><input id="fc-tu-size" type="range" min="3" max="70"></div>
       <div class="fc-sl"><label for="fc-tu-dark">Darkness <b id="fc-tu-dark-v"></b></label><input id="fc-tu-dark" type="range" min="10" max="90"></div>
       <div class="fc-sl"><label for="fc-tu-soft">Soft edge <b id="fc-tu-soft-v"></b></label><input id="fc-tu-soft" type="range" min="0" max="100"></div>
@@ -2596,7 +2570,6 @@ html.tb-full #tbar { display: none; } html.tb-full body { padding-top: 0; } html
         <div class="fc-chips" id="fc-pump-keep"></div>
         <span class="tiny">Repline listens for keys like push-to-talk does. It never blocks a key, and nothing is saved or sent. Shooting and aiming (left and right click) never turn it off.</span>
       </div>
-      <div class="fc-tprev" aria-hidden="true"><i id="fc-tu-prev"></i><b>+</b></div>
       <span class="tiny" id="fc-tu-note"></span>
     </section>
 
@@ -2632,6 +2605,77 @@ html.tb-full #tbar { display: none; } html.tb-full body { padding-top: 0; } html
   </div>
 </main>
 
+<main class="view wrap flowv" data-view="crosshair" id="v-crosshair" hidden>
+  <div class="xh-top">
+    <h1 class="d-l">Crosshair.</h1>
+    <button class="fc-sw" type="button" role="switch" id="fc-sw-xh" aria-label="Crosshair on"></button>
+    <span class="xh-pill" id="xh-state"></span>
+    <span class="tiny xh-free">Free for everyone, also after Free Pro</span>
+  </div>
+  <div class="xh3">
+    <aside class="c-card xh-lib" aria-label="Your crosshairs">
+      <div class="xh-lh"><span class="tiny">My crosshairs</span><button class="xh-tx" type="button" id="xh-add">+ New</button></div>
+      <div class="xh-list" id="xh-mine" role="group" aria-label="My crosshairs"></div>
+      <span class="tiny">Presets</span>
+      <div class="xh-presets" id="xh-presets"></div>
+      <span class="tiny">Share</span>
+      <div class="xh-code"><input id="xh-code" readonly aria-label="Share code of this crosshair"><button type="button" id="xh-copy">Copy</button></div>
+      <div class="xh-code"><input id="xh-imp" placeholder="Paste a code" aria-label="Import a crosshair code" maxlength="200"><button type="button" id="xh-impb">Import</button></div>
+    </aside>
+    <div class="xh-center">
+      <div class="xh-stage" id="xh-stage"><canvas id="xh-cv" aria-label="Crosshair preview over Fortnite"></canvas>
+        <div class="xh-hud"><span id="xh-hud-slot">Slot 1</span><span id="xh-hud-name"></span></div><span class="xh-ztag" id="xh-ztag" hidden></span></div>
+      <div class="xh-bar">
+        <div class="xh-bgs" id="xh-bgs" role="group" aria-label="Background"></div>
+        <div class="xh-seg" role="group" aria-label="Zoom"><button type="button" data-zm="1" aria-pressed="true">1×</button><button type="button" data-zm="2" aria-pressed="false">2×</button><button type="button" data-zm="4" aria-pressed="false">4×</button></div>
+        <button class="xh-tx" type="button" id="xh-undo">Undo</button>
+      </div>
+      <span class="tiny">Real Fortnite frames. Sizes are screen pixels at 1080p. Changes save on their own.</span>
+    </div>
+    <div class="c-card xh-ed">
+      <div class="xh-tabs" role="tablist"><button type="button" role="tab" data-xt="design" aria-selected="true">Design</button><button type="button" role="tab" data-xt="pos" aria-selected="false">Position</button><button type="button" role="tab" data-xt="keys" aria-selected="false">Keys</button></div>
+      <div class="xh-pane" data-xp="design">
+        <input id="xh-name" type="text" maxlength="20" class="fc-in" aria-label="Name">
+        <span class="tiny">Style</span>
+        <div class="xh-styles" id="xh-styles" role="group" aria-label="Style"></div>
+        <span class="tiny">Colour</span>
+        <div class="xh-colors" id="xh-colors"></div>
+        <div id="xh-sliders" class="xh-sliders"></div>
+        <div class="xh-tg"><span>Black outline</span><button class="fc-sw sm" type="button" role="switch" id="xh-ol" aria-label="Black outline"></button></div>
+      </div>
+      <div class="xh-pane" data-xp="pos" hidden>
+        <div class="fc-sl"><label for="xh-x">Left / right <b id="xh-x-v"></b></label><input id="xh-x" type="range" min="-40" max="40"></div>
+        <div class="fc-sl"><label for="xh-y">Up / down <b id="xh-y-v"></b></label><input id="xh-y" type="range" min="-40" max="40"></div>
+        <button class="fc-chip" type="button" id="xh-center">Back to the centre</button>
+        <span class="tiny">Shows only while Fortnite is in front, in Windowed Fullscreen (not in Fullscreen), on the screen Fortnite is on.</span>
+      </div>
+      <div class="xh-pane" data-xp="keys" hidden>
+        <span class="tiny">Press a slot key in game and its crosshair shows. “No crosshair” hides it on that slot, for example on your pickaxe. Fortnite keeps its keys, Repline only listens.</span>
+        <div class="xh-slots" id="xh-slots"></div>
+        <div class="xh-tg"><span>Hide or show all</span><button class="fc-chip" type="button" id="xh-hidekey"></button></div>
+      </div>
+      <div class="xh-foot"><button class="pill" type="button" id="xh-test">Show on my screen</button><button class="xh-tx" type="button" id="xh-del">Delete</button></div>
+    </div>
+  </div>
+  <span class="tiny" id="xh-msg" aria-live="polite"></span>
+  <p class="tiny xh-rules">Repline draws on top of your screen and never touches the game. Check your tournament's rules before you use it there.</p>
+</main>
+<main class="view wrap flowv" data-view="tweaks" id="v-tweaks" hidden>
+  <div class="vhead"><div><h1 class="d-l">Tweaks.</h1><p class="lead">Use only what you need. What you switch off stops running in the background and leaves the sidebar. Switch it back on here any time.</p></div></div>
+  <div class="tw">
+    <div class="tw-main">
+      <div class="tw-pres" id="tw-pres" role="group" aria-label="Quick setups"></div>
+      <div class="c-card tw-list" id="tw-list"></div>
+    </div>
+    <aside class="c-card tw-side" aria-live="polite">
+      <span class="tiny">Running in the background</span>
+      <b class="tw-n" id="tw-n"></b>
+      <div class="tw-meter" id="tw-meter" aria-hidden="true"></div>
+      <ul class="tw-run" id="tw-run"></ul>
+      <span class="tiny" id="tw-foot"></span>
+    </aside>
+  </div>
+</main>
 <main class="view wrap flowv" data-view="board" id="v-board" hidden>
   <button class="back" type="button" data-go="">Home</button>
   <div class="vhead"><div><h1 class="d-l">Leaderboards.</h1><p class="lead">Elo for everyone. Playtime for the prizes.</p></div>
@@ -2672,70 +2716,6 @@ html.tb-full #tbar { display: none; } html.tb-full body { padding-top: 0; } html
   <div class="mu-head"><h1 class="d-l">Music</h1><div class="mu-folder" id="mu-folder" hidden></div></div>
   <div id="mu-body"></div>
 </main>
-<main class="view wrap flowv" data-view="more" id="v-more" hidden>
-  <div class="vhead"><div><h1 class="d-l">More.</h1><p class="lead">Mind &amp; Body, in-game tools, music, news and plans.</p></div></div>
-  <div class="mo-grid">
-    <a class="mo-t mo-mind mo-w3 mo-tall" href="#mind">
-      <span class="mo-art" aria-hidden="true"><i class="mo-ring mo-r2"></i><i class="mo-ring"></i><i class="mo-orb"></i><span class="mo-cue"><i>Breathe in</i><i>Long breath out</i></span></span>
-      <b>Mind &amp; Body</b><span>Calm your head before a cup, warm up your hands, train focus.</span>
-      <span class="mo-chips"><em>Cup head · 5 min</em><em>Hand warm-up · 3 min</em><em>8 breathing</em><em>4 focus games</em></span>
-    </a>
-    <a class="mo-t mo-tools mo-w3" href="#cue">
-      <span class="mo-art" aria-hidden="true"><i class="mo-hill"></i><i class="mo-hill mo-h2"></i><i class="mo-ground"></i><i class="mo-wall"></i><i class="mo-tun"></i><i class="mo-cross"></i><i class="mo-word">SLOW</i></span>
-      <b>In-game Tools</b><span>Crosshair, Game Mode, Focus Cue, Focus Tunnel, Look Around.</span>
-    </a>
-    <a class="mo-t mo-music mo-w3" href="#music">
-      <span class="mo-np"><span id="mo-song">Your MP3s</span><span id="mo-songb"></span></span>
-      <span class="mo-art mo-eq" id="mo-eq" aria-hidden="true"></span>
-      <b>Music</b><span>Your MP3s while you train. Quieter when a cue speaks.</span>
-    </a>
-    <a class="mo-t mo-plan mo-w2" href="#ai">
-      <span class="mo-art" aria-hidden="true"><i class="mo-prompt">my edits are bad, cup on friday</i>
-        <span class="mo-sets"><i>Edit wall<b>10 min</b></i><i>Freebuild 90%<b>10 min</b></i><i>Piece control<b>10 min</b></i><i>Ranked · one focus<b>15 min</b></i></span></span>
-      <b>Personal Plan</b><span>Say what to fix. Get a routine.</span>
-    </a>
-    <a class="mo-t mo-news mo-w2" href="#news">
-      <span class="mo-art" aria-hidden="true"><i class="mo-card mo-c3"></i><i class="mo-card mo-c2"></i><span class="mo-card mo-c1"><small id="mo-nv">News</small><span id="mo-nt">What changed</span></span></span>
-      <b>News</b><span>What changed in each update.</span>
-    </a>
-    <a class="mo-t mo-plans mo-w2" href="#plans">
-      <span class="mo-art" aria-hidden="true"><i>Free</i><i>Standard</i><i>Pro</i></span>
-      <b>Plans</b><span id="mo-pl">Free, Standard and Pro.</span>
-    </a>
-  </div>
-  <div class="mo-cards">
-    <div class="mo-dc">
-      <div class="mo-l">
-        <span class="mo-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#000"><path d="M19.6 5.3A16.6 16.6 0 0 0 15.5 4l-.5 1.1a15.4 15.4 0 0 0-6 0L8.5 4a16.6 16.6 0 0 0-4.1 1.3C1.8 9.2 1.1 13 1.4 16.7a16.7 16.7 0 0 0 5 2.5l1.1-1.7a10.7 10.7 0 0 1-1.7-.8l.4-.3a11.9 11.9 0 0 0 11.6 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7a16.6 16.6 0 0 0 5-2.5c.4-4.3-.7-8.1-3-11.4ZM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg></span>
-        <h2>Repline Discord</h2>
-        <div class="mo-n" id="mo-dn" hidden><b id="mo-dm"></b><small>players in the server</small></div>
-        <p class="small" id="mo-dtxt">Ask questions, find a duo, report bugs, suggest ideas.</p>
-        <span class="mo-on" id="mo-don" hidden><i></i><span id="mo-dol"></span></span>
-        <span class="mo-chans"><em>#ask-a-question</em><em>#find-a-duo</em><em>#report-a-bug</em></span>
-        <span data-discord="lg"></span>
-      </div>
-      <div class="mo-feed" aria-hidden="true">
-        <div class="mo-msg"><i>K</i><div><b>#find-a-duo</b><span>EU, Contender, looking for a duo for Friday's cup</span></div></div>
-        <div class="mo-msg"><i class="bot">R</i><div><b>Repline bot · #ask-a-question</b><span>Pick the routine, then "Or train it over time" under the lengths.</span></div></div>
-        <div class="mo-msg"><i>M</i><div><b>#suggest-a-feature</b><span>Training plan for piece control please</span></div></div>
-        <div class="mo-msg"><i>J</i><div><b>#clips</b><span>first 1v1 win after the 2-week plan</span></div></div>
-        <small class="mo-ex">Example messages</small>
-      </div>
-    </div>
-    <div class="mo-wn">
-      <div class="mo-l">
-        <span class="mo-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#000"><path d="M3 5.5l7.5-1v7H3zM11.5 4.3L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg></span>
-        <h2>Repline for Windows</h2>
-        <ul><li>Your timer over the game</li><li>Hotkeys in game, no alt-tab</li><li>Verified runs and KovaaK's progress</li><li>Never touches Fortnite</li></ul>
-        <span data-download="lg"></span>
-      </div>
-      <div class="mo-screen" aria-hidden="true"><i class="mo-hill"></i><i class="mo-hill mo-h2"></i><i class="mo-ramp"></i>
-        <span class="mo-ov"><b>Freebuild 90% · 2 of 4</b><span>06:12</span><u></u></span>
-        <span class="mo-hk"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>N</kbd></span></div>
-    </div>
-  </div>
-</main>
-
 <main class="view wrap flowv" data-view="insights" id="v-insights" hidden>
   <div class="in-top"><div><h1 class="d-m" id="in-title">Insights</h1><p class="small" id="in-lead">Dev accounts only.</p></div>
     <div class="in-seg" id="in-seg"><button type="button" data-d="0">Today</button><button type="button" data-d="7" class="on">7 days</button><button type="button" data-d="30">30 days</button><button type="button" data-d="365">All</button></div></div>
@@ -3162,7 +3142,7 @@ window.__games = { GAMES, selectGame, startGame, tap, edgeAnswer, get gs() { ret
 })();
 </script>
 <script>
-/* ---------- Hand & arm warm-up (in Mind & Body, #mind): jointed hands in two looks (Clay, Hand tracking).
+/* ---------- Hand & arm warm-up (Hand warm-up, #hands): jointed hands in two looks (Clay, Hand tracking).
    Runs on the device. Settings in localStorage rl.warm. "Ask before routines" asks once a day before the first set. ---------- */
 (function () {
 const $ = (id) => document.getElementById(id);
@@ -3440,7 +3420,7 @@ window.ReplineWarm = {
   shouldAsk() { return !!W.ask && W.last !== today() && W.skip !== today(); },
   skipToday() { W.skip = today(); saveW(); },
   quickMinutes() { return mins("quick"); },
-  homeCard() { return `<a class="mi-hcard" href="#mind" data-warm="1"><span class="mi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-12 0v-2a1.5 1.5 0 0 1 3 0"/></svg></span><span class="t"><b>Warm up your hands</b><span class="s">${W.last === today() ? "Done today ✓" : mins("quick") + " min · hands, wrists, shoulders"}</span></span></a>`; }
+  homeCard() { return `<a class="mi-hcard" href="#hands" data-warm="1"><span class="mi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-12 0v-2a1.5 1.5 0 0 1 3 0"/></svg></span><span class="t"><b>Warm up your hands</b><span class="s">${W.last === today() ? "Done today ✓" : mins("quick") + " min · hands, wrists, shoulders"}</span></span></a>`; }
 };
 })();
 </script>
@@ -3889,6 +3869,7 @@ function homeCard() {
   return `<a class="mi-hcard" href="#cue"><span class="mi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span><span class="t"><b>In-game Tools</b><span class="s">${esc(sub)}</span></span></a>`;
 }
 window.ReplineCue = {
+  off() { P.on = false; P.tunnel.on = false; P.look.on = false; put(PK, P); try { syncTunnel(); } catch (e) {} },
   open() { bind(); setup(); progress(); paint(); },
   close() {},
   answer(ok) { return answer(ok); },
@@ -3965,29 +3946,51 @@ function thumb(cv, c) {
   if (!c) { ctx.strokeStyle = "rgba(255,255,255,.45)"; ctx.lineWidth = w / 22; ctx.beginPath(); ctx.arc(w / 2, w / 2, w / 4, 0, 7); ctx.moveTo(w * .32, w * .68); ctx.lineTo(w * .68, w * .32); ctx.stroke(); return; }
   draw(ctx, c, w / 2, w / 2, w / 60);
 }
+const BGS = ["img/xh-1.webp", "img/xh-2.webp", "img/xh-3.webp", "img/xh-4.webp", "img/xh-5.webp"];
+let bgi = 0; try { bgi = Math.min(BGS.length - 1, Math.max(0, +localStorage.getItem("rl.xhbg") || 0)); } catch (e) {}
 function stage() {
   const cv = $("xh-cv"); if (!cv) return;
+  const box = $("xh-stage");
+  box.style.backgroundImage = `url("${BGS[bgi]}")`;
+  box.style.backgroundSize = zoom ? zoom * 100 + "% auto" : "cover";
+  $("xh-ztag").hidden = !zoom; $("xh-ztag").textContent = zoom ? zoom + "× zoom" : "";
   const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1;
   cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
   const ctx = cv.getContext("2d"); ctx.clearRect(0, 0, cv.width, cv.height);
   const C = cfg(), sl = C.slots[slotSel], w = sl ? byId(sl.xh) : cur(), c = w ? w.c : null;
-  const s = (cv.width / 1920) * (zoom ? 4 : 1);
-  if (zoom) { ctx.fillStyle = "rgba(0,0,0,.45)"; ctx.fillRect(0, 0, cv.width, cv.height); }
+  const s = (cv.width / 1920) * (zoom || 1);
   draw(ctx, c, cv.width / 2 + C.x * s, cv.height / 2 + C.y * s, Math.max(s, 0.6));
   $("xh-hud-slot").textContent = sl ? "Slot " + sl.key.name : "";
   $("xh-hud-name").textContent = w ? w.name : "No crosshair";
 }
+const CODE_KEYS = ["style", "color", "len", "thick", "gap", "dot", "ol", "olw", "op", "rot"];
+function codeOf(c) { try { return "RPL1-" + btoa(JSON.stringify(CODE_KEYS.map((k) => k === "ol" ? (c.ol ? 1 : 0) : c[k]))).replace(/=+$/, ""); } catch (e) { return ""; } }
+function fromCode(t) {
+  const a = JSON.parse(atob(String(t).trim().replace(/^RPL1-/i, "")));
+  if (!Array.isArray(a) || a.length !== CODE_KEYS.length) throw 0;
+  const o = {};
+  CODE_KEYS.forEach((k, i) => { o[k] = a[i]; });
+  if (!STYLES.some(([k]) => k === o.style) || !/^#[0-9a-f]{6}$/i.test(o.color)) throw 0;
+  SL.forEach(([k, , lo, hi]) => { o[k] = Math.min(hi, Math.max(lo, Math.round(+o[k] || 0))); });
+  o.ol = !!o.ol; return o;
+}
+function keysOf(id) { return cfg().slots.filter((s) => s.xh === id).map((s) => s.key.name).join(" "); }
 function paintEditor() {
   const C = cfg(), c = cur(); if (!c) return;
-  $("xh-mine").innerHTML = C.list.map((x) => `<button class="fc-chip" type="button" data-mine="${esc(x.id)}" aria-pressed="${x.id === C.sel}">${esc(x.name)}</button>`).join("") +
-    (C.list.length < 8 ? `<button class="fc-chip" type="button" id="xh-add">+ New</button>` : "") + (C.list.length > 1 ? `<button class="fc-chip" type="button" id="xh-del">Delete</button>` : "");
+  $("xh-mine").innerHTML = C.list.map((x) => { const k = keysOf(x.id); return `<button type="button" class="xh-it" data-mine="${esc(x.id)}" aria-pressed="${x.id === C.sel}"><canvas></canvas><span>${esc(x.name)}</span>${k ? `<kbd>${esc(k)}</kbd>` : ""}</button>`; }).join("");
+  $("xh-mine").querySelectorAll("canvas").forEach((cv, i) => thumb(cv, C.list[i].c));
+  $("xh-add").hidden = C.list.length >= 8;
+  $("xh-del").hidden = C.list.length < 2;
   if (document.activeElement !== $("xh-name")) $("xh-name").value = c.name;
-  $("xh-styles").innerHTML = STYLES.map(([k, n]) => `<button class="fc-chip" type="button" data-st="${k}" aria-pressed="${c.c.style === k}">${n}</button>`).join("");
+  $("xh-styles").innerHTML = STYLES.map(([k, n]) => `<button type="button" data-st="${k}" aria-pressed="${c.c.style === k}" aria-label="${n}" title="${n}"><canvas></canvas></button>`).join("");
+  $("xh-styles").querySelectorAll("canvas").forEach((cv, i) => thumb(cv, Object.assign({}, BASE, { style: STYLES[i][0], color: "#f5f6fa", len: 12, thick: 3, gap: 6, dot: STYLES[i][0] === "dot" ? 4 : 0, ol: false })));
   $("xh-colors").innerHTML = COLORS.map((k) => `<button class="xh-sw" type="button" data-co="${k}" aria-label="Colour ${k}" aria-pressed="${c.c.color === k}" style="background:${k}"></button>`).join("") +
     `<input type="color" id="xh-pick" value="${esc(c.c.color)}" aria-label="Own colour">`;
   $("xh-sliders").innerHTML = SL.map(([k, n, a, b]) => `<div class="fc-sl"><label for="xh-r-${k}">${n} <b id="xh-o-${k}">${c.c[k]}</b></label><input id="xh-r-${k}" type="range" min="${a}" max="${b}" value="${c.c[k]}" data-sl="${k}"></div>`).join("");
-  $("xh-ol").setAttribute("aria-pressed", String(!!c.c.ol));
+  $("xh-ol").setAttribute("aria-checked", String(!!c.c.ol));
   $("xh-r-olw").disabled = !c.c.ol;
+  $("xh-code").value = codeOf(c.c);
+  $("xh-bgs").innerHTML = BGS.map((u, i) => `<button type="button" data-bg="${i}" aria-label="Background ${i + 1}" aria-pressed="${i === bgi}" style="background-image:url('${u}')"></button>`).join("");
 }
 function paintSlots() {
   const C = cfg();
@@ -3997,13 +4000,13 @@ function paintSlots() {
   $("xh-hidekey").textContent = C.hide ? C.hide.name : "Set key";
   $("xh-x").value = C.x; $("xh-y").value = C.y;
   $("xh-x-v").textContent = (C.x > 0 ? "+" : "") + C.x + " px"; $("xh-y-v").textContent = (C.y > 0 ? "+" : "") + C.y + " px";
+  $("xh-mine").querySelectorAll("[data-mine]").forEach((b) => { const k = keysOf(b.dataset.mine), kb = b.querySelector("kbd"); if (kb) kb.remove(); if (k) { const e = document.createElement("kbd"); e.textContent = k; b.appendChild(e); } });
 }
 function paintTop() {
   const C = cfg(), G = gm(), L = gmLive;
   const sw = (id, v, dis) => { const b = $(id); if (!b) return; b.setAttribute("aria-checked", String(!!v)); b.disabled = !!dis; };
   sw("fc-sw-xh", C.on); sw("fc-sw-gm", G.on, !DESK);
-  if ($("xh-state")) $("xh-state").textContent = C.on ? (DESK ? "On · shows when Fortnite is in front" : "On · shows in the Windows app") : "Off";
-  if ($("xh-sub")) $("xh-sub").textContent = DESK ? "Your crosshair per weapon slot" : "Edit here, it shows in the Windows app";
+  if ($("xh-state")) { $("xh-state").textContent = C.on ? (DESK ? "On while Fortnite is in front" : "On · shows in the Windows app") : "Off"; $("xh-state").classList.toggle("on", !!C.on); }
   if ($("gm-sub")) $("gm-sub").textContent = DESK ? "No more tabbing out by accident" : "Windows app only";
   if ($("gm-get")) $("gm-get").hidden = !!DESK;
   $("xh-test").hidden = !DESK;
@@ -4044,9 +4047,9 @@ async function capture(btn, set) {
 }
 function bind() {
   if (bound || !$("xh-cv")) return; bound = true;
-  $("xh-presets").innerHTML = PRESETS.map(([n], i) => `<button class="xh-pr" type="button" data-pi="${i}"><canvas></canvas>${esc(n)}</button>`).join("");
+  $("xh-presets").innerHTML = PRESETS.map(([n], i) => `<button class="xh-pr" type="button" data-pi="${i}" title="${esc(n)}" aria-label="Preset ${esc(n)}"><canvas></canvas></button>`).join("");
   requestAnimationFrame(() => $("xh-presets").querySelectorAll("canvas").forEach((cv, i) => thumb(cv, PRESETS[i][1])));
-  $("v-cue").addEventListener("click", (e) => {
+  const onClick = (e) => {
     const t = e.target.closest("button"); if (!t) return;
     const C = cfg();
     if (t.id === "fc-sw-xh") { C.on = !C.on; save(); paint(); return; }
@@ -4064,20 +4067,28 @@ function bind() {
     if (t.id === "xh-test") { const sl = C.slots[slotSel], x = byId(sl && sl.xh) || cur(); if (DESK && DESK.crosshair) DESK.crosshair.test(x.c); $("xh-msg").textContent = "Shown in the middle of your screen for 6 seconds."; return; }
     if (t.dataset.skey) { const i = +t.dataset.skey; slotSel = i; capture(t, (k) => { C.slots[i].key = k; }); return; }
     if (t.id === "xh-hidekey") { capture(t, (k) => { C.hide = k; }); return; }
-  });
-  $("v-cue").addEventListener("input", (e) => {
+    if (t.dataset.bg) { bgi = +t.dataset.bg; try { localStorage.setItem("rl.xhbg", String(bgi)); } catch (er) {} $("xh-bgs").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(+x.dataset.bg === bgi))); stage(); return; }
+    if (t.dataset.zm) { zoom = +t.dataset.zm > 1 ? +t.dataset.zm : false; t.parentNode.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === t))); stage(); return; }
+    if (t.dataset.xt) { document.querySelectorAll("#v-crosshair [data-xt]").forEach((x) => x.setAttribute("aria-selected", String(x === t))); document.querySelectorAll("#v-crosshair [data-xp]").forEach((p) => { p.hidden = p.dataset.xp !== t.dataset.xt; }); if (t.dataset.xt === "keys") paintSlots(); return; }
+    if (t.id === "xh-center") { C.x = 0; C.y = 0; save(); paintSlots(); stage(); return; }
+    if (t.id === "xh-copy") { const v = $("xh-code").value; (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => { $("xh-msg").textContent = "Code copied. Send it to a friend, they paste it under Share."; }).catch(() => { $("xh-code").select(); }); return; }
+    if (t.id === "xh-impb") { try { const o = fromCode($("xh-imp").value); edit((c) => Object.assign(c, o)); $("xh-imp").value = ""; $("xh-msg").textContent = `Code loaded into “${cur().name}”.`; paint(); } catch (er) { $("xh-msg").textContent = "That code didn't work. Codes start with RPL1-."; } return; }
+  };
+  ["v-cue", "v-crosshair"].forEach((v) => $(v) && $(v).addEventListener("click", onClick));
+  const onInput = (e) => {
     const t = e.target;
     if (t.dataset && t.dataset.sl) { const k = t.dataset.sl, c = cur(); if (!c) return; if (!t._h) { hist.push(JSON.stringify(c.c)); t._h = 1; } c.c[k] = +t.value; $("xh-o-" + k).textContent = t.value; stage(); clearTimeout(t._s); t._s = setTimeout(() => { t._h = 0; save(); paintSlots(); }, 250); return; }
     if (t.id === "xh-pick") { const c = cur(); if (c) { c.c.color = t.value; stage(); clearTimeout(t._s); t._s = setTimeout(() => { save(); paintSlots(); }, 250); } return; }
     if (t.id === "xh-name") { const c = cur(); if (c) { c.name = t.value.trim().slice(0, 20) || "Crosshair"; clearTimeout(t._s); t._s = setTimeout(() => { save(); paintSlots(); $("xh-mine").querySelector(`[data-mine="${CSS.escape(c.id)}"]`).textContent = c.name; }, 300); } return; }
     if (t.id === "xh-x" || t.id === "xh-y") { const C = cfg(); C[t.id === "xh-x" ? "x" : "y"] = +t.value; $(t.id + "-v").textContent = (+t.value > 0 ? "+" : "") + t.value + " px"; stage(); clearTimeout(t._s); t._s = setTimeout(save, 250); }
-  });
-  $("v-cue").addEventListener("change", (e) => {
+  };
+  $("v-crosshair").addEventListener("input", onInput);
+  $("v-crosshair").addEventListener("change", (e) => {
     const t = e.target; if (!(t.dataset && t.dataset.ssel)) return;
     const C = cfg(), i = +t.dataset.ssel; C.slots[i].xh = t.value; if (i === 0) C.start = t.value; slotSel = i; save(); paintSlots(); stage();
   });
   $("xh-slots").addEventListener("focusin", (e) => { const d = e.target.closest("[data-slot]"); if (d && +d.dataset.slot !== slotSel) { slotSel = +d.dataset.slot; $("xh-slots").querySelectorAll(".xh-slot").forEach((x, i) => x.classList.toggle("on", i === slotSel)); stage(); } });
-  addEventListener("resize", () => { if (!$("v-cue").hidden) stage(); });
+  addEventListener("resize", () => { if (!$("v-crosshair").hidden) stage(); });
 }
 if (DESK && DESK.gamemode) {
   DESK.gamemode.onState((st) => {
@@ -4087,7 +4098,8 @@ if (DESK && DESK.gamemode) {
     if ($("gm-state")) paintTop();
   });
 }
-window.ReplineXH = { open() { bind(); paint(); }, sync() { push(); if ($("v-cue") && !$("v-cue").hidden) paint(); } };
+window.ReplineXH = { open() { bind(); paint(); if ($("v-crosshair").hidden) return; try { localStorage.setItem("rl.xhSeen", "1"); } catch (e) {} const n = document.querySelector("#spine .sp-new"); if (n) n.remove(); }, sync() { push(); if (($("v-crosshair") && !$("v-crosshair").hidden) || ($("v-cue") && !$("v-cue").hidden)) paint(); } };
+try { if (localStorage.getItem("rl.xhSeen")) { const n = document.querySelector("#spine .sp-new"); if (n) n.remove(); } } catch (e) {}
 setTimeout(push, 1200);
 })();
 </script>
@@ -4721,7 +4733,7 @@ body.mu-on { padding-bottom: 104px; }
     init();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
-  window.ReplineMusic = { open, key, duck, ovInfo, drawerHTML, bindDrawer, routineEnd: () => { if (cfg().pauseEnd && cur && !audio.paused) audio.pause(); }, playing: () => !!cur && !audio.paused, now: () => { if (!cur) return null; const i = info(cur); return { t: i.t, a: i.a, on: !audio.paused }; } };
+  window.ReplineMusic = { stop: () => { if (cur && !audio.paused) audio.pause(); }, open, key, duck, ovInfo, drawerHTML, bindDrawer, routineEnd: () => { if (cfg().pauseEnd && cur && !audio.paused) audio.pause(); }, playing: () => !!cur && !audio.paused, now: () => { if (!cur) return null; const i = info(cur); return { t: i.t, a: i.a, on: !audio.paused }; } };
 })();
 </script>
 <script>
@@ -4732,7 +4744,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.50.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.51.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -5471,12 +5483,12 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (b.min != null && elapsed() >= b.min * 60000) { clearInterval(raf); S.before = b.min * 60000; countTime(); S.status = "fertig"; S.done[S.b] = true; keepAwake(false); beep(); flash(); save(); render(); pushOverlay(true); autoNext(); return; }
     render();
   }
-  // Hand warm-up: asked once a day before the first set, when the player switched it on (Mind & Body)
+  // Hand warm-up: asked once a day before the first set, when the player switched it on (Hand warm-up)
   function askWarm(at) {
     openModal(`<h2 id="sheet-t">Warm up your hands first?</h2><p class="small">${window.ReplineWarm.quickMinutes()} minutes: hands, wrists and shoulders. Then your routine starts.</p><div class="acts"><button class="pill out" type="button" id="wu-no">Skip today</button><button class="pill" type="button" id="wu-yes">Warm up</button></div>`,
       (sh, close) => {
         sh.querySelector("#wu-no").addEventListener("click", () => { window.ReplineWarm.skipToday(); close(); play(at); });
-        sh.querySelector("#wu-yes").addEventListener("click", () => { close(); go("mind"); setTimeout(() => window.ReplineWarm.open({ start: true, after: () => go("training") }), 150); });
+        sh.querySelector("#wu-yes").addEventListener("click", () => { close(); go("hands"); setTimeout(() => window.ReplineWarm.open({ start: true, after: () => go("training") }), 150); });
       });
   }
   function play(at) { if (isKill(cur()) || S.status === "fertig") return; if (!S.run && !S.b && window.ReplineWarm && window.ReplineWarm.shouldAsk()) { askWarm(at); return; } startRun(); S.gAt = 0; S.runAt = at || Date.now(); S.status = "laeuft"; keepAwake(true); clearInterval(raf); raf = setInterval(loop, 200); save(); render(); pushOverlay(true); }
@@ -7004,7 +7016,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     { id: "mix", w: (c) => c.sets >= 3, t: "Mixing drills feels harder and sticks better. Practice in mixed order looked worse during training and won on the later test.", s: "Shea & Morgan 1979" },
     { id: "early", w: (c) => c.newbie, t: "The first hours bring the biggest jumps. Skill grows fastest at the start and slows later, so your first weeks show the most.", s: "Newell & Rosenbloom, power law of practice, 1981" },
     { id: "react", w: () => true, t: "Action game training made people react faster without losing accuracy. The studies used 10 to 50 hours spread over weeks.", s: "Dye, Green & Bavelier 2009" },
-    { id: "cold", w: (c) => c.hr >= 5 && c.hr < 12, t: "Cold fingers are slow fingers. Hand dexterity drops once finger skin cools below about 15 °C. The hand warm-up in Mind & Body takes 3 min.", s: "Heus, Daanen & Havenith, Ergonomics 1995" },
+    { id: "cold", w: (c) => c.hr >= 5 && c.hr < 12, t: "Cold fingers are slow fingers. Hand dexterity drops once finger skin cools below about 15 °C. The Hand warm-up in Repline takes 3 min.", s: "Heus, Daanen & Havenith, Ergonomics 1995" },
     { id: "me1", w: (c) => c.min >= 5, t: (c) => `${c.min} min today. Do this on 5 days and that is ${fmtPlay(c.min * 5)} this week.`, s: "Your numbers" },
     { id: "me2", w: (c) => c.min >= 5 && c.elo != null && nextRankOf(c.elo), t: (c) => { const n = nextRankOf(c.elo); return `At ${c.min} min a day you reach ${n[0]} (${n[1]} Elo) in about ${Math.max(1, Math.ceil((n[1] - c.elo) / (c.min + 5)))} days.`; }, s: "Your numbers" },
     { id: "me3", w: (c) => c.week >= 30, t: (c) => `${fmtPlay(c.week)} this week so far. Every one of those minutes is on the leaderboard.`, s: "Your numbers" }
@@ -8616,12 +8628,10 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     return { warm: warmDone || warmSkip, warmSkip, routine, cool, n: (warmDone || warmSkip ? 1 : 0) + (routine ? 1 : 0) + (cool ? 1 : 0) };
   }
   const SECTIONS = {
-    train: [["goal", "Routines"], ["ai", "Personal Plan"]],
-    progress: [["stats", "Stats"], ["aim", "Aim"], ["board", "Leaderboard"], ["friends", "Friends"]],
-    more: [["more", "Overview"], ["news", "News"], ["mind", "Mind & Body"], ["cue", "In-game Tools"], ["music", "Music"], ["plans", "Plans"]]
+    progress: [["stats", "Stats"], ["aim", "Aim"], ["board", "Leaderboard"]]
   };
-  const SEC_OF = { home: "home", goal: "train", length: "train", plan: "train", training: "train", done: "train", builder: "train", ai: "train", studio: "train", insights: "more", stats: "progress", aim: "progress", badges: "progress", board: "progress", friends: "progress", teams: "teams", music: "more", more: "more", mind: "more", cue: "more", plans: "more", partners: "more", news: "more", remote: "home", get: "more" };
-  const SEC_TITLE = { home: "Today", train: "Train", progress: "Progress", community: "Community", teams: "Teams", music: "Music", news: "News", more: "More" };
+  const SEC_OF = { home: "home", goal: "train", length: "train", plan: "train", training: "train", done: "train", builder: "train", ai: "ai", studio: "train", insights: "home", stats: "progress", aim: "progress", badges: "progress", board: "progress", friends: "friends", teams: "teams", music: "music", mind: "mind", hands: "hands", cue: "cue", crosshair: "crosshair", tweaks: "tweaks", plans: "plans", partners: "home", news: "news", remote: "home", get: "home" };
+  const SEC_TITLE = { home: "Today", train: "Routines", ai: "Personal Plan", progress: "Progress", teams: "Teams", friends: "Friends", music: "Music", news: "News", mind: "Mentality", hands: "Hand warm-up", cue: "In-game Tools", crosshair: "Crosshair", tweaks: "Tweaks", plans: "Plans" };
   /* News tab (1.29.0): one post per release with a screenshot (table news_posts, 027_news.sql).
      settings.newsSeen = highest post id the player has seen (synced), settings.newsToast = last post shown as the small card. */
   const NEWS = "rl.news";
@@ -8632,7 +8642,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     document.querySelectorAll(".sp-badge").forEach((b) => {
       const was = !b.hidden; b.hidden = !n; b.textContent = n > 9 ? "9+" : String(n);
       if (n && !was) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
-      const it = b.closest(".sp-it"); if (it) it.setAttribute("aria-label", n ? `More, ${n} new in News` : "More");
+      const it = b.closest(".sp-it"); if (it) it.setAttribute("aria-label", n ? `News, ${n} new` : "News");
     });
     const o = $("sp-open"); if (o) o.classList.toggle("nw-dot", !!n);
   }
@@ -8691,8 +8701,9 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   function spineSync(id) {
     if (id) spineView = id;
     const sec = SEC_OF[spineView] || "home";
-    document.querySelectorAll(".sp-it").forEach((a) => a.dataset.sec === sec ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    document.querySelectorAll(".sp-it, .sp-plans").forEach((a) => a.dataset.sec === sec ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
     const mt = $("mt-title"); if (mt) mt.textContent = SEC_TITLE[sec] || "Repline";
+    spineExtras();
     const on = signedIn(), ds = on ? dayState() : { n: 0 };
     const L = 2 * Math.PI * 19;
     document.querySelectorAll(".sp-prog").forEach((c) => c.setAttribute("stroke-dasharray", `${L * ds.n / 3} ${L}`));
@@ -8731,6 +8742,187 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     }
     closeSpine();
   }
+  /* 1.51.0 Tweaks: one place to switch features off. A switched-off feature leaves the sidebar and stops its
+     background work in the Windows app (overlay window, crosshair window, keyboard guard, key listener, game check,
+     Discord status, music, focus tools, animated look). settings.tweaks.off = feature ids (synced); the light look is
+     per device (rl.lite), Windows parts live in the app itself. */
+  const TW = [
+    { id: "overlay", n: "Overlay", d: "Timer and next set over the game.", run: "overlay window", desk: 1 },
+    { id: "crosshair", n: "Crosshair", d: "Your crosshair over Fortnite.", run: "crosshair window and key listener", tab: ["crosshair"] },
+    { id: "gamemode", n: "Game Mode", d: "Stops Alt+Tab and the Windows key in Fortnite.", run: "keyboard guard (repline-guard.exe)", desk: 1 },
+    { id: "tools", n: "In-game Tools", d: "Focus Cue, Focus Tunnel, Look Around.", run: "tunnel window and voice cues", tab: ["cue"] },
+    { id: "hotkeys", n: "Hotkeys", d: "Start, skip and pause from the game.", run: "Windows hotkeys", desk: 1 },
+    { id: "detect", n: "Game check", d: "Verified runs: checks Fortnite and KovaaK's run during a routine.", run: "game check every 10 s during routines", desk: 1 },
+    { id: "rpc", n: "Discord status", d: "Shows your training on your Discord profile.", run: "Discord connection", desk: 1 },
+    { id: "music", n: "Music", d: "Your MP3s while you train.", run: "music player", tab: ["music"] },
+    { id: "mental", n: "Mentality and Hand warm-up", d: "Breathing, cup head, focus games, 3D hand warm-up.", tab: ["mind", "hands"] },
+    { id: "plan", n: "Personal Plan", d: "Routines built from your weak spots.", tab: ["ai"] },
+    { id: "squad", n: "Teams and Friends", d: "Duo and trio teams, friends list.", tab: ["teams", "friends"] },
+    { id: "look", n: "Animated look", d: "Aurora background, glass blur and motion. Off is lighter on your graphics card.", run: "background drawing and glass blur" },
+    { id: "autostart", n: "Start with Windows", d: "Waits in the taskbar after you sign in to Windows.", run: "Repline at Windows start", desk: 1 }
+  ];
+  const TW_PRE = [
+    ["all", "Everything", "All features", TW.map((f) => f.id)],
+    ["train", "Training only", "Routines, overlay, hotkeys", ["overlay", "hotkeys", "detect", "mental", "plan", "look"]],
+    ["xh", "Crosshair only", "Crosshair and Game Mode", ["crosshair", "gamemode"]],
+    ["min", "Minimum", "Routines, nothing in the background", []]
+  ];
+  const twDesk = { overlay: null, autostart: null };
+  const twList = () => TW.filter((f) => !f.desk || DESK);
+  const twTabOff = () => (settings.tweaks && Array.isArray(settings.tweaks.off) ? settings.tweaks.off : []);
+  function twOn(id) {
+    if (id === "overlay") return twDesk.overlay == null ? true : !!twDesk.overlay;
+    if (id === "gamemode") return !!(settings.gameMode && settings.gameMode.on);
+    if (id === "hotkeys") return twDesk.hotkeys == null ? true : !!twDesk.hotkeys;
+    if (id === "detect") return settings.gameDetect !== false;
+    if (id === "rpc") return settings.rpc !== false;
+    if (id === "look") return store.get("rl.lite", false) !== true;
+    if (id === "autostart") return !!twDesk.autostart;
+    if (id === "crosshair" && twTabOff().indexOf(id) < 0) return true;
+    return twTabOff().indexOf(id) < 0;
+  }
+  function twSetTab(id, on) {
+    const off = twTabOff().filter((x) => x !== id); if (!on) off.push(id);
+    settings.tweaks = Object.assign({}, settings.tweaks, { off });
+  }
+  async function twSet(id, on) {
+    try {
+      if (id === "overlay") { await DESK.overlay.set({ enabled: on }); twDesk.overlay = on; }
+      else if (id === "hotkeys") { await DESK.overlay.set({ hotkeys: on }); twDesk.hotkeys = on; }
+      else if (id === "gamemode") { settings.gameMode = Object.assign({ on: false, clip: false }, settings.gameMode, { on }); if (window.ReplineXH) ReplineXH.sync(); }
+      else if (id === "detect") { settings.gameDetect = on; watchGames(); }
+      else if (id === "rpc") { settings.rpc = on; pushRpc(); }
+      else if (id === "look") { store.set("rl.lite", !on); twLook(); }
+      else if (id === "autostart") { twDesk.autostart = !!(await DESK.autostart.set(on)); }
+      else {
+        twSetTab(id, on);
+        if (!on && id === "crosshair" && settings.crosshair) { settings.crosshair.on = false; if (window.ReplineXH) ReplineXH.sync(); }
+        if (!on && id === "tools" && window.ReplineCue && ReplineCue.off) ReplineCue.off();
+        if (!on && id === "music" && window.ReplineMusic && ReplineMusic.stop) ReplineMusic.stop();
+      }
+    } catch (e) {}
+  }
+  function twLook() {
+    const lite = store.get("rl.lite", false) === true;
+    document.documentElement.classList.toggle("lite", lite);
+    if (lite) document.documentElement.classList.remove("anim");
+  }
+  function twTabs() {
+    TW.forEach((f) => (f.tab || []).forEach((v) => document.querySelectorAll(`#spine [data-sec="${v === "ai" ? "ai" : v}"]`).forEach((a) => { a.hidden = !twOn(f.id); })));
+    ["squad"].forEach(() => { const cap = [...document.querySelectorAll("#spine .rlcap")].find((c) => c.textContent === "Squad"); if (cap) cap.hidden = !twOn("squad"); });
+    const tw = $("sp-tw"); if (tw) { const L = twList(); tw.textContent = L.filter((f) => twOn(f.id)).length + "/" + L.length; }
+  }
+  function twPaint() {
+    const L = twList(), n = L.filter((f) => twOn(f.id)).length;
+    $("tw-list").innerHTML = L.map((f) => `<div class="tw-row${twOn(f.id) ? "" : " off"}"><span><b>${esc(f.n)}</b><small>${esc(f.d)}${f.run ? ` Runs: <em>${esc(f.run)}</em>.` : " Only a tab, nothing in the background."}</small></span><button class="fc-sw" type="button" role="switch" data-tw="${f.id}" aria-checked="${twOn(f.id)}" aria-label="${esc(f.n)}"></button></div>`).join("") +
+      (DESK ? "" : `<p class="tiny tw-web">Overlay, Game Mode, hotkeys and the other Windows parts are switched in the <a href="#get">Windows app</a>.</p>`);
+    $("tw-pres").innerHTML = TW_PRE.map(([k, t, d, ids]) => { const same = L.every((f) => twOn(f.id) === (ids.indexOf(f.id) >= 0)); return `<button type="button" data-twp="${k}" aria-pressed="${same}"><b>${t}</b><small>${d}</small></button>`; }).join("");
+    $("tw-n").textContent = `${n} of ${L.length} features on`;
+    $("tw-meter").innerHTML = L.map((f) => `<i class="${twOn(f.id) ? "on" : ""}"></i>`).join("");
+    $("tw-run").innerHTML = L.filter((f) => f.run).map((f) => `<li class="${twOn(f.id) ? "" : "no"}">${esc(f.run)}</li>`).join("");
+    $("tw-foot").innerHTML = (DESK ? "Switched-off parts don't start with Repline. Routines, Today, Progress and News always stay." : "Routines, Today, Progress and News always stay.") + ' <button class="tw-tour" type="button" id="tw-tour">Show the tour again</button>';
+    $("tw-tour").addEventListener("click", () => { if (window.ReplineTour) ReplineTour.start(); });
+    twTabs();
+  }
+  async function twLoad() {
+    if (!DESK) return;
+    try { const o = await DESK.overlay.get(); twDesk.overlay = !!o.enabled; twDesk.hotkeys = !!o.hotkeys; } catch (e) {}
+    try { const a = await DESK.autostart.get(); twDesk.autostart = !!(a && a.on); } catch (e) {}
+  }
+  document.addEventListener("click", async (e) => {
+    const t = e.target.closest && e.target.closest("[data-tw],[data-twp]"); if (!t || !t.closest("#v-tweaks")) return;
+    if (t.dataset.tw) { const on = t.getAttribute("aria-checked") !== "true"; t.setAttribute("aria-checked", String(on)); await twSet(t.dataset.tw, on); saveSettings(); twPaint(); toast(on ? "Switched on" : "Switched off. It stopped running."); return; }
+    const pre = TW_PRE.find((x) => x[0] === t.dataset.twp); if (!pre) return;
+    for (const f of twList()) { const want = pre[3].indexOf(f.id) >= 0; if (twOn(f.id) !== want) await twSet(f.id, want); }
+    saveSettings(); twPaint(); toast(pre[1] + " set");
+  });
+  window.ReplineTweaks = {
+    count: () => { const L = twList(); return L.filter((f) => twOn(f.id)).length + "/" + L.length; },
+    viewOn: (v) => { const f = TW.find((x) => (x.tab || []).indexOf(v) >= 0); return !f || twOn(f.id); },
+    open: () => { store.set("rl.twTip", 1); twPaint(); twLoad().then(twPaint); },
+    // the tour only switches off what the player didn't pick; it never switches anything on
+    offExcept: (ids) => (async () => { for (const f of twList()) { if (f.id === "autostart" || f.id === "look") continue; if (ids.indexOf(f.id) < 0 && twOn(f.id)) await twSet(f.id, false); } saveSettings(); twTabs(); })(),
+    tabs: twTabs
+  };
+  twLook(); setTimeout(() => { twTabs(); twLoad().then(twTabs); }, 0);
+  /* 1.51.0 Tour: once per player on a wide screen, a hand points at each part of the sidebar. The last step asks what
+     Repline is for and switches the rest off (Tweaks). Stored in rl.tour151; Tweaks can show it again. */
+  const TOUR = [
+    { sel: '#spine .sp-lg', h: "Welcome to Repline", p: "A one-minute tour of where everything is. Skip it any time." },
+    { sel: '#spine [data-sec="home"]', h: "Today", p: "Your day in three steps: warm-up, routine, cool-down. Cups and reminders sit here too.", v: "" },
+    { sel: '#spine [data-sec="train"]', h: "Routines", p: "Pick a routine and play it set by set: timer, map code, next set.", v: "goal" },
+    { sel: '#spine [data-sec="ai"]', h: "Personal Plan", p: "Tell it your time and your weak spot. It builds a routine from it.", v: "ai" },
+    { sel: '#spine [data-sec="mind"]', h: "Mentality", p: "Cup head, breathing and focus games for before you queue and between games.", v: "mind" },
+    { sel: '#spine [data-sec="hands"]', h: "Hand warm-up", p: "A 3D hand shows six moves in three minutes. Cold hands miss edits.", v: "hands" },
+    { sel: '#spine [data-sec="crosshair"]', h: "Crosshair", p: "Your own crosshair over Fortnite, free. Keys 1–6 switch it, F8 hides it.", v: "crosshair" },
+    { sel: '#spine [data-sec="cue"]', h: "In-game Tools", p: "Game Mode against Alt+Tab, Focus Tunnel, voice cues.", v: "cue" },
+    { sel: '#spine [data-sec="news"]', h: "News", p: "A red dot means something new came out.", v: "news" },
+    { sel: '#spine .sp-dc', h: "Discord", p: "Find a duo, ask a question, see who's online." },
+    { sel: '#spine [data-sec="tweaks"]', h: "Tweaks", p: "Only need one thing? Switch the rest off. It stops running and leaves the sidebar.", v: "tweaks" },
+    { sel: '#spine [data-sec="tweaks"]', h: "What do you use Repline for?", p: "Pick all that fit. The rest is switched off. You can change it in Tweaks any time.", uses: true, v: "tweaks" }
+  ];
+  const TOUR_USE = [["train", "Training", ["overlay", "hotkeys", "detect", "rpc", "plan", "mental"]], ["xh", "Crosshair", ["crosshair", "gamemode"]], ["tools", "In-game Tools", ["tools", "gamemode", "hotkeys"]], ["mind", "Mentality", ["mental"]], ["music", "Music", ["music"]], ["team", "Teams", ["squad"]]];
+  let tourI = -1, tourEl = null;
+  function tourEnd(done) {
+    tourI = -1; if (tourEl) { tourEl.remove(); tourEl = null; }
+    store.set("rl.tour151", 1); removeEventListener("resize", tourPlace);
+    if (done !== "tweaks") go("");
+  }
+  function tourPlace() {
+    if (tourI < 0 || !tourEl) return;
+    const st = TOUR[tourI], el = document.querySelector(st.sel);
+    if (!el || !el.offsetParent) { if (tourI < TOUR.length - 1) { tourI++; tourPlace(); } else tourEnd(); return; }
+    el.scrollIntoView({ block: "nearest" });
+    const r = el.getBoundingClientRect(), spot = tourEl.querySelector(".tr-spot"), hand = tourEl.querySelector(".tr-hand"), card = tourEl.querySelector(".tr-card");
+    Object.assign(spot.style, { left: r.left - 4 + "px", top: r.top - 4 + "px", width: r.width + 8 + "px", height: r.height + 8 + "px" });
+    Object.assign(hand.style, { left: Math.min(r.right - 30, innerWidth - 60) + "px", top: r.top + r.height / 2 - 6 + "px" });
+    const uses = st.uses ? `<div class="tr-uses">${TOUR_USE.map(([k, n]) => `<button type="button" data-tu="${k}" aria-pressed="false">${n}</button>`).join("")}</div>` : "";
+    card.innerHTML = `<span class="tr-n">${tourI + 1} of ${TOUR.length}</span><h3>${esc(st.h)}</h3><p>${esc(st.p)}</p>${uses}<div class="tr-row"><button class="tr-skip" type="button">${st.uses ? "Keep everything" : "Skip tour"}</button><button class="pill" type="button" data-tn>${st.uses ? "Done" : "Next"}</button></div>`;
+    const ch = card.offsetHeight || 220;
+    Object.assign(card.style, { left: Math.min(r.right + 28, innerWidth - 350) + "px", top: Math.max(12, Math.min(r.top - 24, innerHeight - ch - 12)) + "px" });
+    card.querySelector("[data-tn]").focus({ preventScroll: true });
+  }
+  function tourStep(i) { tourI = i; const v = TOUR[i].v; if (v !== undefined && view !== (v || "home")) go(v); setTimeout(tourPlace, 120); }
+  function tourStart() {
+    if (innerWidth < 760 || tourEl) return;
+    tourEl = document.createElement("div"); tourEl.className = "tr"; tourEl.setAttribute("role", "dialog"); tourEl.setAttribute("aria-label", "Tour");
+    tourEl.innerHTML = `<div class="tr-spot"></div><svg class="tr-hand" viewBox="0 0 64 64" aria-hidden="true"><path d="M24 30V12a5 5 0 0 1 10 0v14l2-1a5 5 0 0 1 6 2l1 1a5 5 0 0 1 7 3l1 1a5 5 0 0 1 6 4v9c0 9-7 17-17 17h-4c-6 0-10-3-13-8L13 41a5 5 0 0 1 8-6z" fill="#f5f6fa" stroke="#0c0f16" stroke-width="2.5" stroke-linejoin="round"/><path d="M34 27v9M43 30v7M51 34v6" stroke="#0c0f16" stroke-width="2.2" stroke-linecap="round"/></svg><div class="tr-card"></div>`;
+    document.body.appendChild(tourEl);
+    tourEl.addEventListener("click", (e) => {
+      const t = e.target.closest("button"); if (!t) return;
+      if (t.dataset.tu) { t.setAttribute("aria-pressed", String(t.getAttribute("aria-pressed") !== "true")); return; }
+      if (t.classList.contains("tr-skip")) { tourEnd(); return; }
+      if (t.hasAttribute("data-tn")) {
+        if (tourI < TOUR.length - 1) { tourStep(tourI + 1); return; }
+        const picked = [...tourEl.querySelectorAll("[data-tu][aria-pressed=true]")].map((b) => b.dataset.tu);
+        if (picked.length && window.ReplineTweaks) { const ids = [].concat(...TOUR_USE.filter(([k]) => picked.indexOf(k) >= 0).map((x) => x[2])); ReplineTweaks.offExcept(ids).then(() => { if (view === "tweaks") ReplineTweaks.open(); }); toast("Set. Change it any time in Tweaks."); tourEnd("tweaks"); return; }
+        tourEnd(); 
+      }
+    });
+    tourEl.addEventListener("keydown", (e) => { if (e.key === "Escape") tourEnd(); });
+    addEventListener("resize", tourPlace);
+    tourStep(0);
+  }
+  window.ReplineTour = { start: tourStart };
+  setTimeout(() => { if (!store.get("rl.tour151", 0) && signedIn() && view === "home" && !(S.active && S.b > 0) && !document.querySelector(".modal:not([hidden])")) tourStart(); }, 2500);
+  /* 1.51.0: the spine carries what More had. Discord shows its live online count (public invite API, no key),
+     Plans the Free Pro days left, Tweaks how many features are on. */
+  let spDcAt = 0;
+  function spineExtras() {
+    const left = Math.ceil((LAUNCH_END - Date.now()) / 864e5), pt = $("sp-plans-t");
+    if (pt) pt.textContent = left > 0 ? `Pro free for ${left} more ${left === 1 ? "day" : "days"}` : "Free, Standard and Pro";
+    if (window.ReplineTweaks) ReplineTweaks.tabs();
+    const dc = $("sp-dc"); if (dc && SITE.discordUrl) dc.href = SITE.discordUrl;
+    const code = (String(SITE.discordUrl || "").match(/discord\.gg\/([\w-]+)/) || [])[1];
+    if (code && Date.now() - spDcAt > 600000) {
+      spDcAt = Date.now();
+      fetch(`https://discord.com/api/v10/invites/${code}?with_counts=true`).then((r) => r.ok ? r.json() : null).then((d) => {
+        if (!d || !d.approximate_member_count) return;
+        const n = $("sp-dcn"); if (!n) return;
+        n.innerHTML = d.approximate_presence_count ? `<i></i>${+d.approximate_presence_count} online now` : `${+d.approximate_member_count} members`; n.title = `${+d.approximate_member_count} members`;
+      }).catch(() => {});
+    }
+  }
   function openSpine() { $("spine").classList.add("open"); $("sp-scrim").hidden = false; }
   function closeSpine() { const s2 = $("spine"); if (s2) s2.classList.remove("open"); const sc = $("sp-scrim"); if (sc) sc.hidden = true; }
   $("sp-open").addEventListener("click", openSpine);
@@ -8739,11 +8931,11 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   ["sp-me", "mt-me"].forEach((idb) => $(idb).addEventListener("click", () => { closeSpine(); openDrawer(); }));
   document.querySelectorAll(".spine a").forEach((a) => a.addEventListener("click", closeSpine));
   addEventListener("keydown", (e) => { if (e.key === "Escape") closeSpine(); });
-  // maps live on the Train page, the questions under More
+  // maps live on the Train page, the questions under News (1.51.0: More is gone)
   (function moveSections() {
     const mp = document.querySelector("#v-home .maps"); const ms = mp && mp.closest("section");
     if (ms) { ms.classList.add("maps-sec"); $("v-goal").appendChild(ms); }
-    const fq = $("faq"); if (fq) $("v-more").appendChild(fq);
+    const fq = $("faq"); if (fq) $("v-news").appendChild(fq);
   })();
 
   const isPhoneUA = () => /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || "") || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent || ""));
@@ -8754,7 +8946,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     const k = b.dataset.phs;
     if (k === "console") { go("quick"); return; }
     if (k === "box") { try { sessionStorage.setItem("rl.mindPick", "box"); } catch (e) {} go("mind"); }
-    else if (k === "warm") { go("mind"); setTimeout(() => { if (window.ReplineWarm) ReplineWarm.open({ start: true }); }, 150); }
+    else if (k === "warm") { go("hands"); setTimeout(() => { if (window.ReplineWarm) ReplineWarm.open({ start: true }); }, 150); }
     else if (k === "remote") go("remote");
     else go("ai");
   }));
@@ -9292,7 +9484,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     }).join("");
     $("me-today").querySelectorAll("[data-day]").forEach((b) => b.addEventListener("click", () => {
       const a = b.dataset.day;
-      if (a === "warm") { go("mind"); setTimeout(() => { if (window.ReplineWarm) ReplineWarm.open({ start: true }); }, 150); }
+      if (a === "warm") { go("hands"); setTimeout(() => { if (window.ReplineWarm) ReplineWarm.open({ start: true }); }, 150); }
       else if (a === "head" || a === "between") { go("mind"); setTimeout(() => { if (window.ReplineHead) ReplineHead.open({ ex: a === "head" ? "mental" : "between", start: true }); }, 150); }
       else if (a === "warmskip") { if (window.ReplineWarm) ReplineWarm.skipToday(); buildHomeMe(); spineSync(); }
       else if (a === "continue") go("training");
@@ -9322,6 +9514,12 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (!DESK && !phoneDev() && SITE.download && !(store.get("rl.getHide", 0) > Date.now())) {
       $("me-cards").insertAdjacentHTML("afterbegin", `<div class="c-card"><span class="tiny">Windows app · free</span><b style="font-size:19px">Your timer over your game</b><span class="small">No alt-tab. Hotkeys, Verified runs, KovaaK's progress.</span><span style="display:flex;gap:8px;flex-wrap:wrap"><a class="pill sm" href="#get">Get the app</a><button class="pill sm out" type="button" id="me-gethide">Not now</button></span></div>`);
       const gh = $("me-gethide"); if (gh) gh.addEventListener("click", () => { store.set("rl.getHide", Date.now() + 14 * 864e5); buildHomeMe(); });
+    }
+    // 1.51.0: Tweaks tip (Windows app, no pop-up): shown until opened or hidden
+    if (DESK && !store.get("rl.twTip", 0)) {
+      $("me-cards").insertAdjacentHTML("beforeend", `<div class="c-card tw-tip"><span class="tiny">Tweaks</span><b style="font-size:19px">Only here for one thing?</b><span class="small">Switch off what you don't use. It stops running in the background and leaves the sidebar.</span><span style="display:flex;gap:8px;flex-wrap:wrap"><a class="pill sm" href="#tweaks" id="me-twgo">Open Tweaks</a><button class="pill sm out" type="button" id="me-twhide">Not now</button></span></div>`);
+      const hide = () => store.set("rl.twTip", 1);
+      $("me-twgo").addEventListener("click", hide); $("me-twhide").addEventListener("click", () => { hide(); buildHomeMe(); });
     }
     { const jc = joinCard(); if (jc) { $("me-cards").insertAdjacentHTML("afterbegin", jc); const jb = $("me-cards").querySelector("[data-join]"); if (jb) jb.addEventListener("click", () => { signingIn = false; startSignIn(); }); } }
     $("me-rem").addEventListener("click", () => { drawerTab = "training"; openDrawer(); setTimeout(() => { const r = $("rem-sec"); if (r) r.scrollIntoView({ block: "start" }); }, 60); });
@@ -9752,7 +9950,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   }, { passive: true });
 
   /* ---------- Routing ---------- */
-  const ORDER = ["", "goal", "length", "plan", "training", "done", "ai", "plans", "partners", "builder", "board", "stats", "aim", "friends", "studio", "mind", "cue", "more", "news", "teams", "remote", "insights", "get", "music"];
+  const ORDER = ["", "goal", "length", "plan", "training", "done", "ai", "plans", "partners", "builder", "board", "stats", "aim", "friends", "studio", "mind", "hands", "cue", "crosshair", "tweaks", "news", "teams", "remote", "insights", "get", "music"];
   let view = null;
   document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => go(b.dataset.go)));
   document.querySelectorAll("[data-scroll]").forEach((a) => a.addEventListener("click", (e) => {
@@ -9760,33 +9958,6 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     const doIt = () => $(id).scrollIntoView({ behavior: anim() ? "smooth" : "auto", block: "start" });
     if (view !== "home") { go(""); setTimeout(doIt, 60); } else doIt();
   }));
-  /* 1.48.0 More: live tiles. Music shows the song, News the latest post, Plans the Free Pro days left,
-     Discord the member count from Discord's public invite (no key needed). */
-  let dcAt = 0;
-  function buildMore() {
-    const eq = $("mo-eq");
-    if (eq && !eq.children.length) eq.innerHTML = Array.from({ length: 18 }, (_, i) => `<u style="animation-delay:-${((i * 0.37) % 1.2).toFixed(2)}s;animation-duration:${(0.8 + (i * 0.13) % 0.7).toFixed(2)}s"></u>`).join("");
-    const m = window.ReplineMusic && ReplineMusic.now ? ReplineMusic.now() : null;
-    const mt = document.querySelector(".mo-music");
-    if (mt) mt.classList.toggle("on", !!(m && m.on));
-    $("mo-song").textContent = m ? (m.on ? "Playing · " : "Paused · ") + m.t : "Your MP3s";
-    $("mo-songb").textContent = m && m.a ? m.a : "";
-    const n = newsPosts[0];
-    $("mo-nv").textContent = n && n.version ? n.version : "News";
-    $("mo-nt").textContent = n ? n.title : "What changed in each update";
-    const left = Math.ceil((LAUNCH_END - Date.now()) / 864e5);
-    $("mo-pl").textContent = left > 0 ? `Pro is free for ${left} more ${left === 1 ? "day" : "days"}.` : "Free, Standard and Pro.";
-    const code = (String(SITE.discordUrl || "").match(/discord\.gg\/([\w-]+)/) || [])[1];
-    if (code && Date.now() - dcAt > 600000) {
-      dcAt = Date.now();
-      fetch(`https://discord.com/api/v10/invites/${code}?with_counts=true`).then((r) => r.ok ? r.json() : null).then((d) => {
-        if (!d || !d.approximate_member_count) return;
-        $("mo-dm").textContent = String(d.approximate_member_count);
-        $("mo-dn").hidden = false; $("mo-dtxt").hidden = true;
-        if (d.approximate_presence_count) { $("mo-dol").textContent = `${d.approximate_presence_count} online now`; $("mo-don").hidden = false; }
-      }).catch(() => {});
-    }
-  }
   function go(name) { if (("#" + name) === location.hash || (!name && !location.hash)) route(); else location.hash = name ? name : ""; }
 
   /* ---------- Insights (dev page, 042_insights.sql) ----------
@@ -9800,7 +9971,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   function inVerdict(level, text) { const tag = { good: "Good", ok: "OK", bad: "Needs work", wait: "Not enough data" }[level]; return `<div class="in-v ${level}"><b class="tg">${tag}</b><span>${esc(text)}</span></div>`; }
   const inRate = (v, good, ok) => v == null ? "wait" : v >= good ? "good" : v >= ok ? "ok" : "bad";
   function inList(rows, red) { const m = Math.max(1, ...rows.map((r) => r.v)); return `<div class="in-list">${rows.map((r, i) => `<div class="in-li"><span class="t">${esc(r.t)}${r.s ? ` <small>${esc(r.s)}</small>` : ""}</span><span class="n">${esc(r.n != null ? r.n : inNum(r.v))}</span><span class="b"><i class="${red === i ? "red" : ""}" style="width:${(r.v / m * 100).toFixed(1)}%"></i></span></div>`).join("")}</div>`; }
-  const PAGE_NAMES = { get: "Windows app", home: "Today", goal: "Pick a routine", length: "Length", plan: "Plan", training: "Training", done: "Done", ai: "Personal Plan", plans: "Plans", partners: "Partners", builder: "Builder", board: "Leaderboard", stats: "Your stats", aim: "Aim", friends: "Friends", studio: "Studio", mind: "Mind & Body", cue: "In-game Tools", more: "More", news: "News", teams: "Teams", remote: "Phone remote", insights: "Insights" };
+  const PAGE_NAMES = { get: "Windows app", home: "Today", goal: "Pick a routine", length: "Length", plan: "Plan", training: "Training", done: "Done", ai: "Personal Plan", plans: "Plans", partners: "Partners", builder: "Builder", board: "Leaderboard", stats: "Your stats", aim: "Aim", friends: "Friends", studio: "Studio", mind: "Mentality", hands: "Hand warm-up", crosshair: "Crosshair", tweaks: "Tweaks", cue: "In-game Tools", more: "More", news: "News", teams: "Teams", remote: "Phone remote", insights: "Insights" };
   async function buildInsights() {
     const body = $("in-body"); if (!body || inBusy) return;
     document.querySelectorAll("#in-seg button").forEach((b) => { b.classList.toggle("on", +b.dataset.d === inDays); b.onclick = () => { inDays = +b.dataset.d; buildInsights(); }; });
@@ -9942,7 +10113,9 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (/^start=/.test(name)) { const p = decodeURIComponent(name.slice(6)).split("."); if (goal(p[0]) && length(p[0], p[1]) && !(S.active && S.b > 0)) { S.goal = p[0]; S.len = p[1]; resetRun(); save(); } name = "plan"; try { history.replaceState(null, "", "#plan"); } catch (e) {} }
     const asked = name;
     if (name === "tools") name = "cue";
-    if (name === "crosshair" || name === "gamemode") { name = "cue"; setTimeout(() => { const el = document.getElementById("crosshair"); if (el) el.scrollIntoView({ block: "start" }); }, 80); }
+    if (name === "gamemode") { name = "cue"; setTimeout(() => { const el = document.getElementById("gm-card"); if (el) el.scrollIntoView({ block: "start" }); }, 80); }
+    if (name === "more") name = "";
+    if (name && window.ReplineTweaks && !ReplineTweaks.viewOn(name)) name = "tweaks";
     if (name === "quick") { if (!(S.active && S.b > 0)) { S.goal = "quick"; S.len = "15"; resetRun(); save(); } name = "plan"; }
     // the link in the "Your plan for today" DM: open the plan; on a new device it comes from the server after sign-in
     if (name === "next") {
@@ -9962,7 +10135,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (name !== asked) { try { history.replaceState(null, "", name ? "#" + name : location.pathname + location.search); } catch (e) {} }
     if (name === "training") S.active = true;
     const from = ORDER.indexOf(view == null ? "" : (view === "home" ? "" : view)), to = ORDER.indexOf(name);
-    const id = name || "home";
+    const id = name === "hands" ? "mind" : (name || "home");
+    document.body.dataset.mind = name === "hands" ? "hands" : "mental";
     document.querySelectorAll(".view").forEach((v) => { v.hidden = v.dataset.view !== id; v.classList.remove("enter-f", "enter-b"); });
     const v = $("v-" + id);
     if (view !== null) { void v.offsetWidth; v.classList.add(to >= from ? "enter-f" : "enter-b"); }
@@ -9980,14 +10154,14 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (window.ReplineWarm) { if (id === "mind") ReplineWarm.open(); else ReplineWarm.close(); }
     if (window.ReplineHead) { if (id === "mind") ReplineHead.open(); else ReplineHead.close(); }
     if (window.ReplineCue && id === "cue") ReplineCue.open();
-    if (window.ReplineXH && id === "cue") ReplineXH.open();
+    if (window.ReplineXH && (id === "crosshair" || id === "cue")) ReplineXH.open();
+    if (window.ReplineTweaks && id === "tweaks") ReplineTweaks.open();
     if (window.ReplineMusic && id === "music") ReplineMusic.open();
     if (id === "friends") buildFriends();
     if (id === "teams") buildTeams();
     if (id === "studio") buildStudio();
     if (id === "insights") buildInsights();
     if (id === "news") buildNews();
-    if (id === "more") buildMore();
     if (id === "get") buildGet();
     if (id === "remote") buildRemote(); else stopRemote();
     newsToast();
@@ -10001,7 +10175,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (id === "done") { streakUI("done"); if (!$("done-sum").textContent) $("done-sum").textContent = "Routine done."; }
     if (!first || id !== "home") scrollTo(0, 0);
     updateResume();
-    try { spineSync(id); } catch (e) { /* spine is optional */ }
+    try { spineSync(name || "home"); } catch (e) { /* spine is optional */ }
     try { RT.page(); } catch (e) {}
   }
   addEventListener("hashchange", route);
@@ -10221,13 +10395,13 @@ body:not(:has(#v-home:not([hidden]))) .launch-wrap { display: none !important; }
 <style>
 :root{--spine:clamp(195px,15vw,244px);--obsidian:#101014;--graphite:#111115;--carbon:#19191e;--keyline:#2b2b31;--ash:#a8a9b5;--blue:#ffc43d;--ice:#ffca4e;--link:#ffcf61;--c1:#ffc23a;--gold:linear-gradient(180deg,#ffdf7b,#ffc33b 50%,#e8a51a);--lift:inset 0 1px 1px #fff7ba,0 5px 16px #f4ad1524;--surface:#111115;--edge:inset 0 0 0 1px #ffffff10,0 5px 22px #03071320}
 body{position:relative;isolation:isolate;background:#0b1528;padding-top:64px;color:#f5f6fa;font-weight:500;--gut-l:24px;--gut-r:24px}
-#polar{display:block;position:fixed;inset:0 0 0 var(--spine);width:calc(100% - var(--spine));height:100vh;z-index:-2;pointer-events:none;filter:brightness(.62) saturate(1.34)}
+#polar{display:block;position:fixed;inset:0 0 0 var(--spine);width:calc(100% - var(--spine));height:100vh;z-index:-2;pointer-events:none;filter:brightness(.62) saturate(1.34)}#polar.baked{filter:none}
 body:before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,#03081514,#020b2155 44%,#03081511);pointer-events:none;z-index:-1}
 #spine{background:linear-gradient(155deg,#101815,#0b0c0f 44%);border-right:1px solid #252729;padding:0 14px 18px;gap:4px;align-items:stretch}
 #spine .sp-lg{height:64px;margin:0;width:100%;display:flex;align-items:center;gap:10px;padding-left:4px;flex-shrink:0;text-decoration:none}
 #spine .sp-lg span{left:4px;width:40px;text-align:center;font-size:10px}
 #spine .sp-lg svg{width:40px;height:40px}
-#spine .sp-lg:after{content:"REPLINE";font-size:21px;font-weight:800;letter-spacing:-.7px;color:#fff}
+
 .rlcap{color:#87928d;font:700 11px var(--text);letter-spacing:1.55px;text-transform:uppercase;padding:20px 12px 6px}
 #spine .sp-it,.rlshort a,.rldownload{display:flex;align-items:center;gap:12px;padding:0 14px;width:100%;height:43px;min-height:43px;color:#c0c2cb;font-size:15px;font-weight:600;text-decoration:none;border-radius:11px;transition:background .18s,color .18s}
 #spine .sp-it svg,#spine .sp-it[aria-current=page] svg{width:20px;height:20px;padding:0;color:inherit!important;background:transparent;box-shadow:none;border-radius:0}
@@ -10479,8 +10653,167 @@ body[data-look] #resume-bar{border-color:var(--line)}
 @media(max-width:810px){.rlhead .rlsearch{width:140px}.rlhead #rlprofile b{max-width:60px}}
 @media(prefers-reduced-transparency:reduce){body[data-look=smoked]{--panel:linear-gradient(130deg,#232933,#161920);--glass:none}}
 </style>
+<style id="v151">
+/* ---------- 1.51.0: spine without More, logo only, Discord card, glowing Plans ---------- */
+#spine{gap:1px}
+#spine .sp-lg{height:58px;padding-left:2px}
+#spine .sp-lg svg{width:42px;height:42px}
+#spine .sp-it{height:38px;min-height:38px;font-size:15px}
+#spine .sp-it>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#spine .rlcap{padding:14px 12px 4px}
+#spine .sp-new{font:700 10px var(--text);font-style:normal;letter-spacing:.06em;color:#ffcf61;border:1px solid #ffc43d66;border-radius:999px;padding:1px 6px}
+#spine .sp-it[aria-current=page] .sp-new{color:#1a1204;border-color:#1a120455}
+#spine .sp-badge{position:static;min-width:19px;height:19px;border-radius:10px;background:#ff453a;color:#fff;font:700 11px var(--text);display:grid;place-items:center;padding:0 5px}
+#spine .sp-badge[hidden]{display:none}
+#spine .sp-tw{font:600 12px var(--text);font-style:normal;color:#a8aab3}
+#spine .sp-it[aria-current=page] .sp-tw{color:#1a1204}
+#spine .sp-grow{flex:1 0 12px}
+#spine .sp-dc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1px 10px;align-items:center;width:100%;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,#5865f233,#5865f20d);box-shadow:inset 0 0 0 1px #5865f255;color:#f5f6fa;text-decoration:none;margin-bottom:8px;flex:none}
+#spine .sp-dc:hover{background:linear-gradient(135deg,#5865f24d,#5865f21a)}
+#spine .sp-dc svg{width:24px;height:24px;grid-row:span 2;color:#aab1ff}
+#spine .sp-dc b{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#spine .sp-dc small{font-size:12px;color:#a8aab3;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#spine .sp-dc small i{width:7px;height:7px;border-radius:50%;background:#30d158;flex:none}
+#spine .sp-dcj{grid-row:span 2;font:700 12px var(--text);background:#5865f2;color:#fff;border-radius:999px;padding:5px 11px}
+#spine .sp-plans{position:relative;overflow:hidden;display:block;width:100%;flex:none;border-radius:12px;padding:10px 12px;margin-bottom:8px;text-decoration:none;background:var(--gold);color:#1a1204;box-shadow:inset 0 1px 1px #fff7ba,0 0 0 1px #ffd26a,0 8px 26px #ffb21a55;animation:sp-glow 2.6s ease-in-out infinite}
+#spine .sp-plans b{display:block;font:800 15px var(--text)}
+#spine .sp-plans small{display:block;font:600 12px var(--text);opacity:.82}
+#spine .sp-plans:after{content:"";position:absolute;top:0;bottom:0;left:-80px;width:60px;background:linear-gradient(100deg,transparent,#ffffffb0,transparent);animation:sp-shine 3.4s ease-in-out infinite}
+#spine .sp-plans[aria-current=page]{box-shadow:inset 0 1px 1px #fff7ba,0 0 0 2px #fff}
+@keyframes sp-shine{0%,60%{left:-80px}100%{left:260px}}
+@keyframes sp-glow{50%{box-shadow:inset 0 1px 1px #fff7ba,0 0 0 1px #ffe08a,0 8px 34px #ffb21a88}}
+html.lite #spine .sp-plans,html.lite #spine .sp-plans:after{animation:none}
+@media(prefers-reduced-motion:reduce){#spine .sp-plans,#spine .sp-plans:after{animation:none}}
+#spine .rldownload{flex:none;margin-bottom:8px}
+@media(max-height:900px){#spine .sp-it{height:34px;min-height:34px}#spine .rlcap{padding:10px 12px 3px}#spine .sp-lg{height:50px}}
+@media(max-height:760px){#spine .sp-dc small{display:none}#spine .sp-plans small{display:none}}
+/* ---------- 1.51.0: Crosshair tab, laid out like Crosshair X: library left, preview centre, editor right ---------- */
+#v-crosshair{max-width:1380px}
+#v-crosshair .xh-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+#v-crosshair .xh-top h1{margin:0}
+#v-crosshair .xh-pill{font:600 13px var(--text);border-radius:999px;padding:5px 11px;background:#ffffff14;color:#c7c9d1}
+#v-crosshair .xh-pill.on{background:#30d15822;color:#7ee59a}
+#v-crosshair .xh-free{margin-left:auto}
+#v-crosshair .xh3{display:grid;grid-template-columns:220px minmax(0,1fr) 310px;gap:16px;align-items:start}
+@media(max-width:1180px){#v-crosshair .xh3{grid-template-columns:minmax(0,1fr) 300px}#v-crosshair .xh-lib{grid-column:1/-1;order:3}}
+@media(max-width:760px){#v-crosshair .xh3{grid-template-columns:minmax(0,1fr)}#v-crosshair .xh-ed{order:2}}
+#v-crosshair .c-card{padding:14px;display:grid;gap:10px;align-content:start;min-width:0}
+#v-crosshair .xh-lh{display:flex;justify-content:space-between;align-items:center}
+#v-crosshair .xh-tx{border:0;background:none;color:#ffcf61;font:700 13px var(--text);cursor:pointer;padding:4px 2px}
+#v-crosshair .xh-tx[hidden]{display:none}
+#v-crosshair .xh-list{display:grid;gap:4px}
+#v-crosshair .xh-it{display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--porcelain);font:500 14px var(--text);padding:5px 6px;border-radius:10px;cursor:pointer;text-align:left;min-width:0}
+#v-crosshair .xh-it:hover{background:#ffffff0b}
+#v-crosshair .xh-it[aria-pressed=true]{background:#ffc43d1f;box-shadow:inset 0 0 0 1px #ffc43d66}
+#v-crosshair .xh-it span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#v-crosshair .xh-it canvas,#v-crosshair .xh-pr canvas{width:34px;height:34px;border-radius:8px;background:#46708f;flex:none;display:block}
+#v-crosshair kbd{font:600 11px var(--text);color:#c7c9d1;background:#ffffff14;border-radius:5px;padding:1px 6px}
+#v-crosshair .xh-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#v-crosshair .xh-pr{border:0;background:none;padding:0;cursor:pointer;border-radius:8px}
+#v-crosshair .xh-pr canvas{width:100%;height:auto;aspect-ratio:1}
+#v-crosshair .xh-pr:hover canvas{box-shadow:0 0 0 2px #ffffff55}
+#v-crosshair .xh-code{display:flex;gap:6px}
+#v-crosshair .xh-code input{flex:1;min-width:0;background:#ffffff0d;border:0;border-radius:8px;color:var(--porcelain);font:500 12px var(--mono);padding:8px;box-shadow:inset 0 0 0 1px #ffffff1c}
+#v-crosshair .xh-code button{border:0;border-radius:8px;background:#2c2c2e;color:#f5f5f7;font:600 12px var(--text);padding:0 10px;cursor:pointer}
+#v-crosshair .xh-center{display:grid;gap:10px;min-width:0}
+#v-crosshair .xh-stage{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0b0f16 center/cover no-repeat;box-shadow:inset 0 0 0 1px #ffffff26}
+#v-crosshair .xh-stage::before{display:none}
+#v-crosshair .xh-ztag{position:absolute;right:10px;top:10px;font:700 12px var(--text);background:#000a;color:#fff;border-radius:6px;padding:3px 8px}
+#v-crosshair .xh-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#v-crosshair .xh-bgs{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:600px){#v-crosshair .xh-bgs{display:grid;grid-template-columns:repeat(5,1fr);width:100%}#v-crosshair .xh-bgs button{width:auto;height:auto;aspect-ratio:16/9}}
+#v-crosshair .xh-bgs button{width:68px;height:38px;border:0;border-radius:7px;cursor:pointer;background:#000 center/cover;box-shadow:inset 0 0 0 1px #ffffff30}
+#v-crosshair .xh-bgs button[aria-pressed=true]{box-shadow:0 0 0 2px #ffc43d}
+#v-crosshair .xh-seg{display:inline-flex;background:#ffffff0d;border-radius:999px;padding:3px;box-shadow:inset 0 0 0 1px #ffffff1c;margin-left:auto}
+#v-crosshair .xh-seg button{border:0;background:none;color:#a8aab3;font:600 13px var(--text);padding:6px 12px;border-radius:999px;cursor:pointer}
+#v-crosshair .xh-seg button[aria-pressed=true]{background:#f5f5f7;color:#000}
+#v-crosshair .xh-ed{padding:0;gap:0;overflow:hidden}
+#v-crosshair .xh-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #ffffff14}
+#v-crosshair .xh-tabs button{border:0;background:none;color:#a8aab3;font:600 14px var(--text);padding:12px 0;cursor:pointer;border-bottom:2px solid transparent}
+#v-crosshair .xh-tabs button[aria-selected=true]{color:var(--porcelain);border-color:#ffc43d}
+#v-crosshair .xh-pane{padding:14px 16px;display:grid;gap:10px}
+#v-crosshair .xh-pane[hidden]{display:none}
+#v-crosshair .xh-pane .fc-in{font-size:15px;padding:9px 12px}
+#v-crosshair .xh-styles{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+#v-crosshair .xh-styles button{aspect-ratio:1;border:0;border-radius:9px;background:#ffffff0d;cursor:pointer;padding:0;box-shadow:inset 0 0 0 1px #ffffff1c}
+#v-crosshair .xh-styles button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #ffc43d}
+#v-crosshair .xh-styles canvas{width:100%;height:100%;display:block}
+#v-crosshair .xh-colors{gap:6px}
+#v-crosshair .xh-sw{width:26px;height:26px}
+#v-crosshair .xh-colors input{width:34px;height:28px}
+#v-crosshair .xh-sliders{grid-template-columns:minmax(0,1fr);gap:8px}
+#v-crosshair .xh-tg{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+#v-crosshair .fc-sw.sm{width:42px;height:26px}
+#v-crosshair .fc-sw.sm::after{width:20px;height:20px}
+#v-crosshair .fc-sw.sm[aria-checked=true]::after{transform:translateX(16px)}
+#v-crosshair .xh-slots{grid-template-columns:minmax(0,1fr);gap:6px}
+#v-crosshair .xh-slot{grid-template-columns:52px minmax(0,1fr) 34px;padding:6px 8px;border-radius:12px}
+#v-crosshair .xh-slot select{grid-column:auto}
+#v-crosshair .xh-slot canvas{width:34px;height:34px}
+#v-crosshair .xh-foot{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid #ffffff14}
+#v-crosshair .xh-foot .pill[hidden]{display:none}
+#v-crosshair .xh-rules{margin-top:8px}
+#v-cue a.fc-link{color:inherit;text-decoration:none}
+#v-cue .fc-go{font-size:22px;color:#ffcf61}
+#v-cue .fc-tprev{background:#0b0f16 url("img/xh-2.webp") center/cover no-repeat}
+#v-cue .fc-tprev b{text-shadow:0 0 3px #000}
+/* Tweaks */
+#v-tweaks .tw{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+@media(max-width:900px){#v-tweaks .tw{grid-template-columns:minmax(0,1fr)}}
+#v-tweaks .tw-pres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+@media(max-width:700px){#v-tweaks .tw-pres{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#v-tweaks .tw-pres button{border:0;border-radius:14px;background:#ffffff0b;color:var(--porcelain);padding:12px;text-align:left;cursor:pointer;box-shadow:inset 0 0 0 1px #ffffff1c;font:inherit}
+#v-tweaks .tw-pres b{display:block;font-size:15px}
+#v-tweaks .tw-pres small{display:block;font-size:12px;color:#a8aab3;margin-top:2px}
+#v-tweaks .tw-pres button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #ffc43d;background:#ffc43d12}
+#v-tweaks .tw-list{padding:4px 18px;display:block}
+#v-tweaks .tw-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #ffffff12}
+#v-tweaks .tw-row:last-of-type{border-bottom:0}
+#v-tweaks .tw-row b{font-size:16px;display:block}
+#v-tweaks .tw-row small{display:block;font-size:13px;color:#a8aab3;margin-top:2px}
+#v-tweaks .tw-row em{font-style:normal;color:#d7d9e1}
+#v-tweaks .tw-row.off b{opacity:.5}
+#v-tweaks .tw-web{padding:6px 0 12px}
+#v-tweaks .fc-sw{position:relative;flex:0 0 auto;width:52px;height:32px;border-radius:999px;border:0;background:var(--steel);cursor:pointer}
+#v-tweaks .fc-sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .25s var(--ease)}
+#v-tweaks .fc-sw[aria-checked=true]{background:var(--green)}
+#v-tweaks .fc-sw[aria-checked=true]::after{transform:translateX(20px)}
+#v-tweaks .tw-side{position:sticky;top:84px;display:grid;gap:8px;padding:18px}
+#v-tweaks .tw-n{font-size:22px;letter-spacing:-.3px}
+#v-tweaks .tw-meter{display:flex;gap:4px}
+#v-tweaks .tw-meter i{flex:1;height:8px;border-radius:4px;background:#ffffff18}
+#v-tweaks .tw-meter i.on{background:var(--gold)}
+#v-tweaks .tw-run{margin:4px 0;padding-left:18px;display:grid;gap:4px;font-size:14px;color:#d7d9e1}
+#v-tweaks .tw-run li.no{color:#7d8293;text-decoration:line-through}
+/* light look: no aurora drawing, no glass blur, no motion */
+html.lite #polar{display:none}
+html.lite body{background:#0c1018}
+html.lite *,html.lite *::before,html.lite *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.lite #spine .sp-plans,html.lite #spine .sp-plans::after{animation:none}
+/* Tour */
+.tr{position:fixed;inset:0;z-index:400}
+.tr-spot{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px #03050bcc,0 0 0 2px #ffc43d,0 0 30px #ffc43d66;transition:all .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.tr-hand{position:fixed;width:52px;height:52px;transition:all .7s cubic-bezier(.3,.9,.3,1);filter:drop-shadow(0 6px 10px #000a);pointer-events:none;animation:tr-tap .9s ease-in-out infinite}
+@keyframes tr-tap{50%{transform:translate(-3px,-5px) scale(.93)}}
+.tr-card{position:fixed;width:330px;background:linear-gradient(135deg,#232733,#12141b);border-radius:16px;padding:18px;box-shadow:0 0 0 1px #ffffff26,0 20px 50px #000c;transition:top .5s cubic-bezier(.2,.8,.2,1),left .5s cubic-bezier(.2,.8,.2,1);color:var(--porcelain)}
+.tr-n{font:700 12px var(--text);color:#ffcf61}
+.tr-card h3{margin:4px 0 6px;font:800 21px var(--text);letter-spacing:-.01em}
+.tr-card p{margin:0 0 14px;color:#c9ccd6;font-size:15px;line-height:1.4}
+.tr-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tr-skip{background:none;border:0;color:#a8aab3;font:600 14px var(--text);cursor:pointer;padding:6px 0}
+.tr-uses{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 14px}
+.tr-uses button{border:0;border-radius:10px;background:#ffffff0d;color:var(--porcelain);font:600 14px var(--text);padding:9px;cursor:pointer;box-shadow:inset 0 0 0 1px #ffffff1c;text-align:left}
+.tr-uses button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #ffc43d;background:#ffc43d14}
+#v-tweaks .tw-tour{display:block;margin-top:10px;border:0;background:none;color:#ffcf61;font:700 13px var(--text);cursor:pointer;padding:0}
+@media(prefers-reduced-motion:reduce){.tr-hand{animation:none}}
+/* Mentality and Hand warm-up share #v-mind */
+body[data-mind=hands] #v-mind>:not(.back,.mi-hands,.wu){display:none!important}
+body:not([data-mind=hands]) #v-mind>:is(.mi-hands,.wu){display:none!important}
+</style>
+<script>(function(){var b=document.getElementById("rl-boot");if(b)b.remove()})()</script>
 <script>
 (()=>{
+if(!document.documentElement.classList.contains('lite')){
 const cv=document.getElementById('polar'),c=cv.getContext('2d');cv.width=1920;cv.height=1080;
 let seed=11234;const R=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),grad=(y,h,...s)=>{let g=c.createLinearGradient(0,y,0,h);s.forEach((v,i)=>g.addColorStop(i/(s.length-1),v));return g},rect=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(x,y,w,h)},dot=(x,y,r,f)=>{c.fillStyle=f;c.beginPath();c.arc(x,y,r,0,6.284);c.fill()},poly=(a,f)=>{c.fillStyle=f;c.beginPath();a.forEach(([x,y])=>c.lineTo(x,y));c.fill()};
 rect(0,0,1920,1080,grad(0,1080,'#03091e','#0c2e58','#224878','#52628a','#18243f'));
@@ -10501,7 +10834,10 @@ for(let i=0;i<3;i++){let a=[];for(let x=0;x<1921;x+=8)a.push([x,850+i*85+38*Math
 for(let x of [30,122,1790,1915])fir(x,982+R()*50,420+R()*300,'#061329','#56779e');
 for(let i=0;i<550;i++)dot(R()*1920,R()*1080,.5+R()**3*2,'rgba(230,242,255,'+R()*.73+')');
 document.documentElement.style.setProperty('--rl-sky','url('+cv.toDataURL('image/jpeg',.88)+')');
-const links=[['Today',''],['Routines','goal'],['Personal Plan','ai'],['Progress','stats'],['Teams','teams'],['More','more'],['News','news'],['Mind & Body','mind'],['In-game Tools','cue'],['Music','music'],['Plans','plans'],['Windows app','get'],['Quick Start','quick'],['Phone remote','remote']];
+// 1.51.0: bake the dimming into the pixels once instead of a CSS filter the GPU repaints on every scroll
+try{const t=document.createElement('canvas');t.width=1920;t.height=1080;const tc=t.getContext('2d');tc.drawImage(cv,0,0);c.save();c.filter='brightness(.62) saturate(1.34)';c.clearRect(0,0,1920,1080);c.drawImage(t,0,0);c.restore();if(c.filter!==undefined)cv.classList.add('baked')}catch(e){}
+}
+const links=[['Today',''],['Routines','goal'],['Personal Plan','ai'],['Progress','stats'],['Teams','teams'],['Friends','friends'],['News','news'],['Mentality','mind'],['Breathing','mind'],['Hand warm-up','hands'],['Crosshair','crosshair'],['Game Mode','gamemode'],['Tweaks','tweaks'],['In-game Tools','cue'],['Music','music'],['Plans','plans'],['Windows app','get'],['Quick Start','quick'],['Phone remote','remote']];
 const search=document.querySelector('#rlfind'),menu=document.querySelector('#rlresults');
 function show(){let a=links.filter(([l])=>l.toLowerCase().includes(search.value.trim().toLowerCase()));menu.innerHTML=a.map(([l,f])=>'<a href="#'+f+'">'+l+'</a>').join('')||'<span>No results</span>';menu.hidden=false}
 search.onfocus=search.oninput=show;search.onkeydown=e=>{if(e.key=='Enter')menu.querySelector('a')?.click();if(e.key=='Escape')search.blur();e.stopPropagation()};

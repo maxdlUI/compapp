@@ -72,7 +72,7 @@ function createMain() {
     minWidth: 420,
     minHeight: 640,
     title: "Repline",
-    backgroundColor: "#000000",
+    backgroundColor: "#0c0f16",
     // 1.48.2: the hidden title bar of 1.48.0 (titleBarStyle "hidden" + titleBarOverlay) kept the window from opening on
     // Windows. Back to the normal Windows bar, dark (nativeTheme) and titled just "Repline".
     icon: path.join(__dirname, "app", "icons", "icon-window-256.png"),
@@ -542,7 +542,11 @@ function updateRpc() {
   const p = act ? rpc.user && rpc.user.setActivity(act) : rpc.user && rpc.user.clearActivity();
   if (p && p.catch) p.catch(() => {});
 }
-ipcMain.on("rpc:set", (_e, v) => { rpcSettings = { on: !(v && v.on === false), name: !(v && v.name === false) }; rpcKey = ""; updateRpc(); });
+ipcMain.on("rpc:set", (_e, v) => {
+  rpcSettings = { on: !(v && v.on === false), name: !(v && v.name === false) }; rpcKey = "";
+  if (!rpcSettings.on && rpc) { try { rpc.destroy(); } catch (e) {} rpc = null; rpcReady = false; rpcConnecting = false; return; } // Tweaks: off = no Discord connection at all
+  updateRpc();
+});
 
 /* ---------- Training reminder as a Windows notification (while Repline is open) ---------- */
 let remCfg = null, remFile = null, remSent = { day: "", danger: "" };
