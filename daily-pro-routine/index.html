@@ -2055,7 +2055,7 @@ html.tb-full #tbar { display: none; } html.tb-full body { padding-top: 0; } html
   <small class="rlcap">Repline</small><a class="sp-it" href="#news" data-sec="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg><span>News</span><span class="sp-badge" hidden></span></a>
   <a class="sp-it" href="#tweaks" data-sec="tweaks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M18 6a2 2 0 1 1-4 0a2 2 0 0 1 4 0M12 12a2 2 0 1 1-4 0a2 2 0 0 1 4 0M20 18a2 2 0 1 1-4 0a2 2 0 0 1 4 0"/></svg><span>Tweaks</span><em class="sp-tw" id="sp-tw"></em></a>
   <div class="sp-grow"></div>
-  <a class="sp-dc" id="sp-dc" href="https://discord.gg/3WeFB27Nk9" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-discord"/></svg><b>Discord</b><span class="sp-dcj">Join</span><small id="sp-dcn">Find a duo, ask</small></a>
+  <a class="sp-dc" id="sp-dc" href="https://discord.gg/3WeFB27Nk9" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-discord"/></svg><b>Discord</b><span class="sp-dcj">Join</span><small id="sp-dcn">Find a duo</small></a>
   <a class="sp-plans" href="#plans" data-sec="plans"><b>Plans</b><small id="sp-plans-t">Free, Standard and Pro</small></a>
   <a class="rldownload" href="#get">↧ &nbsp; Windows app</a><button class="sp-me out" type="button" id="sp-me" aria-haspopup="dialog" aria-controls="drawer">Sign in</button>
 </nav>
@@ -2168,7 +2168,7 @@ html.tb-full #tbar { display: none; } html.tb-full body { padding-top: 0; } html
     <div class="lp-txt"><h2 id="h-warm" class="d-l rv">Warm hands before the first fight.</h2>
       <p class="lead rv d1">A 3D hand shows six moves in three minutes. Breathing and focus games for before a cup and between games.</p>
       <a class="pill big out rv d2" href="#mind">Warm up your hands</a></div>
-    <figure class="lp-fig lp-shot rv d1"><img src="img/warm-app.webp" alt="Hand and arm warm-up in Repline: a 3D hand and six steps" width="960" height="654" loading="lazy" decoding="async"></figure>
+    <figure class="lp-fig lp-shot rv d1"><img src="img/warm-app.webp" alt="Hand and arm warm-up in Repline: a 3D hand and six steps" width="960" height="650" loading="lazy" decoding="async"></figure>
   </section>
 
   <section class="sec wrap lp-row" id="lp-board" aria-labelledby="h-lb" style="padding-top:0">
@@ -7617,7 +7617,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
   topAccount();
-  $("ft-legal").innerHTML = ["Imprint", "Privacy", "Terms"].map((n, i) => { const u = [SITE.imprintUrl, SITE.privacyUrl, SITE.termsUrl][i]; return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>` : ""; }).filter(Boolean).join(" · ") || "repline.gg";
+  $("ft-legal").innerHTML = ["Imprint", "Privacy", "Terms"].map((n, i) => { const u = [SITE.imprintUrl, SITE.privacyUrl, SITE.termsUrl][i]; return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>` : ""; }).filter(Boolean).join(" · ") || "repline.pages.dev";
 
   /* ---------- Cloud accounts (Supabase + Discord) ---------- */
   // Real sign-in runs on repline.pages.dev / repline.gg (and localhost). Elsewhere (preview, desktop) the demo account stays.
