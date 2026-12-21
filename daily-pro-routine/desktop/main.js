@@ -294,7 +294,7 @@ function edgeFlash(dir) {
   tunnelJS(`window.flash(${JSON.stringify(dir)})`);
   clearTimeout(edgeT); edgeT = setTimeout(() => { edgeUntil = 0; applyTunnel(); }, 1900);
 }
-/* Focus Cue: the page decides when to call out; the overlay shows the cue word and speaks it */
+/* In-game Coach (was Focus Cue): the page decides when to call out; the overlay shows the call and speaks it */
 let cueUntil = 0, cueT = null;
 ipcMain.on("cue:show", (_e, c) => {
   if (!c || typeof c !== "object") return;
@@ -330,7 +330,7 @@ function setMoving(on) {
 const KEY_DEFAULTS = {
   toggle: "CommandOrControl+Shift+Space", next: "CommandOrControl+Shift+N", restart: "CommandOrControl+Shift+R", end: "CommandOrControl+Shift+E",
   overlay: "CommandOrControl+Shift+O", breath: "CommandOrControl+Shift+B", head: "CommandOrControl+Shift+H",
-  gameMode: "CommandOrControl+Shift+F10",
+  gameMode: "CommandOrControl+Shift+F10", coachPause: "CommandOrControl+Shift+C",
   mPlay: "CommandOrControl+Shift+M", mNext: "CommandOrControl+Shift+.", mPrev: "CommandOrControl+Shift+,", mUp: "CommandOrControl+Shift+Up", mDown: "CommandOrControl+Shift+Down"
 };
 let keyMap = { ...KEY_DEFAULTS }, keyFile = null, keyFailed = [];

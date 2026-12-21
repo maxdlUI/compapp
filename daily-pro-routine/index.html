@@ -1246,7 +1246,7 @@ html.al-blur .applock[data-px="3"] > .al-in, html.al-blur .applock[data-px="5"] 
 #v-cue .gm-list li { background: var(--graphite); border-radius: 12px; padding: 12px 14px; display: grid; gap: 2px; }
 #v-cue .gm .pill { justify-self: start; }
 
-/* ---------- Focus Cue (#cue) ---------- */
+/* ---------- In-game Tools (#cue) ---------- */
 #v-cue .fc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px; }
 :is(#v-cue,#v-crosshair) .fc-hub { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
 :is(#v-cue,#v-crosshair) .fc-tool { background: var(--carbon); border-radius: 20px; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
@@ -1312,6 +1312,56 @@ html.al-blur .applock[data-px="3"] > .al-in, html.al-blur .applock[data-px="5"] 
 :is(#v-cue,#v-crosshair) .fc-days i.ok { background: var(--green); }
 :is(#v-cue,#v-crosshair) .fc-how ol { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: #c7c7cc; font-size: 15px; }
 :is(#v-cue,#v-crosshair) .fc-how ol b { color: var(--porcelain); }
+/* In-game Coach (1.53.0): call library, presets, sample timeline. Game = gold, body = silver, mind = bronze, own = white */
+#v-cue { --co-g: #e9c25a; --co-b: #c3c8d2; --co-m: #c98b58; --co-o: #f5f5f7; }
+#v-cue .co-sec { background: #2c2c2e; color: var(--porcelain); }
+#v-cue .co-sec:disabled { opacity: .4; cursor: default; }
+#v-cue .co-card, #v-cue .co-own { grid-column: 1 / -1; }
+#v-cue .co-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+#v-cue .co-lead { margin: 0; color: #c7c7cc; max-width: 70ch; }
+#v-cue .co-tl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+#v-cue .co-tl-head b { font-size: 17px; }
+#v-cue .co-tl-scroll { overflow-x: auto; padding: 22px 0 4px; }
+#v-cue .co-tl { position: relative; min-width: 720px; height: 150px; margin: 0 12px 0 52px; }
+#v-cue .co-lane { position: absolute; left: 0; right: 0; height: 26px; }
+#v-cue .co-lane > span { position: absolute; left: -52px; top: 5px; font-size: 11px; font-weight: 600; color: var(--ash); }
+#v-cue .co-mk { position: absolute; top: 2px; width: 18px; height: 18px; margin-left: -9px; border: 0; padding: 0; border-radius: 5px; background: var(--co-g); box-shadow: 0 0 0 2px var(--carbon); cursor: pointer; }
+#v-cue .co-mk.b { background: var(--co-b); } #v-cue .co-mk.m { background: var(--co-m); } #v-cue .co-mk.o { background: var(--co-o); }
+#v-cue .co-mk.up { top: -14px; }
+#v-cue .co-mk[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--porcelain); }
+#v-cue .co-sets { position: absolute; left: 0; right: 0; bottom: 20px; height: 30px; }
+#v-cue .co-set { position: absolute; top: 0; height: 30px; border-radius: 8px; background: var(--steel); display: flex; align-items: center; padding: 0 9px; font-size: 12px; font-weight: 600; color: #d1d1d6; overflow: hidden; white-space: nowrap; }
+#v-cue .co-set.brk { background: repeating-linear-gradient(135deg, var(--graphite) 0 6px, #24242a 6px 12px); padding: 0; }
+#v-cue .co-axis { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; }
+#v-cue .co-axis b { position: absolute; font-size: 11px; color: var(--ash); font-weight: 500; transform: translateX(-50%); }
+#v-cue .co-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--ash); align-items: center; }
+#v-cue .co-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; background: var(--co-g); }
+#v-cue .co-legend i.b { background: var(--co-b); } #v-cue .co-legend i.m { background: var(--co-m); } #v-cue .co-legend i.o { background: var(--co-o); }
+#v-cue .co-legend .tiny { color: var(--porcelain); }
+#v-cue .co-lib { grid-column: 1 / -1; display: grid; gap: 18px; }
+#v-cue .co-grp > b { display: flex; align-items: center; gap: 8px; font-size: 15px; margin-bottom: 10px; }
+#v-cue .co-grp > b i { width: 10px; height: 10px; border-radius: 3px; background: var(--co-g); }
+#v-cue .co-grp.b > b i { background: var(--co-b); } #v-cue .co-grp.m > b i { background: var(--co-m); }
+#v-cue .co-grp > b span { font-weight: 400; font-size: 13px; color: var(--ash); }
+#v-cue .co-calls { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 10px; }
+#v-cue .co-call { background: var(--carbon); border-radius: 18px; padding: 16px; display: grid; gap: 10px; align-content: start; min-width: 0; box-shadow: inset 0 0 0 1px var(--keyline); }
+#v-cue .co-call.off > :not(.co-ch) { opacity: .5; }
+#v-cue .co-ch { display: flex; align-items: flex-start; gap: 12px; }
+#v-cue .co-ch > div { display: grid; gap: 2px; min-width: 0; }
+#v-cue .co-ch b { font-size: 17px; }
+#v-cue .co-say { font-size: 13px; color: var(--ash); }
+#v-cue .co-ch .fc-sw { margin-left: auto; }
+#v-cue .co-call .seg { justify-self: start; flex-wrap: wrap; }
+#v-cue .co-why { font-size: 13px; color: #c7c7cc; border-top: 1px solid var(--keyline); padding-top: 9px; margin: 0; }
+#v-cue .co-why em { font-style: normal; color: var(--ash); }
+#v-cue .co-when { font-size: 12px; color: var(--ash); }
+#v-cue .co-call .fc-chip { min-height: 34px; font-size: 13px; padding: 0 12px; }
+#v-cue .co-row { display: grid; gap: 8px; background: var(--graphite); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; }
+#v-cue .co-row-top { display: flex; gap: 8px; align-items: center; }
+#v-cue .co-row-top input { flex: 1; min-width: 0; }
+#v-cue .co-claims { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+#v-cue .co-claims ul { margin: 6px 0 0; padding-left: 18px; color: #c7c7cc; font-size: 14px; display: grid; gap: 6px; }
+@media (max-width: 760px) { #v-cue .co-claims { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { :root:not(.anim) :is(#v-cue,#v-crosshair) .fc-flash.on i { animation: none; } }
 /* ---------- Cup head (in #v-mind, 1.41.0): Mental warm-up, Calm hands, Between games ---------- */
 #v-mind .ch { background: var(--carbon); border-radius: 20px; padding: clamp(18px, 3vw, 28px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-bottom: 28px; }
@@ -2526,10 +2576,10 @@ html.tb-full #tbar { display: none; } html.tb-full body { padding-top: 0; } html
 
 <main class="view wrap flowv" data-view="cue" id="v-cue" hidden>
   <button class="back" type="button" data-go="">Home</button>
-  <div class="vhead"><div><h1 class="d-l">In-game Tools.</h1><p class="lead">Game Mode, and a coach in your ear against tunnel vision. Game Mode runs whenever it is on. Focus Cue and Focus Tunnel run with your routine, or in a session for free play.</p></div></div>
+  <div class="vhead"><div><h1 class="d-l">In-game Tools.</h1><p class="lead">A coach in your ear, a tunnel for your eyes, and Game Mode against tabbing out. Game Mode runs whenever it is on. The In-game Coach and Focus Tunnel run with your routine, or in a session for free play.</p></div></div>
   <div class="fc">
     <section class="fc-hub" aria-label="Tools">
-      <div class="fc-tool"><div><b>Focus Cue</b><span class="tiny">Your focus and where to look, called out in game</span></div><button class="fc-sw" type="button" role="switch" id="fc-sw-cue" aria-label="Focus Cue"></button></div>
+      <div class="fc-tool"><div><b>In-game Coach</b><span class="tiny">Focus, where to look, water, breath. Called out in game</span></div><button class="fc-sw" type="button" role="switch" id="fc-sw-cue" aria-label="In-game Coach"></button></div>
       <div class="fc-tool"><div><b>Focus Tunnel</b><span class="tiny" id="fc-tu-sub">Darker edges, eyes on the crosshair</span></div><button class="fc-sw" type="button" role="switch" id="fc-sw-tunnel" aria-label="Focus Tunnel"></button></div>
       <div class="fc-tool"><div><b>Game Mode</b><span class="tiny" id="gm-sub">No more tabbing out by accident</span></div><button class="fc-sw" type="button" role="switch" id="fc-sw-gm" aria-label="Game Mode"></button></div>
     </section>
@@ -2552,32 +2602,28 @@ html.tb-full #tbar { display: none; } html.tb-full body { padding-top: 0; } html
 
     <section class="c-card fc-live" aria-label="Session">
       <div class="fc-top"><span class="tiny" id="fc-status">Not running</span><span class="tiny" id="fc-next"></span></div>
-      <div class="fc-flash" id="fc-flash" aria-live="assertive"><i></i><b id="fc-word">HEAD</b></div>
+      <div class="fc-flash" id="fc-flash" aria-live="assertive"><i></i><b id="fc-word">Off</b></div>
       <p class="small fc-plan" id="fc-plan"></p>
       <div class="fc-acts">
         <button class="pill big" type="button" id="fc-go">Start session</button>
+        <button class="pill big co-sec" type="button" id="fc-pause">Pause 10 min</button>
       </div>
       <div class="fc-stats">
-        <div><b id="fc-s-cues">0</b><span class="tiny">focus calls today</span></div>
-        <div><b id="fc-s-look">0</b><span class="tiny">look calls today</span></div>
-        <div><b id="fc-s-focus">–</b><span class="tiny">focus</span></div>
+        <div><b id="fc-s-cues">0</b><span class="tiny">calls today</span></div>
+        <div><b id="fc-s-body">0</b><span class="tiny">body calls today</span></div>
+        <div><b id="fc-s-on">0</b><span class="tiny">calls switched on</span></div>
       </div>
+      <span class="tiny" id="fc-keyhint"></span>
     </section>
 
-    <section class="c-card" aria-labelledby="fc-h1">
-      <b id="fc-h1" class="fc-h">Focus Cue</b>
-      <div class="fc-chips" id="fc-focus" role="group" aria-label="Focus"></div>
-      <div class="fc-planbox">
-        <span class="tiny">Your if-then plan</span>
-        <b id="fc-plan2"></b>
-        <label class="tiny" for="fc-own" id="fc-own-l" hidden>Write your plan: If …, then I …</label>
-        <input id="fc-own" type="text" maxlength="120" hidden>
-      </div>
-      <label class="tiny" for="fc-wordin">Cue word (what you hear in game)</label>
-      <input id="fc-wordin" type="text" maxlength="18" class="fc-in">
-      <span class="tiny">How often</span>
-      <div class="seg" id="fc-mode" role="group" aria-label="How often"></div>
-      <span class="tiny" id="fc-mode-hint"></span>
+    <section class="c-card co-card" aria-labelledby="fc-h1">
+      <div class="co-head"><b id="fc-h1" class="fc-h">In-game Coach</b><span class="tiny" id="co-count"></span></div>
+      <p class="small co-lead">A coach in your ear while you play. It calls out your focus, where to look, a slow breath, a sip of water. You pick what gets called and how often.</p>
+      <span class="tiny">Start from a preset</span>
+      <div class="fc-chips" id="co-presets" role="group" aria-label="Presets"></div>
+      <div class="co-tl-head"><b>Your next 30 minutes</b><span class="tiny">Example: Daily Pro Routine, Short. Tap a mark to see the call.</span></div>
+      <div class="co-tl-scroll"><div class="co-tl" id="co-tl"></div></div>
+      <div class="co-legend"><span><i class="g"></i>Game</span><span><i class="b"></i>Body</span><span><i class="m"></i>Mind</span><span><i class="o"></i>Your own</span><span class="tiny" id="co-tl-pick"></span></div>
       <div class="fc-chips" role="group" aria-label="How you get it">
         <button class="fc-chip" type="button" id="fc-o-voice">Voice</button>
         <button class="fc-chip" type="button" id="fc-o-tone">Soft tone</button>
@@ -2585,16 +2631,15 @@ html.tb-full #tbar { display: none; } html.tb-full body { padding-top: 0; } html
       </div>
       <span class="tiny">Voice</span>
       <div class="fc-chips" id="fc-vox" role="group" aria-label="Voice"></div>
-      <div class="fc-planbox">
-        <span class="tiny">Where to look</span>
-        <span class="small" style="color:#c7c7cc">Between your focus calls the coach also tells you where to look, and that edge of the screen lights up.</span>
-        <div class="fc-chips" id="fc-lk-on" role="group" aria-label="Look calls"></div>
-        <div class="fc-chips" id="fc-lk-dirs" role="group" aria-label="Directions"></div>
-        <span class="tiny">How often</span>
-        <div class="fc-chips" id="fc-lk-mode" role="group" aria-label="How often"></div>
-        <span class="tiny">How you get it</span>
-        <div class="fc-chips" id="fc-lk-how" role="group" aria-label="How you get it"></div>
-      </div>
+    </section>
+
+    <div class="co-lib" id="co-lib"></div>
+
+    <section class="c-card co-own" aria-labelledby="co-own-h">
+      <b id="co-own-h" class="fc-h">Your own calls</b>
+      <p class="small co-lead">Up to 3. A word or a short line, how often, and when. Your own words are read by your device's voice.</p>
+      <div id="co-mine"></div>
+      <div class="fc-chips"><button class="fc-chip" type="button" id="co-add">+ Add a call</button></div>
     </section>
 
     <section class="c-card" aria-labelledby="fc-h5">
@@ -2624,13 +2669,38 @@ html.tb-full #tbar { display: none; } html.tb-full body { padding-top: 0; } html
 
 
     <section class="c-card fc-how" aria-labelledby="fc-h4">
-      <b id="fc-h4" class="fc-h">How it works</b>
+      <b id="fc-h4" class="fc-h">How the coach decides</b>
       <ol>
-        <li><b>Switch on</b> the tools you want. They start with your next routine and stop when it ends.</li>
-        <li><b>Focus Cue:</b> like a coach next to you. It reads your if-then plan at the start, then calls your cue word and where to look (left, right, behind, up, minimap) at random moments.</li>
+        <li><b>Never two at once.</b> Calls keep at least 20 seconds apart.</li>
+        <li><b>Breaks first.</b> Water, eyes and warm hands wait for the break between sets. In a free session they come whenever they're due.</li>
+        <li><b>Quiet in cups.</b> In the Cup warm-up only your if-then plan, one calm word and a slow breath are called, all on Rare.</li>
+        <li><b>Random, not a metronome.</b> "About every 10 min" means around 10 min. A fixed beat gets tuned out.</li>
+        <li><b>Pause any time.</b> The button, or <span id="co-pausekey">Ctrl+Shift+C</span> in game, pauses the coach for 10 minutes. It comes back by itself.</li>
         <li><b>Focus Tunnel:</b> on in drill sets, or whenever it's switched on. It turns itself off in ranked and cup sets.</li>
       </ol>
-      <span class="tiny">Everything is drawn on top of your screen or spoken. Repline never reads anything from Fortnite. Use the tunnel for training, not in tournaments. On console: keep this page open on your phone next to you for Focus Cue.</span>
+      <span class="tiny">Everything is spoken or drawn on top of your screen. Repline never reads anything from Fortnite. On console: keep this page open on your phone next to you.</span>
+    </section>
+
+    <section class="c-card fc-how co-card" aria-labelledby="fc-h6">
+      <b id="fc-h6" class="fc-h">What we say about it, and what we don't</b>
+      <div class="co-claims">
+        <div><span class="tiny">Backed by studies</span><ul>
+          <li>Slow breathing, about 6 breaths a minute, lowers heart rate while you do it. (Zaccaro 2018, review)</li>
+          <li>5 minutes of cyclic sighing a day improved mood over a month. (Balban 2023)</li>
+          <li>Losing 1 to 2 % of body water lowers attention and mood. (Ganio 2011, Armstrong 2012)</li>
+          <li>Short micro-breaks reduce fatigue. (Albulescu 2022, meta-analysis)</li>
+          <li>Cold fingers lose fine motor control. (Heus 1995, review)</li>
+          <li>If-then plans help people act on their goals. (Gollwitzer and Sheeran 2006, meta-analysis)</li>
+          <li>Short cue words help athletes stay on task. (Hatzigeorgiadis 2011, meta-analysis)</li>
+          <li>20-20-20 for tired eyes: every 20 minutes look about 6 metres away for 20 seconds. (American Academy of Ophthalmology)</li>
+        </ul></div>
+        <div><span class="tiny">Not claimed</span><ul>
+          <li>That a breath every 10 minutes lowers your pulse for the whole session. A slow breath calms you for the moment.</li>
+          <li>That any call makes you win more fights.</li>
+          <li>Loose hands and the game calls are habits, not study results.</li>
+          <li>Anything medical. Fingers going white or blue, pain that stays: see a doctor.</li>
+        </ul></div>
+      </div>
     </section>
   </div>
 </main>
@@ -3571,10 +3641,10 @@ window.ReplineHead = {
 })();
 </script>
 <script>
-/* ---------- In-game Tools (#cue): Focus Cue (cue word + look calls, merged 1.52.0), Focus Tunnel. Each has a switch; switched-on tools run
-   while a routine runs (or in a free-play session). Runs on the device, nothing reads Fortnite.
-   Windows app: overlay shows and speaks callouts (DESK.cue), the tunnel and edge lights are a click-through window
-   (DESK.tunnel); Ctrl+Shift+1 / 2 answer Focus Cue in game. Website: callouts are spoken on the page. ---------- */
+/* ---------- In-game Tools (#cue): In-game Coach (1.53.0, was Focus Cue + Look Around), Focus Tunnel. Each has a switch; switched-on
+   tools run while a routine runs (or in a free-play session). Runs on the device, nothing reads Fortnite.
+   Windows app: overlay shows and speaks calls (DESK.cue), the tunnel and edge lights are a click-through window
+   (DESK.tunnel); hotkey coachPause pauses the coach 10 min. Website: calls are spoken on the page. ---------- */
 (function () {
 const $ = (id) => document.getElementById(id);
 const DESK = window.replineDesktop || null;
@@ -3588,8 +3658,34 @@ const FOCI = [
   { id: "calm", name: "Stay calm", word: "Breathe", plan: "If I get hit, I breathe out once and play my next move." },
   { id: "own", name: "My own", word: "Focus", plan: "Write your own if-then plan below." }
 ];
-const MODES = { drill: ["Drill", 10, 20, "Every 10 to 20 seconds. For drill sets like edit wall."], match: ["Match", 30, 75, "Every 30 to 75 seconds. For box fights and ranked."], calm: ["Calm", 60, 120, "Every 1 to 2 minutes. Once it mostly sticks."] };
-const LMODES = { often: ["Often", 15, 35], normal: ["Normal", 30, 70], rare: ["Rare", 60, 120] };
+/* In-game Coach (1.53.0, was Focus Cue): a library of calls in three groups. Each call is off or Rare / Normal / Often
+   (about every N minutes, random). Game and mind calls come during sets, body calls wait for the break between sets,
+   in the Cup warm-up only plan, calm word and breath (all Rare). Calls keep 20 s apart. Pause 10 min by button or hotkey. */
+const GROUPS = { game: ["Game", "During sets", "g"], body: ["Body", "Mostly in breaks", "b"], mind: ["Mind", "Your head", "m"] };
+const FQ = [["rare", "Rare"], ["norm", "Normal"], ["often", "Often"]], FI = { rare: 0, norm: 1, often: 2 };
+const CALLS = [
+  { id: "xh", g: "game", n: "Crosshair placement", show: "Head height", clip: "g-xh", every: [6, 3, 1.5], where: "set", why: "Keeps your crosshair where the next head will be, not on the floor." },
+  { id: "look", g: "game", n: "Look around", show: "Check left · Behind you · Minimap", every: [6, 3, 1.5], where: "set", why: "Breaks tunnel vision. In the Windows app that edge of your screen lights up." },
+  { id: "zone", g: "game", n: "Zone check", show: "Zone", clip: "w-zone", every: [10, 5, 3], where: "set", why: "After a fight: where is the zone, what is your next move." },
+  { id: "mats", g: "game", n: "Mats", show: "Mats", clip: "w-mats", every: [10, 6, 4], where: "set", why: "Under 300 mats: farm before the next fight." },
+  { id: "reset", g: "game", n: "Reset after fights", show: "Heal, reload, then peek", clip: "g-reset", every: [10, 6, 4], where: "set", why: "Win a fight, reset before you take the next one." },
+  { id: "water", g: "body", n: "Drink water", show: "Sip of water", clip: "b-water", every: [30, 20, 12], where: "break", why: "Losing 1 to 2 % of body water lowers attention and mood. Only in breaks.", src: "Ganio 2011, Armstrong 2012" },
+  { id: "breath", g: "body", n: "Slow breath", show: "Breathe: in 4, out 6", say: "Breathe. In for four, out for six.", clip: "b-breath", every: [15, 10, 6], where: "any", why: "Two slow breaths, long out. Slow breathing lowers your heart rate while you do it.", src: "Zaccaro 2018, Balban 2023" },
+  { id: "hands", g: "body", n: "Loose hands", show: "Loose grip, drop the shoulders", clip: "b-hands", every: [20, 12, 8], where: "set", why: "A tight grip and raised shoulders show up when you're tense. A habit check, not a study result." },
+  { id: "eyes", g: "body", n: "Eyes far away", show: "Look far away, 20 seconds", clip: "b-eyes", every: [30, 20, 15], where: "break", why: "The 20-20-20 rule against tired eyes. Only in breaks.", src: "American Academy of Ophthalmology" },
+  { id: "warm", g: "body", n: "Warm hands", show: "Fist pumps, 10 times", clip: "b-warm", every: [40, 25, 15], where: "break", why: "Cold fingers lose fine control. Useful in a cold room or before a cup. Only in breaks.", src: "Heus 1995" },
+  { id: "plan", g: "mind", n: "Your if-then plan", every: [20, 12, 8], where: "set", why: "Said when you start and now and then. If-then plans help habits stick.", src: "Gollwitzer and Sheeran 2006" },
+  { id: "calm", g: "mind", n: "One calm word", every: [15, 8, 5], where: "set", why: "One short word to say to yourself. Cue words help you stay on task.", src: "Hatzigeorgiadis 2011" },
+  { id: "next", g: "mind", n: "Next fight", show: "Next fight. Clean.", clip: "m-next", every: [12, 8, 5], where: "set", why: "Lets the last fight go. Good against tilt in ranked." }
+];
+const PRESETS = {
+  match: ["Match", { xh: "norm", look: "norm", water: "norm", breath: "norm", plan: "norm", eyes: "norm" }],
+  drill: ["Drill", { xh: "often", plan: "often", water: "norm", eyes: "norm" }],
+  long: ["Long session", { xh: "norm", look: "norm", water: "often", breath: "norm", eyes: "norm", hands: "norm", warm: "norm", plan: "norm" }],
+  calm: ["Calm head", { breath: "often", calm: "norm", next: "norm", plan: "norm", water: "norm" }],
+  cup: ["Cup", { plan: "rare", calm: "rare", breath: "rare" }]
+};
+const OWN_EVERY = [15, 8, 4], CALMW = ["Calm", "Patient", "Now"], CUP_OK = ["plan", "calm", "breath"];
 const LOOK = { left: ["Check left", "l"], right: ["Check right", "r"], behind: ["Behind you", "b"], up: ["Look up", "u"], map: ["Minimap", ""] };
 const PK = "rl.cue", LK = "rl.cue.log";
 const get = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
@@ -3605,35 +3701,45 @@ if (P.tunnel.when === "pump" && !DESK) P.tunnel.when = "drill";
 if (P.tunnel.shape !== "square") P.tunnel.shape = "circle";
 P.look = Object.assign({ on: false, dirs: { left: true, right: true, behind: true, up: false, map: true }, mode: "normal", voice: true, edge: true }, P.look || {});
 delete P.auto;
-if (!P.merged) { if (P.look.on && !P.on) P.on = true; if (!P0.look) P.look.on = true; P.merged = 1; } // 1.52.0: Look Around is part of Focus Cue; P.look.on = look calls in it
+if (!P.merged) { if (P.look.on && !P.on) P.on = true; if (!P0.look) P.look.on = true; P.merged = 1; } // 1.52.0: Look Around joined Focus Cue
+if (!P.coach) { // 1.53.0: Focus Cue becomes the In-game Coach; old settings carry over
+  const c = Object.assign({}, PRESETS.match[1]);
+  if (!P.look.on) delete c.look;
+  if (["zone", "mats", "reset"].indexOf(P.focus) >= 0) c[P.focus] = "norm";
+  if (P.focus === "calm") c.calm = "norm";
+  if (P.mode === "drill") c.xh = "often";
+  if (P.mode === "calm") Object.keys(c).forEach((k) => { c[k] = "rare"; });
+  P.coach = { preset: P.mode === "match" && P.look.on && ["zone", "mats", "reset", "calm"].indexOf(P.focus) < 0 ? "match" : "", c, calm: "Calm", mine: [] };
+}
+P.coach = Object.assign({ preset: "", c: {}, calm: "Calm", mine: [] }, P.coach);
+if (CALMW.indexOf(P.coach.calm) < 0) P.coach.calm = "Calm";
+P.coach.mine = (Array.isArray(P.coach.mine) ? P.coach.mine : []).slice(0, 3).map((m) => ({ t: String((m && m.t) || "").slice(0, 40), f: FI[m && m.f] != null ? m.f : "norm", w: m && m.w === "break" ? "break" : "set" }));
 let L = Object.assign({ days: {}, locked: [] }, get(LK, {}));
 const saveP = () => put(PK, P), saveL = () => put(LK, L);
 const day = (d) => { d = d || new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const F = () => FOCI.find((f) => f.id === P.focus) || FOCI[0];
-const word = () => P.words[P.focus] || F().word;
 const plan = () => (P.focus === "own" ? (P.own || "If I notice it, I do it.") : F().plan);
-const rec = (id, d) => { id = id || P.focus; d = d || day(); L.days[d] = L.days[d] || {}; return (L.days[d][id] = L.days[d][id] || { c: 0, y: 0, n: 0 }); };
-const peek = (id, d) => (L.days[d] && L.days[d][id]) || null;
-const pct = (r) => (r && r.y + r.n ? Math.round((r.y / (r.y + r.n)) * 100) : null);
-const goodDays = (id) => Object.keys(L.days).sort().filter((d) => { const r = peek(id, d); return r && r.y + r.n >= 4 && pct(r) >= 80; });
+const today = () => { const d = day(); L.days[d] = L.days[d] || {}; return (L.days[d].coach = L.days[d].coach || { c: 0, b: 0 }); };
 (function trim() { const ks = Object.keys(L.days).sort(); if (ks.length > 60) { ks.slice(0, ks.length - 60).forEach((k) => delete L.days[k]); saveL(); } })();
+/* the calls that are on: library calls plus own calls (ids o0..o2) */
+function active() {
+  const out = CALLS.filter((c) => FI[P.coach.c[c.id]] != null).map((c) => Object.assign({}, c, { f: P.coach.c[c.id] }));
+  P.coach.mine.forEach((m, i) => { if (m.t.trim()) out.push({ id: "o" + i, g: "own", n: "Your own call", show: m.t.trim(), say: m.t.trim(), every: OWN_EVERY, where: m.w, f: m.f }); });
+  return out;
+}
 
 let run = null, timer = 0, actx = null, flashT = 0, watch = 0, showText = null, showUntil = 0, tunnelKey = "";
 const train = () => { try { return window.replineTraining ? window.replineTraining() : null; } catch (e) { return null; } };
-const anyCall = () => P.on;
-function range() {
-  if (run && run.auto) {
-    const t = train(), ty = t && t.type;
-    if (!(ty === "aim" || ty === "mech" || ty === "fight" || ty === "live")) return null; // breaks, reviews, cup prep: quiet
-    if (P.mode === "calm") return MODES.calm;
-    return ty === "aim" || ty === "mech" ? MODES.drill : MODES.match;
-  }
-  return MODES[P.mode] || MODES.match;
+const anyCall = () => P.on && active().length > 0;
+/* where are we: playing a set, in a break, in the Cup warm-up. A free session counts as both set and break. */
+function ctx() {
+  if (!run || !run.auto) return { play: true, brk: true, cup: false, free: true };
+  const t = train() || {}, ty = t.type;
+  return { play: !!(t.on && (ty === "aim" || ty === "mech" || ty === "fight" || ty === "live")), brk: !!(t.sw || (t.on && ty === "rest")), cup: t.goal === "cup", free: false };
 }
-const rnd = (m) => (m[1] + Math.random() * (m[2] - m[1])) * 1000;
-const gap = () => rnd(range() || MODES.match) * run.factor;
-const lgap = () => rnd(LMODES[P.look.mode] || LMODES.normal);
+const allowed = (c, cx) => (cx.cup && CUP_OK.indexOf(c.id) < 0 ? false : c.where === "set" ? cx.play : c.where === "break" ? cx.brk : cx.play || cx.brk);
+const period = (c, cx) => c.every[cx && cx.cup ? 0 : FI[c.f]] * 60000 * (0.75 + Math.random() * 0.5);
 
 function tone() {
   try {
@@ -3643,33 +3749,26 @@ function tone() {
   } catch (e) {}
 }
 function say(text) { try { if (!("speechSynthesis" in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 1.05; u.lang = "en-US"; speechSynthesis.speak(u); } catch (e) {} }
-/* Recorded voice lines (ElevenLabs, 28 Nov 2026) in voice/<voice>/<line>.mp3: the 8 cue words, "Locked in", the 7 lock-in plans
-   and the 5 Look Around calls. Only words and plans a player typed themselves still use the system voice. */
+/* Recorded voice lines (ElevenLabs) in voice/<voice>/<line>.mp3. Own calls and own plans use the device's voice. */
 const VOX = [["energetic", "Energetic"], ["calm", "Calm"], ["clear", "Clear"]];
 const vox = () => (VOX.some(([v]) => v === P.vox) ? P.vox : "energetic");
-function clipFor(c) {
-  const f = F(), base = "voice/" + vox() + "/";
-  if (c.kind === "cue") return P.words[P.focus] && P.words[P.focus] !== f.word ? "" : base + "w-" + f.id + ".mp3";
-  if (c.kind === "lock") return P.focus === "own" ? "" : base + "l-" + f.id + ".mp3";
-  if (c.kind === "ack" && c.say === "Locked in.") return base + "locked.mp3";
-  if (c.kind === "look") { const k = Object.keys(LOOK).find((x) => LOOK[x][0] === c.say); return k ? base + "k-" + k + ".mp3" : ""; }
-  return "";
-}
+// Lines not recorded yet (ElevenLabs had no credits on 21 Dec 2026): the device's voice says them. Remove a name once its mp3 is in voice/.
+const UNREC = ["g-xh", "g-reset", "b-water", "b-breath", "b-hands", "b-eyes", "b-warm", "m-calm", "m-patient", "m-now", "m-next", "c-pause", "c-back"];
+const clip = (name) => (name && UNREC.indexOf(name) < 0 ? "voice/" + vox() + "/" + name + ".mp3" : "");
 let clipAudio = null;
-function play(clip, text) {
-  if (!clip) { say(text); return; }
+function play(file, text) {
+  if (!file) { say(text); return; }
   try {
     speechSynthesis.cancel();
     if (clipAudio) clipAudio.pause();
-    clipAudio = new Audio(clip); let fell = false;
+    clipAudio = new Audio(file); let fell = false;
     const fall = () => { if (!fell) { fell = true; say(text); } };
     clipAudio.addEventListener("error", fall);
     const pr = clipAudio.play(); if (pr && pr.catch) pr.catch(fall);
   } catch (e) { say(text); }
 }
 function emit(c) {
-  if (c.voice && c.say) c.clip = clipFor(c);
-  if (c.voice && c.say && window.ReplineMusic) ReplineMusic.duck(4000); // 1.45.0: music quieter while the line plays
+  if (c.voice && c.say && window.ReplineMusic) ReplineMusic.duck(4000); // music quieter while the line plays
   if (DESK && DESK.cue) { try { DESK.cue(c); return; } catch (e) {} }
   if (c.tone) tone();
   if (c.voice && c.say) setTimeout(() => play(c.clip, c.say), c.tone ? 380 : 0);
@@ -3681,47 +3780,61 @@ function flash(cls, ms, text) {
   if (text) $("fc-word").textContent = text;
   clearTimeout(flashT); flashT = setTimeout(() => { el.classList.remove(cls); showText = null; paint(); }, ms);
 }
-
-/* Focus Cue */
-function fire() {
-  const r = rec(); r.c++; saveL();
-  emit({ kind: "cue", word: word(), plan: plan(), voice: P.voice, tone: P.tone, say: word(), show: P.flash, ms: 3500 });
-  flash("on", 3000);
-  run.next = Date.now() + gap();
-  paint();
+/* what a call shows and says */
+function line(c) {
+  if (c.id === "look") {
+    const ks = Object.keys(LOOK).filter((k) => P.look.dirs[k]), k = ks.length ? ks[Math.floor(Math.random() * ks.length)] : "map";
+    return { word: LOOK[k][0], sub: "Look around", say: LOOK[k][0], clip: clip("k-" + k), dir: LOOK[k][1], kind: "look" };
+  }
+  if (c.id === "plan") return { word: F().word, sub: plan(), say: "Lock in. " + plan(), clip: P.focus === "own" ? "" : clip("l-" + F().id) };
+  if (c.id === "calm") return { word: P.coach.calm, sub: "One calm word", say: P.coach.calm + ".", clip: clip("m-" + P.coach.calm.toLowerCase()) };
+  return { word: c.show, sub: c.n, say: c.say || c.show + ".", clip: c.g === "own" ? "" : clip(c.clip) };
 }
-function answer() { return false; } // 1.52.0: no more "did it / forgot"
-/* Look Around */
-function lookFire() {
-  const ks = Object.keys(LOOK).filter((k) => P.look.dirs[k]);
-  run.lnext = Date.now() + lgap();
-  if (!ks.length) return;
-  const k = ks[Math.floor(Math.random() * ks.length)], [txt, dir] = LOOK[k];
-  const r = rec(); r.l = (r.l || 0) + 1; saveL();
-  emit({ kind: "look", word: txt, plan: "", voice: P.look.voice, tone: false, say: txt, show: true, edge: P.look.edge && !!dir, dir, ms: 2200 });
-  flash("on", 2000, txt);
+function fireCall(c, cx) {
+  const now = Date.now(), l = line(c);
+  run.last = now; run.due[c.id] = now + period(c, cx);
+  const r = today(); r.c++; if (c.g === "body") r.b++; saveL();
+  emit({ kind: l.kind || "cue", word: l.word, plan: l.sub, voice: P.voice, tone: P.tone && !l.kind, say: l.say, clip: l.clip, show: P.flash, edge: !!(l.kind === "look" && P.look.edge && l.dir), dir: l.dir || "", ms: 3500 });
+  flash("on", 3000, l.word);
 }
-
 function start(isAuto) {
   if (!anyCall()) return;
-  run = { auto: !!isAuto, factor: P.mode === "calm" ? 1.2 : 1, row: 0, next: Date.now() + 9000, lnext: Date.now() + 15000 + Math.random() * 15000 };
-  if (P.on) emit({ kind: "lock", word: word(), plan: plan(), voice: P.voice, tone: false, say: "Lock in. " + plan(), show: true, ms: 5000 });
+  const now = Date.now();
+  run = { auto: !!isAuto, due: {}, last: now, at: now };
+  const cx = ctx();
+  active().forEach((c) => { run.due[c.id] = now + period(c, cx) * (c.id === "plan" ? 1 : 0.5); });
+  if (P.coach.c.plan) { const l = line({ id: "plan" }); emit({ kind: "lock", word: l.word, plan: l.sub, voice: P.voice, tone: false, say: l.say, clip: l.clip, show: true, ms: 5000 }); }
   clearInterval(timer); timer = setInterval(loop, 1000);
   paint();
 }
 function stop() { run = null; clearInterval(timer); timer = 0; try { speechSynthesis.cancel(); if (clipAudio) clipAudio.pause(); } catch (e) {} paint(); }
+const paused = () => (P.coach.pause || 0) > Date.now();
+function pause(on) {
+  const now = Date.now(), was = paused();
+  if (on == null) on = !was;
+  if (on === was) return;
+  if (on) { P.coach.pause = now + 600000; if (run) Object.keys(run.due).forEach((k) => { run.due[k] += 600000; }); }
+  else { P.coach.pause = 0; if (run) run.last = now; }
+  saveP();
+  emit({ kind: "ack", word: on ? "Paused" : "Coach on", plan: on ? "Back in 10 minutes" : "", voice: P.voice && P.on, tone: false, say: on ? "Coach paused for ten minutes." : "Coach back on.", clip: clip(on ? "c-pause" : "c-back"), show: true, ms: 2500 });
+  paint();
+}
 function loop() {
   if (!run) return;
   if (!anyCall()) { stop(); return; }
-  if (run.auto) {
-    const t = train();
-    if (!t || !t.active) { stop(); return; }
-    if (!t.on || !range()) { run.next = Math.max(run.next, Date.now() + 6000); run.lnext = Math.max(run.lnext, Date.now() + 6000); paint(); return; }
+  if (run.auto) { const t = train(); if (!t || !t.active) { stop(); return; } }
+  const now = Date.now(), dt = now - run.at; run.at = now;
+  const cx = ctx(), list = active();
+  // a set call's clock only runs while a set is played; body calls get due during sets and then wait for a break
+  list.forEach((c) => {
+    if (run.due[c.id] == null) run.due[c.id] = now + period(c, cx) * 0.5;
+    else if ((c.where === "set" && !cx.play) || (c.where === "any" && !cx.play && !cx.brk)) run.due[c.id] += dt;
+  });
+  if (!paused() && now - run.last >= 20000) {
+    let best = null;
+    list.forEach((c) => { if (run.due[c.id] <= now && allowed(c, cx) && (!best || run.due[c.id] < run.due[best.id])) best = c; });
+    if (best) fireCall(best, cx);
   }
-  const now = Date.now();
-  if (P.on && now >= run.next) fire();
-  else if (P.on && P.look.on && now >= run.lnext && now >= run.next - 4000) lookFire(); // never right before a Focus Cue callout
-  else if (P.on && P.look.on && now >= run.lnext) run.lnext = now + 5000;
   paint();
 }
 /* Focus Tunnel: Windows app only. On in drill sets (or always when set so), never in ranked or cup sets. */
@@ -3747,25 +3860,91 @@ function tick() {
 }
 
 /* ---------- page ---------- */
-function stage() {
-  if (L.locked.indexOf(P.focus) >= 0) return "Locked in";
-  const g = goodDays(P.focus).length;
-  return g >= 2 ? "Almost" : g >= 1 ? "Sticking" : "Learning";
-}
+const keyLabel = (n, d) => (window.ReplineKeys && ReplineKeys.label(n)) || d;
 function paint() {
   const fl = $("fc-flash"); if (!fl) return;
-  fl.classList.toggle("run", !!run);
-  if (!(showText && Date.now() < showUntil)) $("fc-word").textContent = P.on ? word() : "Off";
-  $("fc-plan").textContent = P.on ? plan() : "Switch on Focus Cue above.";
-  const tools = P.on ? (P.look.on ? "Focus Cue with look calls" : "Focus Cue") : "";
-  $("fc-status").textContent = run ? `${run.auto ? "Running with your routine" : "Running"} · ${tools}${run.auto && !range() ? " · quiet in this set" : ""}` : anyCall() ? `${tools} · starts with your next routine` : "Nothing switched on";
-  $("fc-next").textContent = run && P.on && (!run.auto || range()) ? `Next callout in about ${Math.max(0, Math.round((run.next - Date.now()) / 1000))} s` : "";
+  const n = active().length, cx = run ? ctx() : null, pz = paused();
+  fl.classList.toggle("run", !!run && !pz);
+  if (!(showText && Date.now() < showUntil)) $("fc-word").textContent = !P.on ? "Off" : pz ? "Paused" : run ? "Coach on" : "Ready";
+  $("fc-plan").textContent = !P.on ? "Switch on the In-game Coach above." : pz ? `Back in ${Math.max(1, Math.ceil((P.coach.pause - Date.now()) / 60000))} min.` : n ? (P.coach.c.plan ? plan() : `${n} call${n === 1 ? "" : "s"} on.`) : "Switch on at least one call below.";
+  const quiet = run && run.auto && cx && !cx.play && !cx.brk;
+  $("fc-status").textContent = run ? `${run.auto ? "Running with your routine" : "Running"}${cx && cx.cup ? " · cup: quiet" : ""}${quiet ? " · quiet right now" : cx && run.auto && cx.brk ? " · break" : ""}` : anyCall() ? "Starts with your next routine" : P.on ? "No calls on" : "Coach is off";
+  let nx = Infinity;
+  if (run && !pz && cx) active().forEach((c) => { if (allowed(c, cx)) nx = Math.min(nx, Math.max(run.due[c.id] || Infinity, run.last + 20000)); });
+  $("fc-next").textContent = nx < Infinity ? `Next call in about ${Math.max(0, Math.round((nx - Date.now()) / 1000))} s` : "";
   $("fc-go").textContent = run ? "Stop session" : "Start session";
   $("fc-go").disabled = !run && !anyCall();
-  const r = peek(P.focus, day());
+  $("fc-pause").textContent = pz ? "Resume" : "Pause 10 min";
+  $("fc-pause").disabled = !P.on;
+  const r = (L.days[day()] || {}).coach;
   $("fc-s-cues").textContent = r ? r.c : 0;
-  $("fc-s-look").textContent = r && r.l ? r.l : 0;
-  $("fc-s-focus").textContent = F().name;
+  $("fc-s-body").textContent = r ? r.b : 0;
+  $("fc-s-on").textContent = n;
+}
+/* sample timeline: 30 min of the Daily Pro Routine (Short) with every call placed on it, rebuilt from the settings */
+const SAMPLE = [["Tjino Tracking", 7], [0, 0.5], ["Edit wall", 6], [0, 0.5], ["Freebuild 90%", 6], [0, 0.5], ["Turtle Fights", 9.5]];
+function sample() {
+  let t = 0, s = 7; const sets = [], brks = [], marks = [], rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  SAMPLE.forEach(([nm, m]) => { (nm ? sets : brks).push([t, t + m, nm]); t += m; });
+  const total = t, inSet = (x) => sets.some(([a, b]) => x >= a + 0.2 && x <= b - 0.2);
+  active().forEach((c) => {
+    const ev = c.every[FI[c.f]];
+    if (c.where === "break") { let last = 0; brks.forEach(([a]) => { if (a - last >= ev * 0.75) { marks.push([a + 0.15, c]); last = a; } }); return; }
+    let x = c.id === "plan" ? 0.05 : ev * (0.45 + rnd() * 0.4);
+    while (x < total) { let y = x; if (c.where === "set" && !inSet(y)) y += 0.6; if (y < total) marks.push([y, c]); x += ev * (0.75 + rnd() * 0.5); }
+  });
+  marks.sort((a, b) => a[0] - b[0]);
+  for (let i = 1; i < marks.length; i++) if (marks[i][0] - marks[i - 1][0] < 0.34) marks[i][0] = marks[i - 1][0] + 0.34;
+  return { total, sets, brks, marks: marks.filter((m) => m[0] < total) };
+}
+const LANES = [["game", "Game", "g"], ["body", "Body", "b"], ["mind", "Mind", "m"], ["own", "Own", "o"]];
+function timeline() {
+  const el = $("co-tl"); if (!el) return;
+  const { total, sets, brks, marks } = sample(), pc = (m) => (m / total * 100).toFixed(2) + "%";
+  let h = "";
+  LANES.forEach(([g, nm, k], i) => {
+    const ms = marks.filter((m) => m[1].g === g);
+    if (g === "own" && !ms.length) return;
+    let lastX = -9;
+    h += `<div class="co-lane" style="top:${i * 26}px"><span>${nm}</span>${ms.map(([x, c]) => { const up = x - lastX < 0.6; lastX = up ? -9 : x; const l = c.id === "look" ? "Check left / right / behind" : c.id === "plan" ? "Your if-then plan" : c.id === "calm" ? P.coach.calm : c.show;
+      return `<button type="button" class="co-mk ${k}${up ? " up" : ""}" style="left:${pc(x)}" data-t="${esc(`${Math.floor(x)}:${String(Math.round((x % 1) * 60)).padStart(2, "0")} · ${l}`)}" aria-label="${esc(l)}"></button>`; }).join("")}</div>`;
+  });
+  h += `<div class="co-sets">${sets.map(([a, b, nm]) => `<div class="co-set" style="left:${pc(a)};width:calc(${pc(b - a)} - 3px)">${esc(nm)}</div>`).join("")}${brks.map(([a, b]) => `<div class="co-set brk" style="left:${pc(a)};width:calc(${pc(b - a)} - 3px)" title="Break"></div>`).join("")}</div>`;
+  h += `<div class="co-axis">${[0, 5, 10, 15, 20, 25, 30].map((m) => `<b style="left:${pc(m)}">${m} min</b>`).join("")}</div>`;
+  el.innerHTML = h;
+  el.querySelectorAll(".co-mk").forEach((b) => b.addEventListener("click", () => { el.querySelectorAll(".co-mk").forEach((x) => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); $("co-tl-pick").textContent = b.dataset.t; }));
+  $("co-tl-pick").textContent = "";
+  $("co-count").textContent = `${marks.length} calls in this example`;
+}
+function lib() {
+  const el = $("co-lib"); if (!el) return;
+  const C = P.coach.c;
+  el.innerHTML = Object.entries(GROUPS).map(([g, [nm, sub, k]]) => `<section class="co-grp ${k}" aria-label="${nm} calls"><b><i></i>${nm} <span>${sub}</span></b><div class="co-calls">${CALLS.filter((c) => c.g === g).map((c) => {
+    const on = FI[C[c.id]] != null, f = on ? C[c.id] : "norm";
+    const say = c.id === "look" ? "“Check left” · “Behind you” · “Minimap”" : c.id === "plan" ? `“${plan()}”` : c.id === "calm" ? `“${P.coach.calm}”` : `“${c.show}”`;
+    let extra = "";
+    if (c.id === "look") extra = `<div class="fc-chips" role="group" aria-label="Directions">${Object.keys(LOOK).map((d) => `<button class="fc-chip" type="button" data-dir="${d}" aria-pressed="${!!P.look.dirs[d]}">${LOOK[d][0]}</button>`).join("")}<button class="fc-chip" type="button" data-edge aria-pressed="${!!P.look.edge}">Edge light</button></div>`;
+    if (c.id === "plan") extra = `<div class="fc-chips" role="group" aria-label="Plan">${FOCI.map((x) => `<button class="fc-chip" type="button" data-f="${x.id}" aria-pressed="${x.id === P.focus}">${esc(x.name)}</button>`).join("")}</div>${P.focus === "own" ? `<label class="tiny" for="fc-own">Your plan: If …, then I …</label><input id="fc-own" class="fc-in" type="text" maxlength="120" value="${esc(P.own || "")}">` : ""}`;
+    if (c.id === "calm") extra = `<div class="fc-chips" role="group" aria-label="Word">${CALMW.map((w) => `<button class="fc-chip" type="button" data-calm="${w}" aria-pressed="${w === P.coach.calm}">${w}</button>`).join("")}</div>`;
+    const ev = c.every[FI[f]], when = c.where === "break" ? "in the next break" : c.where === "any" ? "in sets and breaks" : "during sets";
+    return `<div class="co-call${on ? "" : " off"}" data-call="${c.id}"><div class="co-ch"><div><b>${esc(c.n)}</b><span class="co-say">${esc(say)}</span></div><button class="fc-sw" type="button" role="switch" aria-checked="${on}" aria-label="${esc(c.n)}" data-sw></button></div>
+      <div class="seg" role="group" aria-label="How often">${FQ.map(([v, t]) => `<button type="button" data-fq="${v}" aria-pressed="${on && f === v}">${t}</button>`).join("")}</div>
+      <span class="co-when">${on ? `About every ${String(ev).replace(".5", "½")} min, ${when}` : "Off"}</span>${extra}
+      <p class="co-why">${esc(c.why)}${c.src ? ` <em>${esc(c.src)}</em>` : ""}</p></div>`;
+  }).join("")}</div></section>`).join("");
+}
+function mine() {
+  const el = $("co-mine"); if (!el) return;
+  const M = P.coach.mine;
+  el.innerHTML = M.map((m, i) => `<div class="co-row" data-own="${i}"><div class="co-row-top"><input class="fc-in" type="text" maxlength="40" placeholder="e.g. Shoulders down" value="${esc(m.t)}" aria-label="Call ${i + 1}"><button class="fc-chip" type="button" data-del aria-label="Remove call ${i + 1}">Remove</button></div>
+    <div class="seg" role="group" aria-label="How often">${FQ.map(([v, t]) => `<button type="button" data-ofq="${v}" aria-pressed="${m.f === v}">${t}</button>`).join("")}</div>
+    <div class="fc-chips" role="group" aria-label="When">${[["set", "During sets"], ["break", "In breaks"]].map(([v, t]) => `<button class="fc-chip" type="button" data-ow="${v}" aria-pressed="${m.w === v}">${t}</button>`).join("")}</div>
+    <span class="co-when">About every ${OWN_EVERY[FI[m.f]]} min</span></div>`).join("");
+  $("co-add").hidden = M.length >= 3;
+}
+function presets() {
+  const el = $("co-presets"); if (!el) return;
+  el.innerHTML = Object.entries(PRESETS).map(([k, [nm]]) => `<button class="fc-chip" type="button" data-pre="${k}" aria-pressed="${P.coach.preset === k}">${nm}</button>`).join("");
 }
 function chips(el, items, isOn, pick) {
   if (!el) return;
@@ -3815,20 +3994,16 @@ function pumpUI() {
   $("fc-pump-keep").querySelectorAll("[data-keep]").forEach((b) => b.addEventListener("click", () => { T.pump.keep = (T.pump.keep || []).filter((k) => k.id !== b.dataset.keep); saveP(); pumpUI(); syncTunnel(); }));
   $("fc-pump-add").addEventListener("click", (e) => pumpCapture(e.currentTarget, (k) => { if (!(T.pump.keep || []).some((x) => x.id === k.id)) T.pump.keep = (T.pump.keep || []).concat([k]); }));
 }
+function coachUI() { presets(); lib(); mine(); timeline(); }
 function setup() {
-  const fc = $("fc-focus"); if (!fc) return;
+  if (!$("co-lib")) return;
   [["fc-sw-cue", P.on], ["fc-sw-tunnel", P.tunnel.on]].forEach(([id, v]) => $(id).setAttribute("aria-checked", String(!!v)));
   if (!DESK) { $("fc-sw-tunnel").disabled = true; $("fc-tu-sub").textContent = "Windows app only";  if (window.pxLock) { pxLock($("gm-card"), "Game Mode runs in the Windows app.", "It stops the Windows key, Alt+Tab and Ctrl+Esc while Fortnite is in front."); pxLock(document.querySelector('#v-cue section[aria-labelledby="fc-h5"]'), "Focus Tunnel runs in the Windows app.", "It darkens the edges of your screen in game, so your eyes stay on the crosshair."); } }
-  fc.innerHTML = FOCI.map((f) => `<button class="fc-chip" type="button" data-f="${f.id}" aria-pressed="${f.id === P.focus}">${esc(f.name)}</button>`).join("");
-  fc.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => { P.focus = b.dataset.f; saveP(); setup(); paint(); }));
-  $("fc-plan2").textContent = plan();
-  const own = P.focus === "own"; $("fc-own").hidden = $("fc-own-l").hidden = !own; if (own) $("fc-own").value = P.own || "";
-  $("fc-wordin").value = word();
-  const m = $("fc-mode");
-  m.innerHTML = Object.entries(MODES).map(([k, v]) => `<button type="button" data-m="${k}" aria-pressed="${k === P.mode}">${v[0]}</button>`).join("");
-  m.querySelectorAll("[data-m]").forEach((b) => b.addEventListener("click", () => { P.mode = b.dataset.m; saveP(); setup(); paint(); }));
-  $("fc-mode-hint").textContent = MODES[P.mode][3];
+  coachUI();
   [["fc-o-voice", "voice"], ["fc-o-tone", "tone"], ["fc-o-flash", "flash"]].forEach(([id, k]) => $(id).setAttribute("aria-pressed", String(!!P[k])));
+  const pk = keyLabel("coachPause", "Ctrl+Shift+C");
+  $("co-pausekey").textContent = pk;
+  $("fc-keyhint").textContent = DESK ? `In game: ${pk} pauses the coach for 10 minutes.` : "Keep this tab open while you play. The Windows app also shows each call on top of your game.";
   // tunnel
   const T = P.tunnel;
   ["size", "dark", "soft"].forEach((k) => { $("fc-tu-" + k).value = T[k]; $("fc-tu-" + k + "-v").textContent = T[k] + " %"; });
@@ -3837,36 +4012,62 @@ function setup() {
   pumpUI();
   tunnelPrev($("fc-tu-prev"), T);
   $("fc-tu-note").textContent = DESK ? "Shows on top of Fortnite in Windowed Fullscreen. Turns itself off in ranked and cup sets. Training only, not for tournaments." : "The tunnel needs the Windows app: a browser can't draw on top of your game. Preview above.";
-  // look around
-  const A = P.look;
-  chips($("fc-lk-on"), [["on", "Look calls on"]], () => A.on, () => { A.on = !A.on; });
-  chips($("fc-lk-dirs"), Object.keys(LOOK).map((k) => [k, LOOK[k][0]]), (v) => A.dirs[v], (v) => { A.dirs[v] = !A.dirs[v]; });
-  chips($("fc-lk-mode"), Object.entries(LMODES).map(([k, v]) => [k, v[0]]), (v) => A.mode === v, (v) => { A.mode = v; });
-  chips($("fc-lk-how"), [["voice", "Voice"], ["edge", "Edge light"]], (v) => A[v], (v) => { A[v] = !A[v]; });
-  chips($("fc-vox"), VOX, (v) => vox() === v, (v) => { P.vox = v; setTimeout(() => play(clipFor({ kind: "cue", say: word() }), word()), 30); });
+  chips($("fc-vox"), VOX, (v) => vox() === v, (v) => { P.vox = v; setTimeout(() => play(clip("w-head"), "Head."), 30); });
 }
+const changed = () => { P.coach.preset = ""; saveP(); coachUI(); paint(); };
 function bind() {
   if (!$("fc-go") || bind.done) return; bind.done = true;
   $("fc-go").addEventListener("click", () => (run ? stop() : start(false)));
-  $("fc-wordin").addEventListener("input", (e) => { const v = e.target.value.trim(); if (v) P.words[P.focus] = v.slice(0, 18); else delete P.words[P.focus]; saveP(); paint(); });
-  $("fc-own").addEventListener("input", (e) => { P.own = e.target.value.slice(0, 120); saveP(); $("fc-plan2").textContent = plan(); paint(); });
-  [["fc-o-voice", "voice"], ["fc-o-tone", "tone"], ["fc-o-flash", "flash"]].forEach(([id, k]) => $(id).addEventListener("click", () => { P[k] = !P[k]; saveP(); setup(); paint(); if (k === "voice" && P.voice) play(clipFor({ kind: "cue", say: word() }), word()); }));
+  $("fc-pause").addEventListener("click", () => pause());
+  [["fc-o-voice", "voice"], ["fc-o-tone", "tone"], ["fc-o-flash", "flash"]].forEach(([id, k]) => $(id).addEventListener("click", () => { P[k] = !P[k]; saveP(); setup(); paint(); if (k === "voice" && P.voice) play(clip("w-head"), "Head."); }));
   $("fc-sw-cue").addEventListener("click", () => { P.on = !P.on; saveP(); setup(); paint(); if (run && !anyCall()) stop(); });
   $("fc-sw-tunnel").addEventListener("click", () => { if (!DESK) return; P.tunnel.on = !P.tunnel.on; saveP(); setup(); syncTunnel(); });
   $("fc-pump-key").addEventListener("click", (e) => pumpCapture(e.currentTarget, (k) => { P.tunnel.pump.key = k; }));
   $("fc-pump-edit").addEventListener("click", (e) => pumpCapture(e.currentTarget, (k) => { P.tunnel.pump.edit = k; }));
   ["size", "dark", "soft"].forEach((k) => $("fc-tu-" + k).addEventListener("input", (e) => { P.tunnel[k] = +e.target.value; $("fc-tu-" + k + "-v").textContent = P.tunnel[k] + " %"; tunnelPrev($("fc-tu-prev"), P.tunnel); saveP(); syncTunnel(); }));
+  $("co-presets").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-pre]"); if (!b) return;
+    P.coach.preset = b.dataset.pre; P.coach.c = Object.assign({}, PRESETS[b.dataset.pre][1]);
+    if (P.coach.c.look) P.look.on = true;
+    saveP(); coachUI(); paint();
+  });
+  $("co-lib").addEventListener("click", (e) => {
+    const card = e.target.closest("[data-call]"); if (!card) return;
+    const id = card.dataset.call, C = P.coach.c, b = e.target.closest("button"); if (!b) return;
+    if (b.hasAttribute("data-sw")) { if (C[id]) delete C[id]; else C[id] = "norm"; if (id === "look") P.look.on = !!C[id]; }
+    else if (b.dataset.fq) { C[id] = b.dataset.fq; if (id === "look") P.look.on = true; }
+    else if (b.dataset.dir) { P.look.dirs[b.dataset.dir] = !P.look.dirs[b.dataset.dir]; if (!Object.values(P.look.dirs).some(Boolean)) P.look.dirs.map = true; saveP(); lib(); return; }
+    else if (b.hasAttribute("data-edge")) { P.look.edge = !P.look.edge; saveP(); lib(); return; }
+    else if (b.dataset.f) { P.focus = b.dataset.f; saveP(); lib(); paint(); return; }
+    else if (b.dataset.calm) { P.coach.calm = b.dataset.calm; saveP(); lib(); timeline(); play(clip("m-" + P.coach.calm.toLowerCase()), P.coach.calm + "."); return; }
+    else return;
+    changed();
+    if (run && !anyCall()) stop();
+  });
+  $("co-lib").addEventListener("input", (e) => { if (e.target.id === "fc-own") { P.own = e.target.value.slice(0, 120); saveP(); const s = e.target.closest("[data-call]").querySelector(".co-say"); if (s) s.textContent = `“${plan()}”`; paint(); } });
+  $("co-mine").addEventListener("click", (e) => {
+    const row = e.target.closest("[data-own]"), b = e.target.closest("button"); if (!row || !b) return;
+    const m = P.coach.mine[+row.dataset.own]; if (!m) return;
+    if (b.hasAttribute("data-del")) P.coach.mine.splice(+row.dataset.own, 1);
+    else if (b.dataset.ofq) m.f = b.dataset.ofq;
+    else if (b.dataset.ow) m.w = b.dataset.ow;
+    else return;
+    saveP(); mine(); timeline(); paint();
+  });
+  $("co-mine").addEventListener("input", (e) => { const row = e.target.closest("[data-own]"); if (!row || e.target.tagName !== "INPUT") return; const m = P.coach.mine[+row.dataset.own]; if (m) { m.t = e.target.value.slice(0, 40); saveP(); timeline(); paint(); } });
+  $("co-add").addEventListener("click", () => { if (P.coach.mine.length >= 3) return; P.coach.mine.push({ t: "", f: "norm", w: "set" }); saveP(); mine(); const ins = $("co-mine").querySelectorAll("input"); if (ins.length) ins[ins.length - 1].focus(); });
 }
 function homeCard() {
-  const on = [P.on && "Focus Cue", P.tunnel.on && DESK && "Tunnel"].filter(Boolean);
-  const sub = run ? "Running now" : on.length ? `On: ${on.join(", ")}` : "Focus Cue, Focus Tunnel";
+  const on = [P.on && "Coach", P.tunnel.on && DESK && "Tunnel"].filter(Boolean);
+  const sub = run ? "Running now" : on.length ? `On: ${on.join(", ")}` : "In-game Coach, Focus Tunnel";
   return `<a class="mi-hcard" href="#cue"><span class="mi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span><span class="t"><b>In-game Tools</b><span class="s">${esc(sub)}</span></span></a>`;
 }
 window.ReplineCue = {
-  off() { P.on = false; P.tunnel.on = false; P.look.on = false; put(PK, P); try { syncTunnel(); } catch (e) {} },
+  off() { P.on = false; P.tunnel.on = false; put(PK, P); try { stop(); syncTunnel(); } catch (e) {} },
   open() { bind(); setup(); paint(); },
   close() {},
-  answer(ok) { return answer(ok); },
+  answer() { return false; },
+  pause() { if (P.on) pause(); },
   renderHome(el) { if (el) el.insertAdjacentHTML("beforeend", homeCard()); }
 };
 watch = setInterval(tick, 2000);
@@ -4182,7 +4383,7 @@ body.mu-on { padding-bottom: 104px; }
    Saved in settings.keys (synced with the account), only the ones that differ from the default. */
 (function () {
   const DEF = [
-    ["In game (Windows app)", "g", [["toggle", "Start / pause the set", "CommandOrControl+Shift+Space"], ["next", "Next set", "CommandOrControl+Shift+N"], ["restart", "Restart the set", "CommandOrControl+Shift+R"], ["end", "End routine and open Repline", "CommandOrControl+Shift+E"], ["overlay", "Show / hide the overlay", "CommandOrControl+Shift+O"], ["breath", "Breathing guide", "CommandOrControl+Shift+B"], ["head", "Between games", "CommandOrControl+Shift+H"], ["gameMode", "Game Mode on / off", "CommandOrControl+Shift+F10", 1]]],
+    ["In game (Windows app)", "g", [["toggle", "Start / pause the set", "CommandOrControl+Shift+Space"], ["next", "Next set", "CommandOrControl+Shift+N"], ["restart", "Restart the set", "CommandOrControl+Shift+R"], ["end", "End routine and open Repline", "CommandOrControl+Shift+E"], ["overlay", "Show / hide the overlay", "CommandOrControl+Shift+O"], ["breath", "Breathing guide", "CommandOrControl+Shift+B"], ["head", "Between games", "CommandOrControl+Shift+H"], ["gameMode", "Game Mode on / off", "CommandOrControl+Shift+F10"], ["coachPause", "Pause the In-game Coach 10 min", "CommandOrControl+Shift+C", 1]]],
     ["Music (Windows app)", "g", [["mPlay", "Play / pause music", "CommandOrControl+Shift+M"], ["mNext", "Next song", "CommandOrControl+Shift+."], ["mPrev", "Previous song", "CommandOrControl+Shift+,"], ["mUp", "Music louder", "CommandOrControl+Shift+Up"], ["mDown", "Music quieter", "CommandOrControl+Shift+Down"]]],
     ["In the Repline window", "w", [["wToggle", "Start / pause", "Space"], ["wRestart", "Restart the set", "R"], ["wNext", "Next set", "N"], ["wFull", "Full screen", "F"]]]
   ];
@@ -4738,7 +4939,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.52.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.53.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -4922,8 +5123,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     return RANK[bonus] > RANK[base] ? bonus : base;
   }
   window.replinePlanId = () => planId();
-  // Focus Cue reads whether a routine is running and the type of the current set (aim / mech / fight / live / ...)
-  window.replineTraining = () => { const b = S && S.active && S.goal ? cur() : null; return { active: !!(S && S.active && S.goal && length(S.goal, S.len)), on: !!(S && S.active && S.status === "laeuft"), type: b ? b.type : null, goal: S ? S.goal : null }; };
+  // The In-game Coach reads whether a routine is running and the type of the current set (aim / mech / fight / live / ...)
+  window.replineTraining = () => { const b = S && S.active && S.goal ? cur() : null; return { active: !!(S && S.active && S.goal && length(S.goal, S.len)), on: !!(S && S.active && S.status === "laeuft"), sw: !!(S && S.active && S.status === "wechsel"), type: b ? b.type : null, goal: S ? S.goal : null }; };
   const planName = () => (PLANS.find((p) => p.id === planId()) || PLANS[0]).name;
   const routineLimit = () => ({ free: 1, standard: 2, pro: Infinity })[planId()];
   const customCache = {};
@@ -5716,7 +5917,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     const cs0 = store.get(CUSTOM, null); if (cs0 && cs0.data && DESK.overlay.custom) DESK.overlay.custom(cs0.data);
     DESK.onHotkey((name) => {
       if (/^m[A-Z]/.test(name)) { if (window.ReplineMusic) ReplineMusic.key(name); return; }
-      if (name === "cueYes" || name === "cueNo") { if (window.ReplineCue) ReplineCue.answer(name === "cueYes"); return; }
+      if (name === "coachPause") { if (window.ReplineCue && ReplineCue.pause) ReplineCue.pause(); return; }
       if (typeof gateOn !== "undefined" && gateOn) return;
       if (!(S.active && length(S.goal, S.len) && canTrain())) return;
       if (name === "toggle") { if (!$("b-main").disabled) mainAction(); else toast("Tick all targets first"); }
@@ -8753,7 +8954,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     { id: "overlay", n: "Overlay", d: "Timer and next set over the game.", run: "overlay window", desk: 1 },
     { id: "crosshair", n: "Crosshair", d: "Your crosshair over Fortnite.", run: "crosshair window and key listener", tab: ["crosshair"] },
     { id: "gamemode", n: "Game Mode", d: "Stops Alt+Tab and the Windows key in Fortnite.", run: "keyboard guard (repline-guard.exe)", desk: 1 },
-    { id: "tools", n: "In-game Tools", d: "Focus Cue, Focus Tunnel.", run: "tunnel window and voice cues", tab: ["cue"] },
+    { id: "tools", n: "In-game Tools", d: "In-game Coach, Focus Tunnel.", run: "tunnel window and coach calls", tab: ["cue"] },
     { id: "hotkeys", n: "Hotkeys", d: "Start, skip and pause from the game.", run: "Windows hotkeys", desk: 1 },
     { id: "detect", n: "Game check", d: "Verified runs: checks Fortnite and KovaaK's run during a routine.", run: "game check every 10 s during routines", desk: 1 },
     { id: "rpc", n: "Discord status", d: "Shows your training on your Discord profile.", run: "Discord connection", desk: 1 },
@@ -8858,7 +9059,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     { sel: '#spine [data-sec="mind"]', h: "Mentality", p: "Cup head, breathing and focus games for before you queue and between games.", v: "mind" },
     { sel: '#spine [data-sec="hands"]', h: "Hand warm-up", p: "A 3D hand shows six moves in three minutes. Cold hands miss edits.", v: "hands" },
     { sel: '#spine [data-sec="crosshair"]', h: "Crosshair", p: "Your own crosshair over Fortnite, free. Keys 1–6 switch it, F8 hides it.", v: "crosshair" },
-    { sel: '#spine [data-sec="cue"]', h: "In-game Tools", p: "Game Mode against Alt+Tab, Focus Tunnel, voice cues.", v: "cue" },
+    { sel: '#spine [data-sec="cue"]', h: "In-game Tools", p: "In-game Coach, Focus Tunnel, Game Mode against Alt+Tab.", v: "cue" },
     { sel: '#spine [data-sec="news"]', h: "News", p: "A red dot means something new came out.", v: "news" },
     { sel: '#spine .sp-dc', h: "Discord", p: "Find a duo, ask a question, see who's online." },
     { sel: '#spine [data-sec="tweaks"]', h: "Tweaks", p: "Only need one thing? Switch the rest off. It stops running and leaves the sidebar.", v: "tweaks" },

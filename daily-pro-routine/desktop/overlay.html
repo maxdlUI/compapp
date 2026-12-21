@@ -328,7 +328,7 @@ body.music .mus { display: flex; }
     previewT = setTimeout(() => { st = was && was.routine !== "Preview" ? was : { active: false }; doneKey = ""; lastKey = ""; tick(); }, 2600);
   }
   /* Breathing guide: box breathing 4-4-4-4, 4 rounds */
-  /* Focus Cue: show the cue word, a soft two-note tone, and say it (Windows voice, offline) */
+  /* In-game Coach: show the call, a soft two-note tone, and say it (Windows voice, offline) */
   let cueT = null, cueAudio = null;
   function speakSys(t) { try { if (!("speechSynthesis" in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.rate = 1.05; u.lang = "en-US"; speechSynthesis.speak(u); } catch (e) {} }
   // recorded voice lines ship with the app (app/voice/...); the system voice is only the fallback
