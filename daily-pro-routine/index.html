@@ -2526,12 +2526,11 @@ html.tb-full #tbar { display: none; } html.tb-full body { padding-top: 0; } html
 
 <main class="view wrap flowv" data-view="cue" id="v-cue" hidden>
   <button class="back" type="button" data-go="">Home</button>
-  <div class="vhead"><div><h1 class="d-l">In-game Tools.</h1><p class="lead">Game Mode and three tools against tunnel vision. Game Mode runs whenever it is on. The focus tools run with your routine, or in a session for free play.</p></div></div>
+  <div class="vhead"><div><h1 class="d-l">In-game Tools.</h1><p class="lead">Game Mode, and a coach in your ear against tunnel vision. Game Mode runs whenever it is on. Focus Cue and Focus Tunnel run with your routine, or in a session for free play.</p></div></div>
   <div class="fc">
     <section class="fc-hub" aria-label="Tools">
-      <div class="fc-tool"><div><b>Focus Cue</b><span class="tiny">One focus, called out in game</span></div><button class="fc-sw" type="button" role="switch" id="fc-sw-cue" aria-label="Focus Cue"></button></div>
+      <div class="fc-tool"><div><b>Focus Cue</b><span class="tiny">Your focus and where to look, called out in game</span></div><button class="fc-sw" type="button" role="switch" id="fc-sw-cue" aria-label="Focus Cue"></button></div>
       <div class="fc-tool"><div><b>Focus Tunnel</b><span class="tiny" id="fc-tu-sub">Darker edges, eyes on the crosshair</span></div><button class="fc-sw" type="button" role="switch" id="fc-sw-tunnel" aria-label="Focus Tunnel"></button></div>
-      <div class="fc-tool"><div><b>Look Around</b><span class="tiny">“Check left”, “Behind you”, “Minimap”</span></div><button class="fc-sw" type="button" role="switch" id="fc-sw-look" aria-label="Look Around"></button></div>
       <div class="fc-tool"><div><b>Game Mode</b><span class="tiny" id="gm-sub">No more tabbing out by accident</span></div><button class="fc-sw" type="button" role="switch" id="fc-sw-gm" aria-label="Game Mode"></button></div>
     </section>
 
@@ -2557,14 +2556,11 @@ html.tb-full #tbar { display: none; } html.tb-full body { padding-top: 0; } html
       <p class="small fc-plan" id="fc-plan"></p>
       <div class="fc-acts">
         <button class="pill big" type="button" id="fc-go">Start session</button>
-        <button class="pill fc-yes" type="button" id="fc-yes" disabled>Did it</button>
-        <button class="pill fc-no" type="button" id="fc-no" disabled>Forgot</button>
       </div>
-      <span class="tiny" id="fc-keys"></span>
       <div class="fc-stats">
-        <div><b id="fc-s-cues">0</b><span class="tiny">callouts today</span></div>
-        <div><b id="fc-s-rate">–</b><span class="tiny">remembered today</span></div>
-        <div><b id="fc-s-stage">Learning</b><span class="tiny">stage</span></div>
+        <div><b id="fc-s-cues">0</b><span class="tiny">focus calls today</span></div>
+        <div><b id="fc-s-look">0</b><span class="tiny">look calls today</span></div>
+        <div><b id="fc-s-focus">–</b><span class="tiny">focus</span></div>
       </div>
     </section>
 
@@ -2587,8 +2583,18 @@ html.tb-full #tbar { display: none; } html.tb-full body { padding-top: 0; } html
         <button class="fc-chip" type="button" id="fc-o-tone">Soft tone</button>
         <button class="fc-chip" type="button" id="fc-o-flash">Overlay pulse</button>
       </div>
-      <span class="tiny">Voice (also for Look Around)</span>
+      <span class="tiny">Voice</span>
       <div class="fc-chips" id="fc-vox" role="group" aria-label="Voice"></div>
+      <div class="fc-planbox">
+        <span class="tiny">Where to look</span>
+        <span class="small" style="color:#c7c7cc">Between your focus calls the coach also tells you where to look, and that edge of the screen lights up.</span>
+        <div class="fc-chips" id="fc-lk-on" role="group" aria-label="Look calls"></div>
+        <div class="fc-chips" id="fc-lk-dirs" role="group" aria-label="Directions"></div>
+        <span class="tiny">How often</span>
+        <div class="fc-chips" id="fc-lk-mode" role="group" aria-label="How often"></div>
+        <span class="tiny">How you get it</span>
+        <div class="fc-chips" id="fc-lk-how" role="group" aria-label="How you get it"></div>
+      </div>
     </section>
 
     <section class="c-card" aria-labelledby="fc-h5">
@@ -2615,34 +2621,16 @@ html.tb-full #tbar { display: none; } html.tb-full body { padding-top: 0; } html
       <span class="tiny" id="fc-tu-note"></span>
     </section>
 
-    <section class="c-card" aria-labelledby="fc-h6">
-      <b id="fc-h6" class="fc-h">Look Around</b>
-      <p class="small" style="margin:0;color:#c7c7cc">At random moments you hear where to look and that edge of the screen lights up. Look, then go back to your fight.</p>
-      <span class="tiny">Directions</span>
-      <div class="fc-chips" id="fc-lk-dirs" role="group" aria-label="Directions"></div>
-      <span class="tiny">How often</span>
-      <div class="fc-chips" id="fc-lk-mode" role="group" aria-label="How often"></div>
-      <span class="tiny">How you get it</span>
-      <div class="fc-chips" id="fc-lk-how" role="group" aria-label="How you get it"></div>
-    </section>
 
-    <section class="c-card" aria-labelledby="fc-h3">
-      <b id="fc-h3" class="fc-h">Focus Cue progress</b>
-      <div class="fc-week" id="fc-week" aria-label="Remembered per day, last 7 days"></div>
-      <div class="fc-days" id="fc-days"></div>
-      <span class="tiny" id="fc-master"></span>
-      <div id="fc-locked"></div>
-    </section>
 
     <section class="c-card fc-how" aria-labelledby="fc-h4">
       <b id="fc-h4" class="fc-h">How it works</b>
       <ol>
         <li><b>Switch on</b> the tools you want. They start with your next routine and stop when it ends.</li>
-        <li><b>Focus Cue:</b> one focus as an if-then plan. Your cue word comes at random moments. After a fight: did it or forgot. 80 % on 3 days and it's Locked in.</li>
+        <li><b>Focus Cue:</b> like a coach next to you. It reads your if-then plan at the start, then calls your cue word and where to look (left, right, behind, up, minimap) at random moments.</li>
         <li><b>Focus Tunnel:</b> on in drill sets, or whenever it's switched on. It turns itself off in ranked and cup sets.</li>
-        <li><b>Look Around:</b> random calls to check left, right, behind, up or the minimap, so you stop staring straight ahead.</li>
       </ol>
-      <span class="tiny">Everything is drawn on top of your screen or spoken. Repline never reads anything from Fortnite. Use the tunnel for training, not in tournaments. On console: keep this page open on your phone next to you for Focus Cue and Look Around.</span>
+      <span class="tiny">Everything is drawn on top of your screen or spoken. Repline never reads anything from Fortnite. Use the tunnel for training, not in tournaments. On console: keep this page open on your phone next to you for Focus Cue.</span>
     </section>
   </div>
 </main>
@@ -3583,7 +3571,7 @@ window.ReplineHead = {
 })();
 </script>
 <script>
-/* ---------- In-game Tools (#cue): Focus Cue, Focus Tunnel, Look Around. Each has a switch; switched-on tools run
+/* ---------- In-game Tools (#cue): Focus Cue (cue word + look calls, merged 1.52.0), Focus Tunnel. Each has a switch; switched-on tools run
    while a routine runs (or in a free-play session). Runs on the device, nothing reads Fortnite.
    Windows app: overlay shows and speaks callouts (DESK.cue), the tunnel and edge lights are a click-through window
    (DESK.tunnel); Ctrl+Shift+1 / 2 answer Focus Cue in game. Website: callouts are spoken on the page. ---------- */
@@ -3617,6 +3605,7 @@ if (P.tunnel.when === "pump" && !DESK) P.tunnel.when = "drill";
 if (P.tunnel.shape !== "square") P.tunnel.shape = "circle";
 P.look = Object.assign({ on: false, dirs: { left: true, right: true, behind: true, up: false, map: true }, mode: "normal", voice: true, edge: true }, P.look || {});
 delete P.auto;
+if (!P.merged) { if (P.look.on && !P.on) P.on = true; if (!P0.look) P.look.on = true; P.merged = 1; } // 1.52.0: Look Around is part of Focus Cue; P.look.on = look calls in it
 let L = Object.assign({ days: {}, locked: [] }, get(LK, {}));
 const saveP = () => put(PK, P), saveL = () => put(LK, L);
 const day = (d) => { d = d || new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
@@ -3632,7 +3621,7 @@ const goodDays = (id) => Object.keys(L.days).sort().filter((d) => { const r = pe
 
 let run = null, timer = 0, actx = null, flashT = 0, watch = 0, showText = null, showUntil = 0, tunnelKey = "";
 const train = () => { try { return window.replineTraining ? window.replineTraining() : null; } catch (e) { return null; } };
-const anyCall = () => P.on || P.look.on;
+const anyCall = () => P.on;
 function range() {
   if (run && run.auto) {
     const t = train(), ty = t && t.type;
@@ -3701,28 +3690,14 @@ function fire() {
   run.next = Date.now() + gap();
   paint();
 }
-function answer(ok) {
-  if (!run || !P.on) return false;
-  const r = rec(); if (ok) r.y++; else r.n++; saveL();
-  if (ok) { run.row++; if (run.row >= 3) { run.factor = Math.min(2.5, run.factor * 1.35); run.row = 0; } }
-  else { run.row = 0; run.factor = Math.max(0.5, run.factor * 0.6); run.next = Math.min(run.next, Date.now() + 8000); }
-  emit({ kind: "ack", ok, word: ok ? "Nice" : "Next fight", note: `${r.y} of ${r.y + r.n} today`, voice: false, tone: false, show: true, ms: 1600 });
-  flash(ok ? "ok" : "miss", 1400);
-  lockCheck(); paint(); progress();
-  return true;
-}
-function lockCheck() {
-  if (L.locked.indexOf(P.focus) >= 0 || goodDays(P.focus).length < 3) return;
-  L.locked.push(P.focus); saveL();
-  P.mode = "calm"; saveP(); setup();
-  emit({ kind: "ack", ok: true, word: "Locked in", note: `${F().name} sticks. Pick your next focus.`, voice: P.voice, tone: P.tone, say: "Locked in.", show: true, ms: 4000 });
-}
+function answer() { return false; } // 1.52.0: no more "did it / forgot"
 /* Look Around */
 function lookFire() {
   const ks = Object.keys(LOOK).filter((k) => P.look.dirs[k]);
   run.lnext = Date.now() + lgap();
   if (!ks.length) return;
   const k = ks[Math.floor(Math.random() * ks.length)], [txt, dir] = LOOK[k];
+  const r = rec(); r.l = (r.l || 0) + 1; saveL();
   emit({ kind: "look", word: txt, plan: "", voice: P.look.voice, tone: false, say: txt, show: true, edge: P.look.edge && !!dir, dir, ms: 2200 });
   flash("on", 2000, txt);
 }
@@ -3745,8 +3720,8 @@ function loop() {
   }
   const now = Date.now();
   if (P.on && now >= run.next) fire();
-  else if (P.look.on && now >= run.lnext && now >= run.next - 4000) lookFire(); // never right before a Focus Cue callout
-  else if (P.look.on && now >= run.lnext) run.lnext = now + 5000;
+  else if (P.on && P.look.on && now >= run.lnext && now >= run.next - 4000) lookFire(); // never right before a Focus Cue callout
+  else if (P.on && P.look.on && now >= run.lnext) run.lnext = now + 5000;
   paint();
 }
 /* Focus Tunnel: Windows app only. On in drill sets (or always when set so), never in ranked or cup sets. */
@@ -3780,19 +3755,17 @@ function stage() {
 function paint() {
   const fl = $("fc-flash"); if (!fl) return;
   fl.classList.toggle("run", !!run);
-  if (!(showText && Date.now() < showUntil)) $("fc-word").textContent = P.on ? word() : P.look.on ? "Look" : "Off";
-  $("fc-plan").textContent = P.on ? plan() : P.look.on ? "Look Around is on." : "Switch on Focus Cue or Look Around above.";
-  const tools = [P.on && "Focus Cue", P.look.on && "Look Around"].filter(Boolean).join(" + ");
+  if (!(showText && Date.now() < showUntil)) $("fc-word").textContent = P.on ? word() : "Off";
+  $("fc-plan").textContent = P.on ? plan() : "Switch on Focus Cue above.";
+  const tools = P.on ? (P.look.on ? "Focus Cue with look calls" : "Focus Cue") : "";
   $("fc-status").textContent = run ? `${run.auto ? "Running with your routine" : "Running"} · ${tools}${run.auto && !range() ? " · quiet in this set" : ""}` : anyCall() ? `${tools} · starts with your next routine` : "Nothing switched on";
   $("fc-next").textContent = run && P.on && (!run.auto || range()) ? `Next callout in about ${Math.max(0, Math.round((run.next - Date.now()) / 1000))} s` : "";
   $("fc-go").textContent = run ? "Stop session" : "Start session";
   $("fc-go").disabled = !run && !anyCall();
-  $("fc-yes").disabled = $("fc-no").disabled = !(run && P.on);
-  const r = peek(P.focus, day()), p = pct(r);
+  const r = peek(P.focus, day());
   $("fc-s-cues").textContent = r ? r.c : 0;
-  $("fc-s-rate").textContent = p == null ? "–" : p + " %";
-  $("fc-s-stage").textContent = stage();
-  { const kl = (n, d) => (window.ReplineKeys && ReplineKeys.label(n)) || d; $("fc-keys").textContent = DESK ? `Focus Cue in game: ${kl("cueYes", "off")} did it · ${kl("cueNo", "off")} forgot (after a fight)` : `On this page: press 1 or 2. In the Windows app it's ${kl("cueYes", "Ctrl+Shift+1")} / ${kl("cueNo", "Ctrl+Shift+2")} in game.`; }
+  $("fc-s-look").textContent = r && r.l ? r.l : 0;
+  $("fc-s-focus").textContent = F().name;
 }
 function chips(el, items, isOn, pick) {
   if (!el) return;
@@ -3844,10 +3817,10 @@ function pumpUI() {
 }
 function setup() {
   const fc = $("fc-focus"); if (!fc) return;
-  [["fc-sw-cue", P.on], ["fc-sw-tunnel", P.tunnel.on], ["fc-sw-look", P.look.on]].forEach(([id, v]) => $(id).setAttribute("aria-checked", String(!!v)));
+  [["fc-sw-cue", P.on], ["fc-sw-tunnel", P.tunnel.on]].forEach(([id, v]) => $(id).setAttribute("aria-checked", String(!!v)));
   if (!DESK) { $("fc-sw-tunnel").disabled = true; $("fc-tu-sub").textContent = "Windows app only";  if (window.pxLock) { pxLock($("gm-card"), "Game Mode runs in the Windows app.", "It stops the Windows key, Alt+Tab and Ctrl+Esc while Fortnite is in front."); pxLock(document.querySelector('#v-cue section[aria-labelledby="fc-h5"]'), "Focus Tunnel runs in the Windows app.", "It darkens the edges of your screen in game, so your eyes stay on the crosshair."); } }
-  fc.innerHTML = FOCI.map((f) => `<button class="fc-chip${L.locked.indexOf(f.id) >= 0 ? " locked" : ""}" type="button" data-f="${f.id}" aria-pressed="${f.id === P.focus}">${esc(f.name)}</button>`).join("");
-  fc.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => { P.focus = b.dataset.f; saveP(); setup(); paint(); progress(); }));
+  fc.innerHTML = FOCI.map((f) => `<button class="fc-chip" type="button" data-f="${f.id}" aria-pressed="${f.id === P.focus}">${esc(f.name)}</button>`).join("");
+  fc.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => { P.focus = b.dataset.f; saveP(); setup(); paint(); }));
   $("fc-plan2").textContent = plan();
   const own = P.focus === "own"; $("fc-own").hidden = $("fc-own-l").hidden = !own; if (own) $("fc-own").value = P.own || "";
   $("fc-wordin").value = word();
@@ -3866,53 +3839,32 @@ function setup() {
   $("fc-tu-note").textContent = DESK ? "Shows on top of Fortnite in Windowed Fullscreen. Turns itself off in ranked and cup sets. Training only, not for tournaments." : "The tunnel needs the Windows app: a browser can't draw on top of your game. Preview above.";
   // look around
   const A = P.look;
+  chips($("fc-lk-on"), [["on", "Look calls on"]], () => A.on, () => { A.on = !A.on; });
   chips($("fc-lk-dirs"), Object.keys(LOOK).map((k) => [k, LOOK[k][0]]), (v) => A.dirs[v], (v) => { A.dirs[v] = !A.dirs[v]; });
   chips($("fc-lk-mode"), Object.entries(LMODES).map(([k, v]) => [k, v[0]]), (v) => A.mode === v, (v) => { A.mode = v; });
   chips($("fc-lk-how"), [["voice", "Voice"], ["edge", "Edge light"]], (v) => A[v], (v) => { A[v] = !A[v]; });
   chips($("fc-vox"), VOX, (v) => vox() === v, (v) => { P.vox = v; setTimeout(() => play(clipFor({ kind: "cue", say: word() }), word()), 30); });
 }
-function progress() {
-  const w = $("fc-week"); if (!w) return;
-  const names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], cols = [];
-  for (let k = 6; k >= 0; k--) {
-    const d = new Date(); d.setDate(d.getDate() - k);
-    const r = peek(P.focus, day(d)), p = pct(r);
-    cols.push(`<div><i class="bar${p != null && r.y + r.n >= 4 && p >= 80 ? " good" : p != null ? " mid" : ""}" style="height:${p == null ? 4 : Math.max(8, p)}%" title="${p == null ? "No answers" : p + " %"}"></i><span>${k === 0 ? "Today" : names[d.getDay()]}</span></div>`);
-  }
-  w.innerHTML = cols.join("");
-  const g = goodDays(P.focus).length, locked = L.locked.indexOf(P.focus) >= 0;
-  $("fc-days").innerHTML = [0, 1, 2].map((i) => `<i class="${locked || i < g ? "ok" : ""}" aria-hidden="true"></i>`).join("");
-  $("fc-master").textContent = locked ? `${F().name} is Locked in. Pick a new focus, or keep it on Calm to stay sharp.` : `${Math.min(g, 3)} of 3 days at 80 % or more (with at least 4 answers that day). Then ${F().name} is Locked in.`;
-  const lk = L.locked.map((id) => FOCI.find((f) => f.id === id)).filter(Boolean);
-  $("fc-locked").innerHTML = lk.length ? `<span class="tiny">Locked in: ${lk.map((f) => esc(f.name)).join(" · ")}</span>` : "";
-}
 function bind() {
   if (!$("fc-go") || bind.done) return; bind.done = true;
   $("fc-go").addEventListener("click", () => (run ? stop() : start(false)));
-  $("fc-yes").addEventListener("click", () => answer(true));
-  $("fc-no").addEventListener("click", () => answer(false));
   $("fc-wordin").addEventListener("input", (e) => { const v = e.target.value.trim(); if (v) P.words[P.focus] = v.slice(0, 18); else delete P.words[P.focus]; saveP(); paint(); });
   $("fc-own").addEventListener("input", (e) => { P.own = e.target.value.slice(0, 120); saveP(); $("fc-plan2").textContent = plan(); paint(); });
   [["fc-o-voice", "voice"], ["fc-o-tone", "tone"], ["fc-o-flash", "flash"]].forEach(([id, k]) => $(id).addEventListener("click", () => { P[k] = !P[k]; saveP(); setup(); paint(); if (k === "voice" && P.voice) play(clipFor({ kind: "cue", say: word() }), word()); }));
   $("fc-sw-cue").addEventListener("click", () => { P.on = !P.on; saveP(); setup(); paint(); if (run && !anyCall()) stop(); });
-  $("fc-sw-look").addEventListener("click", () => { P.look.on = !P.look.on; saveP(); setup(); paint(); if (run && !anyCall()) stop(); });
   $("fc-sw-tunnel").addEventListener("click", () => { if (!DESK) return; P.tunnel.on = !P.tunnel.on; saveP(); setup(); syncTunnel(); });
   $("fc-pump-key").addEventListener("click", (e) => pumpCapture(e.currentTarget, (k) => { P.tunnel.pump.key = k; }));
   $("fc-pump-edit").addEventListener("click", (e) => pumpCapture(e.currentTarget, (k) => { P.tunnel.pump.edit = k; }));
   ["size", "dark", "soft"].forEach((k) => $("fc-tu-" + k).addEventListener("input", (e) => { P.tunnel[k] = +e.target.value; $("fc-tu-" + k + "-v").textContent = P.tunnel[k] + " %"; tunnelPrev($("fc-tu-prev"), P.tunnel); saveP(); syncTunnel(); }));
-  addEventListener("keydown", (e) => {
-    if (!run || location.hash !== "#cue" || /INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || "") || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key === "1") answer(true); else if (e.key === "2") answer(false);
-  });
 }
 function homeCard() {
-  const r = peek(P.focus, day()), p = pct(r), on = [P.on && "Focus Cue", P.tunnel.on && DESK && "Tunnel", P.look.on && "Look Around"].filter(Boolean);
-  const sub = run ? "Running now" : on.length ? `On: ${on.join(", ")}${P.on && p != null ? ` · ${p} % today` : ""}` : "Focus Cue, Focus Tunnel, Look Around";
+  const on = [P.on && "Focus Cue", P.tunnel.on && DESK && "Tunnel"].filter(Boolean);
+  const sub = run ? "Running now" : on.length ? `On: ${on.join(", ")}` : "Focus Cue, Focus Tunnel";
   return `<a class="mi-hcard" href="#cue"><span class="mi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span><span class="t"><b>In-game Tools</b><span class="s">${esc(sub)}</span></span></a>`;
 }
 window.ReplineCue = {
   off() { P.on = false; P.tunnel.on = false; P.look.on = false; put(PK, P); try { syncTunnel(); } catch (e) {} },
-  open() { bind(); setup(); progress(); paint(); },
+  open() { bind(); setup(); paint(); },
   close() {},
   answer(ok) { return answer(ok); },
   renderHome(el) { if (el) el.insertAdjacentHTML("beforeend", homeCard()); }
@@ -4230,7 +4182,7 @@ body.mu-on { padding-bottom: 104px; }
    Saved in settings.keys (synced with the account), only the ones that differ from the default. */
 (function () {
   const DEF = [
-    ["In game (Windows app)", "g", [["toggle", "Start / pause the set", "CommandOrControl+Shift+Space"], ["next", "Next set", "CommandOrControl+Shift+N"], ["restart", "Restart the set", "CommandOrControl+Shift+R"], ["end", "End routine and open Repline", "CommandOrControl+Shift+E"], ["overlay", "Show / hide the overlay", "CommandOrControl+Shift+O"], ["breath", "Breathing guide", "CommandOrControl+Shift+B"], ["head", "Between games", "CommandOrControl+Shift+H"], ["cueYes", "Focus Cue: did it", "CommandOrControl+Shift+1"], ["cueNo", "Focus Cue: forgot", "CommandOrControl+Shift+2"], ["gameMode", "Game Mode on / off", "CommandOrControl+Shift+F10", 1]]],
+    ["In game (Windows app)", "g", [["toggle", "Start / pause the set", "CommandOrControl+Shift+Space"], ["next", "Next set", "CommandOrControl+Shift+N"], ["restart", "Restart the set", "CommandOrControl+Shift+R"], ["end", "End routine and open Repline", "CommandOrControl+Shift+E"], ["overlay", "Show / hide the overlay", "CommandOrControl+Shift+O"], ["breath", "Breathing guide", "CommandOrControl+Shift+B"], ["head", "Between games", "CommandOrControl+Shift+H"], ["gameMode", "Game Mode on / off", "CommandOrControl+Shift+F10", 1]]],
     ["Music (Windows app)", "g", [["mPlay", "Play / pause music", "CommandOrControl+Shift+M"], ["mNext", "Next song", "CommandOrControl+Shift+."], ["mPrev", "Previous song", "CommandOrControl+Shift+,"], ["mUp", "Music louder", "CommandOrControl+Shift+Up"], ["mDown", "Music quieter", "CommandOrControl+Shift+Down"]]],
     ["In the Repline window", "w", [["wToggle", "Start / pause", "Space"], ["wRestart", "Restart the set", "R"], ["wNext", "Next set", "N"], ["wFull", "Full screen", "F"]]]
   ];
@@ -4786,7 +4738,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.51.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.52.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -8801,7 +8753,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     { id: "overlay", n: "Overlay", d: "Timer and next set over the game.", run: "overlay window", desk: 1 },
     { id: "crosshair", n: "Crosshair", d: "Your crosshair over Fortnite.", run: "crosshair window and key listener", tab: ["crosshair"] },
     { id: "gamemode", n: "Game Mode", d: "Stops Alt+Tab and the Windows key in Fortnite.", run: "keyboard guard (repline-guard.exe)", desk: 1 },
-    { id: "tools", n: "In-game Tools", d: "Focus Cue, Focus Tunnel, Look Around.", run: "tunnel window and voice cues", tab: ["cue"] },
+    { id: "tools", n: "In-game Tools", d: "Focus Cue, Focus Tunnel.", run: "tunnel window and voice cues", tab: ["cue"] },
     { id: "hotkeys", n: "Hotkeys", d: "Start, skip and pause from the game.", run: "Windows hotkeys", desk: 1 },
     { id: "detect", n: "Game check", d: "Verified runs: checks Fortnite and KovaaK's run during a routine.", run: "game check every 10 s during routines", desk: 1 },
     { id: "rpc", n: "Discord status", d: "Shows your training on your Discord profile.", run: "Discord connection", desk: 1 },

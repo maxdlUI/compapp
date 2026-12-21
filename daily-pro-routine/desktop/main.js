@@ -330,7 +330,6 @@ function setMoving(on) {
 const KEY_DEFAULTS = {
   toggle: "CommandOrControl+Shift+Space", next: "CommandOrControl+Shift+N", restart: "CommandOrControl+Shift+R", end: "CommandOrControl+Shift+E",
   overlay: "CommandOrControl+Shift+O", breath: "CommandOrControl+Shift+B", head: "CommandOrControl+Shift+H",
-  cueYes: "CommandOrControl+Shift+1", cueNo: "CommandOrControl+Shift+2",
   gameMode: "CommandOrControl+Shift+F10",
   mPlay: "CommandOrControl+Shift+M", mNext: "CommandOrControl+Shift+.", mPrev: "CommandOrControl+Shift+,", mUp: "CommandOrControl+Shift+Up", mDown: "CommandOrControl+Shift+Down"
 };
