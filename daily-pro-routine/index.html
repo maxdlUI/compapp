@@ -1225,6 +1225,22 @@ textarea.st-in { resize: vertical; min-height: 64px; }
 :is(#v-cue,#v-crosshair) .xh-slot canvas { width: 40px; height: 40px; }
 :is(#v-cue,#v-crosshair) .xh-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px; align-items: end; }
 :is(#v-cue,#v-crosshair) .xh-hide { display: grid; gap: 6px; justify-items: start; }
+/* app-only features on the web: pixelated preview + Windows app card */
+.applock { position: relative; overflow: hidden; isolation: isolate; }
+.applock > .al-in { pointer-events: none; user-select: none; filter: url(#rl-px12); opacity: .8; display: grid; gap: inherit; }
+.applock[data-px="8"] > .al-in { filter: url(#rl-px8); }
+.applock[data-px="5"] > .al-in { filter: url(#rl-px5); opacity: .9; }
+.applock[data-px="3"] > .al-in { filter: url(#rl-px3); opacity: .95; }
+html.al-blur .applock > .al-in { filter: blur(9px) saturate(1.2); }
+html.al-blur .applock[data-px="3"] > .al-in, html.al-blur .applock[data-px="5"] > .al-in { filter: blur(4px); }
+.applock > .al-cta { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; gap: 8px; padding: 20px; z-index: 2;
+  background: radial-gradient(ellipse at center, rgba(8,10,16,.78) 0%, rgba(8,10,16,.5) 55%, rgba(8,10,16,.12) 100%); }
+.applock .al-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #ffd36a; background: rgba(255,195,59,.12); border: 1px solid rgba(255,195,59,.3); border-radius: 999px; padding: 4px 10px; }
+.applock .al-chip svg { width: 12px; height: 12px; }
+.applock .al-cta b { font-size: 19px; line-height: 1.2; color: var(--porcelain, #f5f5f7); max-width: 30ch; }
+.applock .al-cta span.small { max-width: 40ch; color: #c7c7cc; }
+.applock .al-cta .pill { margin-top: 4px; }
+@media (prefers-reduced-motion: reduce) { .applock[data-px] > .al-in { filter: url(#rl-px12); } }
 #v-cue .gm { grid-column: 1 / -1; gap: 12px; }
 #v-cue .gm-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 8px; }
 #v-cue .gm-list li { background: var(--graphite); border-radius: 12px; padding: 12px 14px; display: grid; gap: 2px; }
@@ -1578,6 +1594,32 @@ html.anim .rp-c { animation: rpDeal .5s cubic-bezier(.2,.8,.2,1) both; animation
   <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
 </svg>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rl-px12" x="0" y="0" width="100%" height="100%"><feFlood x="5" y="5" width="2" height="2"/><feComposite width="12" height="12"/><feTile result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="6"/></filter><filter id="rl-px8" x="0" y="0" width="100%" height="100%"><feFlood x="3" y="3" width="2" height="2"/><feComposite width="8" height="8"/><feTile result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="4"/></filter><filter id="rl-px5" x="0" y="0" width="100%" height="100%"><feFlood x="1" y="1" width="2" height="2"/><feComposite width="5" height="5"/><feTile result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="2"/></filter><filter id="rl-px3" x="0" y="0" width="100%" height="100%"><feFlood x="0" y="0" width="2" height="2"/><feComposite width="3" height="3"/><feTile result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="1"/></filter></svg>
+<script>
+/* pxLock(el, title, text, extra): web only. Pixelates el's content and shows a "Windows app" card on top. */
+(function () {
+  var ua = navigator.userAgent; if (/Safari/.test(ua) && !/Chrome|Chromium|Edg|Firefox/.test(ua)) document.documentElement.classList.add("al-blur");
+  window.pxLock = function (el, title, text, extra) {
+    if (!el || window.replineDesktop) return;
+    var inner = el.querySelector(":scope > .al-in");
+    if (!inner) { inner = document.createElement("div"); inner.className = "al-in"; while (el.firstChild) inner.appendChild(el.firstChild); el.appendChild(inner); }
+    inner.setAttribute("aria-hidden", "true"); inner.inert = true;
+    var old = el.querySelector(":scope > .al-cta"); if (old) old.remove();
+    var c = document.createElement("div"); c.className = "al-cta";
+    c.innerHTML = '<span class="al-chip"><svg viewBox="0 0 24 24"><use href="#i-windows"/></svg>Windows app</span><b></b><span class="small"></span>' + (extra || '<a class="pill" href="#get">Get the Windows app</a>');
+    c.querySelector("b").textContent = title; c.querySelector("span.small").textContent = text;
+    el.appendChild(c); el.classList.add("applock");
+    if (!el._alHover) {
+      el._alHover = true; var t = [];
+      el.addEventListener("pointerenter", function () {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        t.forEach(clearTimeout); el.dataset.px = "8";
+        t = [setTimeout(function () { el.dataset.px = "5"; }, 120), setTimeout(function () { el.dataset.px = "3"; }, 240), setTimeout(function () { el.dataset.px = "5"; }, 1100), setTimeout(function () { el.dataset.px = "8"; }, 1220), setTimeout(function () { delete el.dataset.px; }, 1340)];
+      });
+    }
+  };
+})();
+</script>
 <style id="rl-boot">body{visibility:hidden}</style>
 <script>setTimeout(function(){var b=document.getElementById("rl-boot");if(b)b.remove()},4000)</script>
 <script>
@@ -3803,7 +3845,7 @@ function pumpUI() {
 function setup() {
   const fc = $("fc-focus"); if (!fc) return;
   [["fc-sw-cue", P.on], ["fc-sw-tunnel", P.tunnel.on], ["fc-sw-look", P.look.on]].forEach(([id, v]) => $(id).setAttribute("aria-checked", String(!!v)));
-  if (!DESK) { $("fc-sw-tunnel").disabled = true; $("fc-tu-sub").textContent = "Windows app only"; }
+  if (!DESK) { $("fc-sw-tunnel").disabled = true; $("fc-tu-sub").textContent = "Windows app only";  if (window.pxLock) { pxLock($("gm-card"), "Game Mode runs in the Windows app.", "It stops the Windows key, Alt+Tab and Ctrl+Esc while Fortnite is in front."); pxLock(document.querySelector('#v-cue section[aria-labelledby="fc-h5"]'), "Focus Tunnel runs in the Windows app.", "It darkens the edges of your screen in game, so your eyes stay on the crosshair."); } }
   fc.innerHTML = FOCI.map((f) => `<button class="fc-chip${L.locked.indexOf(f.id) >= 0 ? " locked" : ""}" type="button" data-f="${f.id}" aria-pressed="${f.id === P.focus}">${esc(f.name)}</button>`).join("");
   fc.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => { P.focus = b.dataset.f; saveP(); setup(); paint(); progress(); }));
   $("fc-plan2").textContent = plan();
@@ -5997,10 +6039,16 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
           : `<div class="c-card aim-empty"><b style="font-size:24px">We couldn't find KovaaK's.</b><span class="small">Repline looks in your Steam libraries. If KovaaK's is somewhere else, pick its <b>FPSAimTrainer\\stats</b> folder.</span><button class="pill" type="button" id="aim-pick" style="justify-self:start">Choose folder</button></div>`;
         const pk = $("aim-pick"); if (pk) pk.addEventListener("click", async () => { const r = await DESK.kovaaks.pick(); if (r) { aimRows = null; aimLoading = null; buildAim(); if (!r.found) toast("No KovaaK's results in that folder"); } });
       } else {
-        body.innerHTML = `<div class="aim-promo c-card"><div style="display:grid;gap:12px"><span class="new">Windows app</span><b style="font-size:28px;line-height:1.15">Track your KovaaK's progress.</b>
-          <span class="small">The Windows app reads the results KovaaK's saves after every scenario and turns them into curves: one per scenario and one for your aim overall. Your whole KovaaK's history shows up right after install, here and in the app.</span>
-          <span class="tiny">Repline only reads KovaaK's result files, never the game. You can turn it off anytime.</span>
-          <span data-download="lg"></span></div></div>`;
+        const pts = [612, 640, 633, 668, 701, 694, 729, 752, 748, 781, 806, 832], mx = 860, mn = 590;
+        const P = pts.map((v, i) => `${(i / (pts.length - 1) * 600).toFixed(1)},${(170 - (v - mn) / (mx - mn) * 150).toFixed(1)}`);
+        const sc = [["VT Pasu Rasp Intermediate", "832", "+36%"], ["Tile Frenzy 180", "1 104", "+21%"], ["Smoothbot Goated", "2 470", "+18%"]];
+        body.innerHTML = `<div class="c-card aim-demo" id="aim-demo"><div style="display:grid;gap:14px">
+          <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><span class="tiny">Your aim overall</span><b style="display:block;font-size:34px;line-height:1.1">832 <span style="color:#30d158;font-size:16px">+36% in 30 days</span></b></div><span class="tiny">Example</span></div>
+          <svg viewBox="0 0 600 180" style="width:100%;height:auto;display:block" aria-hidden="true"><defs><linearGradient id="aimd-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc33b" stop-opacity=".45"/><stop offset="1" stop-color="#ffc33b" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0,180 L${P.join(" L")} L600,180 Z" fill="url(#aimd-g)"/><polyline points="${P.join(" ")}" fill="none" stroke="#ffc33b" stroke-width="3" stroke-linejoin="round"/></svg>
+          <div style="display:grid;gap:8px">${sc.map(([n, v, d]) => `<div style="display:flex;justify-content:space-between;gap:12px;background:var(--graphite);border-radius:12px;padding:10px 14px"><span class="small">${n}</span><span class="small"><b>${v}</b> <span style="color:#30d158">${d}</span></span></div>`).join("")}</div>
+        </div></div>`;
+        if (window.pxLock) pxLock($("aim-demo"), "Track your KovaaK's progress.", "The Windows app reads the results KovaaK's saves after every scenario and turns them into curves. Your whole history shows up right after install. It only reads result files, never the game.", '<span data-download="lg"></span>');
         fillDownloads(body);
       }
       return;
@@ -7404,14 +7452,17 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
           </div><p class="dr-foot">${ov.hotkeys ? `Start/pause ${keyL("toggle")} · next set ${keyL("next")} · overlay on/off ${keyL("overlay")}. Change every key in <button class="lnk" type="button" data-tab="keys">Keybinds</button>. ` : ""}Set Fortnite to Windowed Fullscreen so the overlay can show on top.</p></section>`;
     }
       } else {
-        h += `<section class="dr-sec"><h3>Windows app</h3><div class="teaser-card">
-          <b>Your routine. Over your game.</b>
-          <span class="small">The Windows app shows an in-game overlay with your set, time left and a finish alert. Free with your Discord sign-in. Standard adds every sound and animation, Pro your own sound.</span>
-          <span style="display:flex;gap:8px;flex-wrap:wrap"><span data-download="sm"></span><button class="pill sm out" type="button" id="see-app">See what's inside</button></span>
-        </div></section>`;
+        h += `<section class="dr-sec"><h3>In-game overlay</h3><div class="group" id="ov-demo">
+          <div class="row"><span>Show overlay</span><span class="tiny">On</span></div>
+          <div class="row"><span>Position</span><span class="tiny">Top right</span></div>
+          <div class="row"><span>Size</span><span class="seg"><button type="button" tabindex="-1">S</button><button type="button" tabindex="-1" aria-pressed="true">M</button><button type="button" tabindex="-1">L</button></span></div>
+          <div class="row"><span>Set alerts</span><span class="tiny">Chime · Ring</span></div>
+          <div class="row"><span>Hotkeys in game</span><span class="tiny">On</span></div>
+        </div><p class="dr-foot">Free with your Discord sign-in. Standard adds every sound and animation, Pro your own sound. <button class="lnk" type="button" id="see-app">See what's inside</button></p></section>`;
       }
     }
     body.innerHTML = h + (!account ? appearanceHTML() : "");
+    if ($("ov-demo") && window.pxLock) pxLock($("ov-demo"), "Your routine, over your game.", "Set, time left and a finish alert on top of Fortnite. Windows app only.");
     const choices = body.querySelectorAll(".rl-theme button");
     choices.forEach(button => button.onclick = () => {
       setAppearance(button.dataset.theme);
