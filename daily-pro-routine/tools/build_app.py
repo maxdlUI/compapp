@@ -27,9 +27,9 @@ HEAD_TOP = """<!doctype html>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Repline">
 <meta property="og:title" content="Repline · Fortnite practice routines with timers and map codes">
-<meta property="og:description" content="Daily pro routines set by set, training map codes, KovaaK's playlists, streaks and an in-game overlay.">
+<meta property="og:description" content="Daily pro routines set by set: timers, map codes, KovaaK's playlists, a free crosshair and an in-game overlay for Windows.">
 <meta property="og:url" content="https://repline.pages.dev/">
-<meta property="og:image" content="https://repline.pages.dev/img/og.jpg">
+<meta property="og:image" content="https://repline.pages.dev/img/og.jpg?v=151">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
