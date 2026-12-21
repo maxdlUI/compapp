@@ -32,6 +32,8 @@ Daily Fortnite training: pick a routine, play set by set with timers, map codes 
 - **Music** (`#music`, free, sidebar under In game since 1.51.0): MP3 folder on PC, own playlists, player bar, ducking; overlay song line; hotkeys. Web: Chrome/Edge only.
 - **Phone remote** (`#remote`, free): control a PC routine from the phone (6-digit code/QR, `remote_*`).
 - **Stats, Aim** (`#aim`, KovaaK's results from Windows app), **Friends**, **News** (`#news`, `news_posts`), **Get the app** (`#get`, "Send it to my PC"), **Plans**, **Insights** (`#insights`, dev only: funnel, events, verdicts), **TV** (`/tv/`, owner only, key in `private.app_keys`, never share).
+- **Web pixel lock** (`pxLock()` in index.html, SVG filters `#rl-px*`, Safari blur): Windows-only features on the web (Game Mode, Focus Tunnel, Aim example curve, overlay settings) are pixelated with a "Windows app" card.
+- **OBS overlay** (`obs/index.html` → https://repline.pages.dev/obs/, website only): Browser source 1920x1080, transparent; lower third cycles brand/map code/ranks/Discord/creator/now, session card with timer. Params `code name creator now slides sec rest pos top look bg`.
 - **Invite**: friend signs up via link + first routine → 7 days Standard for both; 3 friends on 3 days → +1 month Standard.
 - Removed on purpose (don't bring back): Map tab, drops/cosmetics, streaks/badges, Free/Competitive Play, Fortnite stats, teaser, winter snow/snowman/easter eggs (owner 19 Dec 2026).
 
