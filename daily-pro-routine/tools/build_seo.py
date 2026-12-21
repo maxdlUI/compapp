@@ -67,15 +67,16 @@ MAP_NAMES = {"2424-4344-7824": ("Raider464's Mechanics V5", "One map for everyth
 TYPE = {"aim": "Aim", "mech": "Mechanics", "fight": "Fights", "live": "Live games", "review": "Review", "rest": "Break", "prep": "Prep"}
 
 CSS = """
-:root{color-scheme:dark;--bg:#000;--card:#111113;--line:#28282b;--text:#f5f5f7;--dim:#a1a1a6;--blue:#a0a0a0;--link:#c0c0c0}
+/* Smoked Glass look (1.54.0): navy night, glass cards, gold for the one main button */
+:root{color-scheme:dark;--bg:#0b1528;--card:linear-gradient(122deg,#282a3096,#12141ba8 52%,#0b0e16b3);--rim:#ffffff47;--line:#ffffff21;--text:#f5f6fa;--dim:#a8a9b5;--gold:linear-gradient(180deg,#ffdf7b,#ffc33b 50%,#e8a51a);--link:#ffcf61}
 *{box-sizing:border-box}html{background:var(--bg)}
 @font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(/vendor/barlow-400.woff2) format("woff2")}
 @font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(/vendor/barlow-600.woff2) format("woff2")}
 @font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(/vendor/barlow-700.woff2) format("woff2")}
-body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 Barlow,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:radial-gradient(ellipse 90% 60% at 80% -10%,#1f3a5c88,transparent 70%),radial-gradient(ellipse 70% 50% at 0 0,#3a2f5c44,transparent 70%),linear-gradient(180deg,#0b1528,#070b14 60%) fixed,var(--bg);color:var(--text);font:17px/1.5 Barlow,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:880px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
-header{border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+header{border-bottom:1px solid var(--line);background:#0a0f1ad9;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);position:sticky;top:0;z-index:5}header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
 .brand{display:flex;align-items:center;gap:8px;color:var(--text);font-weight:600}.brand img{width:26px;height:26px;border-radius:7px}
 nav{white-space:nowrap}nav a{color:var(--dim);margin-left:18px;font-size:15px}
 @media(max-width:520px){nav a{margin-left:14px;font-size:14px}nav a:last-child{display:none}}
@@ -83,10 +84,10 @@ h1{font-size:clamp(32px,6vw,52px);line-height:1.08;letter-spacing:-.02em;margin:
 h2{font-size:clamp(24px,4vw,32px);letter-spacing:-.01em;margin:44px 0 12px}
 h3{font-size:19px;margin:0}
 .lead{font-size:clamp(18px,2.4vw,21px);color:var(--dim);max-width:720px}
-.cta{display:inline-block;background:var(--blue);color:#fff;border-radius:980px;padding:12px 22px;font-weight:600;margin:18px 0 6px}
-.cta:hover{text-decoration:none;background:#a7a7a7}
+.cta{display:inline-block;background:var(--gold);color:#17191f;box-shadow:inset 0 1px 1px #fff7ba,0 5px 16px #f4ad1524;border-radius:980px;padding:12px 22px;font-weight:600;margin:18px 0 6px}
+.cta:hover{text-decoration:none;filter:brightness(1.06)}
 .muted{color:var(--dim);font-size:15px}
-.len{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0}
+.len{background:var(--card);border:0;box-shadow:inset 0 1px var(--rim),inset 0 0 0 1px var(--line),0 8px 26px #05081133;border-radius:18px;padding:20px;margin:16px 0}
 .len-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
 ol{margin:0;padding:0;list-style:none;counter-reset:s}
 ol li{counter-increment:s;display:grid;grid-template-columns:28px 1fr auto;gap:4px 10px;padding:12px 0;border-top:1px solid var(--line)}
@@ -94,11 +95,11 @@ ol li:before{content:counter(s);color:var(--dim);font-variant-numeric:tabular-nu
 .set-name{font-weight:600}.set-min{color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
 .set-hint{grid-column:2/4;color:var(--dim);font-size:15px}
 .code{grid-column:2/4;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
-code{font:15px ui-monospace,"SF Mono",Menlo,Consolas,monospace;background:#1d1d1f;border:1px solid var(--line);border-radius:8px;padding:3px 8px;user-select:all}
+code{font:15px ui-monospace,"SF Mono",Menlo,Consolas,monospace;background:#30323bcc;border:1px solid var(--line);border-radius:8px;padding:3px 8px;user-select:all;overflow-wrap:anywhere;min-width:0}
 button.copy{background:none;border:1px solid var(--line);color:var(--link);border-radius:8px;padding:3px 10px;font:inherit;font-size:14px;cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:16px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#1d1d1f}
+.card{background:var(--card);border:0;box-shadow:inset 0 1px var(--rim),inset 0 0 0 1px var(--line),0 8px 26px #05081133;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#17191f}
 .card .in{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
 .card a.stretch{color:inherit}.card a.stretch:hover{text-decoration:none}
 .faq dt{font-weight:600;margin-top:18px}.faq dd{margin:6px 0 0;color:var(--dim)}
@@ -120,7 +121,7 @@ def page(path, title, desc, body, ld=None, img="/img/og.jpg?v=151"):
 <title>%(t)s</title>
 <meta name="description" content="%(d)s">
 <link rel="canonical" href="%(u)s">
-<meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b1528"><meta name="color-scheme" content="dark">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Repline">
 <meta property="og:title" content="%(t)s"><meta property="og:description" content="%(d)s">

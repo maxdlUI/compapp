@@ -4939,7 +4939,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.53.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.54.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -5082,6 +5082,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   // Appearance is local to this browser or Windows installation, including guests.
   function setAppearance(value) {
     document.body.dataset.look = value === "obsidian" ? "obsidian" : "smoked";
+    // the Windows in-game overlay follows the same look (1.54.0)
+    try { if (window.replineDesktop && replineDesktop.overlay && replineDesktop.overlay.set) replineDesktop.overlay.set({ look: document.body.dataset.look }).catch(() => {}); } catch (e) {}
   }
   setAppearance(store.get("rl.appearance", "smoked"));
   function appearanceHTML() {
@@ -5718,7 +5720,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     ALERT_ANIMS.forEach(([id]) => st.classList.remove("fin-" + id)); st.classList.remove("flash"); st.querySelectorAll(".sdot").forEach((d) => d.remove());
     void st.offsetWidth; st.classList.add("flash", "fin-" + a);
     if (a === "confetti" && anim()) {
-      const cols = ["#30d158", "#d8d8d8", "#c1c1c1", "#bcbcbc", "#ffd60a", "#f5f5f7"];
+      const cols = ["#30d158", "#ffc23a", "#ffdf7b", "#c3c8d2", "#30d158", "#f5f6fa"];
       for (let i = 0; i < 28; i++) { const d = document.createElement("i"), g = Math.random() * Math.PI * 2, r = 90 + Math.random() * 170; d.className = "sdot"; d.style.background = cols[i % cols.length]; d.style.setProperty("--dx", `${Math.cos(g) * r}px`); d.style.setProperty("--dy", `${Math.sin(g) * r}px`); d.style.animationDelay = `${Math.random() * .08}s`; st.appendChild(d); }
     }
     clearTimeout(finT); finT = setTimeout(() => { st.classList.remove("fin-" + a); st.querySelectorAll(".sdot").forEach((d) => d.remove()); }, 1700);
@@ -7773,9 +7775,9 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     pre = pre || "ap";
     const svg = $(pre + "-ring"); if (!svg) return;
     const R2 = 27, C2 = 2 * Math.PI * R2, segs = [12, 6, 5, 7], tot = 30; let off = 0, h = "";
-    segs.forEach((w, i) => { const len = w / tot * C2 - 2.2; h += `<circle class="trk" cx="32" cy="32" r="${R2}" stroke="#c1c1c1" stroke-width="5" stroke-dasharray="${len} ${C2}" stroke-dashoffset="${-off}"></circle><circle class="fil" cx="32" cy="32" r="${R2}" stroke="#c1c1c1" stroke-width="5" stroke-dasharray="${i < 2 ? len : 0} ${C2}" stroke-dashoffset="${-off}"></circle>`; off += len + 2.2; });
+    segs.forEach((w, i) => { const len = w / tot * C2 - 2.2; h += `<circle class="trk" cx="32" cy="32" r="${R2}" stroke="#ffc23a" stroke-width="5" stroke-dasharray="${len} ${C2}" stroke-dashoffset="${-off}"></circle><circle class="fil" cx="32" cy="32" r="${R2}" stroke="#ffc23a" stroke-width="5" stroke-dasharray="${i < 2 ? len : 0} ${C2}" stroke-dashoffset="${-off}"></circle>`; off += len + 2.2; });
     svg.innerHTML = h;
-    $(pre + "-bar").innerHTML = segs.map((w, i) => `<i style="flex:${w};--c:#c1c1c1;--f:${i < 2 ? 1 : 0}"></i>`).join("");
+    $(pre + "-bar").innerHTML = segs.map((w, i) => `<i style="flex:${w};--c:#ffc23a;--f:${i < 2 ? 1 : 0}"></i>`).join("");
   }
   function playMini(withSound) {
     const el = $("ap"); if (!el) return;
@@ -7783,7 +7785,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     ALERT_ANIMS.forEach(([id]) => el.classList.remove("a-" + id)); $("ap-fx").innerHTML = "";
     void el.offsetWidth; el.classList.add("a-" + a);
     if (a === "confetti") {
-      const cols = ["#30d158", "#d8d8d8", "#c1c1c1", "#bcbcbc", "#ffd60a", "#f5f5f7"];
+      const cols = ["#30d158", "#ffc23a", "#ffdf7b", "#c3c8d2", "#30d158", "#f5f6fa"];
       for (let i = 0; i < 22; i++) { const d = document.createElement("i"), g = Math.random() * Math.PI * 2, r = 14 + Math.random() * 30; d.className = "dot"; d.style.background = cols[i % cols.length]; d.style.setProperty("--dx", `${Math.cos(g) * r}cqw`); d.style.setProperty("--dy", `${Math.sin(g) * r * .5}cqw`); $("ap-fx").appendChild(d); }
     }
     if (withSound && settings.sound) playAlert(aSnd());
@@ -8052,7 +8054,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       [3, 2, 1].forEach((n, i) => setTimeout(() => { $("tz-clock").textContent = "0:0" + n; }, i * 900));
       setTimeout(() => {
         el.classList.remove("warn"); void el.offsetWidth; el.classList.add("done", "a-" + a[0]);
-        if (a[0] === "confetti") { const cols = ["#30d158", "#d8d8d8", "#c1c1c1", "#bcbcbc", "#ffd60a", "#f5f5f7"]; for (let i = 0; i < 22; i++) { const d = document.createElement("i"), g = Math.random() * Math.PI * 2, r = 14 + Math.random() * 30; d.className = "dot"; d.style.background = cols[i % cols.length]; d.style.setProperty("--dx", `${Math.cos(g) * r}cqw`); d.style.setProperty("--dy", `${Math.sin(g) * r * .5}cqw`); $("tz-fx").appendChild(d); } }
+        if (a[0] === "confetti") { const cols = ["#30d158", "#ffc23a", "#ffdf7b", "#c3c8d2", "#30d158", "#f5f6fa"]; for (let i = 0; i < 22; i++) { const d = document.createElement("i"), g = Math.random() * Math.PI * 2, r = 14 + Math.random() * 30; d.className = "dot"; d.style.background = cols[i % cols.length]; d.style.setProperty("--dx", `${Math.cos(g) * r}cqw`); d.style.setProperty("--dy", `${Math.sin(g) * r * .5}cqw`); $("tz-fx").appendChild(d); } }
         $("tz-chip").innerHTML = "<i></i>Set done"; $("tz-name").textContent = "→ Freebuild · 90%"; $("tz-next").textContent = "Ctrl+Shift+N to start"; $("tz-clock").textContent = "Done"; $("tz-sub").textContent = "next set";
         $("tz-cap").textContent = "Finish animation: " + a[1];
       }, 2700);
@@ -10855,6 +10857,17 @@ body[data-look] #resume-bar{border-color:var(--line)}
 #rlprofile b{max-width:96px}
 @media(max-width:1150px){.rlhead .rlscore{display:none}}
 @media(max-width:810px){.rlhead .rlsearch{width:140px}.rlhead #rlprofile b{max-width:60px}}
+/* 1.54.0: overlay previews (landing, Overlay & sound) and the hero capsule match the in-game overlay's new look */
+.ov{--sc:#ffc23a}
+.ov .ovc{background:linear-gradient(122deg,rgba(44,47,56,.9),rgba(20,23,31,.92) 52%,rgba(12,15,24,.94));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.13)}
+.ov :is(.ring b small,.chip,.next,.time span){color:#a8a9b5}
+.ov .bar i{background:rgba(255,255,255,.12)}
+body[data-look=obsidian] .ov .ovc{background:radial-gradient(ellipse 75% 110% at 0 0,rgba(234,183,90,.12),transparent 76%),linear-gradient(135deg,rgba(23,22,25,.95),rgba(14,14,16,.95) 77%,rgba(27,23,18,.94));box-shadow:inset 0 1px 0 rgba(249,211,140,.34),inset 0 0 0 1px rgba(255,211,140,.16)}
+body[data-look=obsidian] .ov:not(.done) .time b{color:#ffd27a}
+.vh-cap{background:linear-gradient(122deg,rgba(44,47,56,.88),rgba(14,17,26,.92));border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.13),0 10px 30px #05081155}
+.vh-ring{border-color:rgba(255,255,255,.16);border-top-color:#ffc23a;border-right-color:#ffc23a}
+.vh-m em,.vh-t small{color:#a8a9b5}
+body[data-look=obsidian] .vh-cap{background:radial-gradient(ellipse 75% 110% at 0 0,rgba(234,183,90,.12),transparent 76%),linear-gradient(135deg,rgba(23,22,25,.95),rgba(14,14,16,.95));box-shadow:inset 0 1px 0 rgba(249,211,140,.34),inset 0 0 0 1px rgba(255,211,140,.16),0 10px 30px #0006}
 @media(prefers-reduced-transparency:reduce){body[data-look=smoked]{--panel:linear-gradient(130deg,#232933,#161920);--glass:none}}
 </style>
 <style id="v151">

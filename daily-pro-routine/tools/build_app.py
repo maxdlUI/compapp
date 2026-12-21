@@ -21,7 +21,7 @@ HEAD_TOP = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#0b1528">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://repline.pages.dev/">
 <meta property="og:type" content="website">
@@ -47,9 +47,9 @@ img { max-width: 100%; }
 [hidden] { display: none !important; }
 @media (hover: hover) and (pointer: fine) {
   ::-webkit-scrollbar { width: 10px; height: 10px; }
-  ::-webkit-scrollbar-track { background: #000; }
-  ::-webkit-scrollbar-thumb { background: #333336; border-radius: 99px; border: 2px solid #000; }
-  ::-webkit-scrollbar-thumb:hover { background: #48484a; }
+  ::-webkit-scrollbar-track { background: #0b1528; }
+  ::-webkit-scrollbar-thumb { background: #ffffff2e; border-radius: 99px; border: 2px solid #0b1528; }
+  ::-webkit-scrollbar-thumb:hover { background: #ffffff4d; }
 }
 </style>
 """
@@ -76,8 +76,8 @@ manifest = {
     "scope": "./",
     "display": "standalone",
     "orientation": "any",
-    "background_color": "#000000",
-    "theme_color": "#000000",
+    "background_color": "#0b1528",
+    "theme_color": "#0b1528",
     "categories": ["games", "sports", "productivity"],
     "icons": [
         {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
