@@ -1195,6 +1195,41 @@ textarea.st-in { resize: vertical; min-height: 64px; }
 .mind .bars div:nth-child(3) span,.mind .bars div:nth-child(4) span{background:var(--m-in)}
 .mind .bars div:nth-child(1) span{background:var(--m-out)}
 
+/* ---------- Crosshair + Game Mode (1.50.0) ---------- */
+#v-cue .xh { grid-column: 1 / -1; gap: 14px; }
+#v-cue .xh-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+#v-cue .xh-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; }
+@media (max-width: 820px) { #v-cue .xh-grid { grid-template-columns: minmax(0, 1fr); } }
+#v-cue .xh-stagebox, #v-cue .xh-ed { display: grid; gap: 10px; align-content: start; min-width: 0; }
+#v-cue .xh-stage { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: radial-gradient(120% 80% at 50% 115%, #3d4a33 0 38%, transparent 39%), linear-gradient(180deg, #5d7891 0%, #8fa7b9 52%, #6f7f5f 53%, #46523d 100%); }
+#v-cue .xh-stage::before { content: ""; position: absolute; left: 58%; top: 30%; width: 16%; height: 38%; background: linear-gradient(90deg, #8a6d4f, #6d553d); box-shadow: -170px 34px 0 -6px #74624f; border-radius: 2px; }
+#v-cue .xh-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#v-cue .xh-hud { position: absolute; left: 10px; bottom: 10px; display: flex; gap: 6px; }
+#v-cue .xh-hud span { font-size: 12px; font-weight: 600; background: rgba(0,0,0,.55); color: #f5f5f7; padding: 4px 9px; border-radius: 999px; }
+#v-cue .xh-presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
+#v-cue .xh-pr { border: 0; background: var(--graphite); color: var(--porcelain); border-radius: 12px; padding: 6px 4px 8px; display: grid; gap: 4px; justify-items: center; font-size: 12px; cursor: pointer; }
+#v-cue .xh-pr canvas { width: 46px; height: 46px; }
+#v-cue .xh-pr:hover { box-shadow: inset 0 0 0 1px var(--slate); }
+#v-cue .xh-colors { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+#v-cue .xh-sw { width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+#v-cue .xh-sw[aria-pressed="true"] { outline: 2px solid var(--porcelain); outline-offset: 2px; }
+#v-cue .xh-colors input { width: 44px; height: 34px; border: 0; background: none; padding: 0; cursor: pointer; }
+#v-cue .xh-sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 10px 16px; }
+#v-cue .xh-sub { font-size: 17px; margin-top: 6px; }
+#v-cue .xh-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+#v-cue .xh-slot { background: var(--graphite); border-radius: 14px; padding: 10px; display: grid; grid-template-columns: auto 40px; justify-content: space-between; gap: 8px; align-items: center; }
+#v-cue .xh-slot select { grid-column: 1 / -1; }
+#v-cue .xh-slot.on { box-shadow: inset 0 0 0 2px var(--porcelain); }
+#v-cue .xh-slot .fc-chip { min-height: 34px; padding: 0 11px; font-weight: 700; }
+#v-cue .xh-slot select { min-width: 0; width: 100%; font: inherit; font-size: 14px; color: var(--porcelain); background: var(--steel); border: 0; border-radius: 10px; padding: 7px 8px; }
+#v-cue .xh-slot canvas { width: 40px; height: 40px; }
+#v-cue .xh-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px; align-items: end; }
+#v-cue .xh-hide { display: grid; gap: 6px; justify-items: start; }
+#v-cue .gm { grid-column: 1 / -1; gap: 12px; }
+#v-cue .gm-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 8px; }
+#v-cue .gm-list li { background: var(--graphite); border-radius: 12px; padding: 12px 14px; display: grid; gap: 2px; }
+#v-cue .gm .pill { justify-self: start; }
+
 /* ---------- Focus Cue (#cue) ---------- */
 #v-cue .fc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px; }
 #v-cue .fc-hub { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
@@ -2434,12 +2469,71 @@ html.tb-full #tbar { display: none; } html.tb-full body { padding-top: 0; } html
 
 <main class="view wrap flowv" data-view="cue" id="v-cue" hidden>
   <button class="back" type="button" data-go="">Home</button>
-  <div class="vhead"><div><h1 class="d-l">In-game Tools.</h1><p class="lead">Three tools against tunnel vision. Switch them on here and they run while your routine runs, or start a session for free play.</p></div></div>
+  <div class="vhead"><div><h1 class="d-l">In-game Tools.</h1><p class="lead">Your crosshair, Game Mode and three tools against tunnel vision. Crosshair and Game Mode run whenever they are on. The focus tools run with your routine, or in a session for free play.</p></div></div>
   <div class="fc">
     <section class="fc-hub" aria-label="Tools">
       <div class="fc-tool"><div><b>Focus Cue</b><span class="tiny">One focus, called out in game</span></div><button class="fc-sw" type="button" role="switch" id="fc-sw-cue" aria-label="Focus Cue"></button></div>
       <div class="fc-tool"><div><b>Focus Tunnel</b><span class="tiny" id="fc-tu-sub">Darker edges, eyes on the crosshair</span></div><button class="fc-sw" type="button" role="switch" id="fc-sw-tunnel" aria-label="Focus Tunnel"></button></div>
       <div class="fc-tool"><div><b>Look Around</b><span class="tiny">“Check left”, “Behind you”, “Minimap”</span></div><button class="fc-sw" type="button" role="switch" id="fc-sw-look" aria-label="Look Around"></button></div>
+      <div class="fc-tool"><div><b>Crosshair</b><span class="tiny" id="xh-sub">Your crosshair per weapon slot</span></div><button class="fc-sw" type="button" role="switch" id="fc-sw-xh" aria-label="Crosshair"></button></div>
+      <div class="fc-tool"><div><b>Game Mode</b><span class="tiny" id="gm-sub">No more tabbing out by accident</span></div><button class="fc-sw" type="button" role="switch" id="fc-sw-gm" aria-label="Game Mode"></button></div>
+    </section>
+
+    <section class="c-card xh" aria-labelledby="xh-h" id="crosshair">
+      <div class="xh-head"><b id="xh-h" class="fc-h">Crosshair</b><span class="tiny" id="xh-state"></span></div>
+      <p class="small" style="margin:0;color:#c7c7cc">Your own crosshair on top of Fortnite, a different one per weapon slot. Free for everyone, also after Free Pro.</p>
+      <div class="xh-grid">
+        <div class="xh-stagebox">
+          <div class="xh-stage" id="xh-stage"><canvas id="xh-cv" aria-label="Crosshair preview"></canvas>
+            <div class="xh-hud"><span id="xh-hud-slot">Slot 1</span><span id="xh-hud-name"></span></div></div>
+          <div class="fc-chips">
+            <button class="fc-chip" type="button" id="xh-zoom" aria-pressed="false">Zoom 4×</button>
+            <button class="fc-chip" type="button" id="xh-undo">Undo</button>
+            <button class="fc-chip" type="button" id="xh-test" hidden>Show on my screen</button>
+          </div>
+          <span class="tiny">Preview at 1080p size. Sizes are screen pixels.</span>
+        </div>
+        <div class="xh-ed">
+          <span class="tiny">My crosshairs</span>
+          <div class="fc-chips" id="xh-mine" role="group" aria-label="My crosshairs"></div>
+          <label class="tiny" for="xh-name">Name</label>
+          <input id="xh-name" type="text" maxlength="20" class="fc-in">
+          <span class="tiny">Start from a preset</span>
+          <div class="xh-presets" id="xh-presets"></div>
+          <span class="tiny">Style</span>
+          <div class="fc-chips" id="xh-styles" role="group" aria-label="Style"></div>
+          <span class="tiny">Colour</span>
+          <div class="xh-colors" id="xh-colors"></div>
+          <div id="xh-sliders" class="xh-sliders"></div>
+          <div class="fc-chips"><button class="fc-chip" type="button" id="xh-ol" aria-pressed="true">Black outline</button></div>
+        </div>
+      </div>
+      <b class="xh-sub">Weapon slots</b>
+      <p class="small" style="margin:0;color:#c7c7cc">Press a slot key in game and its crosshair shows. Pick “No crosshair” to hide it on that slot, for example on your pickaxe or building.</p>
+      <div class="xh-slots" id="xh-slots"></div>
+      <div class="xh-row">
+        <div class="xh-hide"><span class="tiny">Hide or show all</span><button class="fc-chip" type="button" id="xh-hidekey"></button></div>
+        <div class="fc-sl"><label for="xh-x">Move left / right <b id="xh-x-v"></b></label><input id="xh-x" type="range" min="-40" max="40"></div>
+        <div class="fc-sl"><label for="xh-y">Move up / down <b id="xh-y-v"></b></label><input id="xh-y" type="range" min="-40" max="40"></div>
+      </div>
+      <span class="tiny" id="xh-msg" aria-live="polite"></span>
+      <span class="tiny">Shows only while Fortnite is in front, in Windowed Fullscreen (not in Fullscreen). Repline draws on top of your screen and never touches the game. Check your tournament's rules before you use it there.</span>
+    </section>
+
+    <section class="c-card gm" aria-labelledby="gm-h">
+      <div class="xh-head"><b id="gm-h" class="fc-h">Game Mode</b><span class="tiny" id="gm-state"></span></div>
+      <p class="small" style="margin:0;color:#c7c7cc">Stops the keys that throw you out of the game by accident. Only while Fortnite is in front.</p>
+      <ul class="gm-list">
+        <li><b>Windows key</b><span class="tiny">Stopped. Tap it twice quickly if you really need it.</span></li>
+        <li><b>Alt+Tab, Alt+Esc</b><span class="tiny">Stopped.</span></li>
+        <li><b>Ctrl+Esc</b><span class="tiny">Stopped (opens Start).</span></li>
+        <li><b>Ctrl+Alt+Del</b><span class="tiny">Always works.</span></li>
+      </ul>
+      <div class="fc-chips"><button class="fc-chip" type="button" id="gm-clip" aria-pressed="false">Keep the mouse on the game screen</button></div>
+      <span class="tiny" id="gm-key"></span>
+      <span class="tiny" id="gm-msg" aria-live="polite"></span>
+      <span class="tiny">Also helps: Windows Settings → System → Notifications → Turn on do not disturb automatically → When playing a game.</span>
+      <a class="pill" href="#get" id="gm-get" hidden>Get the Windows app</a>
     </section>
 
     <section class="c-card fc-live" aria-label="Session">
@@ -2588,7 +2682,7 @@ html.tb-full #tbar { display: none; } html.tb-full body { padding-top: 0; } html
     </a>
     <a class="mo-t mo-tools mo-w3" href="#cue">
       <span class="mo-art" aria-hidden="true"><i class="mo-hill"></i><i class="mo-hill mo-h2"></i><i class="mo-ground"></i><i class="mo-wall"></i><i class="mo-tun"></i><i class="mo-cross"></i><i class="mo-word">SLOW</i></span>
-      <b>In-game Tools</b><span>Focus Cue, Focus Tunnel, Look Around.</span>
+      <b>In-game Tools</b><span>Crosshair, Game Mode, Focus Cue, Focus Tunnel, Look Around.</span>
     </a>
     <a class="mo-t mo-music mo-w3" href="#music">
       <span class="mo-np"><span id="mo-song">Your MP3s</span><span id="mo-songb"></span></span>
@@ -3804,6 +3898,199 @@ watch = setInterval(tick, 2000);
 setTimeout(syncTunnel, 1500);
 })();
 </script>
+<script>
+/* ---------- Crosshair + Game Mode (1.50.0, In-game Tools) ----------
+   Crosshair: free for everyone. Up to 8 own crosshairs, each slot key (1–6 by default) shows one or none, a hide key
+   toggles all. Saved in settings.crosshair (synced with the account). The Windows app draws it in a click-through window
+   while Fortnite is in front (DESK.crosshair). Game Mode: Windows app only, settings.gameMode, DESK.gamemode. */
+(function () {
+const $ = (id) => document.getElementById(id);
+const DESK = window.replineDesktop || null;
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const COLORS = ["#00ff66", "#00f0ff", "#ffffff", "#ff2bd6", "#ffe600", "#ff3b3b", "#000000"];
+const STYLES = [["cross", "Cross"], ["t", "T"], ["dot", "Dot"], ["circle", "Circle"], ["circlecross", "Circle + cross"], ["chevron", "Chevron"]];
+const SL = [["len", "Length", 0, 40], ["thick", "Thickness", 1, 10], ["gap", "Gap", 0, 30], ["dot", "Centre dot", 0, 8], ["olw", "Outline", 1, 4], ["op", "Opacity", 20, 100], ["rot", "Rotation", 0, 45]];
+const BASE = { style: "cross", color: "#00ff66", len: 9, thick: 2, gap: 4, dot: 0, ol: true, olw: 1, op: 100, rot: 0 };
+const PRESETS = [["Classic", {}], ["Pro dot", { style: "dot", dot: 3, color: "#00f0ff" }], ["Tight", { len: 6, gap: 2, thick: 2, color: "#ffffff" }], ["Pink", { color: "#ff2bd6", len: 7, gap: 3 }],
+  ["T-shape", { style: "t", color: "#ffe600", len: 10, gap: 3 }], ["Circle", { style: "circle", len: 12, thick: 2, color: "#ffffff" }], ["Circle + cross", { style: "circlecross", len: 14, gap: 6, color: "#00ff66" }],
+  ["Chevron", { style: "chevron", len: 10, thick: 3, color: "#ff3b3b" }], ["Big gap", { len: 12, gap: 12, thick: 3, color: "#00f0ff" }], ["Tiny dot", { style: "dot", dot: 2, ol: false, color: "#ff3b3b" }],
+  ["X", { rot: 45, len: 8, gap: 3, color: "#ffffff" }], ["Cross + dot", { dot: 2, len: 8, gap: 5, color: "#ffe600" }]].map(([n, o]) => [n, Object.assign({}, BASE, o)]);
+const DIGIT = (n) => ({ id: "k" + (n + 1), name: String(n) }); // uiohook: key "1" = 2 … "6" = 7
+function fresh() {
+  return { on: false, list: [{ id: "a", name: "Main", c: Object.assign({}, PRESETS[0][1]) }, { id: "b", name: "Pro dot", c: Object.assign({}, PRESETS[1][1]) }],
+    sel: "a", start: "a", slots: [1, 2, 3, 4, 5, 6].map((n) => ({ key: DIGIT(n), xh: "a" })), hide: { id: "k66", name: "F8" }, x: 0, y: 0 };
+}
+const S = () => window.RL && RL.settings;
+function cfg() {
+  const s = S(); if (!s) return fresh();
+  let c = s.crosshair;
+  if (!c || !Array.isArray(c.list) || !c.list.length) c = s.crosshair = fresh();
+  if (!c.list.some((x) => x.id === c.sel)) c.sel = c.list[0].id;
+  return c;
+}
+const gm = () => { const s = S(); return Object.assign({ on: false, clip: false }, (s && s.gameMode) || {}); };
+function save() { if (window.RL) RL.saveSettings(); push(); }
+const byId = (id) => cfg().list.find((x) => x.id === id) || null;
+const cur = () => byId(cfg().sel);
+let hist = [], zoom = false, slotSel = 0, gmLive = null, bound = false;
+
+function draw(ctx, c, cx, cy, s) {
+  if (!c) return;
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(c.rot * Math.PI / 180); ctx.globalAlpha = c.op / 100;
+  const L = c.len * s, T = c.thick * s, G = c.gap * s, O = c.ol ? c.olw * s : 0;
+  const rect = (x, y, w, h) => { if (O) { ctx.fillStyle = "#000"; ctx.fillRect(x - O, y - O, w + 2 * O, h + 2 * O); } };
+  const fill = (x, y, w, h) => { ctx.fillStyle = c.color; ctx.fillRect(x, y, w, h); };
+  const bars = [];
+  if (c.style === "cross" || c.style === "t" || c.style === "circlecross") { bars.push([-T / 2, G, T, L], [-G - L, -T / 2, L, T], [G, -T / 2, L, T]); if (c.style !== "t") bars.push([-T / 2, -G - L, T, L]); }
+  bars.forEach((b) => rect(...b));
+  if (c.style === "circle" || c.style === "circlecross") {
+    const r = (c.style === "circle" ? c.len : c.gap + c.len / 2) * s;
+    if (O) { ctx.strokeStyle = "#000"; ctx.lineWidth = T + 2 * O; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.stroke(); }
+    ctx.lineWidth = T; ctx.strokeStyle = c.color; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.stroke();
+  }
+  if (c.style === "chevron") {
+    ctx.lineJoin = "miter";
+    const p = () => { ctx.beginPath(); ctx.moveTo(-L, G + L); ctx.lineTo(0, G); ctx.lineTo(L, G + L); };
+    if (O) { ctx.strokeStyle = "#000"; ctx.lineWidth = T + 2 * O; p(); ctx.stroke(); }
+    ctx.strokeStyle = c.color; ctx.lineWidth = T; p(); ctx.stroke();
+  }
+  bars.forEach((b) => fill(...b));
+  const d = c.style === "dot" ? Math.max(c.dot, 1) : c.dot;
+  if (d) { const r = d * s; if (O) { ctx.fillStyle = "#000"; ctx.beginPath(); ctx.arc(0, 0, r + O, 0, 7); ctx.fill(); } ctx.fillStyle = c.color; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); }
+  ctx.restore();
+}
+function thumb(cv, c) {
+  const w = (cv.clientWidth || 46) * 2; cv.width = cv.height = w;
+  const ctx = cv.getContext("2d"); ctx.clearRect(0, 0, w, w);
+  if (!c) { ctx.strokeStyle = "rgba(255,255,255,.45)"; ctx.lineWidth = w / 22; ctx.beginPath(); ctx.arc(w / 2, w / 2, w / 4, 0, 7); ctx.moveTo(w * .32, w * .68); ctx.lineTo(w * .68, w * .32); ctx.stroke(); return; }
+  draw(ctx, c, w / 2, w / 2, w / 60);
+}
+function stage() {
+  const cv = $("xh-cv"); if (!cv) return;
+  const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+  const ctx = cv.getContext("2d"); ctx.clearRect(0, 0, cv.width, cv.height);
+  const C = cfg(), sl = C.slots[slotSel], w = sl ? byId(sl.xh) : cur(), c = w ? w.c : null;
+  const s = (cv.width / 1920) * (zoom ? 4 : 1);
+  if (zoom) { ctx.fillStyle = "rgba(0,0,0,.45)"; ctx.fillRect(0, 0, cv.width, cv.height); }
+  draw(ctx, c, cv.width / 2 + C.x * s, cv.height / 2 + C.y * s, Math.max(s, 0.6));
+  $("xh-hud-slot").textContent = sl ? "Slot " + sl.key.name : "";
+  $("xh-hud-name").textContent = w ? w.name : "No crosshair";
+}
+function paintEditor() {
+  const C = cfg(), c = cur(); if (!c) return;
+  $("xh-mine").innerHTML = C.list.map((x) => `<button class="fc-chip" type="button" data-mine="${esc(x.id)}" aria-pressed="${x.id === C.sel}">${esc(x.name)}</button>`).join("") +
+    (C.list.length < 8 ? `<button class="fc-chip" type="button" id="xh-add">+ New</button>` : "") + (C.list.length > 1 ? `<button class="fc-chip" type="button" id="xh-del">Delete</button>` : "");
+  if (document.activeElement !== $("xh-name")) $("xh-name").value = c.name;
+  $("xh-styles").innerHTML = STYLES.map(([k, n]) => `<button class="fc-chip" type="button" data-st="${k}" aria-pressed="${c.c.style === k}">${n}</button>`).join("");
+  $("xh-colors").innerHTML = COLORS.map((k) => `<button class="xh-sw" type="button" data-co="${k}" aria-label="Colour ${k}" aria-pressed="${c.c.color === k}" style="background:${k}"></button>`).join("") +
+    `<input type="color" id="xh-pick" value="${esc(c.c.color)}" aria-label="Own colour">`;
+  $("xh-sliders").innerHTML = SL.map(([k, n, a, b]) => `<div class="fc-sl"><label for="xh-r-${k}">${n} <b id="xh-o-${k}">${c.c[k]}</b></label><input id="xh-r-${k}" type="range" min="${a}" max="${b}" value="${c.c[k]}" data-sl="${k}"></div>`).join("");
+  $("xh-ol").setAttribute("aria-pressed", String(!!c.c.ol));
+  $("xh-r-olw").disabled = !c.c.ol;
+}
+function paintSlots() {
+  const C = cfg();
+  const opts = (v) => `<option value="none"${v === "none" ? " selected" : ""}>No crosshair</option>` + C.list.map((x) => `<option value="${esc(x.id)}"${x.id === v ? " selected" : ""}>${esc(x.name)}</option>`).join("");
+  $("xh-slots").innerHTML = C.slots.map((s, i) => `<div class="xh-slot${i === slotSel ? " on" : ""}" data-slot="${i}"><button class="fc-chip" type="button" data-skey="${i}" aria-label="Key for slot ${i + 1}">${esc(s.key.name)}</button><select data-ssel="${i}" aria-label="Crosshair for slot ${i + 1}">${opts(byId(s.xh) ? s.xh : "none")}</select><canvas data-sth="${i}"></canvas></div>`).join("");
+  $("xh-slots").querySelectorAll("[data-sth]").forEach((cv) => { const w = byId(C.slots[+cv.dataset.sth].xh); thumb(cv, w ? w.c : null); });
+  $("xh-hidekey").textContent = C.hide ? C.hide.name : "Set key";
+  $("xh-x").value = C.x; $("xh-y").value = C.y;
+  $("xh-x-v").textContent = (C.x > 0 ? "+" : "") + C.x + " px"; $("xh-y-v").textContent = (C.y > 0 ? "+" : "") + C.y + " px";
+}
+function paintTop() {
+  const C = cfg(), G = gm(), L = gmLive;
+  const sw = (id, v, dis) => { const b = $(id); if (!b) return; b.setAttribute("aria-checked", String(!!v)); b.disabled = !!dis; };
+  sw("fc-sw-xh", C.on); sw("fc-sw-gm", G.on, !DESK);
+  if ($("xh-state")) $("xh-state").textContent = C.on ? (DESK ? "On · shows when Fortnite is in front" : "On · shows in the Windows app") : "Off";
+  if ($("xh-sub")) $("xh-sub").textContent = DESK ? "Your crosshair per weapon slot" : "Edit here, it shows in the Windows app";
+  if ($("gm-sub")) $("gm-sub").textContent = DESK ? "No more tabbing out by accident" : "Windows app only";
+  if ($("gm-get")) $("gm-get").hidden = !!DESK;
+  $("xh-test").hidden = !DESK;
+  $("gm-clip").setAttribute("aria-pressed", String(!!G.clip)); $("gm-clip").disabled = !DESK;
+  const kl = (window.ReplineKeys && ReplineKeys.label("gameMode")) || "Ctrl+Shift+F10";
+  $("gm-key").textContent = DESK ? `${kl} switches Game Mode on and off, also in game. Change it in Profile → Keybinds.` : "";
+  let st = G.on ? "On" : "Off", msg = "";
+  if (DESK && L) {
+    if (G.on && !L.ok) { st = "Not available"; msg = "Game Mode couldn't start on this PC. Your antivirus may have stopped repline-guard.exe. Allow it, or reinstall Repline."; }
+    else if (G.on && L.error) msg = "Windows didn't allow Game Mode to listen for keys. Restart Repline and try again.";
+    else if (G.on) st = L.inGame ? "On · Fortnite in front" : "On · waits for Fortnite";
+    if (G.on && L.blocked) msg = msg || `${L.blocked} ${L.blocked === 1 ? "key" : "keys"} stopped since Repline started.`;
+  }
+  $("gm-state").textContent = st; $("gm-msg").textContent = msg;
+}
+function paint() { if (!$("xh-cv")) return; paintTop(); paintEditor(); paintSlots(); stage(); }
+function payload() {
+  const C = cfg(), clean = (x) => (x ? Object.assign({}, x.c) : null);
+  return { on: !!C.on, start: clean(byId(C.start) || byId(C.slots[0] && C.slots[0].xh)), slots: C.slots.map((s) => ({ key: s.key.id, xh: clean(byId(s.xh)) })), hide: C.hide ? C.hide.id : "", x: C.x, y: C.y };
+}
+let lastPush = "", lastGm = "";
+function push() {
+  if (!DESK) return;
+  try {
+    const p = payload(), k = JSON.stringify(p);
+    if (k !== lastPush && DESK.crosshair) { lastPush = k; DESK.crosshair.set(p); }
+    const g = gm(), gk = JSON.stringify(g);
+    if (gk !== lastGm && DESK.gamemode) { lastGm = gk; DESK.gamemode.set(g).then((st) => { gmLive = st; paintTop(); }).catch(() => {}); }
+  } catch (e) {}
+}
+function edit(fn) { const c = cur(); if (!c) return; hist.push(JSON.stringify(c.c)); if (hist.length > 60) hist.shift(); fn(c.c); save(); }
+async function capture(btn, set) {
+  if (!(DESK && DESK.crosshair)) { $("xh-msg").textContent = "Keys can be set in the Windows app."; return; }
+  btn.textContent = "Press a key…"; $("xh-msg").textContent = "Any key or a side mouse button. 10 seconds.";
+  const r = await DESK.crosshair.capture();
+  if (r && r.id) { set({ id: r.id, name: r.name }); save(); $("xh-msg").textContent = ""; } else $("xh-msg").textContent = r && r.error ? "Couldn't listen for keys on this PC." : "";
+  paint();
+}
+function bind() {
+  if (bound || !$("xh-cv")) return; bound = true;
+  $("xh-presets").innerHTML = PRESETS.map(([n], i) => `<button class="xh-pr" type="button" data-pi="${i}"><canvas></canvas>${esc(n)}</button>`).join("");
+  requestAnimationFrame(() => $("xh-presets").querySelectorAll("canvas").forEach((cv, i) => thumb(cv, PRESETS[i][1])));
+  $("v-cue").addEventListener("click", (e) => {
+    const t = e.target.closest("button"); if (!t) return;
+    const C = cfg();
+    if (t.id === "fc-sw-xh") { C.on = !C.on; save(); paint(); return; }
+    if (t.id === "fc-sw-gm") { if (!DESK) return; const s = S(); s.gameMode = Object.assign(gm(), { on: !gm().on }); save(); if (s.gameMode.on && DESK.gamemode) $("gm-msg").textContent = ""; paintTop(); return; }
+    if (t.id === "gm-clip") { const s = S(); s.gameMode = Object.assign(gm(), { clip: !gm().clip }); save(); paintTop(); return; }
+    if (t.dataset.mine) { C.sel = t.dataset.mine; hist = []; save(); paint(); return; }
+    if (t.id === "xh-add") { const id = "x" + Date.now().toString(36); C.list.push({ id, name: "Crosshair " + (C.list.length + 1), c: Object.assign({}, cur().c) }); C.sel = id; hist = []; save(); paint(); return; }
+    if (t.id === "xh-del") { const id = C.sel; C.list = C.list.filter((x) => x.id !== id); C.slots.forEach((s) => { if (s.xh === id) s.xh = C.list[0].id; }); if (C.start === id) C.start = C.list[0].id; C.sel = C.list[0].id; save(); paint(); return; }
+    if (t.dataset.pi) { edit((c) => Object.assign(c, PRESETS[+t.dataset.pi][1])); $("xh-msg").textContent = `${PRESETS[+t.dataset.pi][0]} loaded into “${cur().name}”. Change it as you like.`; paint(); return; }
+    if (t.dataset.st) { edit((c) => { c.style = t.dataset.st; }); paint(); return; }
+    if (t.dataset.co) { edit((c) => { c.color = t.dataset.co; }); paint(); return; }
+    if (t.id === "xh-ol") { edit((c) => { c.ol = !c.ol; }); paint(); return; }
+    if (t.id === "xh-zoom") { zoom = !zoom; t.setAttribute("aria-pressed", String(zoom)); stage(); return; }
+    if (t.id === "xh-undo") { const c = cur(); if (c && hist.length) { c.c = JSON.parse(hist.pop()); save(); paint(); } return; }
+    if (t.id === "xh-test") { const sl = C.slots[slotSel], x = byId(sl && sl.xh) || cur(); if (DESK && DESK.crosshair) DESK.crosshair.test(x.c); $("xh-msg").textContent = "Shown in the middle of your screen for 6 seconds."; return; }
+    if (t.dataset.skey) { const i = +t.dataset.skey; slotSel = i; capture(t, (k) => { C.slots[i].key = k; }); return; }
+    if (t.id === "xh-hidekey") { capture(t, (k) => { C.hide = k; }); return; }
+  });
+  $("v-cue").addEventListener("input", (e) => {
+    const t = e.target;
+    if (t.dataset && t.dataset.sl) { const k = t.dataset.sl, c = cur(); if (!c) return; if (!t._h) { hist.push(JSON.stringify(c.c)); t._h = 1; } c.c[k] = +t.value; $("xh-o-" + k).textContent = t.value; stage(); clearTimeout(t._s); t._s = setTimeout(() => { t._h = 0; save(); paintSlots(); }, 250); return; }
+    if (t.id === "xh-pick") { const c = cur(); if (c) { c.c.color = t.value; stage(); clearTimeout(t._s); t._s = setTimeout(() => { save(); paintSlots(); }, 250); } return; }
+    if (t.id === "xh-name") { const c = cur(); if (c) { c.name = t.value.trim().slice(0, 20) || "Crosshair"; clearTimeout(t._s); t._s = setTimeout(() => { save(); paintSlots(); $("xh-mine").querySelector(`[data-mine="${CSS.escape(c.id)}"]`).textContent = c.name; }, 300); } return; }
+    if (t.id === "xh-x" || t.id === "xh-y") { const C = cfg(); C[t.id === "xh-x" ? "x" : "y"] = +t.value; $(t.id + "-v").textContent = (+t.value > 0 ? "+" : "") + t.value + " px"; stage(); clearTimeout(t._s); t._s = setTimeout(save, 250); }
+  });
+  $("v-cue").addEventListener("change", (e) => {
+    const t = e.target; if (!(t.dataset && t.dataset.ssel)) return;
+    const C = cfg(), i = +t.dataset.ssel; C.slots[i].xh = t.value; if (i === 0) C.start = t.value; slotSel = i; save(); paintSlots(); stage();
+  });
+  $("xh-slots").addEventListener("focusin", (e) => { const d = e.target.closest("[data-slot]"); if (d && +d.dataset.slot !== slotSel) { slotSel = +d.dataset.slot; $("xh-slots").querySelectorAll(".xh-slot").forEach((x, i) => x.classList.toggle("on", i === slotSel)); stage(); } });
+  addEventListener("resize", () => { if (!$("v-cue").hidden) stage(); });
+}
+if (DESK && DESK.gamemode) {
+  DESK.gamemode.onState((st) => {
+    gmLive = st;
+    const s = S();
+    if (s && !!(s.gameMode && s.gameMode.on) !== !!st.on) { s.gameMode = Object.assign(gm(), { on: !!st.on }); lastGm = JSON.stringify(s.gameMode); RL.saveSettings(); }
+    if ($("gm-state")) paintTop();
+  });
+}
+window.ReplineXH = { open() { bind(); paint(); }, sync() { push(); if ($("v-cue") && !$("v-cue").hidden) paint(); } };
+setTimeout(push, 1200);
+})();
+</script>
 <style id="mu-145">
 /* 1.45.0 Music: page, player bar, keybinds (owner's draft marketing/music/preview.html) */
 #v-music { padding-bottom: 40px; }
@@ -3889,8 +4176,8 @@ body.mu-on { padding-bottom: 104px; }
    Saved in settings.keys (synced with the account), only the ones that differ from the default. */
 (function () {
   const DEF = [
-    ["In game (Windows app)", "g", [["toggle", "Start / pause the set", "CommandOrControl+Shift+Space"], ["next", "Next set", "CommandOrControl+Shift+N"], ["restart", "Restart the set", "CommandOrControl+Shift+R"], ["end", "End routine and open Repline", "CommandOrControl+Shift+E"], ["overlay", "Show / hide the overlay", "CommandOrControl+Shift+O"], ["breath", "Breathing guide", "CommandOrControl+Shift+B"], ["head", "Between games", "CommandOrControl+Shift+H"], ["cueYes", "Focus Cue: did it", "CommandOrControl+Shift+1"], ["cueNo", "Focus Cue: forgot", "CommandOrControl+Shift+2"]]],
-    ["Music (Windows app)", "g", [["mPlay", "Play / pause music", "CommandOrControl+Shift+M", 1], ["mNext", "Next song", "CommandOrControl+Shift+.", 1], ["mPrev", "Previous song", "CommandOrControl+Shift+,", 1], ["mUp", "Music louder", "CommandOrControl+Shift+Up", 1], ["mDown", "Music quieter", "CommandOrControl+Shift+Down", 1]]],
+    ["In game (Windows app)", "g", [["toggle", "Start / pause the set", "CommandOrControl+Shift+Space"], ["next", "Next set", "CommandOrControl+Shift+N"], ["restart", "Restart the set", "CommandOrControl+Shift+R"], ["end", "End routine and open Repline", "CommandOrControl+Shift+E"], ["overlay", "Show / hide the overlay", "CommandOrControl+Shift+O"], ["breath", "Breathing guide", "CommandOrControl+Shift+B"], ["head", "Between games", "CommandOrControl+Shift+H"], ["cueYes", "Focus Cue: did it", "CommandOrControl+Shift+1"], ["cueNo", "Focus Cue: forgot", "CommandOrControl+Shift+2"], ["gameMode", "Game Mode on / off", "CommandOrControl+Shift+F10", 1]]],
+    ["Music (Windows app)", "g", [["mPlay", "Play / pause music", "CommandOrControl+Shift+M"], ["mNext", "Next song", "CommandOrControl+Shift+."], ["mPrev", "Previous song", "CommandOrControl+Shift+,"], ["mUp", "Music louder", "CommandOrControl+Shift+Up"], ["mDown", "Music quieter", "CommandOrControl+Shift+Down"]]],
     ["In the Repline window", "w", [["wToggle", "Start / pause", "Space"], ["wRestart", "Restart the set", "R"], ["wNext", "Next set", "N"], ["wFull", "Full screen", "F"]]]
   ];
   const ALL = {}; DEF.forEach(([g, kind, rows]) => rows.forEach((r) => { ALL[r[0]] = { label: r[1], def: r[2], kind, isNew: !!r[3], group: g }; }));
@@ -4445,7 +4732,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.49.1", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.50.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -7405,7 +7692,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       const st = state.data || {};
       // newest wins: settings changed on this device after the last upload are kept and uploaded
       const remoteAt = st.settings ? (+st.settings.savedAt || Date.parse(st.updated_at || "") || 0) : 0;
-      if (st.settings && Object.keys(st.settings).length && remoteAt >= (+settings.savedAt || 0)) { Object.assign(settings, st.settings); store.set(SET, settings); if (window.ReplineKeys) ReplineKeys.sync(); setSound(settings.sound); try { newsBadge(); newsToast(); } catch (e) {} }
+      if (st.settings && Object.keys(st.settings).length && remoteAt >= (+settings.savedAt || 0)) { Object.assign(settings, st.settings); store.set(SET, settings); if (window.ReplineKeys) ReplineKeys.sync(); if (window.ReplineXH) ReplineXH.sync(); setSound(settings.sound); try { newsBadge(); newsToast(); } catch (e) {} }
       else if (+settings.savedAt) cloudPending = true;
       const lf = store.get(FOCUS, null);
       if (st.focus && st.focus.text && (!lf || (st.focus.day || "") >= (lf.day || ""))) store.set(FOCUS, st.focus);
@@ -9655,6 +9942,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (/^start=/.test(name)) { const p = decodeURIComponent(name.slice(6)).split("."); if (goal(p[0]) && length(p[0], p[1]) && !(S.active && S.b > 0)) { S.goal = p[0]; S.len = p[1]; resetRun(); save(); } name = "plan"; try { history.replaceState(null, "", "#plan"); } catch (e) {} }
     const asked = name;
     if (name === "tools") name = "cue";
+    if (name === "crosshair" || name === "gamemode") { name = "cue"; setTimeout(() => { const el = document.getElementById("crosshair"); if (el) el.scrollIntoView({ block: "start" }); }, 80); }
     if (name === "quick") { if (!(S.active && S.b > 0)) { S.goal = "quick"; S.len = "15"; resetRun(); save(); } name = "plan"; }
     // the link in the "Your plan for today" DM: open the plan; on a new device it comes from the server after sign-in
     if (name === "next") {
@@ -9692,6 +9980,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (window.ReplineWarm) { if (id === "mind") ReplineWarm.open(); else ReplineWarm.close(); }
     if (window.ReplineHead) { if (id === "mind") ReplineHead.open(); else ReplineHead.close(); }
     if (window.ReplineCue && id === "cue") ReplineCue.open();
+    if (window.ReplineXH && id === "cue") ReplineXH.open();
     if (window.ReplineMusic && id === "music") ReplineMusic.open();
     if (id === "friends") buildFriends();
     if (id === "teams") buildTeams();

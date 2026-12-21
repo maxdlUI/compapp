@@ -1,0 +1,72 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Repline crosshair</title>
+<style>
+html,body{margin:0;height:100%;background:transparent;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#t{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font:600 14px/1 "Segoe UI",system-ui,sans-serif;color:#f5f5f7;background:rgba(18,18,20,.82);padding:9px 14px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .18s}
+#t.on{opacity:1}
+#t i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#30d158;margin-right:8px;vertical-align:1px}
+#t.off i{background:#8e8e93}
+</style></head>
+<body><canvas id="c"></canvas><div id="t"><i></i><span id="tt"></span></div>
+<script>
+/* Same drawing as the editor in Repline (In-game Tools → Crosshair). Sizes are screen pixels at 1080p. */
+function draw(ctx, c, cx, cy, s) {
+  if (!c) return;
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(c.rot * Math.PI / 180); ctx.globalAlpha = c.op / 100;
+  const L = c.len * s, T = c.thick * s, G = c.gap * s, O = c.ol ? c.olw * s : 0;
+  const rect = (x, y, w, h) => { if (O) { ctx.fillStyle = "#000"; ctx.fillRect(x - O, y - O, w + 2 * O, h + 2 * O); } };
+  const fill = (x, y, w, h) => { ctx.fillStyle = c.color; ctx.fillRect(x, y, w, h); };
+  const bars = [];
+  if (c.style === "cross" || c.style === "t" || c.style === "circlecross") { bars.push([-T / 2, G, T, L], [-G - L, -T / 2, L, T], [G, -T / 2, L, T]); if (c.style !== "t") bars.push([-T / 2, -G - L, T, L]); }
+  bars.forEach((b) => rect(...b));
+  if (c.style === "circle" || c.style === "circlecross") {
+    const r = (c.style === "circle" ? c.len : c.gap + c.len / 2) * s;
+    if (O) { ctx.strokeStyle = "#000"; ctx.lineWidth = T + 2 * O; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.stroke(); }
+    ctx.lineWidth = T; ctx.strokeStyle = c.color; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.stroke();
+  }
+  if (c.style === "chevron") {
+    ctx.lineJoin = "miter";
+    const p = () => { ctx.beginPath(); ctx.moveTo(-L, G + L); ctx.lineTo(0, G); ctx.lineTo(L, G + L); };
+    if (O) { ctx.strokeStyle = "#000"; ctx.lineWidth = T + 2 * O; p(); ctx.stroke(); }
+    ctx.strokeStyle = c.color; ctx.lineWidth = T; p(); ctx.stroke();
+  }
+  bars.forEach((b) => fill(...b));
+  const d = c.style === "dot" ? Math.max(c.dot, 1) : c.dot;
+  if (d) { const r = d * s; if (O) { ctx.fillStyle = "#000"; ctx.beginPath(); ctx.arc(0, 0, r + O, 0, 7); ctx.fill(); } ctx.fillStyle = c.color; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); }
+  ctx.restore();
+}
+const cv = document.getElementById("c");
+let last = null;
+function paint() {
+  const dpr = window.devicePixelRatio || 1, w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  const ctx = cv.getContext("2d");
+  ctx.clearRect(0, 0, w, h);
+  if (!last || !last.xh) return;
+  ctx.imageSmoothingEnabled = false;
+  // centre of the screen, on whole pixels (odd thickness gets a half pixel so lines stay sharp)
+  const s = last.scale || 1, half = (last.xh.thick * s) % 2 ? 0.5 : 0;
+  draw(ctx, last.xh, Math.round(w / 2) + (last.x || 0) + half, Math.round(h / 2) + (last.y || 0) + half, s);
+}
+window.addEventListener("resize", paint);
+let ac = null, tT = 0;
+function tone(dir) {
+  try {
+    ac = ac || new AudioContext();
+    const t = ac.currentTime, f = dir > 0 ? [660, 880] : [660, 440];
+    f.forEach((hz, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = "sine"; o.frequency.value = hz; g.gain.setValueAtTime(0, t + i * .09); g.gain.linearRampToValueAtTime(.12, t + i * .09 + .015); g.gain.exponentialRampToValueAtTime(.0001, t + i * .09 + .16); o.connect(g).connect(ac.destination); o.start(t + i * .09); o.stop(t + i * .09 + .18); });
+  } catch (e) {}
+}
+if (window.hudBridge) {
+  hudBridge.onXh((d) => { last = d; paint(); });
+  hudBridge.onToast((d) => {
+    const el = document.getElementById("t");
+    document.getElementById("tt").textContent = d.text;
+    el.classList.toggle("off", d.tone < 0);
+    el.classList.add("on");
+    if (d.tone) tone(d.tone);
+    clearTimeout(tT); tT = setTimeout(() => el.classList.remove("on"), 1600);
+  });
+}
+</script></body></html>
