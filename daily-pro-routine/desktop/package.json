@@ -1,7 +1,7 @@
 {
   "name": "repline",
   "productName": "Repline",
-  "version": "1.49.1",
+  "version": "1.50.0",
   "description": "Daily Pro Routine",
   "main": "main.js",
   "author": "Repline",
@@ -23,6 +23,8 @@
       "preload.js",
       "overlay-preload.js",
       "overlay.html",
+      "crosshair.html",
+      "hud-preload.js",
       "tunnel.html",
       "app/**/*",
       "package.json"
@@ -82,6 +84,12 @@
     "npmRebuild": false,
     "asarUnpack": [
       "node_modules/uiohook-napi/**"
+    ],
+    "extraResources": [
+      {
+        "from": "guard/repline-guard.exe",
+        "to": "repline-guard.exe"
+      }
     ]
   },
   "dependencies": {

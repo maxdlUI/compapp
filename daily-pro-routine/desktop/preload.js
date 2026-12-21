@@ -39,6 +39,16 @@ contextBridge.exposeInMainWorld("replineDesktop", {
   auth: (url) => ipcRenderer.invoke("auth:discord", url),
   rpc: { set: (v) => ipcRenderer.send("rpc:set", { on: !!(v && v.on), name: !!(v && v.name) }) },
   reminder: { set: (v) => ipcRenderer.send("reminder:set", JSON.parse(JSON.stringify(v || {}))) },
+  crosshair: {
+    set: (c) => ipcRenderer.send("crosshair:set", JSON.parse(JSON.stringify(c || {}))),
+    test: (c) => ipcRenderer.send("crosshair:test", JSON.parse(JSON.stringify(c || null))),
+    capture: () => ipcRenderer.invoke("pump:capture")
+  },
+  gamemode: {
+    set: (c) => ipcRenderer.invoke("gamemode:set", JSON.parse(JSON.stringify(c || {}))),
+    get: () => ipcRenderer.invoke("gamemode:get"),
+    onState: (cb) => ipcRenderer.on("gamemode:state", (_e, s) => cb(s))
+  },
   game: {
     watch: (on) => ipcRenderer.invoke("game:watch", !!on),
     get: () => ipcRenderer.invoke("game:get"),

@@ -233,10 +233,11 @@ function hookStart() {
   } catch (e) { ulog("key hook failed", e); hook = null; return false; }
 }
 function hookStop() { if (!hook) return; try { hook.removeAllListeners(); hook.stop(); } catch (e) {} hook = null; }
-const needHook = () => !!capture || (pumpCfg.on && !!pumpCfg.pump && !!pumpCfg.edit && tunnelCfg.pump && tunnelCfg.on);
+const needHook = () => !!capture || xhCfg.on || (pumpCfg.on && !!pumpCfg.pump && !!pumpCfg.edit && tunnelCfg.pump && tunnelCfg.on);
 function hookSync() { if (needHook()) hookStart(); else hookStop(); }
 function onInput(id) {
   if (capture) { const cb = capture; capture = null; cb(id); hookSync(); return; }
+  xhKey(id);
   if (!pumpCfg.on) return;
   // pump key: tunnel on. Edit key and movement keys: keep it. Every other key or side mouse button: pump is away.
   if (id === pumpCfg.pump) setPump(true);
@@ -330,6 +331,7 @@ const KEY_DEFAULTS = {
   toggle: "CommandOrControl+Shift+Space", next: "CommandOrControl+Shift+N", restart: "CommandOrControl+Shift+R", end: "CommandOrControl+Shift+E",
   overlay: "CommandOrControl+Shift+O", breath: "CommandOrControl+Shift+B", head: "CommandOrControl+Shift+H",
   cueYes: "CommandOrControl+Shift+1", cueNo: "CommandOrControl+Shift+2",
+  gameMode: "CommandOrControl+Shift+F10",
   mPlay: "CommandOrControl+Shift+M", mNext: "CommandOrControl+Shift+.", mPrev: "CommandOrControl+Shift+,", mUp: "CommandOrControl+Shift+Up", mDown: "CommandOrControl+Shift+Down"
 };
 let keyMap = { ...KEY_DEFAULTS }, keyFile = null, keyFailed = [];
@@ -342,13 +344,15 @@ function keysLoad() {
 function registerHotkeys() {
   globalShortcut.unregisterAll();
   keyFailed = [];
-  if (!overlaySettings.hotkeys) return;
   const used = new Set();
   for (const [name, accel] of Object.entries(keyMap)) {
+    // Game Mode must always be switchable off from the game, even with the other hotkeys off.
+    if (!overlaySettings.hotkeys && !(name === "gameMode" && gmCfg.on)) continue;
     if (!accel || used.has(accel)) continue;
     used.add(accel);
     try {
       const ok = globalShortcut.register(accel, () => {
+        if (name === "gameMode") { gmToggle(); return; }
         if (name === "breath") { toggleBreath(); return; }
         if (name === "head") { toggleBreath("between"); return; }
         if (name === "overlay") { overlaySettings.enabled = !overlaySettings.enabled; saveSettings(); updateOverlayVisibility(); if (win) win.webContents.send("overlay:settings", overlaySettings); return; }
@@ -587,6 +591,159 @@ ipcMain.handle("game:watch", (_e, on) => {
 });
 ipcMain.handle("game:get", () => gameState);
 
+/* ---------- Crosshair + Game Mode (1.50.0) ----------
+   Crosshair: a small click-through window in the middle of the game's screen (like Crosshair X on borderless /
+   windowed fullscreen; nothing is drawn into the game). It only shows while Fortnite is in front. Weapon slot keys
+   and the hide key are read like push-to-talk (uiohook, never blocked).
+   Game Mode: repline-guard.exe (desktop/guard/guard.c) stops Windows key, Alt+Tab, Alt+Esc and Ctrl+Esc, but only
+   while the Fortnite window is in front. The same helper tells us when Fortnite is in front. Ctrl+Alt+Del always works. */
+const { spawn } = require("child_process");
+const XS = ["cross", "t", "dot", "circle", "circlecross", "chevron"];
+const kid = (x) => typeof x === "string" && /^[km]\d{1,6}$/.test(x);
+function xhClean(c) {
+  if (!c || typeof c !== "object") return null;
+  const n = (v, a, b, d) => { v = +v; return Number.isFinite(v) ? Math.max(a, Math.min(b, v)) : d; };
+  return { style: XS.includes(c.style) ? c.style : "cross", color: /^#[0-9a-f]{6}$/i.test(c.color) ? c.color : "#00ff66", len: n(c.len, 0, 40, 9), thick: n(c.thick, 1, 10, 2),
+    gap: n(c.gap, 0, 30, 4), dot: n(c.dot, 0, 8, 0), ol: !!c.ol, olw: n(c.olw, 1, 4, 1), op: n(c.op, 20, 100, 100), rot: n(c.rot, 0, 45, 0) };
+}
+let xhCfg = { on: false, start: null, slots: [], hide: "", x: 0, y: 0 }, xhCur = null, xhHidden = false, xhTestUntil = 0, xhTestObj = null, xhTestT = null, xhPollT = null;
+let hud = null, hudKey = "", toastUntil = 0, toastT = null;
+let guard = null, guardFails = 0, guardBuf = "", fg = { known: false, game: false, rect: null };
+let gmCfg = { on: false, clip: false }, gmBlocked = 0, gmError = "";
+function guardPath() {
+  const p = app.isPackaged ? path.join(process.resourcesPath, "repline-guard.exe") : path.join(__dirname, "guard", "repline-guard.exe");
+  return fs.existsSync(p) ? p : null;
+}
+const guardOk = () => process.platform === "win32" && !!guardPath() && guardFails < 4;
+const guardNeeded = () => process.platform === "win32" && (xhCfg.on || gmCfg.on);
+function guardSend(s) { try { if (guard && guard.stdin.writable) guard.stdin.write(s + "\n"); } catch (e) {} }
+function guardSync() {
+  if (!guardNeeded()) { if (guard) { guardSend("quit"); try { guard.stdin.end(); } catch (e) {} } return; }
+  if (!guard && guardOk()) guardStart();
+  guardSend("block " + (gmCfg.on ? 1 : 0));
+  guardSend("clip " + (gmCfg.on && gmCfg.clip ? 1 : 0));
+}
+function guardStart() {
+  try {
+    const g = spawn(guardPath(), [], { windowsHide: true, stdio: ["pipe", "pipe", "ignore"] });
+    guard = g; guardBuf = "";
+    g.stdout.setEncoding("utf8");
+    g.stdout.on("data", (d) => { guardBuf += d; let i; while ((i = guardBuf.indexOf("\n")) >= 0) { const l = guardBuf.slice(0, i).trim(); guardBuf = guardBuf.slice(i + 1); guardLine(l); } });
+    g.on("error", (e) => { ulog("guard error", e); guardFails = 9; });
+    g.on("exit", (code) => {
+      if (guard !== g) return;
+      guard = null; fg = { known: false, game: false, rect: null };
+      if (guardNeeded()) { guardFails++; ulog("guard stopped", code); setTimeout(guardSync, 2000); }
+      xhApply(); gmSend();
+    });
+  } catch (e) { ulog("guard failed", e); guardFails = 9; guard = null; }
+}
+function guardLine(l) {
+  const p = l.split(" ");
+  if (p[0] === "ready") { guardFails = 0; gmError = ""; gmSend(); }
+  else if (p[0] === "fg") { fg = p[1] === "1" ? { known: true, game: true, rect: { x: +p[2], y: +p[3], width: +p[4] - +p[2], height: +p[5] - +p[3] } } : { known: true, game: false, rect: fg.rect }; xhApply(); }
+  else if (p[0] === "blocked") {
+    gmBlocked++;
+    toast(p[1] === "win" ? "Game Mode · Windows key stopped · tap twice to use it" : p[1] === "alttab" ? "Game Mode · Alt+Tab stopped" : "Game Mode · key stopped", 0);
+  } else if (p[0] === "error") { gmError = "hook"; gmSend(); }
+}
+function gmState() {
+  return { on: gmCfg.on, clip: gmCfg.clip, ok: guardOk(), running: !!guard, blocked: gmBlocked, error: gmError, inGame: fg.known && fg.game, key: keyMap.gameMode || "" };
+}
+function gmSend() { if (win) win.webContents.send("gamemode:state", gmState()); }
+function gmToggle() {
+  gmCfg.on = !gmCfg.on;
+  guardSync(); registerHotkeys();
+  toast(gmCfg.on ? "Game Mode on" : "Game Mode off", gmCfg.on ? 1 : -1);
+  gmSend();
+}
+ipcMain.handle("gamemode:set", (_e, c) => {
+  c = c && typeof c === "object" ? c : {};
+  const was = gmCfg.on;
+  gmCfg = { on: !!c.on, clip: !!c.clip };
+  guardSync();
+  if (was !== gmCfg.on) { registerHotkeys(); if (c.toast) toast(gmCfg.on ? "Game Mode on" : "Game Mode off", gmCfg.on ? 1 : -1); }
+  return gmState();
+});
+ipcMain.handle("gamemode:get", () => gmState());
+
+// The HUD window: crosshair in the middle, short Game Mode messages under it.
+function gameDisplay() {
+  try { if (fg.rect && screen.screenToDipRect) return screen.getDisplayMatching(screen.screenToDipRect(null, fg.rect)); } catch (e) {}
+  return screen.getPrimaryDisplay();
+}
+const HUD_W = 520, HUD_H = 340;
+function hudBounds() {
+  const d = gameDisplay(), b = d.bounds;
+  return { x: Math.round(b.x + b.width / 2 - HUD_W / 2), y: Math.round(b.y + b.height / 2 - HUD_H / 2), width: HUD_W, height: HUD_H, scale: Math.max(1, Math.round(d.size.height * d.scaleFactor / 1080)) };
+}
+function createHud() {
+  if (hud) return;
+  const b = hudBounds();
+  hud = new BrowserWindow({
+    x: b.x, y: b.y, width: HUD_W, height: HUD_H, frame: false, transparent: true, backgroundColor: "#00000000", resizable: false, movable: false,
+    minimizable: false, maximizable: false, fullscreenable: false, skipTaskbar: true, focusable: false, hasShadow: false, alwaysOnTop: true, show: false,
+    title: "Repline crosshair", thickFrame: false,
+    webPreferences: { preload: path.join(__dirname, "hud-preload.js"), contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: false, autoplayPolicy: "no-user-gesture-required" }
+  });
+  hud.setAlwaysOnTop(true, "screen-saver");
+  hud.setVisibleOnAllWorkspaces(true);
+  hud.setIgnoreMouseEvents(true);
+  hud.loadFile(path.join(__dirname, "crosshair.html"));
+  hud.webContents.on("did-finish-load", () => { hudKey = ""; xhApply(); });
+  hud.on("closed", () => { hud = null; hudKey = ""; });
+}
+function xhGameUp() { return fg.known ? fg.game : guard ? false : !!gameState.fortnite; }
+function xhPoll(on) {
+  if (on && !xhPollT) { pollGames(); xhPollT = setInterval(pollGames, 5000); }
+  if (!on && xhPollT) { clearInterval(xhPollT); xhPollT = null; }
+}
+function xhApply() {
+  const test = Date.now() < xhTestUntil;
+  // Without the helper (antivirus, old PC): show while Fortnite runs, checked every 5 s.
+  xhPoll(xhCfg.on && !guard && !test && process.platform === "win32");
+  const show = !!(test || (xhCfg.on && !xhHidden && xhCur && xhGameUp()));
+  const toastOn = Date.now() < toastUntil;
+  if (!show && !toastOn) { if (hud && hud.isVisible()) hud.hide(); return; }
+  if (!hud) { createHud(); return; }
+  const b = hudBounds(), xh = show ? (test ? xhTestObj : xhCur) : null;
+  const key = JSON.stringify([b, xh, xhCfg.x, xhCfg.y]);
+  if (key !== hudKey) {
+    hudKey = key;
+    const cb = hud.getBounds();
+    if (cb.x !== b.x || cb.y !== b.y) hud.setBounds({ x: b.x, y: b.y, width: HUD_W, height: HUD_H });
+    hud.webContents.send("hud:xh", { xh, x: xhCfg.x, y: xhCfg.y, scale: b.scale });
+  }
+  if (!hud.isVisible()) { hud.showInactive(); hud.setAlwaysOnTop(true, "screen-saver"); }
+}
+function toast(text, tone) {
+  toastUntil = Date.now() + 1800;
+  clearTimeout(toastT); toastT = setTimeout(() => { toastUntil = 0; xhApply(); }, 1900);
+  xhApply();
+  const go = () => hud && hud.webContents.send("hud:toast", { text, tone });
+  if (hud && !hud.webContents.isLoading()) go(); else if (hud) hud.webContents.once("did-finish-load", go);
+}
+function xhKey(id) {
+  if (!xhCfg.on) return;
+  if (id === xhCfg.hide) { xhHidden = !xhHidden; xhApply(); return; }
+  const s = xhCfg.slots.find((x) => x.key === id);
+  if (s) { xhCur = s.xh; xhHidden = false; xhApply(); }
+}
+ipcMain.on("crosshair:set", (_e, c) => {
+  c = c && typeof c === "object" ? c : {};
+  const n = (v) => Math.max(-80, Math.min(80, Math.round(+v || 0)));
+  xhCfg = { on: !!c.on, start: xhClean(c.start), slots: (Array.isArray(c.slots) ? c.slots : []).filter((s) => s && kid(s.key)).slice(0, 8).map((s) => ({ key: s.key, xh: xhClean(s.xh) })),
+    hide: kid(c.hide) ? c.hide : "", x: n(c.x), y: n(c.y) };
+  xhCur = xhCfg.start; xhHidden = false;
+  hookSync(); guardSync(); xhApply();
+});
+ipcMain.on("crosshair:test", (_e, c) => {
+  xhTestObj = xhClean(c);
+  xhTestUntil = xhTestObj ? Date.now() + 6000 : 0;
+  clearTimeout(xhTestT); xhTestT = setTimeout(() => { xhTestUntil = 0; xhApply(); }, 6100);
+  xhApply();
+});
+
 /* ---------- KovaaK's results ----------
    KovaaK's saves one small CSV per played scenario in its "stats" folder. We only read those files (never the game),
    and only when the player has KovaaK's tracking on in Repline. Parsed results are cached in kovaaks.json. */
@@ -724,7 +881,7 @@ app.whenReady().then(() => {
   createMain();
   try { if (overlaySettings.enabled) createOverlay(); } catch (e) { ulog("overlay failed", e); }
   try { registerHotkeys(); } catch (e) {}
-  screen.on("display-metrics-changed", applyOverlayLook);
+  screen.on("display-metrics-changed", () => { applyOverlayLook(); hudKey = ""; xhApply(); });
 });
-app.on("will-quit", () => { hookStop(); clearInterval(gameTimer); globalShortcut.unregisterAll(); try { if (rpc && rpcReady) rpc.destroy(); } catch (e) {} });
+app.on("will-quit", () => { hookStop(); try { if (guard) { guardSend("quit"); guard.stdin.end(); } } catch (e) {} clearInterval(gameTimer); globalShortcut.unregisterAll(); try { if (rpc && rpcReady) rpc.destroy(); } catch (e) {} });
 app.on("window-all-closed", () => app.quit());
