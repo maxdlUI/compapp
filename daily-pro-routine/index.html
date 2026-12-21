@@ -1577,6 +1577,8 @@ html.anim .rp-c { animation: rpDeal .5s cubic-bezier(.2,.8,.2,1) both; animation
   <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
 </svg>
 
+<style id="rl-boot">body{visibility:hidden}</style>
+<script>setTimeout(function(){var b=document.getElementById("rl-boot");if(b)b.remove()},4000)</script>
 <script>
   try {
     var pm = localStorage.getItem("rl.motion"); try { pm = JSON.parse(pm); } catch (e) {}
@@ -10479,6 +10481,7 @@ body[data-look] #resume-bar{border-color:var(--line)}
 @media(max-width:810px){.rlhead .rlsearch{width:140px}.rlhead #rlprofile b{max-width:60px}}
 @media(prefers-reduced-transparency:reduce){body[data-look=smoked]{--panel:linear-gradient(130deg,#232933,#161920);--glass:none}}
 </style>
+<script>(function(){var b=document.getElementById("rl-boot");if(b)b.remove()})()</script>
 <script>
 (()=>{
 const cv=document.getElementById('polar'),c=cv.getContext('2d');cv.width=1920;cv.height=1080;

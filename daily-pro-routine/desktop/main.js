@@ -72,7 +72,7 @@ function createMain() {
     minWidth: 420,
     minHeight: 640,
     title: "Repline",
-    backgroundColor: "#000000",
+    backgroundColor: "#0c0f16",
     // 1.48.2: the hidden title bar of 1.48.0 (titleBarStyle "hidden" + titleBarOverlay) kept the window from opening on
     // Windows. Back to the normal Windows bar, dark (nativeTheme) and titled just "Repline".
     icon: path.join(__dirname, "app", "icons", "icon-window-256.png"),
