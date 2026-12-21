@@ -155,6 +155,13 @@ if os.path.isdir(os.path.join(APP, "tv")):
 if os.path.isdir(TV):
     shutil.copytree(TV, os.path.join(APP, "tv"))
 
+# Stream overlay for OBS (/obs). Website only.
+OBS = os.path.join(ROOT, "obs")
+if os.path.isdir(os.path.join(APP, "obs")):
+    shutil.rmtree(os.path.join(APP, "obs"))
+if os.path.isdir(OBS):
+    shutil.copytree(OBS, os.path.join(APP, "obs"))
+
 # Public pages for search engines (routines, map codes, sitemap). Website only.
 import subprocess, sys
 subprocess.run([sys.executable, os.path.join(ROOT, "tools", "build_seo.py")], check=True)
@@ -162,5 +169,5 @@ subprocess.run([sys.executable, os.path.join(ROOT, "tools", "build_seo.py")], ch
 # Desktop copy (Electron loads it from disk; no service worker needed there)
 if os.path.isdir(DESK):
     shutil.rmtree(DESK)
-shutil.copytree(APP, DESK, ignore=shutil.ignore_patterns("sw.js", "_headers", "tv", "routines", "map-codes", "robots.txt", "sitemap.xml"))
+shutil.copytree(APP, DESK, ignore=shutil.ignore_patterns("sw.js", "_headers", "tv", "obs", "routines", "map-codes", "robots.txt", "sitemap.xml"))
 print("built app/ and desktop/app/ · cache", version)
