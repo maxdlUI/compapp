@@ -1,0 +1,14 @@
+const { chromium } = require('playwright'); const fs=require('fs');
+(async () => { const b = await chromium.launch(); fs.mkdirSync('ui/ov',{recursive:true}); fs.mkdirSync('ui/ph',{recursive:true});
+ const A=(async()=>{ const p=await b.newPage({viewport:{width:400,height:128},deviceScaleFactor:2.6});
+ await p.addInitScript(()=>{window.__cb={};window.overlayBridge={onState:f=>__cb.s=f,onLook:f=>__cb.l=f,onPreview:f=>{},onCustom:f=>{},onBreath:f=>{},onCue:f=>{}};});
+ await p.goto('http://localhost:8766/overlay.html'); await p.waitForTimeout(400);
+ const S=[['Edit wall','Mechanics','Freebuild · 110%'],['Freebuild · 110%','Mechanics','Piece control'],['Piece control','Fights',null]];
+ await p.addStyleTag({content:'*{animation:none!important;transition:none!important}'});
+ for(let i=0;i<3;i++) for(let k=0;k<=24;k++){ await p.evaluate(([i,k,S])=>{ __cb.l({opacity:1,hotkeys:true,look:'smoked'}); const segs=[5,5,5].map(w=>({w,color:'#c1c1c1'})); const el=Math.min(299500,k/24*300000);
+   __cb.s({active:true,routine:'Quick Start',idx:i,count:3,name:S[i][0],type:S[i][1],color:'#c1c1c1',next:S[i][2],kind:'timer',status:k==24?'fertig':'laeuft',total:300000,elapsed:el,at:Date.now(),segs,done:[i>0,i>1,false],sound:false,auto:true}); document.body.classList.remove('paused'); const c=document.getElementById('sub'); if(c&&k<24)c.textContent='left'; },[i,k,S]);
+   await p.waitForTimeout(15); await p.evaluate(()=>{document.body.classList.remove('paused','warn');}); await p.screenshot({path:`ui/ov/${i}_${String(k).padStart(2,'0')}.png`,omitBackground:true}); } })();
+ const B=0&&(async()=>{ const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2.4,isMobile:true,hasTouch:true,serviceWorkers:'block'}); await c.route(/supabase|googleapis|generativelanguage|discord\.com/,r=>r.abort());
+ await c.addInitScript(()=>{localStorage.setItem('rl.tour151','1');localStorage.setItem('rl.account',JSON.stringify({name:'You',plan:'pro',real:true}));}); const p=await c.newPage(); await p.clock.install(); await p.goto('http://localhost:8765/#quick'); await p.clock.runFor(2500); await p.click('#plan-start'); await p.clock.runFor(4000);
+ const st=p.getByText('Start',{exact:true}); await st.first().click().catch(e=>console.log('start',e.message.slice(0,80))); await p.clock.runFor(4500); for(let k=0;k<16;k++){ await p.clock.runFor(12000); await p.screenshot({path:`ui/ph/${String(k).padStart(2,'0')}.png`}); } })();
+ await A; await b.close(); })();
