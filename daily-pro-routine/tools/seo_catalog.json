@@ -131,17 +131,17 @@
   },
   "turtle": {
    "img": "img/map-turtle.webp",
-   "hint": "Box fights, free for all. Turtle up, take the walls, win the box.",
+   "hint": "Box fights. Turtle up, take the walls, win the box.",
    "name": "Turtle Fights",
    "type": "fight",
    "codes": [
     {
-     "by": "martoz",
+     "by": "Repline",
      "name": "Map code",
-     "value": "1513-6690-9481"
+     "value": "8160-4899-2924"
     }
    ],
-   "where": "Free for all"
+   "where": "Repline's own map"
   },
   "kovaaks": {
    "img": "img/thumb-kovaaks.webp",
