@@ -2222,7 +2222,7 @@ html.tb-full #tbar { display: none; } html.tb-full body { padding-top: 0; } html
     <div class="maps">
       <button class="map-card rv d0" type="button" data-copy="2424-4344-7824" data-ok="Map code copied"><img src="img/map-v5-s.webp" alt="Mechanics Training V5 map" loading="lazy" decoding="async" width="640" height="360"><div><b>Mechanics Training V5</b><span>by Raider464</span><code>2424-4344-7824</code></div></button>
       <button class="map-card rv d1" type="button" data-copy="1832-0431-4852" data-ok="Map code copied"><img src="img/map-buildfights-s.webp" alt="1v1 Build Fights map" loading="lazy" decoding="async" width="640" height="360"><div><b>1v1 Build Fights</b><span>by Rezon</span><code>1832-0431-4852</code></div></button>
-      <button class="map-card rv d2" type="button" data-copy="1513-6690-9481" data-ok="Map code copied"><img src="img/map-turtle-s.webp" alt="Turtle Fights map" loading="lazy" decoding="async" width="640" height="360"><div><b>Turtle Fights</b><span>by martoz</span><code>1513-6690-9481</code></div></button>
+      <button class="map-card rv d2" type="button" data-copy="8160-4899-2924" data-ok="Map code copied"><img src="img/map-turtle-s.webp" alt="Turtle Fights map" loading="lazy" decoding="async" width="640" height="360"><div><b>Turtle Fights</b><span>by Repline</span><code>8160-4899-2924</code></div></button>
       <button class="map-card rv d3" type="button" data-copy="9520-0654-8075" data-ok="Map code copied"><img src="img/map-realistics-s.webp" alt="Pro Realistics map" loading="lazy" decoding="async" width="640" height="360"><div><b>Pro Realistics</b><span>by chap</span><code>9520-0654-8075</code></div></button>
       <button class="map-card rv d3" type="button" data-copy="6791-7475-7946" data-ok="Map code copied"><img src="img/map-clutch-s.webp" alt="Clutch Realistics map" loading="lazy" decoding="async" width="640" height="360"><div><b>Clutch Realistics</b><span>2v3 clutch fights</span><code>6791-7475-7946</code></div></button>
     </div>
@@ -4939,7 +4939,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.54.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.55.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -4979,7 +4979,7 @@ const SETS = {
   fast: { img: "img/art-build.webp", name: "Freebuild · 110–120%", type: "mech", hint: "Speed to 110% or 120%. Push your mechs: 90s, ramp rushes, retakes.", tip: REAL_TIP, codes: [V5] },
   piece: { img: "img/map-v5.webp", name: "Piece control", type: "fight", hint: "Take walls and cones first, then reset. Stay calm.", tip: REAL_TIP, codes: [V5] },
   box: { img: "img/map-buildfights.webp", name: "1v1 Build Fights", type: "fight", where: "With a friend or by matchmaking", hint: "Real opponents. Use what you just trained.", codes: [{ name: "Map code", by: "Rezon", value: "1832-0431-4852" }] },
-  turtle: { img: "img/map-turtle.webp", name: "Turtle Fights", type: "fight", where: "Free for all", hint: "Box fights, free for all. Turtle up, take the walls, win the box.", codes: [{ name: "Map code", by: "martoz", value: "1513-6690-9481" }] },
+  turtle: { img: "img/map-turtle.webp", name: "Turtle Fights", type: "fight", where: "Repline's own map", hint: "Box fights. Turtle up, take the walls, win the box.", codes: [{ name: "Map code", by: "Repline", value: "8160-4899-2924" }] },
   real: { img: "img/map-realistics.webp", name: "Pro Realistics", type: "fight", hint: "Real terrain and loot. High ground, then pressure.", codes: [{ name: "Map code", by: "chap", value: "9520-0654-8075" }] },
   clutch: { img: "img/map-clutch.webp", name: "Clutch Realistics", type: "fight", hint: "Outnumbered on purpose: 2v3 and worse. Take one fight at a time, reset, then the next.", tip: REAL_TIP, codes: [{ name: "Map code", value: "6791-7475-7946" }] },
   ranked: { img: "img/art-ranked.webp", name: "Ranked · one focus", type: "live", where: "Fortnite · Ranked", hint: "Pick one focus for every game: only your new mechanic, only crosshair placement, only piece control in fights, or only high-ground retakes." },
@@ -11027,6 +11027,35 @@ html.lite #spine .sp-plans,html.lite #spine .sp-plans::after{animation:none}
 body[data-mind=hands] #v-mind>:not(.back,.mi-hands,.wu){display:none!important}
 body:not([data-mind=hands]) #v-mind>:is(.mi-hands,.wu){display:none!important}
 </style>
+<style id="v155">
+/* 1.55.0: small touches on the existing design. Everything moves only with Animations on (html.anim) and never in the lite look. */
+.vh-shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.vh-shot video.on{opacity:1}
+.vh-ring.live{border:0;position:relative;background:conic-gradient(#ffc23a var(--p,25%),rgba(255,255,255,.18) 0);-webkit-mask:none}
+.vh-ring.live::before{content:"";position:absolute;inset:4px;border-radius:50%;background:#1a1d27}
+.vh-ring.live i{position:relative;font-style:normal}
+@media(hover:hover) and (pointer:fine){
+ html.anim:not(.lite) .glow{position:relative}
+ html.anim:not(.lite) .glow>.gl{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;opacity:0;transition:opacity .3s;padding:1.5px;background:radial-gradient(260px circle at var(--gx,50%) var(--gy,50%),#ffe3a0,#ffc23a66 40%,transparent 72%);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+ html.anim:not(.lite) .glow:hover>.gl{opacity:1}
+ html.anim:not(.lite) .goal.poster{transition:translate .25s ease-out,box-shadow .25s}html.anim:not(.lite) .goal.poster:hover{translate:0 -4px}
+}
+html.anim:not(.lite) body .pill:not(.red):not(.out):not(.danger):not(:disabled),html.anim:not(.lite) body #plan-start,html.anim:not(.lite) body .dstep.now .dacts .go{background-image:linear-gradient(105deg,transparent 40%,#fffbe6b8 50%,transparent 60%),var(--gold);background-size:260% 100%,100% 100%;background-position:130% 0,0 0;background-repeat:no-repeat}
+html.anim:not(.lite) body .pill:not(.red):not(.out):not(.danger):not(:disabled):hover,html.anim:not(.lite) body #plan-start:hover,html.anim:not(.lite) body .dstep.now .dacts .go:hover{background-position:-40% 0,0 0;transition:background-position .7s ease-out,transform .15s}
+html.anim body .pill:active:not(:disabled){transform:scale(.97)}
+.sp-fly{position:absolute;left:0;top:0;border-radius:11px;background:var(--gold);box-shadow:var(--lift);pointer-events:none;z-index:0}
+#spine .sp-it{z-index:1}
+#spine .sp-it.sp-wait{background:transparent!important;box-shadow:none!important}
+/* start intro in the current look instead of the old black one */
+html body .rfx{background:radial-gradient(70% 45% at 70% 0,#2b2a6b99,transparent),radial-gradient(60% 40% at 15% 12%,#0d5a6b99,transparent),linear-gradient(#0b1528,#060b16)}
+html body .rfx .rf-row{background:linear-gradient(122deg,#2c2f38e6,#14171feb 52%,#0c0f18f0);box-shadow:inset 0 1px #ffffff47,inset 0 0 0 1px #ffffff21}
+html body .rfx .rf-row .n{background:var(--gold)}
+html body .rfx .rf-total i{background:#ffc23a;box-shadow:0 0 14px #ffc23a}
+html body .rfx .rf-skip{color:#a8a9b5}
+html body .rfx canvas{mix-blend-mode:screen}
+html body .goal.poster:hover .gp-hero>img{transform:none}
+.rl-b5{position:absolute;pointer-events:none;z-index:4;border-radius:50%;translate:-50% -50%}
+</style>
 <script>(function(){var b=document.getElementById("rl-boot");if(b)b.remove()})()</script>
 <script>
 (()=>{
@@ -11061,5 +11090,129 @@ search.onfocus=search.oninput=show;search.onkeydown=e=>{if(e.key=='Enter')menu.q
 menu.onclick=()=>{menu.hidden=true;search.value='';search.blur()};document.addEventListener('focusin',e=>{if(!e.target.closest('.rlsearch'))menu.hidden=true});document.addEventListener('pointerdown',e=>{if(!e.target.closest('.rlsearch'))menu.hidden=true});
 let me=document.getElementById('sp-me'),profile=document.getElementById('rlprofile');
 profile.onclick=()=>me.click();
+})();
+</script>
+<script>
+/* 1.55.0 small touches: live hero clip, light along glass edges, gliding menu plate, shockwave when a set is done */
+(function () {
+  const root = document.documentElement, on = () => root.classList.contains("anim") && !root.classList.contains("lite"), fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+  // hero: a real clip plays behind the overlay capsule and its timer runs
+  const shot = document.querySelector(".vh-shot");
+  if (shot && "IntersectionObserver" in window) {
+    const ring = shot.querySelector(".vh-ring"), time = shot.querySelector(".vh-t b"); let v = null, left = 252, t = 0;
+    const io = new IntersectionObserver((es) => {
+      const vis = es[es.length - 1].isIntersecting && on(); clearInterval(t);
+      if (!vis) { if (v) v.pause(); return; }
+      if (!v) {
+        v = document.createElement("video"); v.muted = true; v.loop = true; v.playsInline = true; v.src = "img/hero-clip.mp4";
+        v.addEventListener("playing", () => v.classList.add("on")); shot.prepend(v);
+        if (ring) { ring.classList.add("live"); ring.innerHTML = "<i>1</i>"; }
+      }
+      const p = v.play(); if (p) p.catch(() => {});
+      const paint = () => { if (time) time.textContent = Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0"); if (ring) ring.style.setProperty("--p", (100 - left / 3) + "%"); };
+      paint(); t = setInterval(() => { left = left > 1 ? left - 1 : 300; paint(); }, 1000);
+    }, { threshold: .2 });
+    io.observe(shot);
+  }
+  // light follows the cursor along the edge of glass cards; routine cards lift a little
+  if (fine) {
+    const SEL = ".goal.poster,.card,.plan-card,.dbox,.launch-card,.stage,.mo-t,.map-card,.tm-box"; let last = null, raf = 0;
+    document.addEventListener("pointermove", (e) => {
+      if (raf || !on()) return; const x = e.clientX, y = e.clientY, el = e.target.closest ? e.target.closest(SEL) : null;
+      raf = requestAnimationFrame(() => {
+        raf = 0; if (last && last !== el) { last = null; }
+        if (!el || el.closest("#drawer")) return; last = el;
+        if (!el.querySelector(":scope>.gl")) { if (getComputedStyle(el).position === "static" || !el.classList.contains("glow")) el.classList.add("glow"); const g = document.createElement("span"); g.className = "gl"; g.setAttribute("aria-hidden", "true"); el.appendChild(g); }
+        const r = el.getBoundingClientRect(); el.style.setProperty("--gx", x - r.left + "px"); el.style.setProperty("--gy", y - r.top + "px");
+      });
+    }, { passive: true });
+  }
+  // the gold plate glides from one menu item to the next
+  const sp = document.getElementById("spine");
+  if (sp) {
+    let cur = sp.querySelector('.sp-it[aria-current="page"]');
+    new MutationObserver(() => {
+      const n = sp.querySelector('.sp-it[aria-current="page"]'), o = cur; if (!n || n === o) return; cur = n;
+      if (!o || !on() || !n.animate || !o.offsetHeight || !n.offsetHeight) return;
+      sp.querySelectorAll(".sp-fly").forEach((x) => x.remove()); sp.querySelectorAll(".sp-wait").forEach((x) => x.classList.remove("sp-wait"));
+      const f = document.createElement("span"); f.className = "sp-fly"; f.style.width = n.offsetWidth + "px"; f.style.height = n.offsetHeight + "px"; sp.appendChild(f); n.classList.add("sp-wait");
+      const at = (e, s) => `translate(${e.offsetLeft}px,${e.offsetTop}px) scaleY(${s})`, down = Math.min(1.5, 1 + Math.abs(n.offsetTop - o.offsetTop) / 500);
+      const a = f.animate([{ transform: at(o, 1) }, { transform: `translate(${n.offsetLeft}px,${(o.offsetTop + n.offsetTop) / 2}px) scaleY(${down})`, offset: .45 }, { transform: at(n, 1) }], { duration: 300, easing: "cubic-bezier(.3,.7,.2,1)" });
+      const end = () => { f.remove(); n.classList.remove("sp-wait"); }; a.onfinish = end; a.oncancel = end;
+    }).observe(sp, { subtree: true, attributes: true, attributeFilter: ["aria-current"] });
+  }
+  // set done: one ring of light and a few sparks from the dial
+  const st = document.getElementById("stage"), dial = document.getElementById("tr-dial");
+  if (st && dial) {
+    let was = st.dataset.status;
+    new MutationObserver(() => {
+      const now = st.dataset.status, hit = now === "fertig" && was === "laeuft"; was = now; if (!hit || !on() || !st.animate) return;
+      if (getComputedStyle(dial).position === "static") dial.style.position = "relative";
+      const w = dial.offsetWidth, add = (css, kf, ms) => { const e = document.createElement("i"); e.className = "rl-b5"; e.setAttribute("aria-hidden", "true"); e.style.cssText = "left:50%;top:50%;" + css; dial.appendChild(e); e.animate(kf, { duration: ms, easing: "cubic-bezier(.1,.7,.3,1)", fill: "forwards" }).onfinish = () => e.remove(); };
+      add(`width:${w}px;height:${w}px;border:4px solid #ffdf7b`, [{ transform: "scale(.92)", opacity: .95 }, { transform: "scale(1.55)", opacity: 0 }], 900);
+      for (let i = 0; i < 26; i++) { const a = i / 26 * 6.283 + Math.random() * .2, d = w / 2, r = d * (1.25 + Math.random() * .45); add(`width:7px;height:7px;background:${i % 3 ? "#ffc23a" : "#30d158"}`, [{ transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px)`, opacity: 1 }, { transform: `translate(${Math.cos(a) * r}px,${Math.sin(a) * r}px) scale(.2)`, opacity: 0 }], 700 + Math.random() * 500); }
+    }).observe(st, { attributes: true, attributeFilter: ["data-status"] });
+  }
+})();
+</script>
+<style id="v-map">
+/* Announcement: our own Turtle Fights map. The code is a neon tube in a dark build box; its light falls on the walls. */
+#ma{--p:0;--lx:30%;--mx:-40%;--my:50%;position:relative;isolation:isolate;overflow:hidden;min-height:350px;margin:0 0 28px;padding:32px 38px 30px;border-radius:24px;background:#05070d;box-shadow:inset 0 1px #ffffff47,inset 0 0 0 1px #ffffff21,0 14px 40px #0308158c;text-align:left}
+.ma-p{position:absolute;inset:0;z-index:-3;background:url(img/map-box.webp) 100% 34%/76% auto no-repeat;-webkit-mask:linear-gradient(90deg,transparent 24%,#000 58%);mask:linear-gradient(90deg,transparent 24%,#000 58%)}
+.ma-p.d{filter:brightness(.2) saturate(.7) hue-rotate(12deg)}
+.ma-l{position:absolute;inset:0;z-index:-2;opacity:var(--p);-webkit-mask:radial-gradient(75% 150% at var(--lx) 58%,#000,#0007 45%,transparent);mask:radial-gradient(75% 150% at var(--lx) 58%,#000,#0007 45%,transparent);transition:opacity .3s}
+.ma-l .ma-p{filter:sepia(.62) saturate(1.7) hue-rotate(-8deg) brightness(.98)}
+.ma-t{position:absolute;inset:0;z-index:-2;opacity:.85;-webkit-mask:radial-gradient(150px 150px at var(--mx) var(--my),#000,transparent);mask:radial-gradient(150px 150px at var(--mx) var(--my),#000,transparent)}
+.ma-g{position:absolute;inset:0;z-index:-1;opacity:var(--p);background:radial-gradient(46% 62% at var(--lx) 58%,#ffb52a42,transparent);transition:opacity .3s;pointer-events:none}
+#ma canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#ma h2{margin:0;font:800 clamp(28px,3.1vw,38px)/1.05 var(--text);letter-spacing:-.02em;text-wrap:balance;max-width:16ch}
+#ma p{margin:8px 0 0;color:#c6cbd8;font-size:17px;max-width:40ch}
+#ma-code{display:block;margin:20px 0 22px -6px;padding:4px 6px;border:0;background:none;cursor:pointer;white-space:nowrap;font:600 clamp(46px,6.5vw,80px)/1 var(--text);letter-spacing:.012em;font-variant-numeric:tabular-nums}
+#ma-code i{font-style:normal;color:#0000;-webkit-text-stroke:1.5px #6f6450;transition:color .16s,text-shadow .3s}
+#ma-code i.l{color:#fff4d8;-webkit-text-stroke-color:#ffd56b;text-shadow:0 0 5px #ffdf94,0 0 16px #ffbe37,0 0 38px #ff9d14b8,0 0 84px #ff8a0073}
+#ma-code i.h{color:#fff;text-shadow:0 0 8px #fff,0 0 26px #ffd66e,0 0 60px #ffae22,0 0 130px #ff9a0a}
+.ma-act{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}.ma-act small{font-size:15px;color:#b9bdca}
+body.signed #ma{margin-top:16px}
+#ma-x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:none;color:#d5d8e2;font:400 26px/1 var(--text);cursor:pointer;z-index:5}
+#ma-code:focus-visible,#ma-x:focus-visible{outline:3px solid #ffc23a;outline-offset:4px;border-radius:12px}
+@media(max-width:720px){#ma{padding:236px 18px 22px}.ma-p{background-size:auto 285px;background-position:62% 0;-webkit-mask:linear-gradient(#000 45%,transparent 285px);mask:linear-gradient(#000 45%,transparent 285px)}#ma-code{font-size:min(10.6vw,64px);margin:16px 0 18px -5px}.ma-act .pill{width:100%}}
+</style>
+<section id="ma" aria-labelledby="ma-h">
+ <div class="ma-p d" aria-hidden="true"></div><div class="ma-l" aria-hidden="true"><div class="ma-p"></div></div><div class="ma-t" aria-hidden="true"><div class="ma-p"></div></div><div class="ma-g" aria-hidden="true"></div><canvas id="ma-c" aria-hidden="true"></canvas>
+ <h2 id="ma-h">Our own Turtle Fights map is out</h2><p>Box fights by Repline. It's now the map for every Turtle Fights set.</p>
+ <button type="button" id="ma-code" aria-label="Copy map code 8160-4899-2924"></button>
+ <div class="ma-act"><button class="pill" type="button" id="ma-copy">Copy map code</button><small>In Fortnite: search the code, play.</small></div>
+ <button type="button" id="ma-x" aria-label="Hide this">×</button>
+</section>
+<script>
+(function(){
+ const $=(i)=>document.getElementById(i),CODE="8160-4899-2924",ma=$("ma"),root=document.documentElement,anim=()=>root.classList.contains("anim")&&!root.classList.contains("lite"),w=(ms)=>new Promise((r)=>setTimeout(r,anim()?ms:0));
+ $("ma-code").innerHTML=[...CODE].map((c)=>"<i>"+c+"</i>").join("");
+ const D=[...$("ma-code").children],set=(k,v)=>ma.style.setProperty(k,v);let run=0,t=0;
+ const at=(d)=>{const r=ma.getBoundingClientRect(),q=d.getBoundingClientRect();return[q.left+q.width/2-r.left,q.top+q.height/2-r.top,r.width]};
+ const rest=()=>{D.forEach((d)=>{d.classList.add("l");d.classList.remove("h")});const a=at(D[7]);set("--lx",a[0]/a[2]*100+"%");set("--p",.62)};
+ // a tube starting up: a few digits catch, one hesitates, then it holds
+ async function start(){const me=++run;for(const[on,ms]of[[[2,3,9],70],[[],110],[[0,1,2,3,5,6,7,8],60],[[],170],[[0,1,2,3,4,5,6,7,8,9,10,11,12],480],[[0,1,2,3,4,5,6,7,8,9,10,11,12,13],60],[[0,1,2,3,4,5,6,7,8,9,10,11,12],110]]){if(me!==run)return;D.forEach((d,i)=>d.classList.toggle("l",on.includes(i)));set("--p",on.length/14*.62);await w(ms)}if(me===run)rest()}
+ async function copy(){
+  let ok=true;try{await navigator.clipboard.writeText(CODE)}catch(e){ok=false}
+  $("ma-copy").textContent=ok?"Copied":"Code: "+CODE;clearTimeout(t);t=setTimeout(()=>{$("ma-copy").textContent="Copy map code"},3500);
+  if(!anim())return rest();
+  const me=++run;D.forEach((d)=>d.classList.remove("l","h"));set("--p",.05);await w(170);
+  for(let i=0;i<D.length;i++){if(me!==run)return;const d=D[i],a=at(d);d.classList.add("l","h");if(i)D[i-1].classList.remove("h");set("--lx",a[0]/a[2]*100+"%");set("--p",.2+i*.045);spark(a[0],a[1],5);await w(46)}
+  D.forEach((d)=>d.classList.add("h"));set("--lx","58%");set("--p",1);D.forEach((d,i)=>{if(i%2){const a=at(d);spark(a[0],a[1],4)}});await w(750);if(me===run)rest();
+ }
+ // sparks off the tube
+ const cv=$("ma-c"),g=cv.getContext("2d");let S=[],raf=0,last=0;
+ function spark(x,y,n){for(let i=0;i<n;i++)S.push({x,y:y+14,a:(Math.random()-.5)*230,b:-40-Math.random()*150,l:.5+Math.random()*.6,s:1+Math.random()*1.5});if(!raf){const k=Math.min(2,devicePixelRatio||1);cv.width=ma.clientWidth*k;cv.height=ma.clientHeight*k;g.setTransform(k,0,0,k,0,0);last=performance.now();raf=requestAnimationFrame(draw)}}
+ function draw(n){const dt=Math.min(.04,(n-last)/1000);last=n;g.clearRect(0,0,9999,9999);S=S.filter((s)=>(s.l-=dt)>0);g.lineCap="round";for(const s of S){s.b+=520*dt;const x=s.x,y=s.y;s.x+=s.a*dt;s.y+=s.b*dt;g.strokeStyle="rgba(255,"+(190+s.l*50|0)+",110,"+Math.min(1,s.l*2.4)+")";g.lineWidth=s.s;g.beginPath();g.moveTo(x-s.a*.018,y-s.b*.018);g.lineTo(s.x,s.y);g.stroke()}raf=S.length?requestAnimationFrame(draw):0}
+ $("ma-copy").onclick=copy;$("ma-code").onclick=copy;
+ try{if(localStorage.getItem("rl.map1"))ma.hidden=true}catch(e){}
+ $("ma-x").onclick=()=>{ma.hidden=true;try{localStorage.setItem("rl.map1","1")}catch(e){}};
+ // signed in: under the greeting. Guests: under the start picture.
+ const place=()=>{const s=document.body.classList.contains("signed"),a=s?$("me-sub"):$("hero");if(a&&a.nextElementSibling!==ma){a.after(ma);const m=$("home-goals").parentElement,c=getComputedStyle(m),pad=parseFloat(c.paddingLeft)||16;ma.style.margin=s?"":"0 auto 28px";ma.style.width=s?"":"calc(100% - "+2*pad+"px)";ma.style.maxWidth=s||c.maxWidth==="none"?"":"calc("+c.maxWidth+" - "+2*pad+"px)"}};
+ place();new MutationObserver(place).observe(document.body,{attributes:true,attributeFilter:["class"]});
+ if("IntersectionObserver"in window){const io=new IntersectionObserver((es)=>{if(!es.some((e)=>e.isIntersecting))return;io.disconnect();setTimeout(()=>{if(!run)anim()?start():rest()},350)},{threshold:.4});io.observe(ma)}else rest();
+ // mouse: a torch on the walls
+ if(matchMedia("(hover:hover) and (pointer:fine)").matches){ma.addEventListener("pointermove",(e)=>{if(!anim())return;const r=ma.getBoundingClientRect();set("--mx",e.clientX-r.left+"px");set("--my",e.clientY-r.top+"px")});ma.addEventListener("pointerleave",()=>set("--mx","-40%"))}
 })();
 </script>

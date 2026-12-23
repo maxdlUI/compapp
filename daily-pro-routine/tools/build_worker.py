@@ -10,7 +10,7 @@ APP = os.path.join(ROOT, "app")
 OUT = os.path.join(ROOT, "dist-worker")
 
 TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".webmanifest": "application/manifest+json",
-         ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2", ".ico": "image/x-icon", ".svg": "image/svg+xml", ".json": "application/json", ".css": "text/css; charset=utf-8", ".xml": "application/xml; charset=utf-8", ".txt": "text/plain; charset=utf-8"}
+         ".png": "image/png", ".webp": "image/webp", ".mp4": "video/mp4", ".woff2": "font/woff2", ".ico": "image/x-icon", ".svg": "image/svg+xml", ".json": "application/json", ".css": "text/css; charset=utf-8", ".xml": "application/xml; charset=utf-8", ".txt": "text/plain; charset=utf-8"}
 NO_CACHE = {"/index.html", "/sw.js", "/manifest.webmanifest", "/sitemap.xml", "/robots.txt"}
 
 REL = json.load(open(os.path.join(ROOT, "release.json")))
@@ -75,6 +75,16 @@ export default {
     if (!f) { if (/\\.[a-z0-9]+$/i.test(path)) return new Response("Not found", { status: 404, headers: { "content-type": "text/plain" } }); f = FILES["/index.html"]; status = path.indexOf("/auth/") === 0 || path.indexOf("/r/") === 0 ? 200 : 404; path = "/index.html"; }
     if (!cache.has(path)) cache.set(path, bin(f.b));
     const headers = { "content-type": f.t, "cache-control": f.c, "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin", "x-frame-options": "DENY", "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'", "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=()", "strict-transport-security": "max-age=31536000" };
+    // Video: Safari only plays it when the server answers byte ranges
+    if (f.t === "video/mp4") {
+      const all = cache.get(path), m = /^bytes=(\\d*)-(\\d*)$/.exec(request.headers.get("range") || "");
+      headers["accept-ranges"] = "bytes";
+      if (m && (m[1] || m[2])) {
+        const from = m[1] ? +m[1] : Math.max(0, all.length - +m[2]), to = Math.min(all.length - 1, m[1] && m[2] ? +m[2] : all.length - 1);
+        if (from > to) return new Response(null, { status: 416, headers: { "content-range": "bytes */" + all.length } });
+        return new Response(request.method === "HEAD" ? null : all.slice(from, to + 1), { status: 206, headers: { ...headers, "content-range": `bytes ${from}-${to}/${all.length}`, "content-length": String(to - from + 1) } });
+      }
+    }
     return new Response(request.method === "HEAD" ? null : cache.get(path), { status, headers });
   }
 };
