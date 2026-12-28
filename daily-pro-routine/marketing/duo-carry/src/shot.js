@@ -1,0 +1,9 @@
+const { chromium } = require('playwright');const fs=require('fs');
+let src=fs.readFileSync('../vk/shot.js','utf8');const init=src.match(/await c\.addInitScript\(([\s\S]*?)\);\n const p=/)[1];
+(async()=>{const b=await chromium.launch();const T=[];
+for(const [n,w,h,m,hs] of [['quick-ph',390,844,true,'quick'],['quick-dk',1280,800,false,'quick'],['home-ph',390,844,true,'']])T.push((async()=>{const c=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:m?3:2,isMobile:m,hasTouch:m,serviceWorkers:'block'});await c.addInitScript(eval(init));const p=await c.newPage();await p.route(u=>u.hostname!=='localhost',r=>r.abort());await p.goto('http://localhost:8765/#'+hs);await p.waitForTimeout(3500);await p.screenshot({path:'app/'+n+'.png'})})());
+T.push((async()=>{const p=await b.newPage({viewport:{width:400,height:128},deviceScaleFactor:3});await p.addInitScript(()=>{window.__cb={};window.overlayBridge=new Proxy({onState:f=>__cb.s=f,onLook:f=>__cb.l=f},{get:(t,k)=>t[k]||(()=>{})})});await p.goto('http://localhost:8767/overlay.html');await p.waitForTimeout(400);await p.evaluate(()=>__cb.l({opacity:1,hotkeys:true,look:'smoked'}));
+const S=[['Edit wall','Edits','Freebuild'],['Freebuild','Building','Piece control'],['Piece control','Fights','']];
+const jobs=[];for(let i=0;i<3;i++)for(const e of [0,1,2])jobs.push([i,e]);for(let e=3;e<298;e+=5)jobs.push([2,e]);
+for(const [i,e] of jobs){await p.evaluate(([i,e,s])=>__cb.s({active:true,routine:'Quick Start',idx:i,count:3,name:s[0],type:s[1],color:'#c1c1c1',next:s[2],kind:'timer',status:'laeuft',total:300000,elapsed:e*1000+20,at:Date.now(),segs:[5,5,5].map(w=>({w,color:'#c1c1c1'})),done:[i>0,i>1,false],sound:false,auto:true}),[i,e,S[i]]);await p.waitForTimeout(e<1?700:260);await p.screenshot({path:`ov/${i}_${String(e).padStart(3,'0')}.png`,omitBackground:true})}})());
+(await Promise.allSettled(T)).forEach(r=>r.reason&&console.log(r.reason.message.slice(0,300)));await b.close()})()

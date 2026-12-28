@@ -1,0 +1,3 @@
+python3 render.py 0-900 && ffmpeg -v error -y -framerate 60 -i fr/%04d.png -i mix.wav -af "loudnorm=I=-14.5:TP=-1.2:LRA=9" -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -maxrate 20M -bufsize 28M -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 256k -ar 48000 -t 15 -movflags +faststart out.mp4
+ffprobe -v error -show_entries format=duration,size out.mp4; ffmpeg -i out.mp4 -vf blackdetect=d=0.01:pix_th=0.05 -af ebur128=peak=true -f null - 2>&1 | grep -E "I:|Peak:|black_start" | tail -3
+ffmpeg -v error -y -i out.mp4 -vf "fps=8,scale=180:-2,tile=15x8" -frames:v 1 cs.jpg
