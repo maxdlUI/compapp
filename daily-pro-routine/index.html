@@ -2177,6 +2177,7 @@ html.tb-full #tbar { display: none; } html.tb-full body { padding-top: 0; } html
     <p class="lead me-sub" id="me-sub"></p>
     <a class="rm-ph" id="rm-ph" href="#remote" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span><b>Phone remote</b><small>Start a routine on your PC, then control it from here</small></span></a>
     <div class="me-tgrid"><div class="me-main"><div id="me-cup"></div><div class="me-today dpath" id="me-today"></div><div id="me-week"></div></div><aside class="me-grid" id="me-cards" aria-label="Your week"></aside></div>
+    <a class="ig-row" id="ig-row" href="https://discord.gg/E8VNx3xKAH" target="_blank" rel="noopener"><img src="img/ignite.webp" alt="" width="40" height="44" loading="lazy"><span><b>IGNITE, a program for cup players</b><small>Planned support for good cup placements. Nothing is paid out yet. Age 13+, under 18 with a parent's OK.</small><small class="ig-l">This promotion is not sponsored, endorsed, or administered by Epic Games, Inc.</small></span><i>Discord</i></a>
   </section>
   <!-- Phone visitors (1 Dec 2026): Repline is trained on PC, so phones get a start that works there -->
   <section class="phs wrap" id="phone-start" hidden aria-labelledby="phs-t">
@@ -4939,7 +4940,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.56.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.57.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -4979,7 +4980,7 @@ const SETS = {
   fast: { img: "img/art-build.webp", name: "Freebuild · 110–120%", type: "mech", hint: "Speed to 110% or 120%. Push your mechs: 90s, ramp rushes, retakes.", tip: REAL_TIP, codes: [V5] },
   piece: { img: "img/map-v5.webp", name: "Piece control", type: "fight", hint: "Take walls and cones first, then reset. Stay calm.", tip: REAL_TIP, codes: [V5] },
   box: { img: "img/map-buildfights.webp", name: "1v1 Build Fights", type: "fight", where: "With a friend or by matchmaking", hint: "Real opponents. Use what you just trained.", codes: [{ name: "Map code", by: "Rezon", value: "1832-0431-4852" }] },
-  turtle: { img: "img/map-turtle.webp", name: "Turtle Fights", type: "fight", where: "Repline's own map", hint: "Box fights. Turtle up, take the walls, win the box.", codes: [{ name: "Map code", by: "Repline", value: "8160-4899-2924" }] },
+  turtle: { img: "img/map-turtle.webp", name: "Turtle Fights", type: "fight", where: "Pocket Fights, Repline's own map", hint: "Box fights. Turtle up, take the walls, win the box.", tip: "Our own map: bring a friend, then like and favorite it.", codes: [{ name: "Map code", by: "Repline", value: "8160-4899-2924" }] },
   real: { img: "img/map-realistics.webp", name: "Pro Realistics", type: "fight", hint: "Real terrain and loot. High ground, then pressure.", codes: [{ name: "Map code", by: "chap", value: "9520-0654-8075" }] },
   clutch: { img: "img/map-clutch.webp", name: "Clutch Realistics", type: "fight", hint: "Outnumbered on purpose: 2v3 and worse. Take one fight at a time, reset, then the next.", tip: REAL_TIP, codes: [{ name: "Map code", value: "6791-7475-7946" }] },
   ranked: { img: "img/art-ranked.webp", name: "Ranked · one focus", type: "live", where: "Fortnite · Ranked", hint: "Pick one focus for every game: only your new mechanic, only crosshair placement, only piece control in fights, or only high-ground retakes." },
@@ -9114,6 +9115,33 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     tourStep(0);
   }
   window.ReplineTour = { start: tourStart };
+  /* 1.57.0: every start asks once to play our own map. One button copies the code. Never over a running routine,
+     never on a first visit (the tour comes first), and quiet for the rest of the day once the code was copied. */
+  const MAPCODE = "8160-4899-2924";
+  function mapAsk() {
+    if ($("sheet").classList.contains("mp") && !$("modal").hidden) return;
+    let ok = false;
+    $("sheet").classList.add("mp");
+    openModal(`<div class="mp-a" role="img" aria-label="Pocket Fights, our Fortnite map"></div><div class="mp-b"><h2 id="sheet-t">Play our map.<br>Repline stays free.</h2><p id="mp-p" aria-live="polite">10 average players = free forever.</p><button type="button" id="mp-copy"><b>${MAPCODE}</b><span>Copy map code</span></button><button type="button" class="mp-later" data-close>Later</button></div>`,
+      (sh, close) => { sh.querySelector("#mp-copy").addEventListener("click", async (e) => {
+        const b = e.currentTarget; if (ok) { close(); return; }
+        try { await navigator.clipboard.writeText(MAPCODE); ok = true; } catch (x) {}
+        if (!ok) { sh.querySelector("#mp-p").textContent = "Couldn't copy. Type the code into the Fortnite search."; return; }
+        store.set("rl.mapDay", today()); try { RT.ev("map_copy", { label: "start" }); } catch (x) {}
+        b.querySelector("span").textContent = "Copied. Done"; sh.querySelector("#mp-p").outerHTML = `<ol class="mp-s" id="mp-p" aria-live="polite"><li>In Fortnite: search, paste, play</li><li>Bring a friend, stay 10 minutes</li><li>Like and favorite the map</li></ol>`; sh.querySelector(".mp-later").hidden = true;
+      }); }, () => { $("sheet").classList.remove("mp"); if (!ok) { try { RT.ev("map_later", { label: "start" }); } catch (x) {} } });
+    try { RT.ev("map_ask", { label: "start" }); } catch (x) {}
+  }
+  (function mapStart() {
+    const seen = store.get("rl.starts", 0); store.set("rl.starts", seen + 1);
+    let again = false; try { again = !!sessionStorage.getItem("rl.mapAsk"); } catch (e) {}
+    if (again || !seen || store.get("rl.mapDay", "") === today() || /^#(start|quick|training|remote|studio|insights)/.test(location.hash)) return;
+    let n = 0; const t = setInterval(() => {
+      if (++n > 40) { clearInterval(t); return; }
+      if (view !== "home" || tourEl || (S.active && S.b > 0) || S.status === "laeuft" || (signedIn() && innerWidth >= 760 && !store.get("rl.tour151", 0)) || document.querySelector(".modal:not([hidden])")) return;
+      clearInterval(t); try { sessionStorage.setItem("rl.mapAsk", "1"); } catch (e) {} mapAsk();
+    }, 1500);
+  })();
   setTimeout(() => { if (!store.get("rl.tour151", 0) && signedIn() && view === "home" && !(S.active && S.b > 0) && !document.querySelector(".modal:not([hidden])")) tourStart(); }, 2500);
   /* 1.51.0: the spine carries what More had. Discord shows its live online count (public invite API, no key),
      Plans the Free Pro days left, Tweaks how many features are on. */
@@ -11294,12 +11322,31 @@ html body #v-crosshair .xh3>*{min-width:0;max-width:100%}
 html body #v-crosshair .xh-center{grid-template-columns:minmax(0,1fr)!important}
 html body #sp-open.nw-dot::after{background:var(--y)!important}
 html body #v-training .dial .tr-arc{stroke:var(--y);filter:drop-shadow(0 0 7px #ffb926b3)}html body #v-training .dial .tr-head{fill:#ffe3a0;filter:drop-shadow(0 0 8px #ffb926)}
+/* timer card: never wider than the phone */
+.stage{grid-template-columns:minmax(0,1fr)}@media(max-width:480px){#v-training .controls{gap:8px;width:100%;justify-content:center}#v-training .controls .round{flex:none;width:48px;height:48px}#v-training #b-main{flex:0 1 168px;min-width:0;padding-inline:12px}#v-training #b-ph{display:none}#v-training .stage-top{flex-wrap:wrap;gap:8px}#v-training .stage-top>span:last-child{margin-left:auto;gap:0}#v-training .stage-top .pmode-tag{display:none}}
+</style>
+<style id="v157">
+/* 1.57.0: map window on every start + IGNITE row */
+.sheet.mp{width:min(420px,100%);padding:0;gap:0;overflow:auto;text-align:center}
+.mp-a{aspect-ratio:16/9;background:url(img/map-turtle.webp) 50%/cover}
+.mp-b{padding:22px 24px 14px;display:grid;gap:12px;justify-items:stretch}
+.sheet .mp-b h2{font:800 27px/1.12 var(--text);letter-spacing:-.02em;text-wrap:balance}
+.mp-b p{margin:0;color:#b9bac1;font-size:16px}
+#mp-copy{margin-top:4px;min-height:74px;border:0;border-radius:18px;cursor:pointer;background:var(--gold);color:#161106;box-shadow:inset 0 1px 0 #fff1b8,0 0 30px #ffb92670;display:grid;place-content:center;gap:2px;font:700 15px/1.2 var(--text)}
+#mp-copy b{font:800 27px/1.1 var(--text);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+#mp-copy:hover{filter:brightness(1.06)}#mp-copy:focus-visible,.mp-later:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sheet .mp-s{counter-reset:m;text-align:left;justify-self:center;gap:9px;font-size:16px;font-weight:600;color:#ececf0}.sheet .mp-s li{display:flex;justify-content:flex-start;align-items:center;gap:12px;counter-increment:m}.mp-s li::before{content:counter(m);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#303136;color:var(--y);font-size:14px;font-weight:800}
+.mp-later{border:0;background:none;color:#a3a4ab;font:600 15px/1 var(--text);min-height:44px;cursor:pointer}
+.ig-row{display:flex;align-items:center;gap:16px;margin-top:28px;padding:16px 18px;border-radius:18px;background:var(--panel);box-shadow:var(--edge);color:#ececf0;text-decoration:none;text-align:left}
+.ig-row,.ig-row *{text-decoration:none!important}.ig-row img{flex:none;width:40px;height:44px}.ig-row>span{flex:1;min-width:0;display:grid;gap:3px}.ig-row b{font-size:16px}.ig-row small{color:#b3b4bb;font-size:14px;line-height:1.35}.ig-row .ig-l{font-size:12px;color:#8e8f96}
+.ig-row i{flex:none;font:600 14px/1 var(--text);padding:11px 16px;border-radius:999px;background:#2a2b2f;box-shadow:inset 0 0 0 1px #ffffff12}.ig-row:hover i{background:#35363b}
+@media(max-width:480px){.ig-row{flex-wrap:wrap}.ig-row>span{flex:1 1 70%}.ig-row i{width:100%;text-align:center}}
 </style>
 <section id="ma" aria-labelledby="ma-h">
  <div class="ma-p d" aria-hidden="true"></div><div class="ma-l" aria-hidden="true"><div class="ma-p"></div></div><div class="ma-t" aria-hidden="true"><div class="ma-p"></div></div><div class="ma-g" aria-hidden="true"></div><canvas id="ma-c" aria-hidden="true"></canvas>
- <h2 id="ma-h">Our own Turtle Fights map is out</h2><p>Box fights by Repline. It's now the map for every Turtle Fights set.</p>
+ <h2 id="ma-h">Play our map. Repline stays free.</h2><p>Pocket Fights at 10 average players over 7 days: Repline is free for everyone, forever.</p>
  <button type="button" id="ma-code" aria-label="Copy map code 8160-4899-2924"></button>
- <div class="ma-act"><button class="pill" type="button" id="ma-copy">Copy map code</button><small>In Fortnite: search the code, play.</small></div>
+ <div class="ma-act"><button class="pill" type="button" id="ma-copy">Copy map code</button><small>Then like it, favorite it and favorite the creator fnmaxdl.</small></div>
  <button type="button" id="ma-x" aria-label="Hide this">×</button>
 </section>
 <script>
@@ -11324,8 +11371,8 @@ html body #v-training .dial .tr-arc{stroke:var(--y);filter:drop-shadow(0 0 7px #
  function spark(x,y,n){for(let i=0;i<n;i++)S.push({x,y:y+14,a:(Math.random()-.5)*230,b:-40-Math.random()*150,l:.5+Math.random()*.6,s:1+Math.random()*1.5});if(!raf){const k=Math.min(2,devicePixelRatio||1);cv.width=ma.clientWidth*k;cv.height=ma.clientHeight*k;g.setTransform(k,0,0,k,0,0);last=performance.now();raf=requestAnimationFrame(draw)}}
  function draw(n){const dt=Math.min(.04,(n-last)/1000);last=n;g.clearRect(0,0,9999,9999);S=S.filter((s)=>(s.l-=dt)>0);g.lineCap="round";for(const s of S){s.b+=520*dt;const x=s.x,y=s.y;s.x+=s.a*dt;s.y+=s.b*dt;g.strokeStyle="rgba(255,"+(190+s.l*50|0)+",110,"+Math.min(1,s.l*2.4)+")";g.lineWidth=s.s;g.beginPath();g.moveTo(x-s.a*.018,y-s.b*.018);g.lineTo(s.x,s.y);g.stroke()}raf=S.length?requestAnimationFrame(draw):0}
  $("ma-copy").onclick=copy;$("ma-code").onclick=copy;
- try{if(localStorage.getItem("rl.map1"))ma.hidden=true}catch(e){}
- $("ma-x").onclick=()=>{ma.hidden=true;try{localStorage.setItem("rl.map1","1")}catch(e){}};
+ try{if(localStorage.getItem("rl.map2"))ma.hidden=true}catch(e){}
+ $("ma-x").onclick=()=>{ma.hidden=true;try{localStorage.setItem("rl.map2","1")}catch(e){}};
  // signed in: under the greeting. Guests: under the start picture.
  const place=()=>{const s=document.body.classList.contains("signed"),a=s?$("me-sub"):$("hero");if(a&&a.nextElementSibling!==ma){a.after(ma);const m=$("home-goals").parentElement,c=getComputedStyle(m),pad=parseFloat(c.paddingLeft)||16;ma.style.margin=s?"":"0 auto 28px";ma.style.width=s?"":"calc(100% - "+2*pad+"px)";ma.style.maxWidth=s||c.maxWidth==="none"?"":"calc("+c.maxWidth+" - "+2*pad+"px)"}};
  place();new MutationObserver(place).observe(document.body,{attributes:true,attributeFilter:["class"]});
