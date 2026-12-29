@@ -4980,7 +4980,7 @@ const SETS = {
   fast: { img: "img/art-build.webp", name: "Freebuild · 110–120%", type: "mech", hint: "Speed to 110% or 120%. Push your mechs: 90s, ramp rushes, retakes.", tip: REAL_TIP, codes: [V5] },
   piece: { img: "img/map-v5.webp", name: "Piece control", type: "fight", hint: "Take walls and cones first, then reset. Stay calm.", tip: REAL_TIP, codes: [V5] },
   box: { img: "img/map-buildfights.webp", name: "1v1 Build Fights", type: "fight", where: "With a friend or by matchmaking", hint: "Real opponents. Use what you just trained.", codes: [{ name: "Map code", by: "Rezon", value: "1832-0431-4852" }] },
-  turtle: { img: "img/map-turtle.webp", name: "Turtle Fights", type: "fight", where: "Pocket Fights, Repline's own map", hint: "Box fights. Turtle up, take the walls, win the box.", codes: [{ name: "Map code", by: "Repline", value: "8160-4899-2924" }] },
+  turtle: { img: "img/map-turtle.webp", name: "Turtle Fights", type: "fight", where: "Pocket Fights, Repline's own map", hint: "Box fights. Turtle up, take the walls, win the box.", tip: "Our own map: bring a friend, then like and favorite it.", codes: [{ name: "Map code", by: "Repline", value: "8160-4899-2924" }] },
   real: { img: "img/map-realistics.webp", name: "Pro Realistics", type: "fight", hint: "Real terrain and loot. High ground, then pressure.", codes: [{ name: "Map code", by: "chap", value: "9520-0654-8075" }] },
   clutch: { img: "img/map-clutch.webp", name: "Clutch Realistics", type: "fight", hint: "Outnumbered on purpose: 2v3 and worse. Take one fight at a time, reset, then the next.", tip: REAL_TIP, codes: [{ name: "Map code", value: "6791-7475-7946" }] },
   ranked: { img: "img/art-ranked.webp", name: "Ranked · one focus", type: "live", where: "Fortnite · Ranked", hint: "Pick one focus for every game: only your new mechanic, only crosshair placement, only piece control in fights, or only high-ground retakes." },
@@ -9128,7 +9128,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
         try { await navigator.clipboard.writeText(MAPCODE); ok = true; } catch (x) {}
         if (!ok) { sh.querySelector("#mp-p").textContent = "Couldn't copy. Type the code into the Fortnite search."; return; }
         store.set("rl.mapDay", today()); try { RT.ev("map_copy", { label: "start" }); } catch (x) {}
-        b.querySelector("span").textContent = "Copied. Done"; sh.querySelector("#mp-p").textContent = "In Fortnite: open search, paste, play."; sh.querySelector(".mp-later").hidden = true;
+        b.querySelector("span").textContent = "Copied. Done"; sh.querySelector("#mp-p").outerHTML = `<ol class="mp-s" id="mp-p" aria-live="polite"><li>In Fortnite: search, paste, play</li><li>Bring a friend, stay 10 minutes</li><li>Like and favorite the map</li></ol>`; sh.querySelector(".mp-later").hidden = true;
       }); }, () => { $("sheet").classList.remove("mp"); if (!ok) { try { RT.ev("map_later", { label: "start" }); } catch (x) {} } });
     try { RT.ev("map_ask", { label: "start" }); } catch (x) {}
   }
@@ -11335,6 +11335,7 @@ html body #v-training .dial .tr-arc{stroke:var(--y);filter:drop-shadow(0 0 7px #
 #mp-copy{margin-top:4px;min-height:74px;border:0;border-radius:18px;cursor:pointer;background:var(--gold);color:#161106;box-shadow:inset 0 1px 0 #fff1b8,0 0 30px #ffb92670;display:grid;place-content:center;gap:2px;font:700 15px/1.2 var(--text)}
 #mp-copy b{font:800 27px/1.1 var(--text);font-variant-numeric:tabular-nums;letter-spacing:.01em}
 #mp-copy:hover{filter:brightness(1.06)}#mp-copy:focus-visible,.mp-later:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sheet .mp-s{counter-reset:m;text-align:left;justify-self:center;gap:9px;font-size:16px;font-weight:600;color:#ececf0}.sheet .mp-s li{display:flex;justify-content:flex-start;align-items:center;gap:12px;counter-increment:m}.mp-s li::before{content:counter(m);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#303136;color:var(--y);font-size:14px;font-weight:800}
 .mp-later{border:0;background:none;color:#a3a4ab;font:600 15px/1 var(--text);min-height:44px;cursor:pointer}
 .ig-row{display:flex;align-items:center;gap:16px;margin-top:28px;padding:16px 18px;border-radius:18px;background:var(--panel);box-shadow:var(--edge);color:#ececf0;text-decoration:none;text-align:left}
 .ig-row,.ig-row *{text-decoration:none!important}.ig-row img{flex:none;width:40px;height:44px}.ig-row>span{flex:1;min-width:0;display:grid;gap:3px}.ig-row b{font-size:16px}.ig-row small{color:#b3b4bb;font-size:14px;line-height:1.35}.ig-row .ig-l{font-size:12px;color:#8e8f96}
@@ -11345,7 +11346,7 @@ html body #v-training .dial .tr-arc{stroke:var(--y);filter:drop-shadow(0 0 7px #
  <div class="ma-p d" aria-hidden="true"></div><div class="ma-l" aria-hidden="true"><div class="ma-p"></div></div><div class="ma-t" aria-hidden="true"><div class="ma-p"></div></div><div class="ma-g" aria-hidden="true"></div><canvas id="ma-c" aria-hidden="true"></canvas>
  <h2 id="ma-h">Play our map. Repline stays free.</h2><p>Pocket Fights at 10 average players over 7 days: Repline is free for everyone, forever.</p>
  <button type="button" id="ma-code" aria-label="Copy map code 8160-4899-2924"></button>
- <div class="ma-act"><button class="pill" type="button" id="ma-copy">Copy map code</button><small>In Fortnite: search the code, play.</small></div>
+ <div class="ma-act"><button class="pill" type="button" id="ma-copy">Copy map code</button><small>Then like it, favorite it and favorite the creator fnmaxdl.</small></div>
  <button type="button" id="ma-x" aria-label="Hide this">×</button>
 </section>
 <script>
