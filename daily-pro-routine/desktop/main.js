@@ -45,7 +45,7 @@ ipcMain.handle("update:check", () => { if (updOn() && updState.state !== "ready"
 ipcMain.handle("update:install", () => { if (updOn() && updState.state === "ready") setImmediate(() => autoUpdater.quitAndInstall(true, true)); return true; });
 
 /* ---------- Overlay settings (saved in the user's app data folder) ---------- */
-const DEFAULTS = { enabled: true, position: "tl", x: null, y: null, size: "m", opacity: 0.92, hotkeys: true, look: "smoked" }; // look = Profile -> Appearance (1.54.0)
+const DEFAULTS = { enabled: true, position: "tl", x: null, y: null, size: "m", opacity: 0.92, hotkeys: true };
 const SIZES = { s: 0.85, m: 1, l: 1.2 };
 const BASE = { w: 380, h: 112 };
 const MARGIN = 24;
@@ -172,7 +172,7 @@ function applyOverlayLook() {
   const { k } = overlaySize();
   overlay.setBounds(overlayBounds());
   overlay.webContents.setZoomFactor(k);
-  overlay.webContents.send("overlay:look", { opacity: overlaySettings.opacity, hotkeys: overlaySettings.hotkeys, look: overlaySettings.look === "obsidian" ? "obsidian" : "smoked" });
+  overlay.webContents.send("overlay:look", { opacity: overlaySettings.opacity, hotkeys: overlaySettings.hotkeys });
 }
 function sendOverlay() { if (overlay) overlay.webContents.send("overlay:state", { ...lastState, moving }); }
 /* Breathing guide in the overlay (Ctrl+Shift+B): box breathing, 4 rounds, works between games without a routine running */
@@ -434,11 +434,10 @@ ipcMain.handle("music:head", (_e, rel) => {
 /* ---------- IPC ---------- */
 ipcMain.handle("overlay:get", () => ({ ...overlaySettings, displays: screen.getAllDisplays().length }));
 ipcMain.handle("overlay:set", (_e, patch) => {
-  const allowed = ["enabled", "position", "size", "opacity", "hotkeys", "look"];
+  const allowed = ["enabled", "position", "size", "opacity", "hotkeys"];
   for (const k of allowed) if (patch && k in patch) overlaySettings[k] = patch[k];
   if (patch && patch.position && patch.position !== "custom") { overlaySettings.x = null; overlaySettings.y = null; }
   overlaySettings.opacity = Math.min(1, Math.max(0.4, Number(overlaySettings.opacity) || 0.92));
-  overlaySettings.look = overlaySettings.look === "obsidian" ? "obsidian" : "smoked";
   saveSettings();
   if (overlaySettings.enabled) createOverlay();
   applyOverlayLook();

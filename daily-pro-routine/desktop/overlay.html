@@ -11,12 +11,12 @@
 @font-face { font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap; src: url("app/vendor/barlow-700.woff2") format("woff2"); }
 @font-face { font-family: "Barlow"; font-style: normal; font-weight: 800; font-display: swap; src: url("app/vendor/barlow-800.woff2") format("woff2"); }
 /* In-game overlay: one glass capsule. Ring = whole routine, text = current set, number = time left.
-   1.54.0: follows the app look (Profile -> Appearance): Smoked Glass (default) or Obsidian Gold.
+   1.56.0: one look, same as the app: black to grey with glowing yellow.
    The window is transparent over the game, so there is no blur: the panel itself carries the glass. */
 :root {
   --op: 0.92;
-  --bg: linear-gradient(122deg, rgba(44, 47, 56, .9), rgba(20, 23, 31, .92) 52%, rgba(12, 15, 24, .94));
-  --solid: rgba(18, 21, 29, .95);
+  --bg: linear-gradient(180deg, rgba(34, 35, 39, .92), rgba(17, 18, 20, .94));
+  --solid: rgba(19, 20, 22, .95);
   --rim: rgba(255, 255, 255, .28);
   --edge: rgba(255, 255, 255, .13);
   --text: #f5f6fa;
@@ -29,14 +29,6 @@
   --ease: cubic-bezier(.28, .11, .32, 1);
   color-scheme: dark;
 }
-body.lk-obsidian {
-  --bg: radial-gradient(ellipse 75% 110% at 0 0, rgba(234, 183, 90, .12), transparent 76%), linear-gradient(135deg, rgba(23, 22, 25, .95), rgba(14, 14, 16, .95) 77%, rgba(27, 23, 18, .94));
-  --solid: rgba(18, 17, 19, .96);
-  --rim: rgba(249, 211, 140, .34);
-  --edge: rgba(255, 211, 140, .16);
-  --ash: #b3aa9c;
-}
-body.lk-obsidian .time b { color: #ffd27a; }
 html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
 body { font-family: var(--display); color: var(--text); -webkit-font-smoothing: antialiased; user-select: none; cursor: default; }
 .card {
@@ -391,7 +383,7 @@ body.music .mus { display: flex; }
     overlayBridge.onState((s) => { st = s || { active: false }; tick(); });
     if (overlayBridge.onBreath) overlayBridge.onBreath((b) => { breath = b && b.on ? { at: b.at || Date.now(), seconds: b.seconds || 64, kind: b.kind || "box", word: b.word || "", plan: b.plan || "" } : null; if (breath) requestAnimationFrame(breathFrame); else { document.body.classList.remove("breathing"); tick(); } });
     if (overlayBridge.onCue) overlayBridge.onCue(showCue);
-    overlayBridge.onLook((l) => { document.documentElement.style.setProperty("--op", l.opacity); hotkeys = !!l.hotkeys; document.body.classList.toggle("lk-obsidian", l.look === "obsidian"); tick(); });
+    overlayBridge.onLook((l) => { document.documentElement.style.setProperty("--op", l.opacity); hotkeys = !!l.hotkeys; tick(); });
   }
   setInterval(tick, 250);
   tick();
