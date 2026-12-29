@@ -1,10 +1,10 @@
 {
-  "version": "1.56.0",
+  "version": "1.58.0",
   "windows": {
-    "key": "win/Repline-Setup-1.56.0.exe",
-    "filename": "Repline-Setup-1.56.0.exe",
-    "bytes": 88495441
+    "key": "win/Repline-Setup-1.58.0.exe",
+    "filename": "Repline-Setup-1.58.0.exe",
+    "bytes": 88565913
   },
-  "previous": "win/Repline-Setup-1.55.0.exe",
-  "latestYml": "version: 1.56.0\nfiles:\n  - url: Repline-Setup-1.56.0.exe\n    sha512: Nr/Da1AoS0WcG6sLXgw7CSK9rxc+j80t5N72nkWqL23gxm327XoT0bQ9ATrwM19vkG83B7S78fbqRWYeC9HHFg==\n    size: 88495441\npath: Repline-Setup-1.56.0.exe\nsha512: Nr/Da1AoS0WcG6sLXgw7CSK9rxc+j80t5N72nkWqL23gxm327XoT0bQ9ATrwM19vkG83B7S78fbqRWYeC9HHFg==\nreleaseDate: '2026-12-29T15:02:50.652Z'\n"
+  "previous": "win/Repline-Setup-1.56.0.exe",
+  "latestYml": "version: 1.58.0\nfiles:\n  - url: Repline-Setup-1.58.0.exe\n    sha512: xlwx2mScJewYPgHGIa2Y2HJ117SPfZCHQevydRNjLS4HfYDRTwXxptONi1sjK526qkuGWM/qEDe1zZP8UvYCxQ==\n    size: 88565913\npath: Repline-Setup-1.58.0.exe\nsha512: xlwx2mScJewYPgHGIa2Y2HJ117SPfZCHQevydRNjLS4HfYDRTwXxptONi1sjK526qkuGWM/qEDe1zZP8UvYCxQ==\nreleaseDate: '2026-12-29T19:19:14.178Z'\n"
 }
