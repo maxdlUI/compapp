@@ -2144,6 +2144,8 @@ html.tb-full #tbar { display: none; } html.tb-full body { padding-top: 0; } html
   <a class="sp-it" href="#music" data-sec="music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l11-2v12M9 18a3 3 0 1 1-6 0a3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0a3 3 0 0 1 6 0z"/></svg><span>Music</span></a>
   <small class="rlcap">Squad</small><a class="sp-it" href="#teams" data-sec="teams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10c-4-2-7-5.5-7-10V6zM12 8v8"/></svg><span>Teams</span></a>
   <a class="sp-it" href="#friends" data-sec="friends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 8a3.5 3.5 0 1 1-7 0a3.5 3.5 0 0 1 7 0M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg><span>Friends</span></a>
+  <small class="rlcap">Community</small><a class="sp-it" href="#pocket" data-sec="pocket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6zM9 4v14M15 6v14"/></svg><span>Pocket Fights</span></a>
+  <a class="sp-it" href="#ignite" data-sec="ignite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5.5 5.5 5.5 11a5.5 5.5 0 0 1-11 0c0-2.5 1.5-4 2.5-5.5.5 1.5 1 2 2 2.5C12.5 8.500 11 6 12 3z"/></svg><span>IGNITE</span></a>
   <small class="rlcap">Repline</small><a class="sp-it" href="#news" data-sec="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg><span>News</span><span class="sp-badge" hidden></span></a>
   <a class="sp-it" href="#tweaks" data-sec="tweaks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M18 6a2 2 0 1 1-4 0a2 2 0 0 1 4 0M12 12a2 2 0 1 1-4 0a2 2 0 0 1 4 0M20 18a2 2 0 1 1-4 0a2 2 0 0 1 4 0"/></svg><span>Tweaks</span><em class="sp-tw" id="sp-tw"></em></a>
   <div class="sp-grow"></div>
@@ -2177,7 +2179,7 @@ html.tb-full #tbar { display: none; } html.tb-full body { padding-top: 0; } html
     <p class="lead me-sub" id="me-sub"></p>
     <a class="rm-ph" id="rm-ph" href="#remote" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span><b>Phone remote</b><small>Start a routine on your PC, then control it from here</small></span></a>
     <div class="me-tgrid"><div class="me-main"><div id="me-cup"></div><div class="me-today dpath" id="me-today"></div><div id="me-week"></div></div><aside class="me-grid" id="me-cards" aria-label="Your week"></aside></div>
-    <a class="ig-row" id="ig-row" href="https://discord.gg/E8VNx3xKAH" target="_blank" rel="noopener"><img src="img/ignite.webp" alt="" width="40" height="44" loading="lazy"><span><b>IGNITE, a program for cup players</b><small>Planned support for good cup placements. Nothing is paid out yet. Age 13+, under 18 with a parent's OK.</small><small class="ig-l">This promotion is not sponsored, endorsed, or administered by Epic Games, Inc.</small></span><i>Discord</i></a>
+    <a class="ig-row" id="ig-row" href="#ignite"><img src="img/ignite.webp" alt="" width="40" height="44" loading="lazy"><span><b>IGNITE, a program for cup players</b><small>For good placements in Fortnite cups. Nothing is paid out yet.</small><small class="ig-l">This promotion is not sponsored, endorsed, or administered by Epic Games, Inc.</small></span><i>Open</i></a>
   </section>
   <!-- Phone visitors (1 Dec 2026): Repline is trained on PC, so phones get a start that works there -->
   <section class="phs wrap" id="phone-start" hidden aria-labelledby="phs-t">
@@ -2427,6 +2429,8 @@ html.tb-full #tbar { display: none; } html.tb-full body { padding-top: 0; } html
       <p class="lead" id="done-sum"></p>
       <div id="done-check"></div>
       <div id="done-next"></div>
+      <div class="done-us" id="done-map"><div class="mapbar"><img src="img/map-turtle-s.webp" alt="" loading="lazy"><span><b>One round on our map?</b><small>Pocket Fights. 10 average players = Repline free forever.</small></span><button class="pill out" type="button" data-mapcopy="done">Copy 8160-4899-2924</button></div></div>
+      <div class="done-us" id="done-ig" hidden><a class="ig-row" href="#ignite"><img src="img/ignite.webp" alt="" width="40" height="44" loading="lazy"><span><b>Playing a cup now?</b><small>IGNITE is a program for players who place in cups. Nothing is paid out yet.</small><small class="ig-l">This promotion is not sponsored, endorsed, or administered by Epic Games, Inc.</small></span><i>Open</i></a></div>
       <div id="done-xp"></div>
       <div id="done-fact"></div>
       <div id="done-share"></div>
@@ -2449,6 +2453,7 @@ html.tb-full #tbar { display: none; } html.tb-full body { padding-top: 0; } html
   <div class="launch-card" id="plans-launch" hidden></div>
   <div class="plans" id="plans-grid"></div>
   <p class="small" id="plans-note" style="margin-top:20px">Payments open soon. Monthly, cancel anytime.</p>
+  <div class="us-plan"><div class="mapbar"><img src="img/map-turtle-s.webp" alt="" loading="lazy"><span><b>Our map can keep Repline free</b><small>Pocket Fights at 10 average players over 7 days: free for everyone, forever.</small></span><button class="pill out" type="button" data-mapcopy="plans">Copy 8160-4899-2924</button></div></div>
 </main>
 
 <!-- Routine builder -->
@@ -2793,6 +2798,24 @@ html.tb-full #tbar { display: none; } html.tb-full body { padding-top: 0; } html
 </main>
 
 
+<!-- 1.58.0: our map and IGNITE, on purpose two separate pages (Epic: a map promo must not mention rewards) -->
+<main class="view wrap flowv" data-view="pocket" id="v-pocket" hidden>
+  <div class="us-hero"><img src="img/map-turtle.webp" alt="Pocket Fights, our Fortnite map"><div><h1 class="d-l">Pocket Fights.</h1><p class="lead">Our own Fortnite map. Free for all, pick your weapons, builds reset every 45 seconds.</p><button class="pill big us-code" type="button" data-mapcopy="page"><b>8160-4899-2924</b><span>Copy map code</span></button><small>In Fortnite: open search, paste the code, play.</small></div></div>
+  <section class="us-goal"><b>10</b><div><h2>average players over 7 days</h2><p>Then Repline stays free for everyone, forever. We are not there yet.</p></div></section>
+  <h2 class="us-h">What helps the map most</h2>
+  <ol class="us-list"><li><b>Stay 10 minutes or more</b><span>Play time counts most in Fortnite's Discover.</span></li><li><b>Bring a friend</b><span>Playing in a party counts too.</span></li><li><b>Come back tomorrow</b><span>Players who return move a map up.</span></li><li><b>Like the map</b><span>Fortnite asks you after you played.</span></li><li><b>Favorite the map</b><span>It stays in your library, one click to start.</span></li><li><b>Favorite the creator</b><span>Search for fnmaxdl in Fortnite.</span></li></ol>
+  <p class="tiny us-legal">This is an independent map. Not sponsored, endorsed, or administered by Epic Games, Inc.</p>
+</main>
+
+<main class="view wrap flowv" data-view="ignite" id="v-ignite" hidden>
+  <div class="us-hero ig"><div class="us-igl"><img src="img/ignite.webp" alt="IGNITE logo"></div><div><h1 class="d-l">IGNITE.</h1><p class="lead">A program for players who place in Fortnite cups. Not a team, clan or org. You play for yourself.</p><a class="pill big" href="https://discord.gg/E8VNx3xKAH" target="_blank" rel="noopener" data-igjoin>Join the IGNITE Discord</a><small>Free to join. Age 13+, under 18 with a parent's OK.</small></div></div>
+  <section class="us-goal"><b>0</b><div><h2>paid out so far</h2><p>The program is new. The plan and the current status are on the IGNITE Discord.</p></div></section>
+  <h2 class="us-h">How it works</h2>
+  <ol class="us-list"><li><b>Join the Discord</b><span>Read #how-it-works and #official-terms first.</span></li><li><b>Play official cups</b><span>Cash Cups and FNCS count.</span></li><li><b>Submit your placement</b><span>In #submit-placement, within 7 days.</span></li><li><b>Find players</b><span>#find-a-team and VOD reviews are there too.</span></li></ol>
+  <section class="us-prep"><h2 class="us-h">Get ready for your next cup</h2><div class="acts"><a class="pill out" href="#">Cup calendar</a><a class="pill out" href="#goal">Cup warm-up</a><a class="pill out" href="#mind">Cup head</a></div></section>
+  <p class="tiny us-legal">This promotion is not sponsored, endorsed, or administered by Epic Games, Inc.</p>
+</main>
+
 <main class="view wrap flowv" data-view="friends" id="v-friends" hidden>
   <button class="back" type="button" data-go="">Home</button>
   <div class="vhead"><div><h1 class="d-l">Friends.</h1><p class="lead">See when your friends train and how much.</p></div></div>
@@ -2803,6 +2826,7 @@ html.tb-full #tbar { display: none; } html.tb-full body { padding-top: 0; } html
 <main class="view wrap flowv" data-view="teams" id="v-teams" hidden>
   <div class="vhead"><div><h1 class="d-l">Teams.</h1><p class="lead">Your duo or trio, with a coach who sees everything.</p></div></div>
   <div id="teams-body"></div>
+  <a class="ig-row" href="#ignite"><img src="img/ignite.webp" alt="" width="40" height="44" loading="lazy"><span><b>Your team plays cups?</b><small>IGNITE is a program for players who place in Fortnite cups. Nothing is paid out yet.</small><small class="ig-l">This promotion is not sponsored, endorsed, or administered by Epic Games, Inc.</small></span><i>Open</i></a>
 </main>
 
 <main class="view wrap flowv" data-view="aim" id="v-aim" hidden>
@@ -4940,7 +4964,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.57.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.58.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -8841,8 +8865,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   const SECTIONS = {
     progress: [["stats", "Stats"], ["aim", "Aim"], ["board", "Leaderboard"]]
   };
-  const SEC_OF = { home: "home", goal: "train", length: "train", plan: "train", training: "train", done: "train", builder: "train", ai: "ai", studio: "train", insights: "home", stats: "progress", aim: "progress", badges: "progress", board: "progress", friends: "friends", teams: "teams", music: "music", mind: "mind", hands: "hands", cue: "cue", crosshair: "crosshair", tweaks: "tweaks", plans: "plans", partners: "home", news: "news", remote: "home", get: "home" };
-  const SEC_TITLE = { home: "Today", train: "Routines", ai: "Personal Plan", progress: "Progress", teams: "Teams", friends: "Friends", music: "Music", news: "News", mind: "Mentality", hands: "Hand warm-up", cue: "In-game Tools", crosshair: "Crosshair", tweaks: "Tweaks", plans: "Plans" };
+  const SEC_OF = { home: "home", goal: "train", length: "train", plan: "train", training: "train", done: "train", builder: "train", ai: "ai", studio: "train", insights: "home", stats: "progress", aim: "progress", badges: "progress", board: "progress", friends: "friends", teams: "teams", music: "music", mind: "mind", hands: "hands", cue: "cue", crosshair: "crosshair", tweaks: "tweaks", plans: "plans", partners: "home", news: "news", pocket: "pocket", ignite: "ignite", remote: "home", get: "home" };
+  const SEC_TITLE = { home: "Today", train: "Routines", ai: "Personal Plan", progress: "Progress", teams: "Teams", friends: "Friends", music: "Music", news: "News", mind: "Mentality", hands: "Hand warm-up", cue: "In-game Tools", crosshair: "Crosshair", tweaks: "Tweaks", plans: "Plans", pocket: "Pocket Fights", ignite: "IGNITE" };
   /* News tab (1.29.0): one post per release with a screenshot (table news_posts, 027_news.sql).
      settings.newsSeen = highest post id the player has seen (synced), settings.newsToast = last post shown as the small card. */
   const NEWS = "rl.news";
@@ -9118,6 +9142,13 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   /* 1.57.0: every start asks once to play our own map. One button copies the code. Never over a running routine,
      never on a first visit (the tour comes first), and quiet for the rest of the day once the code was copied. */
   const MAPCODE = "8160-4899-2924";
+  document.addEventListener("click", async (e) => {
+    const g = e.target.closest("[data-igjoin]"); if (g) { try { RT.ev("ignite_join", { label: "page" }); } catch (x) {} return; }
+    const b = e.target.closest("[data-mapcopy]"); if (!b) return;
+    let ok = false; try { await navigator.clipboard.writeText(MAPCODE); ok = true; } catch (x) {}
+    if (ok) { store.set("rl.mapDay", today()); try { RT.ev("map_copy", { label: b.dataset.mapcopy }); } catch (x) {} }
+    toast(ok ? "Copied. In Fortnite: search, paste, play." : "Couldn't copy. Map code: " + MAPCODE);
+  });
   function mapAsk() {
     if ($("sheet").classList.contains("mp") && !$("modal").hidden) return;
     let ok = false;
@@ -9135,7 +9166,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   (function mapStart() {
     const seen = store.get("rl.starts", 0); store.set("rl.starts", seen + 1);
     let again = false; try { again = !!sessionStorage.getItem("rl.mapAsk"); } catch (e) {}
-    if (again || !seen || store.get("rl.mapDay", "") === today() || /^#(start|quick|training|remote|studio|insights)/.test(location.hash)) return;
+    if (again || !seen || store.get("rl.mapDay", "") === today() || /^#(start|quick|training|remote|studio|insights|pocket|ignite)/.test(location.hash)) return;
     let n = 0; const t = setInterval(() => {
       if (++n > 40) { clearInterval(t); return; }
       if (view !== "home" || tourEl || (S.active && S.b > 0) || S.status === "laeuft" || (signedIn() && innerWidth >= 760 && !store.get("rl.tour151", 0)) || document.querySelector(".modal:not([hidden])")) return;
@@ -9268,7 +9299,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       <div class="cuph-tags"><span class="cuph-tag">${live ? "Live now" : isToday ? "Cup today" : "Next cup"}</span>${regBtn}${c.x ? '<span class="cuph-tag out">Expected</span>' : ""}</div>
       <h2>${esc(c.name)}</h2><p class="cuph-when">${esc(cupDay(c.s))} · <b>${hm(d)}–${hm(new Date(c.e))}</b> · your time${c.round_name ? " · " + esc(c.round_name) : ""}</p><p class="cuph-note">${esc(note)}</p></div>
       <div class="cuph-cd"><b data-cupcd="${live ? c.e : c.s}">–</b><span>${live ? "until it ends" : "until it starts"}</span></div>
-      <div class="cuph-acts"><button class="go" type="button" data-cupgo>${isToday && !live ? "Start cup warm-up" : "Cup warm-up"}</button>${remBtn(c)}<button class="lnk" type="button" data-cupall>All cups</button></div></div></section>`;
+      <div class="cuph-acts"><button class="go" type="button" data-cupgo>${isToday && !live ? "Start cup warm-up" : "Cup warm-up"}</button>${remBtn(c)}<button class="lnk" type="button" data-cupall>All cups</button><a class="lnk" href="#ignite">IGNITE</a></div></div></section>`;
   }
   function cupWeek(list) {
     if (!list || !list.length) return ""; // no cups this week: the one line above is enough
@@ -10188,7 +10219,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   }, { passive: true });
 
   /* ---------- Routing ---------- */
-  const ORDER = ["", "goal", "length", "plan", "training", "done", "ai", "plans", "partners", "builder", "board", "stats", "aim", "friends", "studio", "mind", "hands", "cue", "crosshair", "tweaks", "news", "teams", "remote", "insights", "get", "music"];
+  const ORDER = ["", "goal", "length", "plan", "training", "done", "ai", "plans", "partners", "builder", "board", "stats", "aim", "friends", "studio", "mind", "hands", "cue", "crosshair", "tweaks", "news", "teams", "remote", "insights", "get", "music", "pocket", "ignite"];
   let view = null;
   document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => go(b.dataset.go)));
   document.querySelectorAll("[data-scroll]").forEach((a) => a.addEventListener("click", (e) => {
@@ -10410,7 +10441,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     pushOverlay(true);
     if (id === "done" && window.ReplineMind) ReplineMind.renderDone($("done-mind"));
     if (id === "done" && window.ReplineMusic && first === false) ReplineMusic.routineEnd();
-    if (id === "done") { streakUI("done"); if (!$("done-sum").textContent) $("done-sum").textContent = "Routine done."; }
+    if (id === "done") { const cup = S.goal === "cup"; $("done-map").hidden = cup; $("done-ig").hidden = !cup; streakUI("done"); if (!$("done-sum").textContent) $("done-sum").textContent = "Routine done."; }
     if (!first || id !== "home") scrollTo(0, 0);
     updateResume();
     try { spineSync(name || "home"); } catch (e) { /* spine is optional */ }
@@ -11340,6 +11371,20 @@ html body #v-training .dial .tr-arc{stroke:var(--y);filter:drop-shadow(0 0 7px #
 .ig-row{display:flex;align-items:center;gap:16px;margin-top:28px;padding:16px 18px;border-radius:18px;background:var(--panel);box-shadow:var(--edge);color:#ececf0;text-decoration:none;text-align:left}
 .ig-row,.ig-row *{text-decoration:none!important}.ig-row img{flex:none;width:40px;height:44px}.ig-row>span{flex:1;min-width:0;display:grid;gap:3px}.ig-row b{font-size:16px}.ig-row small{color:#b3b4bb;font-size:14px;line-height:1.35}.ig-row .ig-l{font-size:12px;color:#8e8f96}
 .ig-row i{flex:none;font:600 14px/1 var(--text);padding:11px 16px;border-radius:999px;background:#2a2b2f;box-shadow:inset 0 0 0 1px #ffffff12}.ig-row:hover i{background:#35363b}
+.mapbar{display:flex;align-items:center;gap:16px;padding:12px 16px 12px 12px;border-radius:18px;background:var(--panel);box-shadow:var(--edge);text-align:left}
+.mapbar img{flex:none;width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:11px}.mapbar span{flex:1;min-width:0;display:grid;gap:3px}.mapbar small{color:#b3b4bb;font-size:14px;line-height:1.35}.mapbar .pill{flex:none;font-variant-numeric:tabular-nums}
+.done-us{width:100%}.us-plan{margin-top:28px}.done-us .ig-row{margin-top:0}
+.us-hero{display:grid;grid-template-columns:1.15fr 1fr;border-radius:26px;overflow:hidden;background:var(--panel);box-shadow:var(--edge)}
+.us-hero>img{width:100%;height:100%;min-height:340px;object-fit:cover;display:block}.us-hero>div:last-child{padding:36px;display:grid;gap:16px;align-content:center;justify-items:start}
+.us-hero p{margin:0}.us-hero small{color:#b3b4bb;font-size:14px}.us-igl{display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,#3a1505,#0c0b0c 68%);min-height:300px}.us-igl img{width:170px}
+.us-code{display:grid!important;gap:3px;min-height:76px;border-radius:18px!important;justify-items:center;align-content:center;padding:10px 30px!important}.us-code b{font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}.us-code span{font-size:14px}
+.us-goal{display:flex;align-items:center;gap:26px;margin-top:18px;padding:22px 32px;border-radius:22px;background:var(--panel);box-shadow:var(--edge)}.us-goal>b{font:800 76px/1 var(--text);letter-spacing:-.04em;color:#fff}.us-goal h2{font:700 20px/1.25 var(--text);margin:0 0 4px}.us-goal p{margin:0;color:#b9bac1}
+.us-h{font:700 22px/1.2 var(--text);margin:38px 0 14px}.us-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;counter-reset:u}
+.us-list li{counter-increment:u;display:grid;grid-template-columns:34px 1fr;column-gap:12px;row-gap:3px;padding:18px;border-radius:18px;background:var(--panel);box-shadow:var(--edge)}.us-list li::before{content:counter(u);grid-row:span 2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#303136;font-weight:700;font-size:15px}.us-list span{color:#b3b4bb;font-size:15px;line-height:1.4}
+.us-prep .acts{display:flex;flex-wrap:wrap;gap:12px}#v-ignite .us-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}#v-done .mapbar{flex-wrap:wrap}#v-done .mapbar span{flex:1 1 55%}#v-done .mapbar .pill{width:100%}
+.us-legal{margin-top:28px;color:#9a9ba2}
+@media(max-width:820px){.us-hero{grid-template-columns:minmax(0,1fr)}.us-hero>img{min-height:0;aspect-ratio:16/9;height:auto}.us-igl{min-height:190px}.us-igl img{width:120px}.us-hero>div:last-child{padding:24px}.us-goal{padding:20px 22px;gap:18px}.us-goal>b{font-size:60px}}
+@media(max-width:560px){.mapbar{flex-wrap:wrap}.mapbar img{width:84px}.mapbar span{flex:1 1 55%}.mapbar .pill{width:100%}}
 @media(max-width:480px){.ig-row{flex-wrap:wrap}.ig-row>span{flex:1 1 70%}.ig-row i{width:100%;text-align:center}}
 </style>
 <section id="ma" aria-labelledby="ma-h">
