@@ -4979,7 +4979,7 @@ const SETS = {
   fast: { img: "img/art-build.webp", name: "Freebuild · 110–120%", type: "mech", hint: "Speed to 110% or 120%. Push your mechs: 90s, ramp rushes, retakes.", tip: REAL_TIP, codes: [V5] },
   piece: { img: "img/map-v5.webp", name: "Piece control", type: "fight", hint: "Take walls and cones first, then reset. Stay calm.", tip: REAL_TIP, codes: [V5] },
   box: { img: "img/map-buildfights.webp", name: "1v1 Build Fights", type: "fight", where: "With a friend or by matchmaking", hint: "Real opponents. Use what you just trained.", codes: [{ name: "Map code", by: "Rezon", value: "1832-0431-4852" }] },
-  turtle: { img: "img/map-turtle.webp", name: "Turtle Fights", type: "fight", where: "Repline's own map", hint: "Box fights. Turtle up, take the walls, win the box.", codes: [{ name: "Map code", by: "Repline", value: "8160-4899-2924" }] },
+  turtle: { img: "img/map-turtle.webp", name: "Turtle Fights", type: "fight", where: "Pocket Fights, Repline's own map", hint: "Box fights. Turtle up, take the walls, win the box.", codes: [{ name: "Map code", by: "Repline", value: "8160-4899-2924" }] },
   real: { img: "img/map-realistics.webp", name: "Pro Realistics", type: "fight", hint: "Real terrain and loot. High ground, then pressure.", codes: [{ name: "Map code", by: "chap", value: "9520-0654-8075" }] },
   clutch: { img: "img/map-clutch.webp", name: "Clutch Realistics", type: "fight", hint: "Outnumbered on purpose: 2v3 and worse. Take one fight at a time, reset, then the next.", tip: REAL_TIP, codes: [{ name: "Map code", value: "6791-7475-7946" }] },
   ranked: { img: "img/art-ranked.webp", name: "Ranked · one focus", type: "live", where: "Fortnite · Ranked", hint: "Pick one focus for every game: only your new mechanic, only crosshair placement, only piece control in fights, or only high-ground retakes." },
@@ -11294,10 +11294,12 @@ html body #v-crosshair .xh3>*{min-width:0;max-width:100%}
 html body #v-crosshair .xh-center{grid-template-columns:minmax(0,1fr)!important}
 html body #sp-open.nw-dot::after{background:var(--y)!important}
 html body #v-training .dial .tr-arc{stroke:var(--y);filter:drop-shadow(0 0 7px #ffb926b3)}html body #v-training .dial .tr-head{fill:#ffe3a0;filter:drop-shadow(0 0 8px #ffb926)}
+/* timer card: never wider than the phone */
+.stage{grid-template-columns:minmax(0,1fr)}@media(max-width:480px){#v-training .controls{gap:8px;width:100%;justify-content:center}#v-training .controls .round{flex:none;width:48px;height:48px}#v-training #b-main{flex:0 1 168px;min-width:0;padding-inline:12px}#v-training #b-ph{display:none}#v-training .stage-top{flex-wrap:wrap;gap:8px}#v-training .stage-top>span:last-child{margin-left:auto;gap:0}#v-training .stage-top .pmode-tag{display:none}}
 </style>
 <section id="ma" aria-labelledby="ma-h">
  <div class="ma-p d" aria-hidden="true"></div><div class="ma-l" aria-hidden="true"><div class="ma-p"></div></div><div class="ma-t" aria-hidden="true"><div class="ma-p"></div></div><div class="ma-g" aria-hidden="true"></div><canvas id="ma-c" aria-hidden="true"></canvas>
- <h2 id="ma-h">Our own Turtle Fights map is out</h2><p>Box fights by Repline. It's now the map for every Turtle Fights set.</p>
+ <h2 id="ma-h">Our own Turtle Fights map is out</h2><p>It's called Pocket Fights: box fights, free for all. It's the map for every Turtle Fights set.</p>
  <button type="button" id="ma-code" aria-label="Copy map code 8160-4899-2924"></button>
  <div class="ma-act"><button class="pill" type="button" id="ma-copy">Copy map code</button><small>In Fortnite: search the code, play.</small></div>
  <button type="button" id="ma-x" aria-label="Hide this">×</button>
