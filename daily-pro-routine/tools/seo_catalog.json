@@ -131,6 +131,7 @@
   },
   "turtle": {
    "img": "img/map-turtle.webp",
+   "tip": "Our own map: bring a friend, then like and favorite it.",
    "hint": "Box fights. Turtle up, take the walls, win the box.",
    "name": "Turtle Fights",
    "type": "fight",
