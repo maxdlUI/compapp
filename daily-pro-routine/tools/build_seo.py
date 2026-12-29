@@ -67,16 +67,16 @@ MAP_NAMES = {"2424-4344-7824": ("Raider464's Mechanics V5", "One map for everyth
 TYPE = {"aim": "Aim", "mech": "Mechanics", "fight": "Fights", "live": "Live games", "review": "Review", "rest": "Break", "prep": "Prep"}
 
 CSS = """
-/* Smoked Glass look (1.54.0): navy night, glass cards, gold for the one main button */
-:root{color-scheme:dark;--bg:#0b1528;--card:linear-gradient(122deg,#282a3096,#12141ba8 52%,#0b0e16b3);--rim:#ffffff47;--line:#ffffff21;--text:#f5f6fa;--dim:#a8a9b5;--gold:linear-gradient(180deg,#ffdf7b,#ffc33b 50%,#e8a51a);--link:#ffcf61}
+/* 1.56.0: black to grey, glowing yellow for the one main button */
+:root{color-scheme:dark;--bg:#0c0d0f;--card:linear-gradient(180deg,#1b1c1f,#141517);--rim:#ffffff14;--line:#ffffff21;--text:#f5f6fa;--dim:#a8a9b5;--gold:linear-gradient(180deg,#ffdf7b,#ffc33b 50%,#e8a51a);--link:#ffcf61}
 *{box-sizing:border-box}html{background:var(--bg)}
 @font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(/vendor/barlow-400.woff2) format("woff2")}
 @font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(/vendor/barlow-600.woff2) format("woff2")}
 @font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(/vendor/barlow-700.woff2) format("woff2")}
-body{margin:0;background:radial-gradient(ellipse 90% 60% at 80% -10%,#1f3a5c88,transparent 70%),radial-gradient(ellipse 70% 50% at 0 0,#3a2f5c44,transparent 70%),linear-gradient(180deg,#0b1528,#070b14 60%) fixed,var(--bg);color:var(--text);font:17px/1.5 Barlow,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:linear-gradient(180deg,#121315,#0b0c0d 60%) fixed,var(--bg);color:var(--text);font:17px/1.5 Barlow,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:880px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
-header{border-bottom:1px solid var(--line);background:#0a0f1ad9;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);position:sticky;top:0;z-index:5}header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+header{border-bottom:1px solid var(--line);background:#101113f2;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);position:sticky;top:0;z-index:5}header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
 .brand{display:flex;align-items:center;gap:8px;color:var(--text);font-weight:600}.brand img{width:26px;height:26px;border-radius:7px}
 nav{white-space:nowrap}nav a{color:var(--dim);margin-left:18px;font-size:15px}
 @media(max-width:520px){nav a{margin-left:14px;font-size:14px}nav a:last-child{display:none}}
@@ -121,7 +121,7 @@ def page(path, title, desc, body, ld=None, img="/img/og.jpg?v=151"):
 <title>%(t)s</title>
 <meta name="description" content="%(d)s">
 <link rel="canonical" href="%(u)s">
-<meta name="theme-color" content="#0b1528"><meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c0d0f"><meta name="color-scheme" content="dark">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Repline">
 <meta property="og:title" content="%(t)s"><meta property="og:description" content="%(d)s">

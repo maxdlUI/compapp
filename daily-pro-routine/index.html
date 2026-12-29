@@ -3090,7 +3090,7 @@ function ring(p) { gx.lineWidth = 10; gx.lineCap = "round"; gx.strokeStyle = C_T
   if (p > 0) { gx.strokeStyle = C_HOLD; gx.beginPath(); gx.arc(360, 360, 300, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, p)); gx.stroke(); } }
 function finish(lines, bestLine) { gRun = false; $("gp-go").textContent = "Again"; $("gp-phase").textContent = "Done"; $("gp-count").textContent = bestLine || ""; $("gp-res").hidden = false; $("gp-res").innerHTML = lines.map(([k, v]) => `<div><span>${k}</span><b class="tc">${v}</b></div>`).join(""); $("gp-prog").style.width = "100%"; }
 function startGame() {
-  if (gRun) return; seed = 7; gs = { hits: 0, miss: 0, false: 0, rts: [], on: 0, t: 0 }; $("gp-res").hidden = true; gRun = true; gT0 = performance.now(); $("gp-go").textContent = "Stop";
+  if (gRun || !G) return; seed = 7; gs = { hits: 0, miss: 0, false: 0, rts: [], on: 0, t: 0 }; $("gp-res").hidden = true; gRun = true; gT0 = performance.now(); $("gp-go").textContent = "Stop";
   if (G.id === "trigger") { gs.next = 1.0; gs.cur = null; }
   if (G.id === "edge") { gs.round = 0; gs.next = 1.0; gs.flash = null; gs.wait = false; gs.ok = 0; }
   if (G.id === "rhythm") { gs.beats = []; let t = 1.0; while (t < G.seconds) { gs.beats.push(t); const bpm = 80 - 25 * (t / G.seconds); t += 60 / bpm; } gs.err = []; gs.lastBeat = -1; }
@@ -4939,7 +4939,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.55.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.56.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -5079,19 +5079,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     del(k) { try { localStorage.removeItem(k); } catch (e) {} }
   };
 
-  // Appearance is local to this browser or Windows installation, including guests.
-  function setAppearance(value) {
-    document.body.dataset.look = value === "obsidian" ? "obsidian" : "smoked";
-    // the Windows in-game overlay follows the same look (1.54.0)
-    try { if (window.replineDesktop && replineDesktop.overlay && replineDesktop.overlay.set) replineDesktop.overlay.set({ look: document.body.dataset.look }).catch(() => {}); } catch (e) {}
-  }
-  setAppearance(store.get("rl.appearance", "smoked"));
-  function appearanceHTML() {
-    return '<section class="rl-theme"><b>Appearance</b><div role="group" aria-label="Appearance">' +
-      [["smoked", "Smoked Glass"], ["obsidian", "Obsidian Gold"]].map(([key, name]) =>
-        '<button type="button" data-theme="' + key + '" aria-pressed="' + (document.body.dataset.look === key) + '">' + name + '</button>'
-      ).join("") + '</div></section>';
-  }
+  // One look since 1.56.0 (Obsidian Gold removed). The Windows overlay follows it.
+  document.body.dataset.look = "smoked"; try { localStorage.removeItem("rl.appearance"); } catch (e) {}
 
   /* ---------- Settings ---------- */
   const SET = "rl.settings";
@@ -5164,13 +5153,15 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   const ROUT = "rl.rout", FIN = "rl.fin", MINS = "rl.mins", FROZ = "rl.frozen", BADGES = "rl.badges";
   const VAPID_PUBLIC = "BL1_JnQ__0aDN0r83IBLweagLTxyyuCOhgzkmLzJ6Pwn0lGatksVYpFH6308HecpEa-syIeqTYS2pmT-Y6ryTVM"; // web push (public half; the private key lives only in Supabase secrets)
   let S = store.get(KEY, null);
-  if (S && S.day !== today()) { S = null; store.del(KEY); }
+  // A routine that is running at midnight goes on: it is only dropped after 3 h without a change.
+  const sessionLive = (x) => !!(x && (x.day === today() || (x.active && x.at && Date.now() - x.at < 3 * 36e5)));
+  if (S && !sessionLive(S)) { S = null; store.del(KEY); }
   if (!S) S = fresh();
   S.live = S.live || {}; S.checks = S.checks || {};
   // Guests (not signed in) can play a routine too (6 Dec 2026); it runs on this device only and never counts.
   const canTrain = () => signedIn() || !!S.guest;
   function fresh() { return { day: today(), goal: null, len: null, cup: "19:00", b: 0, status: "bereit", before: 0, done: {}, kills: {}, live: {}, checks: {}, active: false }; }
-  function save() { store.set(KEY, S); cloudPush(); }
+  function save() { S.at = Date.now(); store.set(KEY, S); cloudPush(); }
   const list = () => blocksFor(S.goal, S.len);
   const cur = () => list()[S.b];
   function elapsed() { return S.before + (S.status === "laeuft" && S.runAt ? Math.max(0, Date.now() - S.runAt) : 0); }
@@ -5560,6 +5551,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   }
   function buildTraining() {
     const bl = list(), b = cur(), z = goal(S.goal), l = length(S.goal, S.len);
+    if (!b) { runLost(); return; }
     $("tr-dial").querySelector("svg").innerHTML = `<circle class="tr-trk" cx="100" cy="100" r="${R}" fill="none" stroke-width="4"></circle><circle class="tr-arc" cx="100" cy="100" r="${R}" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 ${C}"></circle><circle class="tr-head" cx="${100 + R}" cy="100" r="5"></circle>`;
     ambient(b);
     $("stage").dataset.type = b.type;
@@ -5611,6 +5603,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     const fi = $("fix-in"); if (fi) fi.addEventListener("change", () => { const v = fi.value.trim(); if (v) { store.set(FOCUS, { text: v, day: today() }); cloudPush(); toast("Saved as today's focus"); } });
   }
   function render() {
+    if (!cur()) return;
     const b = cur(), st = $("stage"), bl = list(), e = elapsed(), kill = isKill(b);
     st.dataset.status = S.status;
     $("st-word").textContent = { bereit: "Ready", laeuft: "Running", pause: "Paused", fertig: "Done", wechsel: "Get ready" }[S.status];
@@ -5662,7 +5655,10 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (!canTrain() || !S.active) return;
     if ((S.status === "laeuft" && S.runAt) || S.status === "wechsel") { raf = setInterval(loop, 200); keepAwake(true); }
   }
+  // The routine behind a run is gone (deleted, changed in the catalog): stop cleanly instead of failing on every tick.
+  function runLost() { clearInterval(raf); keepAwake(false); S = fresh(); save(); pushOverlay(true); updateResume(); toast("This routine isn't available any more."); if (view === "training") go("goal"); }
   function loop() {
+    if (!cur()) { runLost(); return; }
     if (S.status === "wechsel") {
       const left = Math.ceil(swLeft() / 1000);
       if (left <= 3 && left >= 1 && left !== lastTick) { lastTick = left; tickSound(); }
@@ -5673,11 +5669,11 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (S.status !== "laeuft") return;
     const b = cur();
     gameTick();
-    if (Date.now() - lastCount > 30000) { lastCount = Date.now(); countTime(); store.set(KEY, S); if (sb && cloudUser) cloudPush(); }
+    if (Date.now() - lastCount > 30000) { lastCount = Date.now(); countTime(); save(); }
     // heartbeat: the server only counts minutes it saw passing (1.37.0)
     if (Date.now() - lastBeat > 55000 && S.run && S.run.id && sb && cloudUser) { lastBeat = Date.now(); sb.rpc("run_beat", { run_id: S.run.id }).then(() => {}, () => {}); }
     if (b.min != null) { const left = Math.ceil((b.min * 60000 - elapsed()) / 1000); if (left <= 3 && left >= 1 && left !== lastTick) { lastTick = left; tickSound(); } if (left > 3) lastTick = null; }
-    if (b.min != null && elapsed() >= b.min * 60000) { clearInterval(raf); S.before = b.min * 60000; countTime(); S.status = "fertig"; S.done[S.b] = true; keepAwake(false); beep(); flash(); save(); render(); pushOverlay(true); autoNext(); return; }
+    if (b.min != null && elapsed() >= b.min * 60000) { clearInterval(raf); S.before = b.min * 60000; S.runAt = null; countTime(); S.status = "fertig"; S.done[S.b] = true; keepAwake(false); beep(); flash(); save(); render(); pushOverlay(true); autoNext(); return; }
     render();
   }
   // Hand warm-up: asked once a day before the first set, when the player switched it on (Hand warm-up)
@@ -5688,7 +5684,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
         sh.querySelector("#wu-yes").addEventListener("click", () => { close(); go("hands"); setTimeout(() => window.ReplineWarm.open({ start: true, after: () => go("training") }), 150); });
       });
   }
-  function play(at) { if (isKill(cur()) || S.status === "fertig") return; if (!S.run && !S.b && window.ReplineWarm && window.ReplineWarm.shouldAsk()) { askWarm(at); return; } startRun(); S.gAt = 0; S.runAt = at || Date.now(); S.status = "laeuft"; keepAwake(true); clearInterval(raf); raf = setInterval(loop, 200); save(); render(); pushOverlay(true); }
+  function play(at) { if (!cur()) { runLost(); return; } if (isKill(cur()) || S.status === "fertig") return; if (!S.run && !S.b && window.ReplineWarm && window.ReplineWarm.shouldAsk()) { askWarm(at); return; } startRun(); S.gAt = 0; S.runAt = at || Date.now(); S.status = "laeuft"; keepAwake(true); clearInterval(raf); raf = setInterval(loop, 200); save(); render(); pushOverlay(true); }
   function pause() { countTime(); S.before = elapsed(); S.runAt = null; S.status = "pause"; clearInterval(raf); keepAwake(false); save(); render(); pushOverlay(true); }
   function restart() { if (S.status === "wechsel") { addSwitch(15); return; } countTime(); if (S.counted) S.counted[S.b] = 0; clearInterval(raf); S.before = 0; S.status = "bereit"; delete S.done[S.b]; S.kills[S.b] = {}; keepAwake(false); save(); buildTraining(); }
   // Competitive Play: no skipping, the next set only starts once this one is done (timer over, all targets ticked).
@@ -5696,6 +5692,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   const isFree = () => true; // 1.37.0: one mode, skip and go back always allowed
   const canNext = () => isFree() || S.status === "fertig" || (!isKill(cur()) && cur().min == null && elapsed() > 0);
   function nextBlock() {
+    if (!cur()) { runLost(); return; }
     if (!canNext()) { toast("Finish this set first. In Competitive Play sets can't be skipped."); return; }
     countTime(); clearInterval(raf); keepAwake(false);
     S.done[S.b] = true;
@@ -5737,7 +5734,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     else if (K ? K.is(e, "wNext") : (e.key === "n" || e.key === "N")) { if (canNext()) nextBlock(); }
     else if (K ? K.is(e, "wFull") : (e.key === "f" || e.key === "F")) toggleFull();
   });
-  addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && S.status === "laeuft") keepAwake(true); save(); });
+  addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && S.status === "laeuft") keepAwake(true); store.set(KEY, S); cloudPush(); });
 
   /* ---------- Windows app: in-game overlay + hotkeys ---------- */
   const DESK = window.replineDesktop || null;
@@ -5990,7 +5987,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   function plannedLeft() { return Math.max(0, Math.round(list().slice(S.b).reduce((a, b) => a + (b.min || 0), 0) - elapsed() / 60000)); }
   async function startRun() {
     if (!S.goal || !length(S.goal, S.len)) return;
-    if (!S.run) { S.run = { at: Date.now(), id: null, planned: plannedLeft() }; S.game = { need: 0, got: 0 }; store.set(KEY, S); try { RT.ev("run_start", { label: /^my-/.test(S.goal) ? "my routine" : S.goal, n: S.b, of: list().length }); } catch (e) {} }
+    if (!S.run) { S.day = today(); S.run = { at: Date.now(), id: null, planned: plannedLeft() }; S.game = { need: 0, got: 0 }; store.set(KEY, S); try { RT.ev("run_start", { label: /^my-/.test(S.goal) ? "my routine" : S.goal, n: S.b, of: list().length }); } catch (e) {} }
     if (S.run.id || runBusy || !(sb && cloudUser)) return;
     runBusy = true;
     try {
@@ -6496,7 +6493,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   // Today's coach routine as a normal routine, so plan, training, overlay and the server check all work as usual.
   function coachGoal() {
     const c = store.get(COACH_KEY, null);
-    if (!c || c.day !== today() || !Array.isArray(c.sets)) return null;
+    if (!c || !Array.isArray(c.sets) || (c.day !== today() && !(S.active && S.goal === "coach"))) return null;
     const sets = c.sets.filter((x) => SETS[x.k]).map((x) => [x.k, x.min, Object.assign(x.label ? { name: x.label } : {}, { tip: x.why + (SETS[x.k].tip ? " " + SETS[x.k].tip : "") })]);
     if (!sets.length) return null;
     return { id: "coach", name: c.title === "Cup warm-up" ? "Personal Plan · Cup warm-up" : "Personal Plan", text: "Made for you today.", icon: "i-ki", custom: true, coach: true, lengths: [L("today", "Today", sets)] };
@@ -7122,7 +7119,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   /* ---------- Done & streak ---------- */
   function finish(early) {
     countTime();
-    const days = store.get(DAYS, []); const t = today();
+    const days = store.get(DAYS, []); const t = S.day || today();
     // 1.37.0: every real minute counts, skipped sets only with the seconds actually played
     const realMin = Math.round(Object.values(S.counted || {}).reduce((a, v) => a + (+v || 0), 0) / 60000);
     const empty = realMin < 1;
@@ -7164,7 +7161,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     judgeRun(run, game, early).then((v) => {
       const rt = store.get(ROUT, {});
       rt[t] = (rt[t] || 0) + (v.counted || v.error ? 1 : 0); store.set(ROUT, rt);
-      cloudDay();
+      cloudDay(t);
       if ($("done-check")) $("done-check").innerHTML = doneCheckHTML(v, realMin);
       if (rmDone) { rmDone.counted = !v.error; rmSent = 0; remotePush(true); }
       shareLast.counted = !v.error;
@@ -7487,7 +7484,6 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     return `<section class="pcard"><div class="pc-who">${av}<div><b>${fpName(account.name || "Player", fd)}${account.real ? (account.isDev ? '<span class="badge">Dev</span>' : "") : '<span class="badge">Demo</span>'}</b><span class="pc-plan">${esc(pl.toUpperCase())}</span>${fd ? `<span class="fp-pill" style="justify-self:start;margin-top:4px">${esc(fpTip(fd))}</span>` : ""}${tm ? `<a class="pc-team" href="#teams">${esc(tm.name)} · ${tm.size === 2 ? "Duo" : "Trio"}</a>` : '<a class="pc-team" href="#teams">No team yet · create or join</a>'}</div></div>
       <div class="pc-nums">${(() => { const pg = store.get("rl.prog", null); return pg ? `<div><b>${pg.elo || 1000} Elo</b><span>${esc(pg.rank || rankOfElo(pg.elo || 1000))} · Level ${levelOf(pg.xp).l}</span></div>` : ""; })()}<div><b>${fmtPlay(weekMin())}</b><span>played this week</span></div><div><b>${rank && rank.rank ? "#" + rank.rank : "–"}</b><span>weekly board</span></div><div><b>${store.get(DONE, 0)}</b><span>routines done</span></div></div>
       <button class="pc-share" type="button" id="pc-share">Share my card</button></section>
-      ${appearanceHTML()}
       <div class="pc-areas">${DR_AREAS.map(([k, n, sub, ic], i) => `<button type="button" class="pc-a${i >= DR_AREAS.length - 2 ? " wide" : ""}" data-tab="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><span><b>${esc(n)}</b><small>${esc(sub)}</small></span>${i === DR_AREAS.length - 1 ? '<i aria-hidden="true">›</i>' : ""}</button>`).join("")}</div>
       <div class="pc-foot"><span>Repline ${esc(SITE.download.version || "")}</span><span><button type="button" data-tab="account">Sign out · Delete account</button></span></div>`;
   }
@@ -7616,14 +7612,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
         </div><p class="dr-foot">Free with your Discord sign-in. Standard adds every sound and animation, Pro your own sound. <button class="lnk" type="button" id="see-app">See what's inside</button></p></section>`;
       }
     }
-    body.innerHTML = h + (!account ? appearanceHTML() : "");
+    body.innerHTML = h;
     if ($("ov-demo") && window.pxLock) pxLock($("ov-demo"), "Your routine, over your game.", "Set, time left and a finish alert on top of Fortnite. Windows app only.");
-    const choices = body.querySelectorAll(".rl-theme button");
-    choices.forEach(button => button.onclick = () => {
-      setAppearance(button.dataset.theme);
-      store.set("rl.appearance", document.body.dataset.look);
-      choices.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
-    });
     fillDownloads(body);
     bindDrawer();
     if (window.ReplineMusic) ReplineMusic.bindDrawer(body);
@@ -7835,7 +7825,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   const AUTH_KEY = "sb-wjwjvwjwlipjxsgufffj-auth-token", AUTH_BAK = "rl.auth.bak";
   let authByUser = false, authRestored = false;
   const AUTH_STORE = {
-    getItem(k) { try { const v = localStorage.getItem(k); if (v != null || k !== AUTH_KEY) return v; const b = localStorage.getItem(AUTH_BAK); if (b && !authRestored) { authRestored = true; return b; } return null; } catch (e) { return null; } },
+    getItem(k) { try { const v = localStorage.getItem(k); if (v != null || k !== AUTH_KEY) return v; const b = localStorage.getItem(AUTH_BAK); if (b && !authRestored) { authRestored = true; localStorage.setItem(AUTH_KEY, b); return b; } return null; } catch (e) { return null; } },
     setItem(k, v) { try { localStorage.setItem(k, v); if (k === AUTH_KEY) localStorage.setItem(AUTH_BAK, v); } catch (e) {} },
     removeItem(k) { try { localStorage.removeItem(k); if (k === AUTH_KEY && authByUser) localStorage.removeItem(AUTH_BAK); } catch (e) {} }
   };
@@ -7847,12 +7837,20 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     try { localStorage.removeItem(AUTH_BAK); } catch (e) {}
     return false;
   }
+  // Discord sign-in cancelled ("back", expired link): the library would drop a working session because of ?error= in the address
+  let authCancelled = false;
+  if (/[?&#]error=/.test(location.search + location.hash) && /error_(code|description)=/.test(location.search + location.hash)) {
+    authCancelled = true;
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
+  }
   var sb = (window.supabase && (window.replineDesktop || /(^|\.)repline\.pages\.dev$|(^|\.)repline\.gg$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)))
     ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: "pkce", detectSessionInUrl: true, persistSession: true, autoRefreshToken: true, storage: AUTH_STORE } })
     : null;
   var cloudUser = null, cloudT = 0, cloudBusy = false;
   let cloudPending = false;
-  const cloudSend = () => { cloudPending = false; return sb.from("user_state").upsert({ user_id: cloudUser.id, settings, focus: store.get(FOCUS, null), session: store.get(KEY, null), updated_at: new Date().toISOString() }).then(() => {}); };
+  // A Personal Plan lives on the device; a running one is sent along so another device can go on with it.
+  const cloudSession = () => { const x = store.get(KEY, null); return x && x.active && x.goal === "coach" ? Object.assign({}, x, { plan: store.get(COACH_KEY, null) }) : x; };
+  const cloudSend = () => { cloudPending = false; return sb.from("user_state").upsert({ user_id: cloudUser.id, settings, focus: store.get(FOCUS, null), session: cloudSession(), updated_at: new Date().toISOString() }).then(() => {}); };
   function cloudPush() {
     if (!sb || !cloudUser) return;
     cloudPending = true;
@@ -7863,9 +7861,9 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   // closing the tab or the app right after a change still saves it
   addEventListener("pagehide", () => { if (cloudPending && sb && cloudUser && !cloudBusy) { clearTimeout(cloudT); cloudSend(); } });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && cloudPending && sb && cloudUser && !cloudBusy) { clearTimeout(cloudT); cloudSend(); } });
-  async function cloudDay() {
+  async function cloudDay(t) {
     if (!sb || !cloudUser) return;
-    const t = today();
+    t = t || today();
     await sb.from("training_days").upsert(Object.assign({ user_id: cloudUser.id, day: t, routines: routinesOn(t) }, dayPayload(t)));
   }
   async function cloudLoad(user) {
@@ -7915,7 +7913,12 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       const lf = store.get(FOCUS, null);
       if (st.focus && st.focus.text && (!lf || (st.focus.day || "") >= (lf.day || ""))) store.set(FOCUS, st.focus);
       const ls = store.get(KEY, null);
-      if (st.session && st.session.day === today() && st.session.active && !(ls && ls.active)) { S = Object.assign(fresh(), st.session); store.set(KEY, S); ensureLoop(); }
+      if (st.session && sessionLive(st.session) && st.session.active && !(ls && ls.active)) {
+        const x = Object.assign({}, st.session), plan = x.plan, mine = store.get(COACH_KEY, null); delete x.plan;
+        if (x.goal === "coach" && plan && Array.isArray(plan.sets) && !(mine && mine.day === today() && mine.title !== plan.title)) store.set(COACH_KEY, plan);
+        const before = S; S = Object.assign(fresh(), x);
+        if (cur()) { store.set(KEY, S); ensureLoop(); } else S = before; // the routine isn't on this device: leave it
+      }
       // referral from a link opened before signing in
       const ref = store.get("rl.ref", null);
       if (ref && ref !== account.ref) { await sb.rpc("claim_referral", { ref_code: ref }); }
@@ -8019,6 +8022,7 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   // the saved account stays and the session is refreshed once you're back online.
   if (DESK) document.querySelectorAll('a[href^="/routines/"], a[href^="/map-codes/"]').forEach((a) => { a.href = SITE.url + a.getAttribute("href"); a.target = "_blank"; a.rel = "noopener"; });
   const hasStoredSession = () => { try { return !!(localStorage.getItem(AUTH_KEY) || localStorage.getItem(AUTH_BAK)); } catch (e) { return false; } };
+  if (authCancelled) setTimeout(() => toast("Sign-in was cancelled. Try again any time."), 1200);
   if (sb) {
     if (account && !account.real) { account = null; store.del(ACC); }
     addEventListener("online", () => { if (account && account.real && !cloudUser) sb.auth.getSession().then(() => {}); });
@@ -8306,11 +8310,11 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       if (e <= was) return;
       const add = Math.min(e - was, 6 * 3600000);
       S.counted[S.b] = e;
-      const m = store.get(MINS, {}), d = today(), g = TYPE_GROUP[b.type] || "other";
+      const m = store.get(MINS, {}), d = S.day || today(), g = TYPE_GROUP[b.type] || "other";
       m[d] = m[d] || {}; m[d][g] = (m[d][g] || 0) + add;
       const ks = Object.keys(m).sort(); while (ks.length > 400) delete m[ks.shift()];
       store.set(MINS, m);
-      clearTimeout(statT); statT = setTimeout(cloudStats, 3000);
+      clearTimeout(statT); statT = setTimeout(() => cloudStats(d), 3000);
     } catch (e) {}
   }
   function dayPayload(d) {
@@ -8320,9 +8324,9 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
     if (d === today()) o.streak = streak();
     return o;
   }
-  function cloudStats() {
+  function cloudStats(d) {
     if (!sb || !cloudUser) return;
-    const d = today();
+    d = d || today();
     sb.from("training_days").upsert(Object.assign({ user_id: cloudUser.id, day: d }, dayPayload(d)), { onConflict: "user_id,day" }).then(() => {});
   }
   function mergeRemoteDays(rows) {
@@ -10827,10 +10831,6 @@ body[data-look=smoked]{
  --panel:linear-gradient(122deg,#282a3096,#12141ba8 52%,#0b0e16b3);
  --rim:#ffffff47;--line:#ffffff21;--tint:#30323b;--ink:#17191f;--glass:blur(20px) saturate(.66);
 }
-body[data-look=obsidian]{
- --panel:radial-gradient(ellipse 75% 110% at 0 0,#eab75a19,transparent 76%),linear-gradient(135deg,#171619fa,#0e0e10fa 77%,#1b1712f5);
- --rim:#f9d38c57;--line:#ffd38c26;--tint:#302b25;--ink:#131212;--glass:blur(8px) saturate(.55);
-}
 body[data-look] :is(main,#drawer,#resume-bar,.bot,.sheet,.mu-bar){
  --edge:inset 0 1px var(--rim),inset 0 0 0 1px var(--line),0 8px 26px #05081133;
  --stroke:inset 0 0 0 1px var(--line);--carbon:var(--tint);--graphite:var(--ink);--surface:var(--ink);
@@ -10849,11 +10849,6 @@ body[data-look] .rlhead,body[data-look] #mtop{background:color-mix(in srgb,var(-
 body[data-look] .rlhead :is(.rlsearch,button:not(.rlgold),a:not(.rlgold)),body[data-look] #rlresults{background:var(--tint);border-color:var(--line)}
 body[data-look] #resume-bar{border-color:var(--line)}
 
-#drawer .rl-theme{padding:14px 16px;border-radius:16px;background:#ffffff0b;box-shadow:var(--stroke)}
-.rl-theme>div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.rl-theme button{background:linear-gradient(120deg,#394651,#1b2029);border:1px solid #ffffff26;color:white;border-radius:10px;padding:12px 4px;font:600 14px var(--text);cursor:pointer}
-.rl-theme [data-theme=obsidian]{background:linear-gradient(135deg,#332a19,#100f10 70%)}
-.rl-theme button[aria-pressed=true]{color:#ffda85;border-color:#ffc647;box-shadow:inset 0 0 12px #ffc64712}
 #rlprofile b{max-width:96px}
 @media(max-width:1150px){.rlhead .rlscore{display:none}}
 @media(max-width:810px){.rlhead .rlsearch{width:140px}.rlhead #rlprofile b{max-width:60px}}
@@ -10862,12 +10857,9 @@ body[data-look] #resume-bar{border-color:var(--line)}
 .ov .ovc{background:linear-gradient(122deg,rgba(44,47,56,.9),rgba(20,23,31,.92) 52%,rgba(12,15,24,.94));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.13)}
 .ov :is(.ring b small,.chip,.next,.time span){color:#a8a9b5}
 .ov .bar i{background:rgba(255,255,255,.12)}
-body[data-look=obsidian] .ov .ovc{background:radial-gradient(ellipse 75% 110% at 0 0,rgba(234,183,90,.12),transparent 76%),linear-gradient(135deg,rgba(23,22,25,.95),rgba(14,14,16,.95) 77%,rgba(27,23,18,.94));box-shadow:inset 0 1px 0 rgba(249,211,140,.34),inset 0 0 0 1px rgba(255,211,140,.16)}
-body[data-look=obsidian] .ov:not(.done) .time b{color:#ffd27a}
 .vh-cap{background:linear-gradient(122deg,rgba(44,47,56,.88),rgba(14,17,26,.92));border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.13),0 10px 30px #05081155}
 .vh-ring{border-color:rgba(255,255,255,.16);border-top-color:#ffc23a;border-right-color:#ffc23a}
 .vh-m em,.vh-t small{color:#a8a9b5}
-body[data-look=obsidian] .vh-cap{background:radial-gradient(ellipse 75% 110% at 0 0,rgba(234,183,90,.12),transparent 76%),linear-gradient(135deg,rgba(23,22,25,.95),rgba(14,14,16,.95));box-shadow:inset 0 1px 0 rgba(249,211,140,.34),inset 0 0 0 1px rgba(255,211,140,.16),0 10px 30px #0006}
 @media(prefers-reduced-transparency:reduce){body[data-look=smoked]{--panel:linear-gradient(130deg,#232933,#161920);--glass:none}}
 </style>
 <style id="v151">
@@ -11032,7 +11024,7 @@ body:not([data-mind=hands]) #v-mind>:is(.mi-hands,.wu){display:none!important}
 .vh-shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
 .vh-shot video.on{opacity:1}
 .vh-ring.live{border:0;position:relative;background:conic-gradient(#ffc23a var(--p,25%),rgba(255,255,255,.18) 0);-webkit-mask:none}
-.vh-ring.live::before{content:"";position:absolute;inset:4px;border-radius:50%;background:#1a1d27}
+.vh-ring.live::before{content:"";position:absolute;inset:4px;border-radius:50%;background:#1b1c1f}
 .vh-ring.live i{position:relative;font-style:normal}
 @media(hover:hover) and (pointer:fine){
  html.anim:not(.lite) .glow{position:relative}
@@ -11047,8 +11039,8 @@ html.anim body .pill:active:not(:disabled){transform:scale(.97)}
 #spine .sp-it{z-index:1}
 #spine .sp-it.sp-wait{background:transparent!important;box-shadow:none!important}
 /* start intro in the current look instead of the old black one */
-html body .rfx{background:radial-gradient(70% 45% at 70% 0,#2b2a6b99,transparent),radial-gradient(60% 40% at 15% 12%,#0d5a6b99,transparent),linear-gradient(#0b1528,#060b16)}
-html body .rfx .rf-row{background:linear-gradient(122deg,#2c2f38e6,#14171feb 52%,#0c0f18f0);box-shadow:inset 0 1px #ffffff47,inset 0 0 0 1px #ffffff21}
+html body .rfx{background:linear-gradient(#141517,#0a0b0c)}
+html body .rfx .rf-row{background:linear-gradient(180deg,#1f2023,#17181b);box-shadow:inset 0 1px #ffffff14,inset 0 0 0 1px #ffffff21}
 html body .rfx .rf-row .n{background:var(--gold)}
 html body .rfx .rf-total i{background:#ffc23a;box-shadow:0 0 14px #ffc23a}
 html body .rfx .rf-skip{color:#a8a9b5}
@@ -11176,6 +11168,132 @@ body.signed #ma{margin-top:16px}
 #ma-x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:none;color:#d5d8e2;font:400 26px/1 var(--text);cursor:pointer;z-index:5}
 #ma-code:focus-visible,#ma-x:focus-visible{outline:3px solid #ffc23a;outline-offset:4px;border-radius:12px}
 @media(max-width:720px){#ma{padding:236px 18px 22px}.ma-p{background-size:auto 285px;background-position:62% 0;-webkit-mask:linear-gradient(#000 45%,transparent 285px);mask:linear-gradient(#000 45%,transparent 285px)}#ma-code{font-size:min(10.6vw,64px);margin:16px 0 18px -5px}.ma-act .pill{width:100%}}
+</style>
+<style id="v156">
+/* 1.56.0: one colour. Glowing yellow = where you are, what is on, the next step. Everything else black to grey. Background unchanged. */
+:root{--y:#ffc23a;--gold:linear-gradient(180deg,#ffd76a,#ffc23a 52%,#f2ae1f);--lift:inset 0 1px 0 #fff1b8,0 0 22px #ffb92655;--link:#ffc94f;--blue:#ffc23a;--ice:#ffc94f;--pos:#ffc94f;--green:#ffc23a;--slate:#8e8f96;--surface:#17181b;--carbon:#242529;--graphite:#17181b;--steel:#3a3b41;--ash:#b3b4bb}
+html body[data-look]{--panel:linear-gradient(180deg,#1b1c1fee,#141517f2);--rim:#ffffff1c;--line:#ffffff14;--tint:#232428;--ink:#121315;--glass:blur(18px) saturate(.4)}
+html body[data-look] :is(main,#drawer,#resume-bar,.bot,.sheet,.mu-bar){--edge:inset 0 0 0 1px #ffffff14,0 10px 30px #0000003d;--stroke:inset 0 0 0 1px #ffffff14;--ash:#b3b4bb;--keyline:#ffffff17;--steel:#3a3b41;--inlay:#ffffff0a}
+/* frame: sidebar and top bar */
+html body #spine{background:#0e0f11;border-right-color:#ffffff12}
+#spine .rlcap{color:#76777e;letter-spacing:.02em;text-transform:none;font-size:12.5px;font-weight:600}
+#spine .sp-it{color:#b3b4bb}
+#spine .sp-it[aria-current=page],.sp-fly{border-color:transparent}
+html body #spine #sp-dc,html body #spine .rldownload,html body #spine .sp-plans,html body #spine a.sp-pl{background:#1a1b1e!important;border:0!important;box-shadow:inset 0 0 0 1px #ffffff14!important;color:#ececf0!important}
+html body #spine #sp-dc:hover,html body #spine .rldownload:hover,html body #spine .sp-plans:hover{background:#222327!important}
+#spine #sp-dc :is(svg,b){color:#ececf0!important}#spine #sp-dc svg{fill:#ececf0}
+#spine #sp-dc .sp-dcj{background:#303136!important;color:#fff!important}
+html body[data-look] .rlhead,html body[data-look] #mtop{background:#101113f2;border-bottom-color:#ffffff12}
+html body[data-look] .rlhead :is(.rlsearch,button,a),html body[data-look] .rlhead .rlgold,html body[data-look] #rlresults{background:#1c1d20;border-color:#ffffff14;color:#e4e4e8}
+html body .rlhead :is(a,button):hover{background:#26272b;border-color:#ffffff2b}
+.rlhead input::placeholder{color:#85868d}
+/* text: neutral greys, no blue tint */
+html body :is(.view>.lead,.vhead .lead,.vhead p.lead,.launch-txt,.launch-cd,.pc-foot,.row .val,.goal .gd,.goal .meta,.lead,.small,.tiny,.dstep .dsub,.tm-mut,.tm-lbl,.mo-t>span:not(.mo-art):not(.mo-np)){color:#b9bac1}
+html body #home-me .cover .me-date{color:#9b9ca3!important}
+html body #me-cards>.c-card .tiny:first-child,html body #me-cards .first-rt .tiny,html body .c-card>.tiny:first-child{color:#9b9ca3!important}
+/* cards: one surface, no coloured edges */
+html body[data-look] :is(.card,.c-card,.dc-card,.launch,.goal.poster,.new-card){border-top:0!important}
+html body[data-look] main :is(.c-card,.card){background:var(--panel)!important;box-shadow:var(--edge)!important}
+html body #plans-launch{background:var(--panel)!important;box-shadow:var(--edge)!important}
+html body[data-look] #plans-grid .plan-card{background:var(--panel)!important;border-top:0!important}
+html body[data-look] #plans-grid .plan-card.pro-card{background:var(--panel)!important;box-shadow:inset 0 0 0 1.5px var(--y),0 0 34px #ffb9262e!important}
+html body #plans-grid li:not(.soonli)::before{color:#d6d6db}
+html body #plans-grid :is(.pro-card .pn,.pro-card .pp){color:#fff}
+html body #plans-grid .cur-tag{color:var(--y)!important;box-shadow:inset 0 0 0 1px #ffc23a80!important}
+html body[data-look] .tm-grid .tm-focus{background:var(--panel);box-shadow:var(--edge)}.tm-grid .tm-focus:after{display:none}.tm-focus :is(.tiny,small,.tm-lbl){color:#b3b4bb!important}
+.tm-grid .tm-bars i{background:#3a3b41}.tm-grid .tm-bars i.on{background:var(--y)}
+/* the next step */
+html body[data-look] .dstep.now:not(.cupstep) .dbox{background:#202125;box-shadow:inset 0 0 0 1px #ffffff1a}
+.dstep.now:not(.cupstep) .ddot{color:#15120a!important;font-weight:800}
+.dstep:not(.now) .ddot{background:#1f2024;border-color:#3a3b41;color:#b3b4bb}
+/* buttons: yellow for the one main action, grey for the rest */
+html body main :is(.pill.out,.round,.mu-chip,.mo-msg,.mo-ov,.mbtn:not(.pri)),html body .launch :is(.pill.out,a.pill.out),html body main .tm-chips button:not([aria-pressed=true]),html body main .tm-pick button:not([aria-pressed=true]){background:#2a2b2f!important;color:#ececf0!important;box-shadow:inset 0 0 0 1px #ffffff12!important}
+html body main .pill.out:hover:not([disabled]){background:#35363b!important}
+html.anim:not(.lite) body #me-cards .pill,html body #me-cards .pill{background:#2a2b2f!important;color:#ececf0!important;box-shadow:inset 0 0 0 1px #ffffff12!important}
+/* tabs and choices: calm grey, white when picked */
+html body[data-look] main :is(.seg,.subnav),html body[data-look] #v-more .subnav{background:#151619!important;box-shadow:inset 0 0 0 1px #ffffff14!important}
+html body[data-look] main .seg button,html body[data-look] main .subnav a{background:transparent!important;color:#a3a4ab!important;box-shadow:none!important}
+html body[data-look] main .seg button[aria-pressed=true],html body[data-look] main .subnav a[aria-current=page],html body[data-look] main :is(.tm-pick button,.tm-chips button,.days-pick button,.mu-chip,.pp-chip)[aria-pressed=true]{background:#3a3b40!important;color:#fff!important;box-shadow:inset 0 1px 0 #ffffff1f!important}
+/* on = yellow */
+html body :is(.fc-sw,.xh-sw-on)[aria-checked=true],html body #xh-ol[aria-checked=true],html body #drawer .switch input:checked{background:var(--y)!important;box-shadow:0 0 14px #ffb92640}
+/* routine posters */
+html body .gp-hero::after{background:linear-gradient(0deg,#17181b,transparent 60%)!important}
+html body .gp-stack>*{box-shadow:0 0 0 3px #17181b!important}html body .gp-stack>span{background:#303136!important;color:#e4e4e8!important}
+html body .goal.poster .arr{background:#2a2b2f!important;color:#fff!important}
+html body .goal.poster:hover,html body .mo-t:hover,html body .len:hover{box-shadow:inset 0 0 0 1px #ffffff40,0 10px 24px #00000059!important}
+html body .soon{color:#b3b4bb!important}
+html body #my-routines .new-card{border-color:#ffffff2e!important}
+html body :is(.xh-it,.xh-pr) canvas{background:#2e2f34!important}
+html body #v-aim :is(b,.small) span,html body .st-tiles .tiny{color:#b9bac1!important}
+html body #v-cue :is(.co-mk.m,i.m,.co-ch b i,.co-call b i){background-color:#8e8f96!important}
+/* drawer */
+html body[data-look] #drawer{background:#121315f5}
+html body #drawer .pc-a svg{background:#ffffff0d!important;color:#d6d6db!important}
+html body #drawer .dr-sec>h3{color:#9b9ca3}
+/* leftovers with high specificity */
+html body[data-look]:not(#a):not(#b) main :is(.seg,.subnav){background:#151619!important;box-shadow:inset 0 0 0 1px #ffffff14!important;border-radius:16px}
+html body[data-look]:not(#a):not(#b) main .seg button:not([aria-pressed=true]),html body[data-look]:not(#a):not(#b) main .subnav a:not([aria-current=page]){background:transparent!important;color:#a3a4ab!important;box-shadow:none!important}
+html body[data-look]:not(#a):not(#b) main .seg button[aria-pressed=true],html body[data-look]:not(#a):not(#b) main .subnav a[aria-current=page]{background:#3a3b40!important;color:#fff!important;box-shadow:inset 0 1px 0 #ffffff1f!important}
+html body:not(#a) .gp-stack>span{background:#303136!important}
+html body:not(#a):not(#b) #v-cue i.m,html body:not(#a) #v-cue b>i{background-color:#8e8f96!important}
+html body:not(#a) #me-cards>.first-rt,html body:not(#a) #me-cards>.c-card{border-top:0!important}
+html body #spine .sp-plans::after,html body #spine .sp-plans::before{display:none!important}html body #spine .sp-plans{animation:none!important;background-image:none!important}
+html body #plans-launch .launch-tag{background:var(--y)!important;color:#1a1405!important;-webkit-text-fill-color:currentColor}
+html body #plans-launch .launch-cd{color:#fff}
+html body #v-tweaks :is(.tw-ps button,.tw-pre button,.tw-p){background:#1a1b1e!important}
+html body main :is(.back,.lnk.back,a[class*=back],button[class*=back]){color:#b3b4bb!important}
+html body #me-cup .cup-line>span,html body .dstep .dacts .lnk,html body .dstep:not(.now):not(.cupstep) .dtag{color:#c4c5cb!important}
+html body .dstep:not(.now) .ddot{background:#1f2024!important;border-color:#3a3b41!important;color:#b3b4bb!important}
+html body main .code .pill,html body main .mc-copy{background:#2a2b2f!important;color:#ececf0!important;box-shadow:inset 0 0 0 1px #ffffff12!important}
+/* the glow, only on the main action */
+html body main :is(.dstep.now .dacts .go,#plan-start,#wu-go,#co-start,#co-build,#mp-go){box-shadow:inset 0 1px 0 #fff1b8,0 0 26px #ffb9265c!important;color:#161106!important}
+#spine .sp-it[aria-current=page],#spine .sp-fly{box-shadow:inset 0 1px 0 #fff1b8,0 0 20px #ffb92642!important}
+html body #v-tweaks .tw-pres button{background:#1a1b1e!important;box-shadow:inset 0 0 0 1px #ffffff14!important}
+html body #v-tweaks .tw-pres button[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--y),0 0 22px #ffb92633!important}
+html body #v-stats .vhead .pill.out,html body #v-stats button.pill{background:#232428!important;color:#ececf0!important;box-shadow:inset 0 0 0 1px #ffffff14!important}
+html body #hero-signin{background:var(--gold)!important;color:#161106!important;box-shadow:inset 0 1px 0 #fff1b8,0 0 26px #ffb9265c!important}
+html body main a.vh-dl,html body .hero-cta a.pill{background:#2a2b2f!important;color:#ececf0!important}
+/* 1.56.0 check: what the first pass missed */
+.me-tgrid{grid-template-columns:minmax(0,1fr) 320px}
+@media(max-width:1060px){.me-tgrid{grid-template-columns:minmax(0,1fr)!important}}
+html body #spine .sp-badge{background:var(--y);color:#161106;justify-self:end;width:auto;flex:none;margin-left:auto}
+html body #spine .sp-it[aria-current=page] .sp-badge{background:#161106;color:var(--y)}
+html body .nw-new{background:var(--y);color:#161106}
+html body[data-look] #me-cup .cuph:not(.cup-line){background:#141517!important;box-shadow:var(--edge)!important}
+html body #me-cup .cuph-tag:not(.out){background:var(--y);color:#161106}
+html body main .cuph-acts .go{background:var(--gold)!important;color:#161106!important;box-shadow:inset 0 1px 0 #fff1b8,0 0 26px #ffb9265c!important}
+html body .dstep.cupstep .dbox{background:#202125!important;color:#fff!important;box-shadow:inset 0 0 0 1px #ffc23a66!important}
+html body .dstep.cupstep :is(h3,.dtime){color:#fff!important}html body .dstep.cupstep :is(.dlen,.dtag,.dsub){color:#b9bac1!important}
+html body .dstep.cupstep .ddot{background:#1f2024!important;border-color:var(--y)!important;color:var(--y)!important}
+html body .cupw-none{color:#8e8f96}
+html body #v-training .dial .tr-trk{stroke:#ffffff1f}
+html body #v-training .pmode-tag{background:#2a2b2f!important;color:#c4c5cb!important}
+html body #v-training :is(.round,.ctl button:not(.pill),#b-skip,#b-prev,#b-restart){background:#2a2b2f!important;color:#ececf0!important;box-shadow:inset 0 0 0 1px #ffffff12!important}
+html body #v-training .end-btn{color:#c4c5cb;white-space:nowrap}html body #v-training .end-btn:hover{color:#ff6961}
+html body #v-training div.code{background:#202125!important}
+html body #v-mind .mind{--m-bg:#1b1c1f;--m-bg2:#2a2b2f;--m-line:#ffffff24;--m-in:#ffcf61;--m-hold:#ececf0;--m-out:#8e8f96;--m-mute:#b9bac1}
+html body #v-mind :is(.m-eyebrow,.mp-count,.m-src){color:#b9bac1!important}html body #v-mind .mp-bar{background:#303136!important}
+html body #v-teams .av,html body #drawer .pc-av{background:#303136!important;color:#ececf0!important;box-shadow:inset 0 0 0 1px #ffffff1f!important}
+html body #v-teams :is(small,.tm-pl.head span,.tm-focus p,.tm-tag.gh){color:#b3b4bb!important}
+html body #v-teams .tm-focus .tm-tag{background:#2a2b2f!important;color:#c4c5cb!important;border-color:transparent!important}
+html body #v-teams .tm-pl .v.ok{color:#ececf0!important}html body #v-teams .tm-detail{border-color:#ffffff14!important}
+html body #drawer .pcard{box-shadow:inset 0 0 0 1px #ffffff1a!important}
+html body #drawer .pcard .badge{background:#2a2b2f!important;border-color:#ffffff14!important}
+html body #drawer :is(.pcard,.pc-foot,.pc-areas) :is(small,span:not([class])),html body #drawer .pc-foot :is(span,button){color:#b3b4bb!important}
+html body #v-teams .tm-tag:not(.gh){color:#161106}
+.lb-list .lb{grid-template-columns:32px 40px minmax(0,1fr) auto}.lb-list .lb>span:nth-child(5){display:none}.lb-list .lb.head>span:nth-child(4){text-align:right}
+@media(max-width:600px){.lb-list .lb{gap:8px;grid-template-columns:22px 36px minmax(0,1fr) auto}.lb-list .lb-rk{display:block;width:max-content;margin:3px 0 0}}
+html body #drawer .pc-a{border-color:#ffffff14!important}
+@media(max-width:360px){html body #v-training .end-btn{padding-inline:4px;font-size:13px}html body #v-training .pmode-tag{display:none}}
+html body #fc-word{color:#8e8f96}
+html body #v-ai .co-got :is(.bad,.ok,.ai){background:#303136;color:#ececf0}html body #v-ai .co-got .no{background:#232428;color:#8e8f96}
+@media(max-width:600px){.lb-list .lb.head>span:first-child{font-size:0}.lb-list .lb.head>span:first-child::before{content:"#";font-size:12px}}
+@media(hover:none) and (pointer:coarse){#v-training .keys{display:none}}
+html body #v-news #faq{margin-top:40px}
+html body #v-crosshair .xh3>*{min-width:0;max-width:100%}
+html body #v-crosshair .xh-center{grid-template-columns:minmax(0,1fr)!important}
+html body #sp-open.nw-dot::after{background:var(--y)!important}
+html body #v-training .dial .tr-arc{stroke:var(--y);filter:drop-shadow(0 0 7px #ffb926b3)}html body #v-training .dial .tr-head{fill:#ffe3a0;filter:drop-shadow(0 0 8px #ffb926)}
 </style>
 <section id="ma" aria-labelledby="ma-h">
  <div class="ma-p d" aria-hidden="true"></div><div class="ma-l" aria-hidden="true"><div class="ma-p"></div></div><div class="ma-t" aria-hidden="true"><div class="ma-p"></div></div><div class="ma-g" aria-hidden="true"></div><canvas id="ma-c" aria-hidden="true"></canvas>
