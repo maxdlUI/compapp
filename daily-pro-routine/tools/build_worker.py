@@ -66,6 +66,9 @@ export default {
     }
     if (path.indexOf("/download/") === 0 && path !== "/download/windows.json") return new Response("Not found", { status: 404, headers: { "content-type": "text/plain" } });
     if (path === "/download/windows.json") return new Response(JSON.stringify({ version: RELEASE.version, url: "/download/windows", bytes: RELEASE.windows.bytes }), { headers: { "content-type": "application/json", "cache-control": "no-cache" } });
+    // Invite links: the app links its files relative, under /r/ they would all be 404 (no sign-in, no click count)
+    const inv = /^\\/r\\/([a-z0-9]{3,20})\\/?$/i.exec(path);
+    if (inv) return new Response(null, { status: 302, headers: { location: "/?ref=" + inv[1].toLowerCase(), "cache-control": "no-store" } });
     if (path === "/" || path === "") path = "/index.html";
     // Public pages live at /routines/<slug>/ (file .../index.html). Without the slash, redirect so there is one URL.
     if (!FILES[path] && FILES[path + "/index.html"]) return Response.redirect(url.origin + path + "/" + url.search, 301);
