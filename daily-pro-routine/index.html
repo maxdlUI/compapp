@@ -2,6 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Free Fortnite practice routines set by set: timers, training map codes, KovaaK's playlists, a playtime leaderboard and an in-game overlay for Windows.">
 <meta name="google-site-verification" content="7mVo_gKC8LazPNKQIws5H411NuXmAYM7s0j5V1eNXQE">
+<script>/* invite links /r/<code>: files are linked relative, so open the page at the root (the worker redirects too) */(function(){var m=location.pathname.match(/^\/r\/([a-z0-9]{3,20})\/?$/i);if(m)location.replace("/?ref="+m[1]+location.hash)})()</script>
 <style>
 /* Barlow (owner, 6 Dec 2026): one font for the whole app, self-hosted in vendor/ (SIL OFL). */
 @font-face { font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap; src: url("vendor/barlow-400.woff2") format("woff2"); }
@@ -4964,7 +4965,7 @@ const SITE = {
   url: "https://repline.pages.dev", // switch to the own domain once it is bought
   contactEmail: null,        // optional: shown in the account panel once set
   discordUrl: "https://discord.gg/3WeFB27Nk9", // Discord invite link (never expires); null shows "Join Discord · soon"
-  download: { url: "https://repline.pages.dev/download/windows", version: "1.58.0", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
+  download: { url: "https://repline.pages.dev/download/windows", version: "1.58.1", size: "80 MB" }, // Windows app (private R2 bucket via the site worker); null leads to #download on Discord
   imprintUrl: null,          // optional: imprint / legal notice page
   privacyUrl: null,          // optional: privacy policy page
   termsUrl: null,            // optional: terms of service page
@@ -7946,8 +7947,9 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
       }
       // referral from a link opened before signing in
       const ref = store.get("rl.ref", null);
-      if (ref && ref !== account.ref) { await sb.rpc("claim_referral", { ref_code: ref }); }
-      store.del("rl.ref");
+      let kept = false;
+      if (ref && ref !== account.ref) { const { error } = await sb.rpc("claim_referral", { ref_code: ref }); kept = !!error; }
+      if (!kept) store.del("rl.ref"); // a failed call tries again on the next start
       // where this player first came from (TikTok ad, Discord, Google ...), saved once right after sign-up
       const src = store.get("rl.src", null);
       if (src && src.s && !src.sent) { sb.rpc("set_signup_source", { p_src: src.s, p_device: src.d }).then(() => {}); src.sent = 1; store.set("rl.src", src); }
@@ -9166,7 +9168,8 @@ addEventListener("unhandledrejection", (e) => { try { const r = e.reason; window
   (function mapStart() {
     const seen = store.get("rl.starts", 0); store.set("rl.starts", seen + 1);
     let again = false; try { again = !!sessionStorage.getItem("rl.mapAsk"); } catch (e) {}
-    if (again || !seen || store.get("rl.mapDay", "") === today() || /^#(start|quick|training|remote|studio|insights|pocket|ignite)/.test(location.hash)) return;
+    const known = seen || signedIn() || Object.keys(store.get(DAYS, {}) || {}).length; // players from before 1.57.0 have no rl.starts yet
+    if (again || !known || store.get("rl.mapDay", "") === today() || /^#(start|quick|training|remote|studio|insights|pocket|ignite)/.test(location.hash)) return;
     let n = 0; const t = setInterval(() => {
       if (++n > 40) { clearInterval(t); return; }
       if (view !== "home" || tourEl || (S.active && S.b > 0) || S.status === "laeuft" || (signedIn() && innerWidth >= 760 && !store.get("rl.tour151", 0)) || document.querySelector(".modal:not([hidden])")) return;
